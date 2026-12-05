@@ -2,6 +2,7 @@ package at.osirislabs.padmapper
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -9,6 +10,7 @@ import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.drawable.GradientDrawable
 import android.hardware.display.DisplayManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -20,6 +22,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityWindowInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import android.widget.Toast
 import kotlin.math.abs
@@ -105,6 +109,10 @@ class MapperService : AccessibilityService() {
     }
 
     private fun shutdown() {
+        if (profile != null) {
+            profile = null
+            applyKeyboard()
+        }
         if (instance === this) instance = null
         ProfileStore.onChange = null
         try {
@@ -141,16 +149,40 @@ class MapperService : AccessibilityService() {
     // ================= Welches Spiel ist offen? =================
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event == null || event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-        val pkg = event.packageName?.toString() ?: return
+        if (event == null) return
+        val type = event.eventType
+        if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && type != AccessibilityEvent.TYPE_WINDOWS_CHANGED) return
+        if (editor != null) return
+        // Echte App im Vordergrund ermitteln (Overlays wie Game Booster, Tastatur, Benachrichtigungen ignorieren)
+        val pkg = foregroundPkg() ?: return
         if (pkg == packageName) {
-            // Eigene App-Seiten (nicht unsere Overlays) -> keine Belegung aktiv
-            if (event.className?.toString()?.endsWith("Activity") == true && editor == null) switchTo(null)
+            if (currentPkg != null) switchTo(null)
             return
         }
         if (pkg == "com.android.systemui" || pkg == currentImePkg()) return
-        if (pkg == currentPkg) return
+        if (pkg == currentPkg) {
+            applyKeyboard()
+            return
+        }
         switchTo(pkg)
+    }
+
+    /** Paket der aktiven App (normales App-Fenster, nicht Overlay/Tastatur/System). */
+    private fun foregroundPkg(): String? {
+        try {
+            val list = windows
+            var fallback: String? = null
+            for (w in list) {
+                if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
+                val root = w.root ?: continue
+                val p = root.packageName?.toString() ?: continue
+                if (w.isActive || w.isFocused) return p
+                if (fallback == null) fallback = p
+            }
+            return fallback
+        } catch (_: Exception) {
+            return null
+        }
     }
 
     private fun currentImePkg(): String? =
@@ -160,9 +192,41 @@ class MapperService : AccessibilityService() {
         if (editor != null) closeEditor()
         releaseAll()
         currentPkg = pkg
-        profile = ProfileStore.forPackage(pkg)
+        val np = ProfileStore.forPackage(pkg)
+        if (np != null && np !== profile) {
+            Toast.makeText(this, "PadMapper aktiv: ${np.name}", Toast.LENGTH_SHORT).show()
+        }
+        profile = np
         updateScreen()
         updateFab()
+        applyKeyboard()
+    }
+
+    // ================= Tastatur automatisch umschalten =================
+
+    private val ourIme: String by lazy { ComponentName(this, GamepadIme::class.java).flattenToShortString() }
+
+    private fun isOurIme(id: String?) = id != null && id.startsWith("$packageName/")
+
+    /** Im Spiel: Gamepad-Tastatur. Sonst: wieder die normale Tastatur. */
+    private fun applyKeyboard() {
+        if (Build.VERSION.SDK_INT < 30) return
+        try {
+            val prefs = getSharedPreferences("ime", MODE_PRIVATE)
+            val cur = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+            val wantGamepad = profile != null && mappingOn
+            if (wantGamepad) {
+                if (!isOurIme(cur)) {
+                    if (cur != null) prefs.edit().putString("normal", cur).apply()
+                    softKeyboardController.switchToInputMethod(ourIme)
+                }
+            } else if (isOurIme(cur)) {
+                val normal = prefs.getString("normal", null) ?: getSystemService(InputMethodManager::class.java)
+                    ?.enabledInputMethodList?.firstOrNull { it.packageName != packageName }?.id
+                if (normal != null) softKeyboardController.switchToInputMethod(normal)
+            }
+        } catch (_: Exception) {
+        }
     }
 
     private fun reloadProfile() {
@@ -252,7 +316,12 @@ class MapperService : AccessibilityService() {
         mappingOn = !mappingOn
         releaseAll()
         updateFab()
-        Toast.makeText(this, if (mappingOn) "Belegung an" else "Belegung aus", Toast.LENGTH_SHORT).show()
+        applyKeyboard()
+        Toast.makeText(
+            this,
+            if (mappingOn) "Belegung an" else "Belegung aus – normale Tastatur aktiv",
+            Toast.LENGTH_SHORT,
+        ).show()
     }
 
     private fun openEditor() {

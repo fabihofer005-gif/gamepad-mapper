@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.InputDevice
@@ -56,15 +57,16 @@ class MainActivity : Activity() {
         })
 
         val imeOn = imeEnabled()
-        val imeSel = imeSelected()
+        val auto = Build.VERSION.SDK_INT >= 30
+        val imeOk = if (auto) imeOn else imeSelected()
         st.add(statusRow(
             "Gamepad-Tastatur (Sticks)",
             when {
-                imeSel -> "aktiv"
+                imeOk -> "bereit"
                 imeOn -> "auswählen ›"
                 else -> "einschalten ›"
             },
-            if (imeSel) Ui.OK else Ui.WARN,
+            if (imeOk) Ui.OK else Ui.WARN,
         ) {
             if (!imeOn) startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
             else getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
@@ -80,13 +82,13 @@ class MainActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
             }, 8)
         }
-        if (!imeSel) {
-            add(label(
-                "Die Gamepad-Tastatur brauchst du nur für die Sticks. Zum Tippen (z. B. Chat) wechselst du " +
-                    "einfach wieder auf deine normale Tastatur.",
-                13f, Ui.SUB,
-            ), 10)
-        }
+        add(label(
+            if (auto) "Die Gamepad-Tastatur nur einschalten, nicht auswählen – sie wird im Spiel automatisch " +
+                "aktiviert und danach wieder auf deine normale Tastatur zurückgestellt. Zum Tippen im Spiel: " +
+                "🎮 lange drücken (Belegung aus = normale Tastatur)."
+            else "Die Gamepad-Tastatur brauchst du nur für die Sticks. Zum Tippen wechselst du wieder auf deine normale Tastatur.",
+            13f, Ui.SUB,
+        ), 10)
 
         add(label("Spiele", 18f, bold = true), 24)
         if (ProfileStore.profiles.isEmpty()) {
