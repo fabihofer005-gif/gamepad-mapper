@@ -175,10 +175,28 @@ fun modeName(m: BtnMode) = when (m) {
     BtnMode.TAP -> "Tippen"
     BtnMode.HOLD -> "Halten"
     BtnMode.TURBO -> "Dauerfeuer"
+    BtnMode.MOBA -> "MOBA-Zielen"
+}
+
+fun pressName(p: PressType) = when (p) {
+    PressType.ANY -> "immer"
+    PressType.SHORT -> "nur kurz drücken"
+    PressType.LONG -> "nur lang halten"
+}
+
+/** Beschriftung im Editor, z. B. "B2 lang" */
+fun shortLabel(e: Element): String {
+    val base = Keys.name(e.key) + (if (e.seq > 0) e.seq.toString() else "")
+    return when (e.press) {
+        PressType.ANY -> base
+        PressType.SHORT -> "$base kurz"
+        PressType.LONG -> "$base lang"
+    }
 }
 
 fun describe(e: Element) = when (e.type) {
-    ElemType.BUTTON -> "Taste ${Keys.name(e.key)} · ${modeName(e.mode)}"
-    ElemType.JOYSTICK -> "Joystick · ${srcName(e.src)}"
-    ElemType.CAMERA -> "Kamera · ${srcName(e.src)}"
+    ElemType.BUTTON -> "Taste ${shortLabel(e)} · ${modeName(e.mode)}" +
+        (if (e.press == PressType.LONG) " · ab %.1f s".format(e.longMs / 1000f) else "")
+    ElemType.JOYSTICK -> "${srcName(e.src)} · Joystick"
+    ElemType.CAMERA -> "${srcName(e.src)} · Kamera"
 }

@@ -8,7 +8,8 @@ import kotlin.math.hypot
 import kotlin.math.pow
 
 enum class ElemType { BUTTON, JOYSTICK, CAMERA }
-enum class BtnMode { TAP, HOLD, TURBO }
+enum class BtnMode { TAP, HOLD, TURBO, MOBA }
+enum class PressType { ANY, SHORT, LONG }
 enum class StickSrc { LEFT, RIGHT, DPAD }
 enum class CurveType { LINEAR, EXPO, SCURVE, CUSTOM }
 
@@ -30,12 +31,23 @@ class Element(
     var mode: BtnMode = BtnMode.HOLD,
     var turboHz: Float = 10f,
     var src: StickSrc = StickSrc.LEFT,
+    /** Immer / nur kurz drücken / nur lang halten */
+    var press: PressType = PressType.ANY,
+    /** 0 = normal, 1.. = Position in einer Reihenfolge (B1, B2, B3 …) */
+    var seq: Int = 0,
+    /** Haltezeit für "lang" in Millisekunden */
+    var longMs: Int = 1000,
+    /** MOBA: Zielweite (Anteil der kürzeren Bildschirmseite) und Ziel-Stick */
+    var aimR: Float = 0.12f,
+    var aimSrc: StickSrc = StickSrc.RIGHT,
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("type", type.name)
         .put("x", x.toDouble()).put("y", y.toDouble()).put("size", size.toDouble())
         .put("w", w.toDouble()).put("h", h.toDouble())
         .put("key", key).put("mode", mode.name).put("turboHz", turboHz.toDouble()).put("src", src.name)
+        .put("press", press.name).put("seq", seq).put("longMs", longMs)
+        .put("aimR", aimR.toDouble()).put("aimSrc", aimSrc.name)
 
     companion object {
         fun fromJson(o: JSONObject) = Element(
@@ -50,6 +62,11 @@ class Element(
             mode = enumOr(o.optString("mode"), BtnMode.HOLD),
             turboHz = o.optDouble("turboHz", 10.0).toFloat(),
             src = enumOr(o.optString("src"), StickSrc.LEFT),
+            press = enumOr(o.optString("press"), PressType.ANY),
+            seq = o.optInt("seq", 0),
+            longMs = o.optInt("longMs", 1000),
+            aimR = o.optDouble("aimR", 0.12).toFloat(),
+            aimSrc = enumOr(o.optString("aimSrc"), StickSrc.RIGHT),
         )
     }
 }

@@ -64,6 +64,14 @@ class MapperService : AccessibilityService() {
     private val btnFingers = HashMap<Long, Int>()
     private val turbo = HashMap<Long, Runnable>()
     private val joyFingers = HashMap<Long, Int>()
+    private val seqCounter = HashMap<String, Int>()
+    private val activeSeq = HashMap<String, Element>()
+    private val longTimers = HashMap<Int, Runnable>()
+    private val longFired = HashSet<Int>()
+
+    private class MobaState(val el: Element, val finger: Int)
+
+    private val mobas = HashMap<Long, MobaState>()
 
     private class CamState(var finger: Int, var x: Float, var y: Float, var idle: Float = 0f)
 
@@ -390,12 +398,57 @@ class MapperService : AccessibilityService() {
             dpx = x; dpy = y
             ensureTick()
         }
-        for (el in p.elements) {
-            if (el.type != ElemType.BUTTON || el.key != code) continue
-            if (down) pressButton(el) else releaseButton(el)
+        val btns = p.elements.filter { it.type == ElemType.BUTTON && it.key == code }
+        if (btns.isNotEmpty()) {
+            val timed = btns.any { it.press != PressType.ANY }
+            if (down) {
+                fireGroup(p, code, PressType.ANY, true)
+                if (timed) {
+                    val ms = btns.filter { it.press == PressType.LONG }.minOfOrNull { it.longMs } ?: 1000
+                    val r = Runnable {
+                        longTimers.remove(code)
+                        longFired.add(code)
+                        fireGroup(p, code, PressType.LONG, true)
+                    }
+                    longTimers.put(code, r)?.let { handler.removeCallbacks(it) }
+                    handler.postDelayed(r, ms.toLong())
+                }
+            } else {
+                fireGroup(p, code, PressType.ANY, false)
+                if (timed) {
+                    longTimers.remove(code)?.let { handler.removeCallbacks(it) }
+                    if (longFired.remove(code)) {
+                        fireGroup(p, code, PressType.LONG, false)
+                    } else {
+                        fireGroup(p, code, PressType.SHORT, true)
+                        handler.postDelayed({ fireGroup(p, code, PressType.SHORT, false) }, 60)
+                    }
+                }
+            }
         }
         if (code == p.left.aimKey || code == p.right.aimKey) ensureTick()
         return true
+    }
+
+    /** Löst alle Tasten einer Gruppe aus; bei einer Reihenfolge nur den nächsten Punkt. */
+    private fun fireGroup(p: Profile, code: Int, kind: PressType, down: Boolean) {
+        val els = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.press == kind }
+        if (els.isEmpty()) return
+        val k = "$code:$kind"
+        for (e in els) {
+            if (e.seq != 0) continue
+            if (down) pressButton(e) else releaseButton(e)
+        }
+        val seqs = els.filter { it.seq > 0 }.sortedBy { it.seq }
+        if (seqs.isEmpty()) return
+        if (down) {
+            val i = (seqCounter[k] ?: 0) % seqs.size
+            seqCounter[k] = i + 1
+            activeSeq.put(k, seqs[i])?.let { releaseButton(it) }
+            pressButton(seqs[i])
+        } else {
+            activeSeq.remove(k)?.let { releaseButton(it) }
+        }
     }
 
     private fun pressButton(el: Element) {
@@ -422,11 +475,17 @@ class MapperService : AccessibilityService() {
                 turbo.put(el.id, r)?.let { handler.removeCallbacks(it) }
                 r.run()
             }
+            BtnMode.MOBA -> {
+                mobas.remove(el.id)?.let { engine.up(it.finger) }
+                mobas[el.id] = MobaState(el, engine.down(x, y))
+                ensureTick()
+            }
         }
     }
 
     private fun releaseButton(el: Element) {
         btnFingers.remove(el.id)?.let { engine.up(it) }
+        mobas.remove(el.id)?.let { engine.up(it.finger) } // MOBA: loslassen = Skill auslösen
         turbo.remove(el.id)?.let { handler.removeCallbacks(it) }
     }
 
@@ -525,7 +584,26 @@ class MapperService : AccessibilityService() {
         rHold = if (hypot(rx, ry) > 0.9f) rHold + dt else 0f
 
         var active = false
+        // MOBA: Finger vom Skill-Punkt in Stick-Richtung ziehen
+        val aimSrcs = HashSet<StickSrc>()
+        for (m in mobas.values) {
+            aimSrcs.add(m.el.aimSrc)
+            val v = when (m.el.aimSrc) {
+                StickSrc.LEFT -> p.left.shape(lx, ly)
+                StickSrc.RIGHT -> p.right.shape(rx, ry)
+                StickSrc.DPAD -> floatArrayOf(dpx, dpy)
+            }
+            val r = m.el.aimR * minOf(screenW, screenH)
+            engine.move(m.finger, m.el.x * screenW + v[0] * r, m.el.y * screenH + v[1] * r)
+            active = true
+        }
         for (el in p.elements) {
+            if (el.type != ElemType.BUTTON && el.src in aimSrcs) {
+                // Stick zielt gerade mit einem Skill -> Joystick/Kamera dieses Sticks ruhen lassen
+                joyFingers.remove(el.id)?.let { engine.up(it) }
+                cams.remove(el.id)?.let { engine.up(it.finger) }
+                continue
+            }
             when (el.type) {
                 ElemType.JOYSTICK -> if (joystick(el, p)) active = true
                 ElemType.CAMERA -> if (camera(el, p, dt)) active = true
@@ -626,6 +704,12 @@ class MapperService : AccessibilityService() {
     private fun releaseAll() {
         turbo.values.forEach { handler.removeCallbacks(it) }
         turbo.clear()
+        longTimers.values.forEach { handler.removeCallbacks(it) }
+        longTimers.clear()
+        longFired.clear()
+        activeSeq.clear()
+        seqCounter.clear()
+        mobas.clear()
         btnFingers.clear()
         joyFingers.clear()
         cams.clear()

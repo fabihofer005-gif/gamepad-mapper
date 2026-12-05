@@ -38,7 +38,8 @@ class ProfileActivity : Activity() {
         add(label(
             "Im Spiel erscheint am Rand der 🎮-Knopf:\n" +
                 "• antippen → Editor: „+ Taste“, Kreis auf die Spieltaste ziehen, Taste am Controller drücken\n" +
-                "• „+ Joystick“ auf den Lauf-Joystick, „+ Kamera“ über den Bereich zum Umsehen\n" +
+                "• „+ L-Stick“ auf den Lauf-Joystick, „+ R-Stick“ über den Bereich zum Umsehen\n" +
+                "• Taste antippen für mehr: Reihenfolge (B1, B2 …), kurz/lang drücken, MOBA-Zielen\n" +
                 "• lange drücken → Belegung an/aus\n" +
                 "Den Knopf kannst du an eine andere Stelle ziehen.",
             13f, Ui.SUB,
