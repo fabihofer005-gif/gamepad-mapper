@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PadMapper</string>
+    <string name="ime_name">PadMapper Gamepad-Tastatur</string>
+    <string name="acc_desc">PadMapper empfängt die Tasten deines Controllers und tippt die von dir festgelegten Stellen im Spiel an. Es werden keine Daten gesammelt oder gesendet.</string>
+</resources>
