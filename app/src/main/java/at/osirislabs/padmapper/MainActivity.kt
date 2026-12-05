@@ -57,20 +57,25 @@ class MainActivity : Activity() {
         })
 
         val imeOn = imeEnabled()
+        val direct = Build.VERSION.SDK_INT >= 34
         val auto = Build.VERSION.SDK_INT >= 30
-        val imeOk = if (auto) imeOn else imeSelected()
-        st.add(statusRow(
-            "Gamepad-Tastatur (Sticks)",
-            when {
-                imeOk -> "bereit"
-                imeOn -> "auswählen ›"
-                else -> "einschalten ›"
-            },
-            if (imeOk) Ui.OK else Ui.WARN,
-        ) {
-            if (!imeOn) startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
-            else getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
-        })
+        if (!direct) {
+            val imeOk = if (auto) imeOn else imeSelected()
+            st.add(statusRow(
+                "Gamepad-Tastatur (Sticks)",
+                when {
+                    imeOk -> "bereit"
+                    imeOn -> "auswählen ›"
+                    else -> "einschalten ›"
+                },
+                if (imeOk) Ui.OK else Ui.WARN,
+            ) {
+                if (!imeOn) startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+                else getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
+            })
+        } else {
+            st.add(statusRow("Sticks", "direkt (keine Tastatur nötig)", Ui.OK, null))
+        }
 
         if (!acc) {
             add(label(
@@ -82,12 +87,16 @@ class MainActivity : Activity() {
                 startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
             }, 8)
         }
-        add(label(
+        if (!direct) add(label(
             if (auto) "Die Gamepad-Tastatur nur einschalten, nicht auswählen – sie wird im Spiel automatisch " +
                 "aktiviert und danach wieder auf deine normale Tastatur zurückgestellt. Zum Tippen im Spiel: " +
                 "🎮 lange drücken (Belegung aus = normale Tastatur)."
             else "Die Gamepad-Tastatur brauchst du nur für die Sticks. Zum Tippen wechselst du wieder auf deine normale Tastatur.",
             13f, Ui.SUB,
+        ), 10)
+        if (direct && imeSelected()) add(label(
+            "Die PadMapper-Tastatur ist noch ausgewählt – stell wieder deine normale Tastatur ein, sie wird nicht mehr gebraucht.",
+            13f, Ui.WARN,
         ), 10)
 
         add(label("Spiele", 18f, bold = true), 24)
@@ -105,7 +114,7 @@ class MainActivity : Activity() {
 
         add(label(
             "So geht's:\n" +
-                "1. Bedienungshilfe und Gamepad-Tastatur einschalten\n" +
+                "1. Bedienungshilfe einschalten\n" +
                 "2. Spiel hinzufügen und starten\n" +
                 "3. Im Spiel auf den 🎮-Knopf am Rand tippen und Tasten platzieren\n" +
                 "4. 🎮 lange drücken schaltet die Belegung an/aus",

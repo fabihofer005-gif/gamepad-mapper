@@ -26,6 +26,7 @@ class TouchEngine(private val svc: AccessibilityService) {
     private val maxStrokes = GestureDescription.getMaxStrokeCount()
     private var nextId = 1
     private var busy = false
+    private var dispatchNo = 0
 
     var maxX = 4000f
     var maxY = 4000f
@@ -96,14 +97,24 @@ class TouchEngine(private val svc: AccessibilityService) {
         }
         if (count == 0) return
         busy = true
+        val myNo = ++dispatchNo
+        // Sicherheitsnetz: kommt keine Rückmeldung von Android (z. B. beim App-Wechsel), neu starten
+        handler.postDelayed({
+            if (busy && dispatchNo == myNo) {
+                busy = false
+                fingers.values.forEach { f -> f.stroke = null }
+                step()
+            }
+        }, 300)
         val ok = try {
             svc.dispatchGesture(builder.build(), object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
-                    step()
+                    if (dispatchNo == myNo) step()
                 }
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     // Kette unterbrochen: alle Finger beim nächsten Mal neu aufsetzen
+                    if (dispatchNo != myNo) return
                     fingers.values.forEach { f -> f.stroke = null }
                     step()
                 }

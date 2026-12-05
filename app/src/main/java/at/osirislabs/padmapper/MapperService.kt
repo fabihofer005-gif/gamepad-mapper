@@ -17,6 +17,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.Display
 import android.view.Gravity
+import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -207,10 +208,35 @@ class MapperService : AccessibilityService() {
         profile = np
         updateScreen()
         updateFab()
+        updateMotionSources()
         applyKeyboard()
     }
 
-    // ================= Tastatur automatisch umschalten =================
+    // ================= Sticks direkt über die Bedienungshilfe (Android 14+) =================
+
+    private var motionOn = false
+
+    /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine Tastatur nötig. */
+    private fun updateMotionSources() {
+        if (Build.VERSION.SDK_INT < 34) return
+        val want = (profile != null && mappingOn) || editor != null
+        if (want == motionOn) return
+        try {
+            val info = serviceInfo ?: return
+            info.motionEventSources = if (want) InputDevice.SOURCE_JOYSTICK else 0
+            serviceInfo = info
+            motionOn = want
+        } catch (_: Exception) {
+        }
+    }
+
+    override fun onMotionEvent(event: MotionEvent) {
+        if (event.isFromSource(InputDevice.SOURCE_JOYSTICK) && event.actionMasked == MotionEvent.ACTION_MOVE) {
+            onMotion(event)
+        }
+    }
+
+    // ================= Tastatur automatisch umschalten (nur Android 11–13) =================
 
     private val ourIme: String by lazy { ComponentName(this, GamepadIme::class.java).flattenToShortString() }
 
@@ -222,7 +248,7 @@ class MapperService : AccessibilityService() {
         try {
             val prefs = getSharedPreferences("ime", MODE_PRIVATE)
             val cur = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-            val wantGamepad = profile != null && mappingOn
+            val wantGamepad = profile != null && mappingOn && Build.VERSION.SDK_INT < 34
             if (wantGamepad) {
                 if (!isOurIme(cur)) {
                     if (cur != null) prefs.edit().putString("normal", cur).apply()
@@ -245,6 +271,7 @@ class MapperService : AccessibilityService() {
             profile = np
         }
         updateFab()
+        updateMotionSources()
     }
 
     // ================= Schwebeknopf =================
@@ -324,6 +351,7 @@ class MapperService : AccessibilityService() {
         mappingOn = !mappingOn
         releaseAll()
         updateFab()
+        updateMotionSources()
         applyKeyboard()
         Toast.makeText(
             this,
@@ -339,6 +367,7 @@ class MapperService : AccessibilityService() {
         try {
             ed.show(wm)
             editor = ed
+            updateMotionSources()
         } catch (e: Exception) {
             Toast.makeText(this, "Editor konnte nicht geöffnet werden", Toast.LENGTH_SHORT).show()
         }
@@ -350,6 +379,7 @@ class MapperService : AccessibilityService() {
         editor = null
         ProfileStore.save()
         updateFab()
+        updateMotionSources()
     }
 
     // ================= Tasten =================
