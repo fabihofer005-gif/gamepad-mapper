@@ -827,7 +827,7 @@ class MapperService : AccessibilityService() {
         val ty = cy + dy * r
         val f = joyFingers[el.id]
         if (f == null) {
-            val nf = engine.down(cx, cy)
+            val nf = engine.down(cx, cy, restartAtHome = true)
             engine.move(nf, tx, ty)
             joyFingers[el.id] = nf
         } else {

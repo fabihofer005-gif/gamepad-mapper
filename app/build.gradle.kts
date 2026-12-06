@@ -11,8 +11,8 @@ android {
         applicationId = "at.osirislabs.padmapper"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "0.7"
+        versionCode = 12
+        versionName = "0.7.1"
     }
 
     // Fester Schlüssel, damit neue Versionen über die alte installiert werden können

@@ -3,6 +3,7 @@ package at.osirislabs.padmapper
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
+import android.graphics.PathMeasure
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -19,7 +20,7 @@ import android.os.SystemClock
  */
 class TouchEngine(private val svc: AccessibilityService) {
 
-    private class Finger(var x: Float, var y: Float) {
+    private class Finger(var x: Float, var y: Float, val homeX: Float, val homeY: Float, val restartAtHome: Boolean) {
         var lastX = x
         var lastY = y
         var stroke: GestureDescription.StrokeDescription? = null
@@ -29,6 +30,7 @@ class TouchEngine(private val svc: AccessibilityService) {
     private val handler = Handler(Looper.getMainLooper())
     private val fingers = LinkedHashMap<Int, Finger>()
     private val maxStrokes = GestureDescription.getMaxStrokeCount()
+    private val endPos = FloatArray(2)
     private var nextId = 1
     private var busy = false
     private var dispatchNo = 0
@@ -46,9 +48,10 @@ class TouchEngine(private val svc: AccessibilityService) {
     private fun cy(y: Float) = y.coerceIn(0f, maxY - 1f)
     private fun now() = SystemClock.uptimeMillis()
 
-    fun down(x: Float, y: Float): Int {
+    /** restartAtHome: nach einem Abbruch wieder hier aufsetzen (z. B. Mitte des Joysticks). */
+    fun down(x: Float, y: Float, restartAtHome: Boolean = false): Int {
         val id = nextId++
-        fingers[id] = Finger(cx(x), cy(y))
+        fingers[id] = Finger(cx(x), cy(y), cx(x), cy(y), restartAtHome)
         kick()
         return id
     }
@@ -120,8 +123,18 @@ class TouchEngine(private val svc: AccessibilityService) {
             builder.addStroke(stroke)
             count++
             f.stroke = stroke
-            f.lastX = f.x
-            f.lastY = f.y
+            // Endpunkt genau so berechnen wie Android (PathMeasure am Ende des Pfads).
+            // Sonst passt der Anfang des nächsten Stücks um Bruchteile nicht und Android bricht ab.
+            if (f.x != f.lastX || f.y != f.lastY) {
+                val pm = PathMeasure(path, false)
+                if (pm.getPosTan(pm.length, endPos, null)) {
+                    f.lastX = endPos[0]
+                    f.lastY = endPos[1]
+                } else {
+                    f.lastX = f.x
+                    f.lastY = f.y
+                }
+            }
             if (keepGoing) anyOpen = true else it.remove()
         }
         Diag.fingers = fingers.size
@@ -143,6 +156,16 @@ class TouchEngine(private val svc: AccessibilityService) {
         send(g, false)
     }
 
+    private fun dropStrokes() {
+        fingers.values.forEach { f ->
+            f.stroke = null
+            if (f.restartAtHome) {
+                f.lastX = f.homeX
+                f.lastY = f.homeY
+            }
+        }
+    }
+
     private fun send(g: GestureDescription, staysOpen: Boolean) {
         busy = true
         val myNo = ++dispatchNo
@@ -155,7 +178,7 @@ class TouchEngine(private val svc: AccessibilityService) {
                 Diag.watchdog++
                 busy = false
                 open = true
-                fingers.values.forEach { f -> f.stroke = null }
+                dropStrokes()
                 fingers.entries.removeAll { it.value.wantUp }
                 flushX = fingers.values.firstOrNull()?.lastX ?: flushX
                 flushY = fingers.values.firstOrNull()?.lastY ?: flushY
@@ -177,7 +200,7 @@ class TouchEngine(private val svc: AccessibilityService) {
                     if (dispatchNo != myNo) return
                     // Abgebrochen: Finger beim nächsten Mal neu aufsetzen (wie Version 1)
                     open = true
-                    fingers.values.forEach { f -> f.stroke = null }
+                    dropStrokes()
                     step()
                 }
             }, handler)
@@ -188,7 +211,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             Diag.failed++
             busy = false
             open = true
-            fingers.values.forEach { f -> f.stroke = null }
+            dropStrokes()
             handler.postDelayed({ kick() }, 50)
         }
     }
