@@ -127,6 +127,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         } catch (_: Exception) {
         }
         fab = null
+        updateDiag(false)
         wm?.let { editor?.dismiss(it) }
         editor = null
     }
@@ -265,7 +266,8 @@ class GamepadMode(private val svc: AccessibilityService) {
                         ?.enabledInputMethodList?.firstOrNull { it.packageName != svc.packageName }?.id
                 if (normal != null) svc.softKeyboardController.switchToInputMethod(normal)
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Toast.makeText(ctx, "PadMapper: Tastatur-Fehler: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -336,10 +338,60 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
+    // ================= Diagnose-Zeile (vorübergehend) =================
+
+    private var diagView: TextView? = null
+    private val diagTick = object : Runnable {
+        override fun run() {
+            val v = diagView ?: return
+            val p = profile
+            val ime = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+                ?.substringBefore('/')?.substringAfterLast('.') ?: "?"
+            v.text = "PadMapper-Diagnose\n" +
+                "Profil: ${p?.name ?: "keins"} (${p?.elements?.size ?: 0} Elemente) · Belegung ${if (mappingOn) "AN" else "AUS"} · Tastatur: $ime\n" +
+                "Taste: ${Diag.lastKey} ${if (Diag.lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten ${Diag.keys} · Stick ${Diag.imeMotions}\n" +
+                "Finger ${Diag.fingers} · gesendet ${Diag.dispatched} · ok ${Diag.completed} · abgebrochen ${Diag.cancelled} · " +
+                "abgelehnt ${Diag.failed} · Notfall ${Diag.watchdog} · Abschluss ${Diag.flushes} · Antwort ⌀ ${Diag.latency} ms"
+            handler.postDelayed(this, 300)
+        }
+    }
+
+    private fun updateDiag(show: Boolean) {
+        val w = wm ?: return
+        if (show && diagView == null) {
+            val v = TextView(ctx).apply {
+                textSize = 10f
+                setTextColor(Color.WHITE)
+                setBackgroundColor(0x99000000.toInt())
+                setPadding(dp(6), dp(3), dp(6), dp(3))
+            }
+            val lp = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT,
+            )
+            lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            lp.y = dp(4)
+            try {
+                w.addView(v, lp)
+                diagView = v
+                handler.post(diagTick)
+            } catch (_: Exception) {
+            }
+        } else if (!show && diagView != null) {
+            handler.removeCallbacks(diagTick)
+            try { w.removeView(diagView) } catch (_: Exception) {}
+            diagView = null
+        }
+    }
+
     private fun updateFab() {
         val f = fab ?: return
         val show = (profile != null || currentIsGame) && editor == null
         f.visibility = if (show) View.VISIBLE else View.GONE
+        updateDiag(show)
         f.alpha = if (mappingOn) 1f else 0.4f
     }
 
@@ -396,6 +448,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (!started) return false
         if (!Keys.isGamepad(event)) return false
         val down = event.action == KeyEvent.ACTION_DOWN
+        if (down && event.repeatCount == 0) {
+            Diag.keys++
+            Diag.lastKey = Keys.name(event.keyCode)
+            Diag.lastKeyUsed = profile?.let { isMapped(it, event.keyCode) } == true
+        }
         val ed = editor
         if (ed != null) {
             if (ed.learning) {
