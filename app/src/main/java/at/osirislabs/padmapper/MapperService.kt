@@ -215,6 +215,7 @@ class MapperService : AccessibilityService() {
     private fun switchTo(pkg: String?) {
         if (editor != null) closeEditor()
         releaseAll()
+        if (::engine.isInitialized) engine.reset()
         currentPkg = pkg
         Diag.pkg = pkg ?: "–"
         val np = ProfileStore.forPackage(pkg)

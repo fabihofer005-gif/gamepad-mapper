@@ -39,9 +39,6 @@ class TouchEngine(private val svc: AccessibilityService) {
     private var flushX = 1f
     private var flushY = 1f
 
-    /** Notbremse: bis zu diesem Zeitpunkt nichts tippen (der Nutzer fasst den Bildschirm an). */
-    private var pausedUntil = 0L
-
     var maxX = 4000f
     var maxY = 4000f
 
@@ -75,18 +72,22 @@ class TouchEngine(private val svc: AccessibilityService) {
         kick()
     }
 
+    /** Harter Neustart (z. B. beim App-Wechsel): alles vergessen, offene Finger sauber beenden. */
+    fun reset() {
+        val wasOpen = open || fingers.isNotEmpty()
+        fingers.values.firstOrNull()?.let { flushX = it.lastX; flushY = it.lastY }
+        fingers.clear()
+        dispatchNo++ // alte Rückmeldungen ignorieren
+        busy = false
+        if (wasOpen) flush() else open = false
+    }
+
     private fun kick() {
         if (!busy) step()
     }
 
     private fun step() {
         busy = false
-        val wait = pausedUntil - now()
-        if (wait > 0 && fingers.isNotEmpty()) {
-            busy = true
-            handler.postDelayed({ busy = false; step() }, wait)
-            return
-        }
 
         val builder = GestureDescription.Builder()
         var count = 0
@@ -150,11 +151,15 @@ class TouchEngine(private val svc: AccessibilityService) {
         // Sicherheitsnetz: kommt sehr lange keine Rückmeldung, neu ansetzen (ohne Finger zu verlieren)
         handler.postDelayed({
             if (busy && dispatchNo == myNo) {
+                // Android antwortet gar nicht mehr: alle Finger sauber beenden, dann neu ansetzen
                 Diag.watchdog++
                 busy = false
                 open = true
                 fingers.values.forEach { f -> f.stroke = null }
-                step()
+                fingers.entries.removeAll { it.value.wantUp }
+                flushX = fingers.values.firstOrNull()?.lastX ?: flushX
+                flushY = fingers.values.firstOrNull()?.lastY ?: flushY
+                flush()
             }
         }, WATCHDOG_MS)
         val ok = try {
@@ -170,10 +175,9 @@ class TouchEngine(private val svc: AccessibilityService) {
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     Diag.cancelled++
                     if (dispatchNo != myNo) return
-                    // Abgebrochen – meist weil du selbst den Bildschirm berührst: kurz Pause machen
+                    // Abgebrochen: Finger beim nächsten Mal neu aufsetzen (wie Version 1)
                     open = true
                     fingers.values.forEach { f -> f.stroke = null }
-                    pausedUntil = now() + 300
                     step()
                 }
             }, handler)
@@ -191,6 +195,6 @@ class TouchEngine(private val svc: AccessibilityService) {
 
     companion object {
         const val SEGMENT_MS = 16L
-        const val WATCHDOG_MS = 1000L
+        const val WATCHDOG_MS = 2000L
     }
 }
