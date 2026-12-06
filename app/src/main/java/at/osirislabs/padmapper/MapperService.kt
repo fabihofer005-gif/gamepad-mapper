@@ -527,7 +527,12 @@ class MapperService : AccessibilityService() {
             }
             return false
         }
-        return handleKey(event.keyCode, down)
+        val used = handleKey(event.keyCode, down)
+        // Ist die Belegung aktiv, bekommt das Spiel KEINE Controller-Tasten – sonst schaltet z. B.
+        // CoD in seinen eigenen Controller-Modus und ignoriert die Touch-Eingaben.
+        // Ausnahme: Home-Taste des Controllers.
+        if (!used && profile != null && mappingOn && event.keyCode != KeyEvent.KEYCODE_BUTTON_MODE) return true
+        return used
     }
 
     private fun hasDpadJoystick(p: Profile) =
