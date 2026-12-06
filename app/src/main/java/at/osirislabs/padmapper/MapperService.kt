@@ -1,6 +1,7 @@
 package at.osirislabs.padmapper
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Intent
@@ -134,6 +135,9 @@ class MapperService : AccessibilityService() {
         } catch (_: Exception) {
         }
         fab = null
+        handler.removeCallbacks(diagTick)
+        try { diagView?.let { wm.removeView(it) } } catch (_: Exception) {}
+        diagView = null
         editor?.dismiss(wm)
         editor = null
     }
@@ -206,6 +210,7 @@ class MapperService : AccessibilityService() {
         if (editor != null) closeEditor()
         releaseAll()
         currentPkg = pkg
+        Diag.pkg = pkg ?: "–"
         val np = ProfileStore.forPackage(pkg)
         if (np != null && np !== profile) {
             Toast.makeText(this, "PadMapper aktiv: ${np.name}", Toast.LENGTH_SHORT).show()
@@ -224,11 +229,13 @@ class MapperService : AccessibilityService() {
     /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine Tastatur nötig. */
     private fun updateMotionSources() {
         if (Build.VERSION.SDK_INT < 34) return
-        val want = (profile != null && mappingOn) || editor != null
+        val want = Diag.directSticks(this) && ((profile != null && mappingOn) || editor != null)
         if (want == motionOn) return
         try {
             val info = serviceInfo ?: return
             info.motionEventSources = if (want) InputDevice.SOURCE_JOYSTICK else 0
+            info.flags = info.flags or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS or
+                AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             serviceInfo = info
             motionOn = want
         } catch (_: Exception) {
@@ -236,6 +243,7 @@ class MapperService : AccessibilityService() {
     }
 
     override fun onMotionEvent(event: MotionEvent) {
+        Diag.motions++
         if (event.isFromSource(InputDevice.SOURCE_JOYSTICK) && event.actionMasked == MotionEvent.ACTION_MOVE) {
             onMotion(event)
         }
@@ -253,7 +261,8 @@ class MapperService : AccessibilityService() {
         try {
             val prefs = getSharedPreferences("ime", MODE_PRIVATE)
             val cur = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-            val wantGamepad = profile != null && mappingOn && Build.VERSION.SDK_INT < 34
+            val wantGamepad = profile != null && mappingOn &&
+                (Build.VERSION.SDK_INT < 34 || !Diag.directSticks(this))
             if (wantGamepad) {
                 if (!isOurIme(cur)) {
                     if (cur != null) prefs.edit().putString("normal", cur).apply()
@@ -265,6 +274,15 @@ class MapperService : AccessibilityService() {
                 if (normal != null) softKeyboardController.switchToInputMethod(normal)
             }
         } catch (_: Exception) {
+        }
+    }
+
+    /** Einstellungen in der App geändert */
+    fun settingsChanged() {
+        handler.post {
+            updateFab()
+            updateMotionSources()
+            applyKeyboard()
         }
     }
 
@@ -346,7 +364,48 @@ class MapperService : AccessibilityService() {
         }
     }
 
+    private var diagView: TextView? = null
+    private val diagTick = object : Runnable {
+        override fun run() {
+            val v = diagView ?: return
+            v.text = Diag.text()
+            handler.postDelayed(this, 250)
+        }
+    }
+
+    private fun updateDiag() {
+        val want = profile != null && Diag.showDiag(this)
+        if (want && diagView == null) {
+            val v = TextView(this).apply {
+                textSize = 10f
+                setTextColor(Color.WHITE)
+                setBackgroundColor(0x99000000.toInt())
+                setPadding(dp(6), dp(3), dp(6), dp(3))
+            }
+            val lp = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT,
+            )
+            lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            lp.y = dp(4)
+            try {
+                wm.addView(v, lp)
+                diagView = v
+                handler.post(diagTick)
+            } catch (_: Exception) {
+            }
+        } else if (!want && diagView != null) {
+            handler.removeCallbacks(diagTick)
+            try { wm.removeView(diagView) } catch (_: Exception) {}
+            diagView = null
+        }
+    }
+
     private fun updateFab() {
+        updateDiag()
         val f = fab ?: return
         f.visibility = if (profile != null && editor == null) View.VISIBLE else View.GONE
         f.alpha = if (mappingOn) 1f else 0.4f
@@ -392,6 +451,17 @@ class MapperService : AccessibilityService() {
     override fun onKeyEvent(event: KeyEvent): Boolean {
         if (!Keys.isGamepad(event)) return false
         val down = event.action == KeyEvent.ACTION_DOWN
+        if (down && event.repeatCount == 0) {
+            Diag.keys++
+            Diag.lastKey = Keys.name(event.keyCode)
+            Diag.lastKeyUsed = profile?.let { isMapped(it, event.keyCode) } == true
+            Diag.note = when {
+                profile == null -> "Kein Profil für diese App aktiv"
+                !mappingOn -> "Belegung ist AUS (🎮 lange drücken)"
+                editor != null -> "Editor offen"
+                else -> ""
+            }
+        }
         val ed = editor
         if (ed != null) {
             if (ed.learning) {

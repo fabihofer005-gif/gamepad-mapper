@@ -57,7 +57,7 @@ class MainActivity : Activity() {
         })
 
         val imeOn = imeEnabled()
-        val direct = Build.VERSION.SDK_INT >= 34
+        val direct = Build.VERSION.SDK_INT >= 34 && Diag.directSticks(this@MainActivity)
         val auto = Build.VERSION.SDK_INT >= 30
         if (!direct) {
             val imeOk = if (auto) imeOn else imeSelected()
@@ -98,6 +98,19 @@ class MainActivity : Activity() {
             "Die PadMapper-Tastatur ist noch ausgewählt – stell wieder deine normale Tastatur ein, sie wird nicht mehr gebraucht.",
             13f, Ui.WARN,
         ), 10)
+
+        add(label("Einstellungen", 18f, bold = true), 24)
+        if (Build.VERSION.SDK_INT >= 34) {
+            add(toggle("Sticks direkt (ohne Tastatur)", Diag.directSticks(this@MainActivity)) {
+                Diag.setDirectSticks(this@MainActivity, it)
+                MapperService.instance?.settingsChanged()
+                build()
+            }, 4)
+        }
+        add(toggle("Diagnose im Spiel anzeigen", Diag.showDiag(this@MainActivity)) {
+            Diag.setShowDiag(this@MainActivity, it)
+            MapperService.instance?.settingsChanged()
+        })
 
         add(label("Spiele", 18f, bold = true), 24)
         if (ProfileStore.profiles.isEmpty()) {

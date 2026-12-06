@@ -107,12 +107,15 @@ class TouchEngine(private val svc: AccessibilityService) {
             f.lastY = f.y
             if (!keepGoing) it.remove()
         }
+        Diag.fingers = fingers.size
         if (count == 0) return
         busy = true
+        Diag.dispatched++
         val myNo = ++dispatchNo
         // Sicherheitsnetz: kommt keine Rückmeldung von Android (z. B. beim App-Wechsel), neu starten
         handler.postDelayed({
             if (busy && dispatchNo == myNo) {
+                Diag.watchdog++
                 busy = false
                 fingers.values.forEach { f -> f.stroke = null }
                 step()
@@ -121,11 +124,13 @@ class TouchEngine(private val svc: AccessibilityService) {
         val ok = try {
             svc.dispatchGesture(builder.build(), object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
+                    Diag.completed++
                     if (dispatchNo == myNo) step()
                 }
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     // Abgebrochen – meist weil du selbst den Bildschirm berührst: kurz Pause machen
+                    Diag.cancelled++
                     if (dispatchNo != myNo) return
                     fingers.values.forEach { f -> f.stroke = null }
                     pausedUntil = now() + 400
@@ -136,6 +141,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             false
         }
         if (!ok) {
+            Diag.failed++
             busy = false
             fingers.values.forEach { f -> f.stroke = null }
             handler.postDelayed({ kick() }, 50)

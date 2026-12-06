@@ -1,0 +1,34 @@
+package at.osirislabs.padmapper
+
+import android.content.Context
+
+/** Live-Diagnose: was kommt an, was wird getippt, was lehnt Android ab. */
+object Diag {
+    var lastKey = "–"
+    var lastKeyUsed = false
+    var keys = 0
+    var motions = 0
+    var dispatched = 0
+    var completed = 0
+    var cancelled = 0
+    var failed = 0
+    var watchdog = 0
+    var fingers = 0
+    var pkg = "–"
+    var note = ""
+
+    fun text(): String =
+        "PadMapper-Diagnose\n" +
+            "App: $pkg\n" +
+            "Taste: $lastKey ${if (lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten $keys · Stick $motions\n" +
+            "Finger $fingers · gesendet $dispatched · ok $completed · abgebrochen $cancelled · " +
+            "abgelehnt $failed · neu $watchdog" +
+            (if (note.isNotEmpty()) "\n$note" else "")
+
+    // ---- Einstellungen ----
+    private fun prefs(c: Context) = c.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    fun showDiag(c: Context) = prefs(c).getBoolean("diag", true)
+    fun setShowDiag(c: Context, v: Boolean) = prefs(c).edit().putBoolean("diag", v).apply()
+    fun directSticks(c: Context) = prefs(c).getBoolean("direct", true)
+    fun setDirectSticks(c: Context, v: Boolean) = prefs(c).edit().putBoolean("direct", v).apply()
+}
