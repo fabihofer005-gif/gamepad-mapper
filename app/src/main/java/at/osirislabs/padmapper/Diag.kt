@@ -13,6 +13,8 @@ object Diag {
     var cancelled = 0
     var failed = 0
     var watchdog = 0
+    var flushes = 0
+    var latency = 0L
     var fingers = 0
     var pkg = "–"
     var note = ""
@@ -22,7 +24,7 @@ object Diag {
             "App: $pkg\n" +
             "Taste: $lastKey ${if (lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten $keys · Stick $motions\n" +
             "Finger $fingers · gesendet $dispatched · ok $completed · abgebrochen $cancelled · " +
-            "abgelehnt $failed · neu $watchdog" +
+            "abgelehnt $failed · neu $watchdog · Abschluss $flushes · Antwort ⌀ $latency ms" +
             (if (note.isNotEmpty()) "\n$note" else "")
 
     // ---- Einstellungen ----

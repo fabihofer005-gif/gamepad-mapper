@@ -5,12 +5,17 @@ import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 
 /**
  * Simuliert mehrere Finger gleichzeitig über die Bedienungshilfe.
- * Jeder Finger ist eine fortlaufende Wischbewegung, die alle ~16 ms
- * um ein kurzes Stück verlängert wird. So gehen Halten, Ziehen und
+ * Jeder Finger ist eine fortlaufende Wischbewegung, die nach jeder Rückmeldung
+ * von Android um ein kurzes Stück verlängert wird. So gehen Halten, Ziehen und
  * mehrere Tasten gleichzeitig.
+ *
+ * Wichtig: Ein Finger darf nie "vergessen" werden, solange Android ihn noch hält.
+ * Ist das unklar, wird eine kurze Abschluss-Berührung gesendet, die alle offenen
+ * Finger beendet.
  */
 class TouchEngine(private val svc: AccessibilityService) {
 
@@ -27,6 +32,13 @@ class TouchEngine(private val svc: AccessibilityService) {
     private var nextId = 1
     private var busy = false
     private var dispatchNo = 0
+    private var sentAt = 0L
+
+    /** Android hält möglicherweise noch Finger von uns gedrückt. */
+    private var open = false
+    private var flushX = 1f
+    private var flushY = 1f
+
     /** Notbremse: bis zu diesem Zeitpunkt nichts tippen (der Nutzer fasst den Bildschirm an). */
     private var pausedUntil = 0L
 
@@ -35,8 +47,8 @@ class TouchEngine(private val svc: AccessibilityService) {
 
     private fun cx(x: Float) = x.coerceIn(0f, maxX - 1f)
     private fun cy(y: Float) = y.coerceIn(0f, maxY - 1f)
+    private fun now() = SystemClock.uptimeMillis()
 
-    /** Finger aufsetzen. Gibt eine ID zurück. */
     fun down(x: Float, y: Float): Int {
         val id = nextId++
         fingers[id] = Finger(cx(x), cy(y))
@@ -67,26 +79,30 @@ class TouchEngine(private val svc: AccessibilityService) {
         if (!busy) step()
     }
 
-    private fun now() = android.os.SystemClock.uptimeMillis()
-
     private fun step() {
         busy = false
-        if (fingers.isEmpty()) return
         val wait = pausedUntil - now()
-        if (wait > 0) {
-            // Losgelassene Finger sofort vergessen, gehaltene nach der Pause neu aufsetzen
-            fingers.entries.removeAll { it.value.wantUp }
+        if (wait > 0 && fingers.isNotEmpty()) {
             busy = true
             handler.postDelayed({ busy = false; step() }, wait)
             return
         }
+
         val builder = GestureDescription.Builder()
         var count = 0
+        var anyOpen = false
+        var needFlush = false
         val it = fingers.entries.iterator()
         while (it.hasNext()) {
             val f = it.next().value
             val prev = f.stroke
-            if (prev == null && f.wantUp) { // nie aufgesetzt -> einfach vergessen
+            if (prev == null && f.wantUp) {
+                // Nie (neu) aufgesetzt. Hält Android evtl. noch einen alten Finger: sicher beenden.
+                if (open) {
+                    needFlush = true
+                    flushX = f.lastX
+                    flushY = f.lastY
+                }
                 it.remove()
                 continue
             }
@@ -105,35 +121,59 @@ class TouchEngine(private val svc: AccessibilityService) {
             f.stroke = stroke
             f.lastX = f.x
             f.lastY = f.y
-            if (!keepGoing) it.remove()
+            if (keepGoing) anyOpen = true else it.remove()
         }
         Diag.fingers = fingers.size
-        if (count == 0) return
+
+        if (count == 0) {
+            if (needFlush) flush()
+            return
+        }
+        send(builder.build(), anyOpen)
+    }
+
+    /** Kurze, abschließende Berührung: beendet alle offenen Finger, die Android noch hält. */
+    private fun flush() {
+        val path = Path().apply { moveTo(flushX, flushY) }
+        val g = GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 1))
+            .build()
+        Diag.flushes++
+        send(g, false)
+    }
+
+    private fun send(g: GestureDescription, staysOpen: Boolean) {
         busy = true
-        Diag.dispatched++
         val myNo = ++dispatchNo
-        // Sicherheitsnetz: kommt keine Rückmeldung von Android (z. B. beim App-Wechsel), neu starten
+        sentAt = now()
+        Diag.dispatched++
+        // Sicherheitsnetz: kommt sehr lange keine Rückmeldung, neu ansetzen (ohne Finger zu verlieren)
         handler.postDelayed({
             if (busy && dispatchNo == myNo) {
                 Diag.watchdog++
                 busy = false
+                open = true
                 fingers.values.forEach { f -> f.stroke = null }
                 step()
             }
-        }, 300)
+        }, WATCHDOG_MS)
         val ok = try {
-            svc.dispatchGesture(builder.build(), object : AccessibilityService.GestureResultCallback() {
+            svc.dispatchGesture(g, object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
                     Diag.completed++
-                    if (dispatchNo == myNo) step()
+                    Diag.latency = ((Diag.latency * 7) + (now() - sentAt)) / 8
+                    if (dispatchNo != myNo) return
+                    open = staysOpen
+                    step()
                 }
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
-                    // Abgebrochen – meist weil du selbst den Bildschirm berührst: kurz Pause machen
                     Diag.cancelled++
                     if (dispatchNo != myNo) return
+                    // Abgebrochen – meist weil du selbst den Bildschirm berührst: kurz Pause machen
+                    open = true
                     fingers.values.forEach { f -> f.stroke = null }
-                    pausedUntil = now() + 400
+                    pausedUntil = now() + 300
                     step()
                 }
             }, handler)
@@ -143,6 +183,7 @@ class TouchEngine(private val svc: AccessibilityService) {
         if (!ok) {
             Diag.failed++
             busy = false
+            open = true
             fingers.values.forEach { f -> f.stroke = null }
             handler.postDelayed({ kick() }, 50)
         }
@@ -150,5 +191,6 @@ class TouchEngine(private val svc: AccessibilityService) {
 
     companion object {
         const val SEGMENT_MS = 16L
+        const val WATCHDOG_MS = 1000L
     }
 }

@@ -171,6 +171,12 @@ class MapperService : AccessibilityService() {
         val type = event.eventType
         if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && type != AccessibilityEvent.TYPE_WINDOWS_CHANGED) return
         if (editor != null) return
+        // Fenster-Änderungen kommen in Spielen oft – nicht bei jeder einzeln nachfragen
+        if (type == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+            val t = SystemClock.uptimeMillis()
+            if (t - lastWindowsCheck < 700) return
+            lastWindowsCheck = t
+        }
         // Echte App im Vordergrund ermitteln (Overlays wie Game Booster, Tastatur, Benachrichtigungen ignorieren)
         val pkg = foregroundPkg() ?: return
         if (pkg == packageName) {
@@ -225,6 +231,7 @@ class MapperService : AccessibilityService() {
     // ================= Sticks direkt über die Bedienungshilfe (Android 14+) =================
 
     private var motionOn = false
+    private var lastWindowsCheck = 0L
 
     /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine Tastatur nötig. */
     private fun updateMotionSources() {
