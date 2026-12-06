@@ -101,7 +101,7 @@ class MainActivity : Activity() {
 
         add(label("Einstellungen", 18f, bold = true), 24)
         if (Build.VERSION.SDK_INT >= 34) {
-            add(toggle("Sticks direkt (ohne Tastatur)", Diag.directSticks(this@MainActivity)) {
+            add(toggle("Sticks direkt (experimentell – stört Tippen)", Diag.directSticks(this@MainActivity)) {
                 Diag.setDirectSticks(this@MainActivity, it)
                 MapperService.instance?.settingsChanged()
                 build()

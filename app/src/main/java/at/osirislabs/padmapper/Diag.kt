@@ -31,6 +31,7 @@ object Diag {
     private fun prefs(c: Context) = c.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun showDiag(c: Context) = prefs(c).getBoolean("diag", true)
     fun setShowDiag(c: Context, v: Boolean) = prefs(c).edit().putBoolean("diag", v).apply()
-    fun directSticks(c: Context) = prefs(c).getBoolean("direct", true)
-    fun setDirectSticks(c: Context, v: Boolean) = prefs(c).edit().putBoolean("direct", v).apply()
+    // "Sticks direkt" bricht laufende Gesten bei jeder Stick-Bewegung ab -> standardmäßig AUS
+    fun directSticks(c: Context) = prefs(c).getBoolean("direct2", false)
+    fun setDirectSticks(c: Context, v: Boolean) = prefs(c).edit().putBoolean("direct2", v).apply()
 }
