@@ -19,6 +19,8 @@ import android.os.SystemClock
  *    So entsteht kein Stau, in dem eine Ablehnung alles Wartende mitreißt.
  * 3. Jede Nachricht führt ALLE gedrückten Finger weiter (sonst lehnt Android ab).
  *    Neue Finger kommen dabei erst 1 ms nach Beginn dazu (sonst lehnt Android ebenfalls ab).
+ * 4a. Nie eine Nachricht ohne echte Änderung schicken: Android rundet auf ganze Pixel, und eine
+ *    Fortsetzung, aus der keine einzige Bewegung/Berührung entsteht, wird abgelehnt.
  * 4. Höchstens so viele Finger wie Android pro Nachricht erlaubt.
  * 5. Lehnt Android ab: alle offenen Finger sauber beenden und nur die wirklich
  *    gehaltenen neu aufsetzen.
@@ -63,8 +65,11 @@ class TouchEngine(private val svc: AccessibilityService) {
     var maxX = 4000f
     var maxY = 4000f
 
-    private fun cx(x: Float) = x.coerceIn(0f, maxX - 1f)
-    private fun cy(y: Float) = y.coerceIn(0f, maxY - 1f)
+    // Android rundet jeden Punkt auf ganze Pixel (GestureDescription.getPointsForTime).
+    // Wir rechnen deshalb auch nur mit ganzen Pixeln – sonst glauben wir an eine Bewegung,
+    // die bei Android gar nicht ankommt.
+    private fun cx(x: Float) = Math.round(x.coerceIn(0f, maxX - 1f)).toFloat()
+    private fun cy(y: Float) = Math.round(y.coerceIn(0f, maxY - 1f)).toFloat()
     private fun now() = SystemClock.uptimeMillis()
 
     private val stepRunnable = Runnable {
@@ -228,8 +233,8 @@ class TouchEngine(private val svc: AccessibilityService) {
                 // Endpunkt genau so berechnen wie Android, damit die nächste Fortsetzung passt
                 val pm = PathMeasure(path, false)
                 if (pm.getPosTan(pm.length, endPos, null)) {
-                    f.lastX = endPos[0]
-                    f.lastY = endPos[1]
+                    f.lastX = Math.round(endPos[0]).toFloat()
+                    f.lastY = Math.round(endPos[1]).toFloat()
                 } else {
                     f.lastX = f.x
                     f.lastY = f.y
