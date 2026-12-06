@@ -93,12 +93,13 @@ class TouchEngine(private val svc: AccessibilityService) {
         kick()
     }
 
-    /** Harter Neustart (z. B. beim App-Wechsel): alles loslassen und vergessen. */
+    /**
+     * Beim App-Wechsel: alle Finger sauber abheben (über eine Fortsetzung mit Loslassen).
+     * Kein hartes Neuansetzen – Androids Abbruch-Meldung beschreibt nur einen Finger,
+     * die anderen blieben sonst für das Spiel "hängen".
+     */
     fun reset() {
-        fingers.clear()
-        inFlight = 0
-        sendNo++
-        if (open) flush()
+        releaseAll()
     }
 
     /** Etwas hat sich geändert: senden, sobald keine Nachricht mehr unterwegs ist. */
@@ -147,7 +148,9 @@ class TouchEngine(private val svc: AccessibilityService) {
             path.moveTo(f.lastX, f.lastY)
             if (moved) path.lineTo(f.x, f.y)
             val keepGoing = !f.wantUp
-            val dur = if (moved) MOVE_MS else HOLD_MS
+            // WICHTIG: Alle Finger einer Nachricht bekommen dieselbe Dauer. Sonst fehlt ein kürzerer
+            // Finger im letzten Zeitschritt, und Android lehnt die nächste Fortsetzung ab.
+            val dur = STROKE_MS
             val stroke = if (prev == null) {
                 GestureDescription.StrokeDescription(path, 0, dur, keepGoing)
             } else {
@@ -236,11 +239,8 @@ class TouchEngine(private val svc: AccessibilityService) {
     }
 
     companion object {
-        /** Dauer eines Bewegungsstücks */
-        const val MOVE_MS = 8L
-
-        /** Dauer beim Aufsetzen/Halten ohne Bewegung (wie Key Mapper) */
-        const val HOLD_MS = 1L
+        /** Einheitliche Dauer jedes Stücks (für alle Finger einer Nachricht gleich) */
+        const val STROKE_MS = 8L
 
         /** Notfall-Neustart, wenn Android so lange nicht antwortet */
         const val WATCHDOG_MS = 1000L

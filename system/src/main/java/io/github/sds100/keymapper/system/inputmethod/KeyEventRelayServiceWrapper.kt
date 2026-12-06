@@ -25,11 +25,24 @@ class KeyEventRelayServiceWrapperImpl @Inject constructor(
     private val keyEventRelayServiceLock: Any = Any()
     private var keyEventRelayService: IKeyEventRelayService? = null
 
+    /**
+     * PadMapper: angemeldete Clients merken. Ist die Leitung bei der Anmeldung noch nicht
+     * verbunden, ging die Anmeldung sonst still verloren (dann kamen nie Stick-Bewegungen an).
+     */
+    private val registeredClients = mutableMapOf<String, IKeyEventRelayServiceCallback>()
+
     private val serviceConnection: ServiceConnection =
         object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
                 synchronized(keyEventRelayServiceLock) {
                     keyEventRelayService = IKeyEventRelayService.Stub.asInterface(service)
+                    // Anmeldungen nachholen, die vor dem Verbinden passiert sind
+                    for ((id, callback) in registeredClients) {
+                        try {
+                            keyEventRelayService?.registerCallback(callback, id)
+                        } catch (_: Exception) {
+                        }
+                    }
                 }
             }
 
@@ -79,10 +92,16 @@ class KeyEventRelayServiceWrapperImpl @Inject constructor(
     }
 
     override fun registerClient(id: String, callback: IKeyEventRelayServiceCallback) {
+        synchronized(keyEventRelayServiceLock) {
+            registeredClients[id] = callback
+        }
         keyEventRelayService?.registerCallback(callback, id)
     }
 
     override fun unregisterClient(id: String) {
+        synchronized(keyEventRelayServiceLock) {
+            registeredClients.remove(id)
+        }
         keyEventRelayService?.unregisterCallback(id)
     }
 
