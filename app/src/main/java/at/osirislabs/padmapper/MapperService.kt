@@ -277,6 +277,13 @@ class MapperService : AccessibilityService() {
         }
     }
 
+    /** Tipp-Test aus der App: Finger aufsetzen, halten, loslassen. */
+    fun testTap(x: Float, y: Float, holdMs: Long): String {
+        val id = engine.down(x, y)
+        handler.postDelayed({ engine.up(id) }, holdMs)
+        return "Bildschirm laut App: ${screenW} × ${screenH}"
+    }
+
     /** Einstellungen in der App geändert */
     fun settingsChanged() {
         handler.post {

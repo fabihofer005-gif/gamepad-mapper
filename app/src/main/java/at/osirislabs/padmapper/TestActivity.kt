@@ -46,7 +46,88 @@ class TestActivity : Activity() {
             axisText = label("", 14f)
             axisText.typeface = Typeface.MONOSPACE
             add(axisText, 16)
+            add(label("Tipp-Test", 18f, bold = true), 28)
+            add(label(
+                "PadMapper tippt gleich selbst auf das blaue Feld und hält 0,6 s. Nicht berühren, nur zuschauen.",
+                13f, Ui.SUB,
+            ), 4)
+            tapResult = label("", 14f)
+            add(btn("Tipp-Test starten", primary = true) { startTapTest() }, 10)
+            target = TargetView()
+            add(target, 10)
+            add(tapResult, 10)
             add(btn("Schließen") { finish() }, 24)
+        }
+    }
+
+    private lateinit var tapResult: TextView
+    private lateinit var target: TargetView
+    private val log = StringBuilder()
+
+    private fun startTapTest() {
+        val svc = MapperService.instance
+        if (svc == null) {
+            tapResult.text = "Bedienungshilfe ist nicht aktiv."
+            return
+        }
+        log.clear()
+        target.reset()
+        tapResult.text = "Gleich geht's los …"
+        target.postDelayed({
+            val loc = IntArray(2)
+            target.getLocationOnScreen(loc)
+            val cx = loc[0] + target.width / 2f
+            val cy = loc[1] + target.height / 2f
+            val info = svc.testTap(cx, cy, 600)
+            log.append("Ziel: ${cx.toInt()}, ${cy.toInt()}\n$info\n")
+            tapResult.text = log
+            target.postDelayed({ tapResult.text = log.toString() + "\n" + target.summary() }, 1500)
+        }, 800)
+    }
+
+    @android.annotation.SuppressLint("ViewConstructor", "ClickableViewAccessibility")
+    private inner class TargetView : android.view.View(this@TestActivity) {
+        private var downAt = 0L
+        private var events = mutableListOf<String>()
+        private var moves = 0
+        private var dur = 0L
+
+        init {
+            background = rounded(Ui.ACC, dp(16).toFloat())
+            minimumHeight = dp(160)
+        }
+
+        fun reset() {
+            events.clear(); moves = 0; dur = 0
+            background = rounded(Ui.ACC, dp(16).toFloat())
+        }
+
+        fun summary(): String =
+            if (events.isEmpty()) "❌ Nichts angekommen – Tippen erreicht keine App."
+            else "Angekommen: ${events.joinToString(" → ")}" + (if (moves > 0) " ($moves× Bewegung)" else "") +
+                "\nGehalten: $dur ms" +
+                (if (events.lastOrNull() == "ABGEBROCHEN") "\n⚠️ Wurde abgebrochen statt losgelassen" else "")
+
+        override fun onTouchEvent(e: MotionEvent): Boolean {
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downAt = e.eventTime
+                    events.add("DRAUF bei ${e.rawX.toInt()}, ${e.rawY.toInt()}")
+                    background = rounded(Ui.OK, dp(16).toFloat())
+                }
+                MotionEvent.ACTION_MOVE -> moves++
+                MotionEvent.ACTION_UP -> {
+                    dur = e.eventTime - downAt
+                    events.add("LOS")
+                    background = rounded(Ui.ACC, dp(16).toFloat())
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    dur = e.eventTime - downAt
+                    events.add("ABGEBROCHEN")
+                    background = rounded(Ui.WARN, dp(16).toFloat())
+                }
+            }
+            return true
         }
     }
 
