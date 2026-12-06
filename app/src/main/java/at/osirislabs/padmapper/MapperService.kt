@@ -90,6 +90,11 @@ class MapperService : AccessibilityService() {
     private var hatX = 0
     private var hatY = 0
     private val stickDirs = BooleanArray(8)
+    /** Achsen, die in Ruhe schon Ausschlag zeigen (z. B. Trigger), werden ignoriert. */
+    private var calibrated = false
+    private var badZ = false
+    private var badR = false
+    private var badL = false
     private var ticking = false
     private var lastTick = 0L
     private val tickRunnable = Runnable { tick() }
@@ -538,12 +543,28 @@ class MapperService : AccessibilityService() {
         val p = profile
         if (!learning && (p == null || !mappingOn || ed != null)) return false
 
-        lx = e.getAxisValue(MotionEvent.AXIS_X)
-        ly = e.getAxisValue(MotionEvent.AXIS_Y)
         val dev = e.device
-        val useZ = dev == null || dev.getMotionRange(MotionEvent.AXIS_Z, e.source) != null
-        rx = e.getAxisValue(if (useZ) MotionEvent.AXIS_Z else MotionEvent.AXIS_RX)
-        ry = e.getAxisValue(if (useZ) MotionEvent.AXIS_RZ else MotionEvent.AXIS_RY)
+        val zRange = dev?.getMotionRange(MotionEvent.AXIS_Z, e.source)
+        val hasZ = dev == null || (zRange != null && zRange.min < -0.5f)
+        if (!calibrated) {
+            calibrated = true
+            badL = abs(e.getAxisValue(MotionEvent.AXIS_X)) > 0.5f || abs(e.getAxisValue(MotionEvent.AXIS_Y)) > 0.5f
+            badZ = abs(e.getAxisValue(MotionEvent.AXIS_Z)) > 0.5f || abs(e.getAxisValue(MotionEvent.AXIS_RZ)) > 0.5f
+            badR = abs(e.getAxisValue(MotionEvent.AXIS_RX)) > 0.5f || abs(e.getAxisValue(MotionEvent.AXIS_RY)) > 0.5f
+        }
+        if (badL) {
+            lx = 0f; ly = 0f
+        } else {
+            lx = e.getAxisValue(MotionEvent.AXIS_X)
+            ly = e.getAxisValue(MotionEvent.AXIS_Y)
+        }
+        val useZ = hasZ && !badZ
+        if ((useZ && badZ) || (!useZ && badR)) {
+            rx = 0f; ry = 0f
+        } else {
+            rx = e.getAxisValue(if (useZ) MotionEvent.AXIS_Z else MotionEvent.AXIS_RX)
+            ry = e.getAxisValue(if (useZ) MotionEvent.AXIS_RZ else MotionEvent.AXIS_RY)
+        }
 
         val lt = maxOf(e.getAxisValue(MotionEvent.AXIS_LTRIGGER), e.getAxisValue(MotionEvent.AXIS_BRAKE))
         val rt = maxOf(e.getAxisValue(MotionEvent.AXIS_RTRIGGER), e.getAxisValue(MotionEvent.AXIS_GAS))
@@ -746,6 +767,7 @@ class MapperService : AccessibilityService() {
         pressed.clear()
         lx = 0f; ly = 0f; rx = 0f; ry = 0f; dpx = 0f; dpy = 0f
         ltDown = false; rtDown = false; hatX = 0; hatY = 0
+        calibrated = false
         stickDirs.fill(false)
         if (::engine.isInitialized) engine.releaseAll()
     }

@@ -27,6 +27,8 @@ class TouchEngine(private val svc: AccessibilityService) {
     private var nextId = 1
     private var busy = false
     private var dispatchNo = 0
+    /** Notbremse: bis zu diesem Zeitpunkt nichts tippen (der Nutzer fasst den Bildschirm an). */
+    private var pausedUntil = 0L
 
     var maxX = 4000f
     var maxY = 4000f
@@ -65,9 +67,19 @@ class TouchEngine(private val svc: AccessibilityService) {
         if (!busy) step()
     }
 
+    private fun now() = android.os.SystemClock.uptimeMillis()
+
     private fun step() {
         busy = false
         if (fingers.isEmpty()) return
+        val wait = pausedUntil - now()
+        if (wait > 0) {
+            // Losgelassene Finger sofort vergessen, gehaltene nach der Pause neu aufsetzen
+            fingers.entries.removeAll { it.value.wantUp }
+            busy = true
+            handler.postDelayed({ busy = false; step() }, wait)
+            return
+        }
         val builder = GestureDescription.Builder()
         var count = 0
         val it = fingers.entries.iterator()
@@ -113,9 +125,10 @@ class TouchEngine(private val svc: AccessibilityService) {
                 }
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
-                    // Kette unterbrochen: alle Finger beim nächsten Mal neu aufsetzen
+                    // Abgebrochen – meist weil du selbst den Bildschirm berührst: kurz Pause machen
                     if (dispatchNo != myNo) return
                     fingers.values.forEach { f -> f.stroke = null }
+                    pausedUntil = now() + 400
                     step()
                 }
             }, handler)
