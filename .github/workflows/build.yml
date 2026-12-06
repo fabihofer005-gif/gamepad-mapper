@@ -17,20 +17,34 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+
+      - name: Android-SDK und NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Rust für Android
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add armv7-linux-androideabi aarch64-linux-android i686-linux-android x86_64-linux-android
+          echo "rust.cargoCommand=$(which cargo)" >> local.properties
+          echo "rust.rustcCommand=$(which rustc)" >> local.properties
 
       - name: APK bauen
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          echo "VERSION_NUM=${{ github.run_number }}" >> app/version.properties
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk PadMapper.apk
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          find app/build/outputs/apk -name "*.apk"
+          cp "$(find app/build/outputs/apk -name '*.apk' | head -1)" PadMapper.apk
 
       - name: Als Download bereitstellen
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
-          name: PadMapper 0.1.${{ github.run_number }}
+          tag_name: km-${{ github.run_number }}
+          name: PadMapper (Key-Mapper-Basis) ${{ github.run_number }}
           files: PadMapper.apk
           make_latest: true

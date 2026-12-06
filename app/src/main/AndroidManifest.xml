@@ -1,55 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-    </queries>
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <!--
+        Requested only in this FOSS build. Android TV has no usable file picker
+        (system SAF/share intents resolve to fake stub activities that always
+        fail — see HomeKeyMapListScreen.kt's import/export handling), so
+        importing a backup requires browsing Downloads directly. Google Play
+        restricts MANAGE_EXTERNAL_STORAGE to file-manager apps, but Android TV
+        users overwhelmingly sideload this FOSS build rather than installing
+        from Play, so it's safe to request here. Do not add this to the Play
+        Store (app/) manifest.
+    -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!--  This is required because sysbridge has a min sdk of 29 since it depends
+      on the binder-ndk library. Building will fail without this because the min sdk
+      of the app is 26.-->
+    <uses-sdk tools:overrideLibrary="io.github.sds100.keymapper.sysbridge, io.github.sds100.keymapper.evdev" />
 
     <application
-        android:allowBackup="true"
-        android:icon="@drawable/ic_launcher"
+        android:name="io.github.sds100.keymapper.KeyMapperApp"
+        android:allowBackup="@bool/allow_backup"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme.NoActionBar"
+        android:usesCleartextTraffic="true"
+        android:extractNativeLibs="true"
+        tools:ignore="GoogleAppIndexingWarning,MissingTvBanner">
+        <!--  Allow clear text traffic due to the HTTP Request Action. -->
+
+        <!-- Use KeyMapperApp during backup and restore so Hilt components don't crash.
+         Only respected on Android 16+. See @bool/allow_backup. -->
+        <property
+            android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"
+            android:value="false" />
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting"
+            android:windowSoftInputMode="adjustResize">
+            <!--  IMPORTANT! windowSoftInputMode is needed for IME padding to work
+               properly in the ChooseActionScreen search bar for example. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Set as default so the Assistant Trigger app isn't opened by default. -->
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <!-- Set as default so the Assistant Trigger app isn't opened by default. -->
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name=".ProfileActivity" android:exported="false" />
-        <activity android:name=".StickActivity" android:exported="false" />
-        <activity android:name=".TestActivity" android:exported="false" />
 
         <service
-            android:name=".MapperService"
+            android:name=".system.accessibility.MyAccessibilityService"
+            android:configChanges="orientation|screenSize"
+            android:directBootAware="false"
             android:exported="true"
-            android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>
+
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_config" />
+                android:resource="@xml/config_accessibility_service" />
         </service>
 
-        <service
-            android:name=".GamepadIme"
-            android:exported="true"
-            android:label="@string/ime_name"
-            android:permission="android.permission.BIND_INPUT_METHOD">
-            <intent-filter>
-                <action android:name="android.view.InputMethod" />
-            </intent-filter>
-            <meta-data
-                android:name="android.view.im"
-                android:resource="@xml/method" />
-        </service>
     </application>
 </manifest>
