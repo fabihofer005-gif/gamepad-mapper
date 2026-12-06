@@ -43,7 +43,7 @@ class MainActivity : Activity() {
         Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
             ?.startsWith("$packageName/") == true
 
-    private fun build() = setPage("PadMapper") {
+    private fun build(): Unit = setPage("PadMapper") {
         add(label("Controller-Tasten auf die Touch-Steuerung von Handyspielen legen", 14f, Ui.SUB), 4)
 
         val st = card()
