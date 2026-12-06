@@ -48,7 +48,7 @@ class TestActivity : Activity() {
             add(axisText, 16)
             add(label("Tipp-Test", 18f, bold = true), 28)
             add(label(
-                "PadMapper probiert gleich drei Arten zu tippen auf dem blauen Feld aus (ca. 5 s). Nicht berühren, nur zuschauen.",
+                "PadMapper probiert gleich mehrere Arten zu tippen aus (ca. 8 s). Zum Schluss wischt es von oben nach unten – geht dabei die Benachrichtigungsleiste auf, bitte merken. Nicht berühren, nur zuschauen.",
                 13f, Ui.SUB,
             ), 4)
             tapResult = label("", 14f)
@@ -72,7 +72,16 @@ class TestActivity : Activity() {
         }
         log.clear()
         tapResult.text = "Gleich geht's los – nicht berühren …"
-        val names = listOf("1) Kurzer Tipp", "2) Langer Tipp (0,6 s)", "3) Fortlaufend (PadMapper)")
+        val myDisplay = if (android.os.Build.VERSION.SDK_INT >= 30) display?.displayId ?: 0 else 0
+        val dm = resources.displayMetrics
+        log.append("Diese App läuft auf Display $myDisplay (${dm.widthPixels}×${dm.heightPixels})\n")
+            .append(svc.displayInfo()).append("\n\n")
+        val names = listOf(
+            "1) Kurzer Tipp (Standard)",
+            "2) Kurzer Tipp auf Display $myDisplay",
+            "3) Fortlaufend (PadMapper)",
+            "4) Wischen von oben (Benachrichtigungen sollten aufgehen)",
+        )
         fun run(i: Int) {
             if (i >= names.size) {
                 tapResult.text = log
@@ -86,14 +95,17 @@ class TestActivity : Activity() {
             var androidMsg = "–"
             when (i) {
                 0 -> svc.testSimple(cx, cy, 60) { androidMsg = it }
-                1 -> svc.testSimple(cx, cy, 600) { androidMsg = it }
-                else -> svc.testTap(cx, cy, 600)
+                1 -> svc.testGesture(cx, cy, cx, cy, 60, myDisplay) { androidMsg = it }
+                2 -> svc.testTap(cx, cy, 600)
+                else -> svc.testGesture(cx, 5f, cx, dm.heightPixels * 0.6f, 300, myDisplay) { androidMsg = it }
             }
             target.postDelayed({
-                log.append(names[i]).append(": ").append(target.summary()).append("  [").append(androidMsg).append("]\n\n")
+                log.append(names[i]).append(": ")
+                if (i < 3) log.append(target.summary()) else log.append("hat sich die Leiste geöffnet?")
+                log.append("  [").append(androidMsg).append("]  Ziel ${cx.toInt()},${cy.toInt()}\n\n")
                 tapResult.text = log
                 run(i + 1)
-            }, 1500)
+            }, 1800)
         }
         target.postDelayed({ run(0) }, 800)
     }

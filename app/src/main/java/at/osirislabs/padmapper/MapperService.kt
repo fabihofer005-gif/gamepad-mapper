@@ -278,12 +278,29 @@ class MapperService : AccessibilityService() {
     }
 
     /** Tipp-Test: einfache Geste direkt an Android, ohne Touch-Engine. */
-    fun testSimple(x: Float, y: Float, ms: Long, report: (String) -> Unit) {
+    fun testSimple(x: Float, y: Float, ms: Long, report: (String) -> Unit) = testGesture(x, y, x, y, ms, -1, report)
+
+    /** Bildschirme laut Android (für den Fold mit zwei Displays). */
+    @Suppress("DEPRECATION")
+    fun displayInfo(): String {
+        val dm = getSystemService(DisplayManager::class.java) ?: return "?"
+        return dm.displays.joinToString("\n") { d ->
+            val p = Point()
+            d.getRealSize(p)
+            "Display ${d.displayId}: ${p.x}×${p.y} ${d.name}" + (if (d.state == Display.STATE_ON) " (an)" else " (aus)")
+        }
+    }
+
+    fun testGesture(x1: Float, y1: Float, x2: Float, y2: Float, ms: Long, displayId: Int, report: (String) -> Unit) {
         try {
-            val path = android.graphics.Path().apply { moveTo(x, y) }
-            val g = android.accessibilityservice.GestureDescription.Builder()
+            val path = android.graphics.Path().apply {
+                moveTo(x1, y1)
+                if (x1 != x2 || y1 != y2) lineTo(x2, y2)
+            }
+            val b = android.accessibilityservice.GestureDescription.Builder()
                 .addStroke(android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, ms))
-                .build()
+            if (displayId >= 0 && Build.VERSION.SDK_INT >= 30) b.setDisplayId(displayId)
+            val g = b.build()
             val ok = dispatchGesture(g, object : GestureResultCallback() {
                 override fun onCompleted(gestureDescription: android.accessibilityservice.GestureDescription?) {
                     report("Android: fertig")
@@ -303,7 +320,7 @@ class MapperService : AccessibilityService() {
     fun testTap(x: Float, y: Float, holdMs: Long): String {
         val id = engine.down(x, y)
         handler.postDelayed({ engine.up(id) }, holdMs)
-        return "Bildschirm laut App: ${screenW} × ${screenH}"
+        return "Bildschirm laut PadMapper: ${screenW} × ${screenH}"
     }
 
     /** Einstellungen in der App geändert */
