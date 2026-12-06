@@ -111,6 +111,8 @@ class MapperService : AccessibilityService() {
         wm = getSystemService(WINDOW_SERVICE) as WindowManager
         updateScreen()
         createFab()
+        // Alte Joystick-Anforderung (frühere Version) sicher löschen – sie bricht sonst Gesten ab
+        updateMotionSources(force = true)
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
@@ -235,10 +237,10 @@ class MapperService : AccessibilityService() {
     private var lastWindowsCheck = 0L
 
     /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine Tastatur nötig. */
-    private fun updateMotionSources() {
+    private fun updateMotionSources(force: Boolean = false) {
         if (Build.VERSION.SDK_INT < 34) return
         val want = Diag.directSticks(this) && ((profile != null && mappingOn) || editor != null)
-        if (want == motionOn) return
+        if (want == motionOn && !force) return
         try {
             val info = serviceInfo ?: return
             info.motionEventSources = if (want) InputDevice.SOURCE_JOYSTICK else 0
@@ -252,6 +254,7 @@ class MapperService : AccessibilityService() {
 
     override fun onMotionEvent(event: MotionEvent) {
         Diag.motions++
+        Diag.note = "⚠️ Sticks kommen direkt über die Bedienungshilfe – das stört das Tippen"
         if (event.isFromSource(InputDevice.SOURCE_JOYSTICK) && event.actionMasked == MotionEvent.ACTION_MOVE) {
             onMotion(event)
         }
@@ -662,6 +665,7 @@ class MapperService : AccessibilityService() {
 
     /** Wird von GamepadIme aufgerufen. true = Bewegung verbraucht. */
     fun onMotion(e: MotionEvent): Boolean {
+        Diag.imeMotions++
         val ed = editor
         val learning = ed?.learning == true
         val p = profile

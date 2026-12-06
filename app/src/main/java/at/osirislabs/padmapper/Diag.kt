@@ -8,6 +8,7 @@ object Diag {
     var lastKeyUsed = false
     var keys = 0
     var motions = 0
+    var imeMotions = 0
     var dispatched = 0
     var completed = 0
     var cancelled = 0
@@ -22,7 +23,7 @@ object Diag {
     fun text(): String =
         "PadMapper-Diagnose\n" +
             "App: $pkg\n" +
-            "Taste: $lastKey ${if (lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten $keys · Stick $motions\n" +
+            "Taste: $lastKey ${if (lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten $keys · Stick direkt $motions · Stick gesamt $imeMotions\n" +
             "Finger $fingers · gesendet $dispatched · ok $completed · abgebrochen $cancelled · " +
             "abgelehnt $failed · neu $watchdog · Abschluss $flushes · Antwort ⌀ $latency ms" +
             (if (note.isNotEmpty()) "\n$note" else "")
