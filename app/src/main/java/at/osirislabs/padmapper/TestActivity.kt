@@ -48,7 +48,7 @@ class TestActivity : Activity() {
             add(axisText, 16)
             add(label("Tipp-Test", 18f, bold = true), 28)
             add(label(
-                "PadMapper tippt gleich selbst auf das blaue Feld und hält 0,6 s. Nicht berühren, nur zuschauen.",
+                "PadMapper probiert gleich drei Arten zu tippen auf dem blauen Feld aus (ca. 5 s). Nicht berühren, nur zuschauen.",
                 13f, Ui.SUB,
             ), 4)
             tapResult = label("", 14f)
@@ -71,18 +71,31 @@ class TestActivity : Activity() {
             return
         }
         log.clear()
-        target.reset()
-        tapResult.text = "Gleich geht's los …"
-        target.postDelayed({
+        tapResult.text = "Gleich geht's los – nicht berühren …"
+        val names = listOf("1) Kurzer Tipp", "2) Langer Tipp (0,6 s)", "3) Fortlaufend (PadMapper)")
+        fun run(i: Int) {
+            if (i >= names.size) {
+                tapResult.text = log
+                return
+            }
+            target.reset()
             val loc = IntArray(2)
             target.getLocationOnScreen(loc)
             val cx = loc[0] + target.width / 2f
             val cy = loc[1] + target.height / 2f
-            val info = svc.testTap(cx, cy, 600)
-            log.append("Ziel: ${cx.toInt()}, ${cy.toInt()}\n$info\n")
-            tapResult.text = log
-            target.postDelayed({ tapResult.text = log.toString() + "\n" + target.summary() }, 1500)
-        }, 800)
+            var androidMsg = "–"
+            when (i) {
+                0 -> svc.testSimple(cx, cy, 60) { androidMsg = it }
+                1 -> svc.testSimple(cx, cy, 600) { androidMsg = it }
+                else -> svc.testTap(cx, cy, 600)
+            }
+            target.postDelayed({
+                log.append(names[i]).append(": ").append(target.summary()).append("  [").append(androidMsg).append("]\n\n")
+                tapResult.text = log
+                run(i + 1)
+            }, 1500)
+        }
+        target.postDelayed({ run(0) }, 800)
     }
 
     @android.annotation.SuppressLint("ViewConstructor", "ClickableViewAccessibility")
@@ -103,7 +116,7 @@ class TestActivity : Activity() {
         }
 
         fun summary(): String =
-            if (events.isEmpty()) "❌ Nichts angekommen – Tippen erreicht keine App."
+            if (events.isEmpty()) "❌ nichts angekommen"
             else "Angekommen: ${events.joinToString(" → ")}" + (if (moves > 0) " ($moves× Bewegung)" else "") +
                 "\nGehalten: $dur ms" +
                 (if (events.lastOrNull() == "ABGEBROCHEN") "\n⚠️ Wurde abgebrochen statt losgelassen" else "")

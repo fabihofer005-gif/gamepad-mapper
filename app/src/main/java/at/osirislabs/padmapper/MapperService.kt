@@ -277,6 +277,28 @@ class MapperService : AccessibilityService() {
         }
     }
 
+    /** Tipp-Test: einfache Geste direkt an Android, ohne Touch-Engine. */
+    fun testSimple(x: Float, y: Float, ms: Long, report: (String) -> Unit) {
+        try {
+            val path = android.graphics.Path().apply { moveTo(x, y) }
+            val g = android.accessibilityservice.GestureDescription.Builder()
+                .addStroke(android.accessibilityservice.GestureDescription.StrokeDescription(path, 0, ms))
+                .build()
+            val ok = dispatchGesture(g, object : GestureResultCallback() {
+                override fun onCompleted(gestureDescription: android.accessibilityservice.GestureDescription?) {
+                    report("Android: fertig")
+                }
+
+                override fun onCancelled(gestureDescription: android.accessibilityservice.GestureDescription?) {
+                    report("Android: abgebrochen")
+                }
+            }, handler)
+            if (!ok) report("Android: abgelehnt")
+        } catch (e: Exception) {
+            report("Fehler: ${e.message}")
+        }
+    }
+
     /** Tipp-Test aus der App: Finger aufsetzen, halten, loslassen. */
     fun testTap(x: Float, y: Float, holdMs: Long): String {
         val id = engine.down(x, y)
