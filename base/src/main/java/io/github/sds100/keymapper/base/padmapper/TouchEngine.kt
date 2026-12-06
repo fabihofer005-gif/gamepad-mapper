@@ -18,6 +18,7 @@ import android.os.SystemClock
  *    passiert (drücken, loslassen, bewegen), wird gesammelt und danach gemeinsam gesendet.
  *    So entsteht kein Stau, in dem eine Ablehnung alles Wartende mitreißt.
  * 3. Jede Nachricht führt ALLE gedrückten Finger weiter (sonst lehnt Android ab).
+ *    Neue Finger kommen dabei erst 1 ms nach Beginn dazu (sonst lehnt Android ebenfalls ab).
  * 4. Höchstens so viele Finger wie Android pro Nachricht erlaubt.
  * 5. Lehnt Android ab: alle offenen Finger sauber beenden und nur die wirklich
  *    gehaltenen neu aufsetzen.
@@ -177,6 +178,12 @@ class TouchEngine(private val svc: AccessibilityService) {
             return
         }
 
+        // Android-Regel (MotionEventInjector.prepareToContinueOldGesture): Im ERSTEN Zeitschritt einer
+        // fortgesetzten Nachricht müssen genau die bisher gehaltenen Finger stehen – nicht mehr.
+        // Ein neuer Finger, der bei 0 ms beginnt, wird mitgezählt -> Android bricht ALLES ab.
+        // Deshalb setzen neue Finger in so einer Nachricht erst 1 ms später auf.
+        val continuing = fingers.values.any { it.stroke != null }
+
         val builder = GestureDescription.Builder()
         var count = 0
         var anyOpen = false
@@ -204,7 +211,12 @@ class TouchEngine(private val svc: AccessibilityService) {
             // Finger im letzten Zeitschritt, und Android lehnt die nächste Fortsetzung ab.
             val dur = STROKE_MS
             val stroke = if (prev == null) {
-                GestureDescription.StrokeDescription(path, 0, dur, keepGoing)
+                if (continuing) {
+                    // Gleiches Ende wie alle anderen, aber nicht im ersten Zeitschritt
+                    GestureDescription.StrokeDescription(path, NEW_DELAY_MS, dur - NEW_DELAY_MS, keepGoing)
+                } else {
+                    GestureDescription.StrokeDescription(path, 0, dur, keepGoing)
+                }
             } else {
                 prev.continueStroke(path, 0, dur, keepGoing)
             }
@@ -305,6 +317,9 @@ class TouchEngine(private val svc: AccessibilityService) {
     companion object {
         /** Einheitliche Dauer jedes Stücks (für alle Finger einer Nachricht gleich) */
         const val STROKE_MS = 8L
+
+        /** Neue Finger in einer fortgesetzten Nachricht setzen so viel später auf */
+        const val NEW_DELAY_MS = 1L
 
         /** Android vergibt nur die Finger-Nummern 0–9 */
         const val ID_LIMIT = 10
