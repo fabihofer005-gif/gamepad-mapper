@@ -180,9 +180,6 @@ class TouchEngine(private val svc: AccessibilityService) {
         val builder = GestureDescription.Builder()
         var count = 0
         var anyOpen = false
-        // Höchstens EIN Wechsel (ein Finger runter ODER ein Finger hoch) pro Nachricht.
-        // Mehrere gleichzeitige Wechsel bei vielen Fingern bringen Android aus dem Tritt.
-        var changeUsed = false
         var nNew = 0
         var nUp = 0
         var nMove = 0
@@ -197,15 +194,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             }
             if (count >= maxStrokes) continue
             val isNew = prev == null
-            var ending = f.wantUp
-            if (isNew || ending) {
-                if (changeUsed && (isNew || held > 0)) {
-                    if (isNew) continue // neuer Finger wartet auf die nächste Nachricht
-                    ending = false // Loslassen wartet, Finger wird nur weitergeführt
-                } else {
-                    changeUsed = true
-                }
-            }
+            val ending = f.wantUp
             val moved = f.x != f.lastX || f.y != f.lastY
             val path = Path()
             path.moveTo(f.lastX, f.lastY)
