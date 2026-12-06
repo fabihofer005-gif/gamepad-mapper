@@ -10,13 +10,15 @@ import android.os.SystemClock
 
 /**
  * Simuliert mehrere Finger gleichzeitig über die Bedienungshilfe.
- * Jeder Finger ist eine fortlaufende Wischbewegung, die nach jeder Rückmeldung
- * von Android um ein kurzes Stück verlängert wird. So gehen Halten, Ziehen und
- * mehrere Tasten gleichzeitig.
  *
- * Wichtig: Ein Finger darf nie "vergessen" werden, solange Android ihn noch hält.
- * Ist das unklar, wird eine kurze Abschluss-Berührung gesendet, die alle offenen
- * Finger beendet.
+ * Prinzip (wie bei Key Mapper): Ein Finger wird mit einer kurzen Berührung
+ * "mit Fortsetzung" aufgesetzt – danach hält Android ihn von selbst gedrückt.
+ * Es wird NUR etwas gesendet, wenn sich etwas ändert (Bewegung, neuer Finger,
+ * Loslassen). Gültige Fortsetzungen reiht Android hintereinander ein, man muss
+ * nicht auf eine Rückmeldung warten.
+ *
+ * Wichtig: Jede neue Nachricht muss ALLE noch gedrückten Finger fortsetzen,
+ * sonst lehnt Android sie ab.
  */
 class TouchEngine(private val svc: AccessibilityService) {
 
@@ -32,9 +34,11 @@ class TouchEngine(private val svc: AccessibilityService) {
     private val maxStrokes = GestureDescription.getMaxStrokeCount()
     private val endPos = FloatArray(2)
     private var nextId = 1
-    private var busy = false
-    private var dispatchNo = 0
-    private var sentAt = 0L
+
+    /** Erhöht sich bei jedem Neustart; alte Rückmeldungen werden ignoriert. */
+    private var generation = 0
+    private var scheduled = false
+    private var lastSend = 0L
 
     /** Android hält möglicherweise noch Finger von uns gedrückt. */
     private var open = false
@@ -48,11 +52,13 @@ class TouchEngine(private val svc: AccessibilityService) {
     private fun cy(y: Float) = y.coerceIn(0f, maxY - 1f)
     private fun now() = SystemClock.uptimeMillis()
 
+    private val stepRunnable = Runnable { step() }
+
     /** restartAtHome: nach einem Abbruch wieder hier aufsetzen (z. B. Mitte des Joysticks). */
     fun down(x: Float, y: Float, restartAtHome: Boolean = false): Int {
         val id = nextId++
         fingers[id] = Finger(cx(x), cy(y), cx(x), cy(y), restartAtHome)
-        kick()
+        schedule()
         return id
     }
 
@@ -61,18 +67,18 @@ class TouchEngine(private val svc: AccessibilityService) {
         if (f.wantUp) return
         f.x = cx(x)
         f.y = cy(y)
-        kick()
+        schedule()
     }
 
     fun up(id: Int) {
         val f = fingers[id] ?: return
         f.wantUp = true
-        kick()
+        schedule()
     }
 
     fun releaseAll() {
         fingers.values.forEach { it.wantUp = true }
-        kick()
+        schedule()
     }
 
     /** Harter Neustart (z. B. beim App-Wechsel): alles vergessen, offene Finger sauber beenden. */
@@ -80,17 +86,35 @@ class TouchEngine(private val svc: AccessibilityService) {
         val wasOpen = open || fingers.isNotEmpty()
         fingers.values.firstOrNull()?.let { flushX = it.lastX; flushY = it.lastY }
         fingers.clear()
-        dispatchNo++ // alte Rückmeldungen ignorieren
-        busy = false
+        generation++
+        handler.removeCallbacks(stepRunnable)
+        scheduled = false
         if (wasOpen) flush() else open = false
     }
 
-    private fun kick() {
-        if (!busy) step()
+    /** Änderungen sammeln und höchstens alle MIN_GAP_MS senden. */
+    private fun schedule() {
+        if (scheduled) return
+        scheduled = true
+        val wait = (lastSend + MIN_GAP_MS - now()).coerceAtLeast(0)
+        handler.postDelayed(stepRunnable, wait)
+    }
+
+    private fun dropStrokes() {
+        fingers.values.forEach { f ->
+            f.stroke = null
+            if (f.restartAtHome) {
+                f.lastX = f.homeX
+                f.lastY = f.homeY
+            }
+        }
     }
 
     private fun step() {
-        busy = false
+        scheduled = false
+        // Nichts zu tun, wenn sich nichts geändert hat – gehaltene Finger bleiben von selbst unten
+        val changed = fingers.values.any { it.stroke == null || it.wantUp || it.x != it.lastX || it.y != it.lastY }
+        if (!changed) return
 
         val builder = GestureDescription.Builder()
         var count = 0
@@ -111,21 +135,22 @@ class TouchEngine(private val svc: AccessibilityService) {
                 continue
             }
             if (count >= maxStrokes) continue
+            val moved = f.x != f.lastX || f.y != f.lastY
             val path = Path()
             path.moveTo(f.lastX, f.lastY)
-            if (f.x != f.lastX || f.y != f.lastY) path.lineTo(f.x, f.y)
+            if (moved) path.lineTo(f.x, f.y)
             val keepGoing = !f.wantUp
+            val dur = if (moved) MOVE_MS else HOLD_MS
             val stroke = if (prev == null) {
-                GestureDescription.StrokeDescription(path, 0, SEGMENT_MS, keepGoing)
+                GestureDescription.StrokeDescription(path, 0, dur, keepGoing)
             } else {
-                prev.continueStroke(path, 0, SEGMENT_MS, keepGoing)
+                prev.continueStroke(path, 0, dur, keepGoing)
             }
             builder.addStroke(stroke)
             count++
             f.stroke = stroke
-            // Endpunkt genau so berechnen wie Android (PathMeasure am Ende des Pfads).
-            // Sonst passt der Anfang des nächsten Stücks um Bruchteile nicht und Android bricht ab.
-            if (f.x != f.lastX || f.y != f.lastY) {
+            if (moved) {
+                // Endpunkt genau so berechnen wie Android, damit die nächste Fortsetzung passt
                 val pm = PathMeasure(path, false)
                 if (pm.getPosTan(pm.length, endPos, null)) {
                     f.lastX = endPos[0]
@@ -143,7 +168,8 @@ class TouchEngine(private val svc: AccessibilityService) {
             if (needFlush) flush()
             return
         }
-        send(builder.build(), anyOpen)
+        open = anyOpen
+        send(builder.build())
     }
 
     /** Kurze, abschließende Berührung: beendet alle offenen Finger, die Android noch hält. */
@@ -153,55 +179,30 @@ class TouchEngine(private val svc: AccessibilityService) {
             .addStroke(GestureDescription.StrokeDescription(path, 0, 1))
             .build()
         Diag.flushes++
-        send(g, false)
+        open = false
+        send(g)
     }
 
-    private fun dropStrokes() {
-        fingers.values.forEach { f ->
-            f.stroke = null
-            if (f.restartAtHome) {
-                f.lastX = f.homeX
-                f.lastY = f.homeY
-            }
-        }
-    }
-
-    private fun send(g: GestureDescription, staysOpen: Boolean) {
-        busy = true
-        val myNo = ++dispatchNo
-        sentAt = now()
+    private fun send(g: GestureDescription) {
+        val gen = generation
+        val sentAt = now()
+        lastSend = sentAt
         Diag.dispatched++
-        // Sicherheitsnetz: kommt sehr lange keine Rückmeldung, neu ansetzen (ohne Finger zu verlieren)
-        handler.postDelayed({
-            if (busy && dispatchNo == myNo) {
-                // Android antwortet gar nicht mehr: alle Finger sauber beenden, dann neu ansetzen
-                Diag.watchdog++
-                busy = false
-                open = true
-                dropStrokes()
-                fingers.entries.removeAll { it.value.wantUp }
-                flushX = fingers.values.firstOrNull()?.lastX ?: flushX
-                flushY = fingers.values.firstOrNull()?.lastY ?: flushY
-                flush()
-            }
-        }, WATCHDOG_MS)
         val ok = try {
             svc.dispatchGesture(g, object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
                     Diag.completed++
                     Diag.latency = ((Diag.latency * 7) + (now() - sentAt)) / 8
-                    if (dispatchNo != myNo) return
-                    open = staysOpen
-                    step()
                 }
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     Diag.cancelled++
-                    if (dispatchNo != myNo) return
-                    // Abgebrochen: Finger beim nächsten Mal neu aufsetzen (wie Version 1)
+                    // Mehrere Abbrüche derselben Runde nur einmal behandeln
+                    if (gen != generation) return
+                    generation++
                     open = true
-                    dropStrokes()
-                    step()
+                    dropStrokes() // Finger beim nächsten Mal neu aufsetzen
+                    schedule()
                 }
             }, handler)
         } catch (e: RuntimeException) {
@@ -209,15 +210,19 @@ class TouchEngine(private val svc: AccessibilityService) {
         }
         if (!ok) {
             Diag.failed++
-            busy = false
+            generation++
             open = true
             dropStrokes()
-            handler.postDelayed({ kick() }, 50)
+            handler.postDelayed({ schedule() }, 50)
         }
     }
 
     companion object {
-        const val SEGMENT_MS = 16L
-        const val WATCHDOG_MS = 2000L
+        /** Mindestabstand zwischen zwei Nachrichten an Android */
+        const val MIN_GAP_MS = 8L
+        /** Dauer eines Bewegungsstücks */
+        const val MOVE_MS = 8L
+        /** Dauer beim Aufsetzen/Halten ohne Bewegung (wie Key Mapper) */
+        const val HOLD_MS = 1L
     }
 }
