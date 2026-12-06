@@ -200,10 +200,20 @@ abstract class BaseAccessibilityService :
         }
     }
 
+    /** PadMapper: Controller auf Touch-Steuerung von Spielen legen. */
+    val gamepadMode: io.github.sds100.keymapper.base.padmapper.GamepadMode by lazy {
+        io.github.sds100.keymapper.base.padmapper.GamepadMode(this)
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
 
         Timber.i("Accessibility service: onServiceConnected")
+        try {
+            gamepadMode.start()
+        } catch (e: Exception) {
+            Timber.e(e, "PadMapper: start failed")
+        }
         lifecycleRegistry.currentState = Lifecycle.State.STARTED
 
         setTheme(R.style.AppTheme)
@@ -248,6 +258,10 @@ abstract class BaseAccessibilityService :
 
     override fun onDestroy() {
         lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
+        try {
+            gamepadMode.stop()
+        } catch (_: Exception) {
+        }
 
         fingerprintGestureController
             .unregisterFingerprintGestureCallback(fingerprintGestureCallback)
@@ -259,6 +273,7 @@ abstract class BaseAccessibilityService :
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        gamepadMode.onConfigurationChanged()
 
         getController()?.onConfigurationChanged(newConfig)
     }
@@ -291,11 +306,20 @@ abstract class BaseAccessibilityService :
             _isNotificationShadeExpanded.update { isNotificationShadeVisible() }
         }
 
+        try {
+            gamepadMode.onAccessibilityEvent(event)
+        } catch (e: Exception) {
+            Timber.e(e, "PadMapper: accessibility event failed")
+        }
+
         getController()?.onAccessibilityEvent(event)
     }
 
     override fun onKeyEvent(event: KeyEvent?): Boolean {
         event ?: return super.onKeyEvent(event)
+
+        // PadMapper zuerst: belegte Controller-Tasten im Spiel gehen auf den Bildschirm
+        if (gamepadMode.onKeyEvent(event)) return true
 
         val kmKeyEvent = KMKeyEvent.fromAndroidKeyEvent(event) ?: return false
 

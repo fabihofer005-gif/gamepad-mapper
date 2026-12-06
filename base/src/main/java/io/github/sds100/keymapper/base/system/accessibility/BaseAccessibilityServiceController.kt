@@ -183,6 +183,10 @@ abstract class BaseAccessibilityServiceController(
             override fun onMotionEvent(event: MotionEvent?): Boolean {
                 event ?: return false
 
+                // PadMapper zuerst: Sticks im Spiel steuern Joystick/Kamera auf dem Bildschirm.
+                // Kommt aus einem anderen Thread -> auf dem Hauptthread verarbeiten.
+                if (padMapperMotion(event)) return true
+
                 val gamePadEvent = KMGamePadEvent.fromMotionEvent(event)
                     ?: return false
                 return onMotionEventFromIme(gamePadEvent)
@@ -425,6 +429,28 @@ abstract class BaseAccessibilityServiceController(
         }
 
         return inputEventHub.onInputEvent(event, InputEventDetectionSource.INPUT_METHOD)
+    }
+
+    private val padMapperHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Leitet Stick-Bewegungen an PadMapper weiter. true = PadMapper verwendet sie. */
+    private fun padMapperMotion(event: MotionEvent): Boolean {
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            return service.gamepadMode.onMotion(event)
+        }
+        val latch = java.util.concurrent.CountDownLatch(1)
+        var used = false
+        val copy = MotionEvent.obtain(event)
+        padMapperHandler.post {
+            try {
+                used = service.gamepadMode.onMotion(copy)
+            } finally {
+                copy.recycle()
+                latch.countDown()
+            }
+        }
+        latch.await(30, java.util.concurrent.TimeUnit.MILLISECONDS)
+        return used
     }
 
     fun onMotionEventFromIme(event: KMGamePadEvent): Boolean {

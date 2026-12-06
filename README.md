@@ -8,6 +8,10 @@ PadMapper ebenfalls (siehe `LICENSE.md`). Änderungen gegenüber dem Original:
 
 - App-Name „PadMapper“, eigene App-ID (`at.osirislabs.padmapper.km`), eigener Signaturschlüssel
 - Eigener Bauauftrag für GitHub Actions (`.github/workflows/build.yml`)
+- Gamepad-Modus (`base/src/main/java/io/github/sds100/keymapper/base/padmapper/`):
+  Schwebeknopf in Spielen, Editor über dem Spiel, Tasten und Sticks (Joystick/Kamera)
+  auf die Touch-Steuerung legen. Eingehängt in `BaseAccessibilityService` und
+  `BaseAccessibilityServiceController`.
 
 Die frühere, eigenständige PadMapper-Version liegt im Zweig `padmapper-v1`.
 
