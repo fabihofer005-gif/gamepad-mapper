@@ -16,13 +16,16 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
 import android.widget.FrameLayout
-import android.widget.HorizontalScrollView
-import android.widget.LinearLayout
-import android.widget.TextView
 import kotlin.math.abs
 import kotlin.math.hypot
 
-/** Bearbeitungsmodus über dem Spiel: Kreise platzieren, Tasten anlernen. */
+/**
+ * Einfacher Editor über dem Spiel:
+ * - "+ Taste": Taste am Controller drücken -> Kreis erscheint -> hinschieben
+ * - "+ L-Stick" (Joystick) / "+ R-Stick" (Kamera): erscheint -> hinschieben
+ * - Element antippen -> "Löschen"
+ * Keine weiteren Einstellungen.
+ */
 class EditorOverlay(
     private val gm: GamepadMode,
     private val profile: Profile,
@@ -30,15 +33,16 @@ class EditorOverlay(
 ) {
     private val svc: Context = gm.ctx
 
+    /** true = wartet auf eine Controller-Taste für "+ Taste" */
     var learning = false
         private set
     private var selected: Element? = null
 
     private val root = FrameLayout(svc)
     private val board = Board()
-    private val panel = svc.column()
-    private val title = svc.label("", 14f)
+    private val hint = svc.label("", 14f)
     private val actions = svc.row()
+    private val panel = svc.column()
 
     init {
         root.setBackgroundColor(0x55000000)
@@ -48,10 +52,9 @@ class EditorOverlay(
             background = rounded(0xEE1C1F26.toInt(), svc.dp(18).toFloat())
             setPadding(svc.dp(8), svc.dp(6), svc.dp(8), svc.dp(6))
         }
-        bar.addInline(svc.chip("+ Taste") { addElement(ElemType.BUTTON) }, 6)
+        bar.addInline(svc.chip("+ Taste") { startLearn() }, 6)
         bar.addInline(svc.chip("+ L-Stick") { addStick(StickSrc.LEFT) }, 6)
         bar.addInline(svc.chip("+ R-Stick") { addStick(StickSrc.RIGHT) }, 6)
-        bar.addInline(svc.chip("+ Kreuz") { addStick(StickSrc.DPAD) }, 6)
         bar.addInline(svc.chip("Fertig", active = true) { onDone() }, 0)
         root.addView(
             bar,
@@ -61,17 +64,14 @@ class EditorOverlay(
 
         panel.background = rounded(0xEE1C1F26.toInt(), svc.dp(18).toFloat())
         panel.setPadding(svc.dp(14), svc.dp(10), svc.dp(14), svc.dp(10))
-        panel.add(title)
-        val hs = HorizontalScrollView(svc)
-        hs.isHorizontalScrollBarEnabled = false
-        hs.addView(actions)
-        panel.add(hs, 8)
+        panel.add(hint)
+        panel.add(actions, 8)
         root.addView(
             panel,
             FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
                 .apply { bottomMargin = svc.dp(12) },
         )
-        rebuildPanel()
+        refreshPanel()
     }
 
     fun show(wm: WindowManager) {
@@ -96,153 +96,82 @@ class EditorOverlay(
         }
     }
 
-    fun refresh() = board.invalidate()
-
-    fun onLearn(code: Int) {
-        val e = selected
-        if (e != null) groupOf(e).forEach { it.key = code }
-        learning = false
-        rebuildPanel()
+    fun refresh() {
         board.invalidate()
     }
 
-    /** Alle Punkte derselben Reihenfolge (oder nur das Element selbst). */
-    private fun groupOf(e: Element): List<Element> =
-        if (e.seq == 0) listOf(e)
-        else profile.elements.filter {
-            it.type == ElemType.BUTTON && it.seq > 0 && it.key == e.key && it.press == e.press
-        }
-
-    private fun renumber(key: Int, press: PressType) {
-        profile.elements
-            .filter { it.type == ElemType.BUTTON && it.seq > 0 && it.key == key && it.press == press }
-            .sortedBy { it.seq }
-            .forEachIndexed { i, el -> el.seq = i + 1 }
-    }
-
-    private fun addElement(type: ElemType) {
-        val e = Element(type = type, x = 0.5f, y = 0.5f, size = 0.10f)
-        profile.elements.add(e)
-        select(e)
-        if (type == ElemType.BUTTON) startLearn()
-    }
-
-    private fun addStick(src: StickSrc) {
-        val e = when (src) {
-            StickSrc.LEFT -> Element(type = ElemType.JOYSTICK, x = 0.2f, y = 0.65f, size = 0.15f, src = src)
-            StickSrc.RIGHT -> Element(type = ElemType.CAMERA, x = 0.7f, y = 0.45f, w = 0.45f, h = 0.6f, src = src)
-            StickSrc.DPAD -> Element(type = ElemType.JOYSTICK, x = 0.35f, y = 0.72f, size = 0.12f, src = src)
-        }
-        profile.elements.add(e)
-        select(e)
-    }
-
-    private fun addNextInSequence(e: Element) {
-        if (e.seq == 0) e.seq = 1
-        val next = groupOf(e).maxOf { it.seq } + 1
-        val n = Element(
-            type = ElemType.BUTTON,
-            x = (e.x + 0.07f).let { if (it > 0.97f) e.x - 0.07f else it },
-            y = e.y, size = e.size, key = e.key, mode = e.mode, turboHz = e.turboHz,
-            press = e.press, seq = next, longMs = e.longMs, aimR = e.aimR, aimSrc = e.aimSrc,
-        )
-        profile.elements.add(n)
-        select(n)
-    }
-
-    private fun select(e: Element?) {
-        selected = e
+    /** Controller-Taste gedrückt, während auf "+ Taste" gewartet wird. */
+    fun onLearn(code: Int) {
+        if (!learning) return
         learning = false
-        rebuildPanel()
+        val e = Element(type = ElemType.BUTTON, x = 0.5f, y = 0.5f, size = 0.10f, key = code)
+        profile.elements.add(e)
+        selected = null
+        refreshPanel()
         board.invalidate()
     }
 
     private fun startLearn() {
         learning = true
-        rebuildPanel()
+        selected = null
+        refreshPanel()
+        board.invalidate()
     }
 
-    private fun act(label: String, onClick: () -> Unit) {
-        actions.addInline(svc.chip(label) { onClick() }, 6)
+    private fun addStick(src: StickSrc) {
+        learning = false
+        val e = if (src == StickSrc.LEFT) {
+            Element(type = ElemType.JOYSTICK, x = 0.2f, y = 0.7f, size = 0.12f, src = src)
+        } else {
+            Element(type = ElemType.CAMERA, x = 0.7f, y = 0.45f, w = 0.45f, h = 0.6f, src = src)
+        }
+        profile.elements.add(e)
+        selected = null
+        refreshPanel()
+        board.invalidate()
     }
 
-    private fun rebuildPanel() {
+    private fun refreshPanel() {
         actions.removeAllViews()
         val e = selected
-        if (e == null) {
-            title.text = "Kreis antippen = bearbeiten · ziehen = verschieben"
-            return
-        }
-        if (learning) {
-            title.text = "Drücke jetzt die Taste am Controller …\n(auch LT/RT, Paddles oder eine Stick-Richtung)"
-            act("Abbrechen") {
-                learning = false
-                rebuildPanel()
+        when {
+            learning -> {
+                hint.text = "Drücke jetzt die Taste am Controller …"
+                actions.addInline(
+                    svc.chip("Abbrechen") {
+                        learning = false
+                        refreshPanel()
+                    },
+                    0,
+                )
             }
-            return
-        }
-        when (e.type) {
-            ElemType.BUTTON -> {
-                title.text = "Taste ${shortLabel(e)}  ·  ${modeName(e.mode)}  ·  ${pressName(e.press)}" +
-                    (if (e.seq > 0) "  ·  Reihenfolge ${e.seq}/${groupOf(e).size}" else "")
-                act("Taste anlernen") { startLearn() }
-                act("Modus: ${modeName(e.mode)}") {
-                    e.mode = BtnMode.values()[(e.mode.ordinal + 1) % BtnMode.values().size]
-                    rebuildPanel(); board.invalidate()
+            e != null -> {
+                hint.text = when (e.type) {
+                    ElemType.BUTTON -> "Taste ${Keys.name(e.key)}"
+                    ElemType.JOYSTICK -> "L-Stick"
+                    ElemType.CAMERA -> "R-Stick (Kamera)"
                 }
-                if (e.mode == BtnMode.TURBO) act("Tempo: ${e.turboHz.toInt()}/s") {
-                    e.turboHz = if (e.turboHz >= 20f) 5f else e.turboHz + 5f
-                    rebuildPanel()
-                }
-                if (e.mode == BtnMode.MOBA) {
-                    act("Zielen mit: ${srcName(e.aimSrc)}") {
-                        e.aimSrc = if (e.aimSrc == StickSrc.RIGHT) StickSrc.LEFT else StickSrc.RIGHT
-                        rebuildPanel()
-                    }
-                    act("Zielweite −") { e.aimR = (e.aimR / 1.15f).coerceAtLeast(0.03f); board.invalidate() }
-                    act("Zielweite +") { e.aimR = (e.aimR * 1.15f).coerceAtMost(0.5f); board.invalidate() }
-                }
-                act("Drücken: ${pressName(e.press)}") {
-                    val g = groupOf(e)
-                    val oldPress = e.press
-                    val np = PressType.values()[(e.press.ordinal + 1) % PressType.values().size]
-                    g.forEach { it.press = np }
-                    renumber(e.key, oldPress)
-                    renumber(e.key, np)
-                    rebuildPanel(); board.invalidate()
-                }
-                if (e.press == PressType.LONG) act("Haltezeit: %.1f s".format(e.longMs / 1000f)) {
-                    val nv = if (e.longMs >= 2000) 300 else if (e.longMs < 500) 500 else e.longMs + 250
-                    groupOf(e).forEach { it.longMs = nv }
-                    rebuildPanel()
-                }
-                act("+ Nächster in Reihe") { addNextInSequence(e) }
-                act("Kleiner") { e.size = (e.size / 1.15f).coerceAtLeast(0.04f); board.invalidate() }
-                act("Größer") { e.size = (e.size * 1.15f).coerceAtMost(0.3f); board.invalidate() }
+                actions.addInline(
+                    svc.chip("Löschen") {
+                        profile.elements.remove(e)
+                        selected = null
+                        refreshPanel()
+                        board.invalidate()
+                    },
+                    6,
+                )
+                actions.addInline(
+                    svc.chip("OK") {
+                        selected = null
+                        refreshPanel()
+                        board.invalidate()
+                    },
+                    0,
+                )
             }
-            ElemType.JOYSTICK, ElemType.CAMERA -> {
-                val isCam = e.type == ElemType.CAMERA
-                title.text = "${srcName(e.src)}  ·  ${if (isCam) "Kamera (umsehen)" else "Joystick (laufen)"}"
-                if (e.src != StickSrc.DPAD) act(if (isCam) "→ als Joystick" else "→ als Kamera") {
-                    e.type = if (isCam) ElemType.JOYSTICK else ElemType.CAMERA
-                    rebuildPanel(); board.invalidate()
-                }
-                if (isCam) {
-                    act("Breiter") { e.w = (e.w + 0.05f).coerceAtMost(1f); board.invalidate() }
-                    act("Schmaler") { e.w = (e.w - 0.05f).coerceAtLeast(0.1f); board.invalidate() }
-                    act("Höher") { e.h = (e.h + 0.05f).coerceAtMost(1f); board.invalidate() }
-                    act("Niedriger") { e.h = (e.h - 0.05f).coerceAtLeast(0.1f); board.invalidate() }
-                } else {
-                    act("Kleiner") { e.size = (e.size / 1.15f).coerceAtLeast(0.05f); board.invalidate() }
-                    act("Größer") { e.size = (e.size * 1.15f).coerceAtMost(0.4f); board.invalidate() }
-                }
-            }
+            else -> hint.text = "Ziehen = verschieben · antippen = löschen"
         }
-        act("Löschen") {
-            profile.elements.remove(e)
-            if (e.seq > 0) renumber(e.key, e.press)
-            select(null)
-        }
+        actions.visibility = if (actions.childCount > 0) View.VISIBLE else View.GONE
     }
 
     private fun order(t: ElemType) = when (t) {
@@ -281,8 +210,9 @@ class EditorOverlay(
         private var offY = 0f
         private var moved = false
 
-        private fun text(c: Canvas, s: String, x: Float, y: Float) =
+        private fun text(c: Canvas, s: String, x: Float, y: Float) {
             c.drawText(s, x, y - (txt.descent() + txt.ascent()) / 2f, txt)
+        }
 
         override fun onDraw(c: Canvas) {
             getLocationOnScreen(loc)
@@ -300,25 +230,20 @@ class EditorOverlay(
                         val hh = e.h * h / 2f
                         c.drawRect(x - hw, y - hh, x + hw, y + hh, fillArea)
                         c.drawRect(x - hw, y - hh, x + hw, y + hh, dashed)
-                        text(c, "${srcName(e.src)} · Kamera", x, y)
+                        text(c, "R-Stick (Kamera)", x, y)
                         if (e === selected) c.drawRect(x - hw, y - hh, x + hw, y + hh, selPaint)
                     }
                     ElemType.JOYSTICK -> {
                         val r = e.size * m
                         c.drawCircle(x, y, r, fillArea)
                         c.drawCircle(x, y, r, dashed)
-                        text(c, srcName(e.src), x, y)
+                        text(c, "L-Stick", x, y)
                         if (e === selected) c.drawCircle(x, y, r, selPaint)
                     }
                     ElemType.BUTTON -> {
                         val r = e.size * m / 2f
-                        if (e.mode == BtnMode.MOBA) {
-                            val ar = e.aimR * m
-                            c.drawCircle(x, y, ar, fillArea)
-                            c.drawCircle(x, y, ar, dashed)
-                        }
                         c.drawCircle(x, y, r, fillBtn)
-                        text(c, shortLabel(e), x, y)
+                        text(c, Keys.name(e.key), x, y)
                         if (e === selected) c.drawCircle(x, y, r, selPaint)
                     }
                 }
@@ -365,11 +290,16 @@ class EditorOverlay(
                     if (moved) {
                         d.x = ((ev.rawX + offX) / w).coerceIn(0f, 1f)
                         d.y = ((ev.rawY + offY) / h).coerceIn(0f, 1f)
-                        if (selected !== d) select(d) else invalidate()
+                        invalidate()
                     }
                 }
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) select(drag)
+                    if (!moved) {
+                        selected = drag
+                        learning = false
+                        refreshPanel()
+                        invalidate()
+                    }
                     drag = null
                 }
             }
