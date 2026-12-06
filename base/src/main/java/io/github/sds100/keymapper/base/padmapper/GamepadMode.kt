@@ -252,7 +252,12 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (wantGamepad) {
                 if (!isOurIme(cur)) {
                     if (cur != null) prefs.edit().putString("normal", cur).apply()
-                    svc.softKeyboardController.switchToInputMethod(ourIme)
+                    val ok = svc.softKeyboardController.switchToInputMethod(ourIme)
+                    Toast.makeText(
+                        ctx,
+                        if (ok) "PadMapper: Tastatur für Sticks aktiv" else "PadMapper: Tastatur-Umschaltung fehlgeschlagen ($ourIme)",
+                        Toast.LENGTH_LONG,
+                    ).show()
                 }
             } else if (isOurIme(cur)) {
                 val normal = prefs.getString("normal", null)
@@ -538,6 +543,8 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Stick-Bewegung von Key Mappers Tastatur. true = verbraucht. */
     fun onMotion(e: MotionEvent): Boolean {
         if (!started) return false
+        Diag.imeMotions++
+        editor?.onStickSignal()
 
         val ed = editor
         val learning = ed?.learning == true

@@ -100,6 +100,11 @@ class EditorOverlay(
         board.invalidate()
     }
 
+    /** Stick-Bewegung kam an (zur Kontrolle, ob die Tastatur-Leitung funktioniert). */
+    fun onStickSignal() {
+        if (!learning && selected == null) refreshPanel()
+    }
+
     /** Controller-Taste gedrückt, während auf "+ Taste" gewartet wird. */
     fun onLearn(code: Int) {
         if (!learning) return
@@ -169,7 +174,7 @@ class EditorOverlay(
                     0,
                 )
             }
-            else -> hint.text = "Ziehen = verschieben · antippen = löschen"
+            else -> hint.text = "Ziehen = verschieben · antippen = löschen\nStick-Signale empfangen: ${Diag.imeMotions}"
         }
         actions.visibility = if (actions.childCount > 0) View.VISIBLE else View.GONE
     }
