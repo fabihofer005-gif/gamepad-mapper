@@ -351,7 +351,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 "Profil: ${p?.name ?: "keins"} (${p?.elements?.size ?: 0} Elemente) · Belegung ${if (mappingOn) "AN" else "AUS"} · Tastatur: $ime\n" +
                 "Taste: ${Diag.lastKey} ${if (Diag.lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten ${Diag.keys} · Stick ${Diag.imeMotions}\n" +
                 "Finger ${Diag.fingers} · gesendet ${Diag.dispatched} · ok ${Diag.completed} · abgebrochen ${Diag.cancelled} · " +
-                "abgelehnt ${Diag.failed} · Notfall ${Diag.watchdog} · Abschluss ${Diag.flushes} · Antwort ⌀ ${Diag.latency} ms"
+                "abgelehnt ${Diag.failed} · Notfall ${Diag.watchdog} · Abschluss ${Diag.flushes} · Neu-Aufsetzen ${Diag.refreshes} · Antwort ⌀ ${Diag.latency} ms"
             handler.postDelayed(this, 300)
         }
     }

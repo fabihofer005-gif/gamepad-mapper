@@ -52,6 +52,13 @@ class TouchEngine(private val svc: AccessibilityService) {
     /** Android hält möglicherweise noch Finger von uns gedrückt. */
     private var open = false
 
+    /**
+     * Wie viele Finger-Nummern Android seit dem letzten "alle Finger oben" vergeben hat.
+     * Android hat nur 10 Nummern und gibt sie erst frei, wenn ALLE Finger oben sind.
+     * Werden sie knapp, heben wir kurz alle Finger gemeinsam ab und setzen neu auf.
+     */
+    private var idsUsed = 0
+
     var maxX = 4000f
     var maxY = 4000f
 
@@ -109,9 +116,41 @@ class TouchEngine(private val svc: AccessibilityService) {
         handler.post(stepRunnable)
     }
 
+    /** Alle gehaltenen Finger gleichzeitig sauber abheben (gibt Androids Finger-Nummern frei). */
+    private fun refreshAll() {
+        Diag.refreshes++
+        val builder = GestureDescription.Builder()
+        var count = 0
+        val it = fingers.entries.iterator()
+        while (it.hasNext()) {
+            val f = it.next().value
+            val prev = f.stroke
+            if (prev == null) {
+                if (f.wantUp) it.remove()
+                continue
+            }
+            val path = Path().apply { moveTo(f.lastX, f.lastY) }
+            builder.addStroke(prev.continueStroke(path, 0, STROKE_MS, false))
+            count++
+            if (f.wantUp) {
+                it.remove()
+            } else {
+                // Gleich danach neu aufsetzen
+                f.stroke = null
+                if (f.restartAtHome) {
+                    f.lastX = f.homeX
+                    f.lastY = f.homeY
+                }
+            }
+        }
+        if (count == 0) return
+        send(builder.build(), false)
+    }
+
     private fun resync() {
         // Alle Finger beim nächsten Mal als neue Berührung aufsetzen.
         // Eine neue (nicht fortgesetzte) Nachricht beendet bei Android automatisch alle offenen Finger.
+        idsUsed = 0
         fingers.entries.removeAll { it.value.wantUp }
         fingers.values.forEach { f ->
             f.stroke = null
@@ -129,6 +168,14 @@ class TouchEngine(private val svc: AccessibilityService) {
             it.stroke == null || it.wantUp || it.x != it.lastX || it.y != it.lastY
         }
         if (!changed) return
+
+        // Gehen Androids Finger-Nummern aus? Dann erst alle kurz abheben.
+        val newStrokes = fingers.values.count { it.stroke == null && !it.wantUp }
+        val held = fingers.values.count { it.stroke != null }
+        if (newStrokes > 0 && held > 0 && idsUsed + newStrokes > ID_LIMIT) {
+            refreshAll()
+            return
+        }
 
         val builder = GestureDescription.Builder()
         var count = 0
@@ -158,6 +205,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             }
             builder.addStroke(stroke)
             count++
+            if (prev == null) idsUsed++
             f.stroke = stroke
             if (moved) {
                 // Endpunkt genau so berechnen wie Android, damit die nächste Fortsetzung passt
@@ -216,6 +264,7 @@ class TouchEngine(private val svc: AccessibilityService) {
                     if (inFlight != no) return
                     inFlight = 0
                     open = staysOpen
+                    if (!staysOpen) idsUsed = 0
                     kick() // inzwischen gesammelte Änderungen senden
                 }
 
@@ -241,6 +290,9 @@ class TouchEngine(private val svc: AccessibilityService) {
     companion object {
         /** Einheitliche Dauer jedes Stücks (für alle Finger einer Nachricht gleich) */
         const val STROKE_MS = 8L
+
+        /** Android vergibt nur die Finger-Nummern 0–9 */
+        const val ID_LIMIT = 10
 
         /** Notfall-Neustart, wenn Android so lange nicht antwortet */
         const val WATCHDOG_MS = 1000L
