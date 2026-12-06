@@ -16,6 +16,7 @@ object Diag {
     var watchdog = 0
     var flushes = 0
     var refreshes = 0
+    var lastRejected = "–"
     var latency = 0L
     var fingers = 0
     var pkg = "–"

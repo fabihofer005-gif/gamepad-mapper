@@ -180,6 +180,12 @@ class TouchEngine(private val svc: AccessibilityService) {
         val builder = GestureDescription.Builder()
         var count = 0
         var anyOpen = false
+        // Höchstens EIN Wechsel (ein Finger runter ODER ein Finger hoch) pro Nachricht.
+        // Mehrere gleichzeitige Wechsel bei vielen Fingern bringen Android aus dem Tritt.
+        var changeUsed = false
+        var nNew = 0
+        var nUp = 0
+        var nMove = 0
         val it = fingers.entries.iterator()
         while (it.hasNext()) {
             val f = it.next().value
@@ -190,11 +196,21 @@ class TouchEngine(private val svc: AccessibilityService) {
                 continue
             }
             if (count >= maxStrokes) continue
+            val isNew = prev == null
+            var ending = f.wantUp
+            if (isNew || ending) {
+                if (changeUsed && (isNew || held > 0)) {
+                    if (isNew) continue // neuer Finger wartet auf die nächste Nachricht
+                    ending = false // Loslassen wartet, Finger wird nur weitergeführt
+                } else {
+                    changeUsed = true
+                }
+            }
             val moved = f.x != f.lastX || f.y != f.lastY
             val path = Path()
             path.moveTo(f.lastX, f.lastY)
             if (moved) path.lineTo(f.x, f.y)
-            val keepGoing = !f.wantUp
+            val keepGoing = !ending
             // WICHTIG: Alle Finger einer Nachricht bekommen dieselbe Dauer. Sonst fehlt ein kürzerer
             // Finger im letzten Zeitschritt, und Android lehnt die nächste Fortsetzung ab.
             val dur = STROKE_MS
@@ -218,9 +234,13 @@ class TouchEngine(private val svc: AccessibilityService) {
                     f.lastY = f.y
                 }
             }
+            if (isNew) nNew++
+            if (!keepGoing) nUp++
+            if (moved) nMove++
             if (keepGoing) anyOpen = true else it.remove()
         }
         Diag.fingers = fingers.size
+        lastComposition = "$count Finger: $nNew neu, $nUp hoch, $nMove bewegt"
 
         if (count == 0) {
             // Nichts mehr gehalten, aber Android hält evtl. noch alte Finger -> sauber beenden
@@ -228,7 +248,11 @@ class TouchEngine(private val svc: AccessibilityService) {
             return
         }
         send(builder.build(), anyOpen)
+        // Weitere Wechsel stehen noch aus -> gleich nach der Antwort weitermachen (kick in onCompleted)
     }
+
+    /** Zusammensetzung der zuletzt gesendeten Nachricht (für die Diagnose). */
+    private var lastComposition = ""
 
     /** Kurze Berührung in der Ecke: beendet alle offenen Finger, die Android noch hält. */
     private fun flush() {
@@ -243,6 +267,7 @@ class TouchEngine(private val svc: AccessibilityService) {
     private fun send(g: GestureDescription, staysOpen: Boolean) {
         val no = ++sendNo
         inFlight = no
+        val comp = lastComposition
         val sentAt = now()
         Diag.dispatched++
 
@@ -270,6 +295,7 @@ class TouchEngine(private val svc: AccessibilityService) {
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     Diag.cancelled++
+                    Diag.lastRejected = comp
                     if (inFlight != no) return
                     inFlight = 0
                     resync()
