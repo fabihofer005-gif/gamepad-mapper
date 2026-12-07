@@ -5,6 +5,7 @@ Läuft alle 6 Stunden als GitHub Action:
 - neueste Videos bekannter Mobile-Gaming-Creator (YouTube-RSS)
 Gespeichert werden nur Titel, Quelle, Datum, Vorschaubild und Link – kein Artikeltext.
 """
+import html as html_lib
 import json
 import re
 import sys
@@ -67,6 +68,9 @@ def small_image(url):
     if "futurecdn.net" in url:
         # TechRadar: .../ID-1920-80.png -> .../ID-480-80.jpg
         return re.sub(r"-(\d+)-(\d+)\.(jpg|jpeg|png|webp)$", r"-480-80.jpg", url.split("?")[0])
+    if ".wp.com/" in url:
+        # WordPress-Bildserver: auf 480 Pixel Breite verkleinern
+        return url.split("?")[0] + "?w=480"
     if "gamerantimages.com" in url:
         # Game Rant: Bildserver kann verkleinern
         return url.split("?")[0] + "?q=60&fit=crop&w=480&h=270&dpr=1"
@@ -81,7 +85,7 @@ def og_image(page_url):
         return ""
     m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html) or \
         re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html)
-    return m.group(1) if m else ""
+    return html_lib.unescape(m.group(1)).strip() if m else ""
 
 
 def image_ok(url):
