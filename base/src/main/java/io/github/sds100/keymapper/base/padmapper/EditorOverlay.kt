@@ -60,8 +60,8 @@ class EditorOverlay(
         if (e.type == ElemType.CAMERA || e.src == StickSrc.RIGHT) profile.right else profile.left
 
     private fun sensSlider(title: String, value: Float, onChange: (Float) -> Unit): View =
-        svc.slider(title, 0.1f, 3f, value, { fmtPct(it) }) {
-            onChange((Math.round(it * 20f) / 20f).coerceIn(0.1f, 3f))
+        svc.slider(title, 0.1f, 5f, value, { fmtPct(it) }) {
+            onChange((Math.round(it * 20f) / 20f).coerceIn(0.1f, 5f))
             ProfileStore.save()
         }.apply {
             minimumWidth = svc.dp(320)
@@ -411,16 +411,17 @@ class EditorOverlay(
                         4,
                     )
                     if (st.aimKey != 0) {
-                        rows.add(
-                            svc.slider(tr("Sensi beim Zielen", "Sensitivity while aiming"), 0.2f, 1f, st.aimSens, { fmtPct(it) }) {
-                                st.aimSens = (Math.round(it * 20f) / 20f).coerceIn(0.2f, 1f)
+                        val aimSlider = { title: String, value: Float, set: (Float) -> Unit ->
+                            svc.slider(title, 0.1f, 2f, value, { fmtPct(it) }) {
+                                set((Math.round(it * 20f) / 20f).coerceIn(0.1f, 2f))
                                 ProfileStore.save()
                             }.apply {
                                 minimumWidth = svc.dp(320)
                                 getChildAt(1)?.minimumWidth = svc.dp(320)
-                            },
-                            4,
-                        )
+                            }
+                        }
+                        rows.add(aimSlider(tr("Zielen: Sensi X (links/rechts)", "Aiming: sensitivity X (left/right)"), st.aimSens) { st.aimSens = it }, 4)
+                        rows.add(aimSlider(tr("Zielen: Sensi Y (oben/unten)", "Aiming: sensitivity Y (up/down)"), st.aimSensY) { st.aimSensY = it }, 4)
                     }
                     rows.add(
                         chipRow(

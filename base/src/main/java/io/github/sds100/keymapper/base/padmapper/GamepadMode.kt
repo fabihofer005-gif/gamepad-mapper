@@ -849,9 +849,11 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun multiplier(s: StickSettings, hold: Float): Float {
         var m = 1f
         if (s.accel) m *= 1f + (s.accelMax - 1f) * (hold / s.accelTime.coerceAtLeast(0.05f)).coerceAtMost(1f)
-        if (s.aimKey != 0 && s.aimKey in pressed) m *= s.aimSens
         return m
     }
+
+    /** Zielen-Taste gedrückt? Dann gilt die eigene Sensi beim Zielen (X und Y getrennt). */
+    private fun aiming(s: StickSettings) = s.aimKey != 0 && s.aimKey in pressed
 
     /** Joystick-Modus: Finger sitzt in der Mitte und wird in Stick-Richtung gezogen. */
     private fun joystick(el: Element, p: Profile): Boolean {
@@ -920,8 +922,9 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         st.idle = 0f
         val speed = 1200f * s.speed * multiplier(s, hold) * (minOf(screenW, screenH) / 1080f)
-        val dx = v[0] * s.sensX * speed * dt
-        val dy = v[1] * s.sensY * speed * dt
+        val aim = aiming(s)
+        val dx = v[0] * s.sensX * (if (aim) s.aimSens else 1f) * speed * dt
+        val dy = v[1] * s.sensY * (if (aim) s.aimSensY else 1f) * speed * dt
         val nx = st.x + dx
         val ny = st.y + dy
         if (nx < minX || nx > maxX || ny < minY || ny > maxY) {

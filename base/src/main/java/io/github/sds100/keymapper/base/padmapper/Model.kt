@@ -101,7 +101,10 @@ class StickSettings(
     var accelMax: Float = 2f,
     var accelTime: Float = 0.6f,
     var aimKey: Int = 0,
+    /** Sensi beim Zielen: X (links/rechts) */
     var aimSens: Float = 0.5f,
+    /** Sensi beim Zielen: Y (oben/unten) */
+    var aimSensY: Float = 0.5f,
 ) {
     fun curveValue(n: Float): Float {
         val t = n.coerceIn(0f, 1f)
@@ -146,7 +149,7 @@ class StickSettings(
         .put("custom", JSONArray().put(custom[0].toDouble()).put(custom[1].toDouble()).put(custom[2].toDouble()))
         .put("invX", invX).put("invY", invY)
         .put("accel", accel).put("accelMax", accelMax.toDouble()).put("accelTime", accelTime.toDouble())
-        .put("aimKey", aimKey).put("aimSens", aimSens.toDouble())
+        .put("aimKey", aimKey).put("aimSens", aimSens.toDouble()).put("aimSensY", aimSensY.toDouble())
 
     companion object {
         fun fromJson(o: JSONObject?): StickSettings {
@@ -171,6 +174,7 @@ class StickSettings(
             s.accelTime = o.optDouble("accelTime", 0.6).toFloat()
             s.aimKey = o.optInt("aimKey", 0)
             s.aimSens = o.optDouble("aimSens", 0.5).toFloat()
+            s.aimSensY = o.optDouble("aimSensY", s.aimSens.toDouble()).toFloat()
             return s
         }
     }
