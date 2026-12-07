@@ -972,7 +972,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 val nr = (storeRow + dir).coerceIn(0, sections.size)
                                 if (nr != storeRow) {
                                     storeRow = nr
-                                    storeSel = storeSel.coerceAtMost(max(0, storeRowSize(nr) - 1))
+                                    storeSel = 0 // neue Reihe beginnt immer am Anfang
                                     SoundFx.move()
                                 }
                             }
@@ -983,7 +983,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 val nr = (newsRow + dir).coerceIn(0, 2)
                                 if (nr != newsRow) {
                                     newsRow = nr
-                                    newsSel = newsSel.coerceAtMost(max(0, newsRowSize(nr) - 1))
+                                    newsSel = 0
                                     SoundFx.move()
                                 }
                             }
