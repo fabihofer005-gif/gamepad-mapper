@@ -16,6 +16,10 @@ object NetGuard {
     /** Spielelisten und News kommen nur aus dem eigenen GitHub-Repository. */
     private val DATA_PREFIX = "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/"
 
+    /** Eigene Releases (Update-Hinweis): nur dieses Repository */
+    const val RELEASE_PREFIX = "https://github.com/fabihofer005-gif/gamepad-mapper/releases/"
+    const val LATEST_RELEASE_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases/latest"
+
     /** Bilder: Google Play, YouTube und die Bild-Server der News-Seiten. */
     private val IMAGE_HOSTS = listOf(
         "googleusercontent.com", "ytimg.com", "gamerantimages.com", "futurecdn.net",
@@ -49,10 +53,11 @@ object NetGuard {
     }
 
     fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS)
-    fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS)
+    fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS) ||
+        (url.startsWith(RELEASE_PREFIX) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
-        url.startsWith(DATA_PREFIX) || hostOk(url, IMAGE_HOSTS) || hostOk(url, PAGE_HOSTS)
+        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || hostOk(url, IMAGE_HOSTS) || hostOk(url, PAGE_HOSTS)
 
     /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
     fun open(url: String, userAgent: String? = null): HttpsURLConnection {

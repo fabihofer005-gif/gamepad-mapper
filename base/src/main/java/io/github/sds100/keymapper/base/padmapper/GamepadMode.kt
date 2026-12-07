@@ -4,7 +4,10 @@ import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.drawable.GradientDrawable
@@ -102,6 +105,20 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var lastTick = 0L
     private val tickRunnable = Runnable { tick() }
 
+    // ---- Mausmodus (L3+R3) ----
+    private var thumbL = false
+    private var thumbR = false
+    /** Nach dem Umschalten die losgelassenen L3/R3 nicht ans Spiel geben */
+    private var swallowThumbs = false
+    private var mouseOn = false
+    private var mouseX = 0f
+    private var mouseY = 0f
+    private var mouseFinger: Int? = null
+    private var cursor: View? = null
+    private var cursorLp: WindowManager.LayoutParams? = null
+    private var pill: TextView? = null
+    private val hidePill = Runnable { removePill() }
+
     private fun dp(v: Number) = ctx.dp(v)
 
     // ================= Lebenszyklus =================
@@ -120,6 +137,8 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     fun stop() {
         if (!started) return
+        setMouse(false)
+        removePill()
         started = false
         if (profile != null) {
             profile = null
@@ -204,13 +223,17 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun switchTo(pkg: String?) {
         if (editor != null) closeEditor()
+        setMouse(false)
+        thumbL = false
+        thumbR = false
+        swallowThumbs = false
         releaseAll()
         engine.reset()
         currentPkg = pkg
         currentIsGame = pkg != null && isGame(pkg)
         val np = ProfileStore.forPackage(pkg)
         if (np != null && np !== profile && np.elements.isNotEmpty()) {
-            Toast.makeText(ctx, "PadMapper aktiv: ${np.name}", Toast.LENGTH_SHORT).show()
+            showPill("🎮  P${np.slot + 1}  ·  ${np.name}")
         }
         profile = np
         updateScreen()
@@ -402,6 +425,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun toggleMapping() {
         mappingOn = !mappingOn
+        setMouse(false)
         releaseAll()
         updateFab()
         applyKeyboard()
@@ -428,6 +452,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             ProfileStore.profiles.add(p)
             profile = p
         }
+        setMouse(false)
         releaseAll()
         val ed = EditorOverlay(this, p) { closeEditor() }
         try {
@@ -450,8 +475,26 @@ class GamepadMode(private val svc: AccessibilityService) {
         editor = null
         ProfileStore.save()
         profile = ProfileStore.forPackage(pkg)
-        Toast.makeText(ctx, tr("Profil", "Profile") + " ${slot + 1}", Toast.LENGTH_SHORT).show()
         openEditor()
+        val used = profile?.elements?.isNotEmpty() == true
+        showPill("P${slot + 1}  ·  " + if (used) tr("Profil geladen", "profile loaded") else tr("leeres Profil", "empty profile"))
+    }
+
+    /** Ein anderes Profil (Platz) dieses Spiels übernehmen: wird in das gerade offene Profil kopiert. */
+    fun copyFromSlot(from: Int) {
+        val pkg = currentPkg ?: return
+        val src = ProfileStore.slot(pkg, from) ?: return
+        val dst = profile ?: return
+        if (src === dst) return
+        dst.elements.clear()
+        src.elements.forEach { e ->
+            dst.elements.add(Element.fromJson(e.toJson()).also { it.id = System.nanoTime() + dst.elements.size })
+        }
+        ProfileStore.save()
+        wm?.let { editor?.dismiss(it) }
+        editor = null
+        openEditor()
+        showPill(tr("P${from + 1} nach P${dst.slot + 1} kopiert", "Copied P${from + 1} to P${dst.slot + 1}"))
     }
 
     private fun closeEditor() {
@@ -497,6 +540,20 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun handleKey(code: Int, down: Boolean): Boolean {
         val p = profile ?: return false
         if (!mappingOn || editor != null || code == 0) return false
+        // L3 + R3 gleichzeitig = Maus an/aus
+        if (code == KeyEvent.KEYCODE_BUTTON_THUMBL || code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
+            if (code == KeyEvent.KEYCODE_BUTTON_THUMBL) thumbL = down else thumbR = down
+            if (down && thumbL && thumbR) {
+                swallowThumbs = true
+                toggleMouse()
+                return true
+            }
+            if (swallowThumbs) {
+                if (!thumbL && !thumbR) swallowThumbs = false
+                return true
+            }
+        }
+        if (mouseOn) return mouseKey(code, down)
         if (!isMapped(p, code)) return false
         val was = code in pressed
         if (down == was) return true
@@ -740,6 +797,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         lHold = if (hypot(lx, ly) > 0.9f) lHold + dt else 0f
         rHold = if (hypot(rx, ry) > 0.9f) rHold + dt else 0f
 
+        if (mouseOn) {
+            if (mouseTick(dt)) handler.postDelayed(tickRunnable, 16) else ticking = false
+            return
+        }
+
         var active = false
         // MOBA: Finger vom Skill-Punkt in Stick-Richtung ziehen
         val aimSrcs = HashSet<StickSrc>()
@@ -919,6 +981,196 @@ class GamepadMode(private val svc: AccessibilityService) {
         ltDown = false; rtDown = false; hatX = 0; hatY = 0
         calibrated = false
         stickDirs.fill(false)
+        mouseFinger = null
         if (::engine.isInitialized) engine.releaseAll()
+    }
+
+    // ================= Mausmodus (L3 + R3) =================
+
+    private fun toggleMouse() {
+        setMouse(!mouseOn)
+        showPill(
+            if (mouseOn) {
+                tr("Maus an  ·  A = klicken  ·  B = zurück  ·  L3+R3 = aus", "Mouse on  ·  A = click  ·  B = back  ·  L3+R3 = off")
+            } else {
+                tr("Maus aus", "Mouse off")
+            },
+        )
+    }
+
+    private fun setMouse(on: Boolean) {
+        if (on == mouseOn) return
+        if (on) {
+            releaseAll()
+            mouseOn = true
+            if (mouseX <= 0f && mouseY <= 0f) {
+                mouseX = screenW / 2f
+                mouseY = screenH / 2f
+            }
+            mouseX = mouseX.coerceIn(0f, screenW - 1f)
+            mouseY = mouseY.coerceIn(0f, screenH - 1f)
+            showCursor()
+            ensureTick()
+        } else {
+            mouseOn = false
+            mouseFinger?.let { if (::engine.isInitialized) engine.up(it) }
+            mouseFinger = null
+            hideCursor()
+        }
+    }
+
+    /** Tasten im Mausmodus: A = klicken / halten zum Ziehen, B = zurück. Alle anderen Tasten ruhen. */
+    private fun mouseKey(code: Int, down: Boolean): Boolean {
+        when (code) {
+            KeyEvent.KEYCODE_BUTTON_A -> if (down) {
+                if (mouseFinger == null) mouseFinger = engine.down(mouseX, mouseY)
+            } else {
+                mouseFinger?.let { engine.up(it) }
+                mouseFinger = null
+            }
+            KeyEvent.KEYCODE_BUTTON_B -> if (down) svc.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        }
+        ensureTick()
+        return true
+    }
+
+    /** Zeiger mit beiden Sticks bewegen. true = weiter takten. */
+    private fun mouseTick(dt: Float): Boolean {
+        val l = CtrlSettings.left.shape(lx, ly)
+        val r = CtrlSettings.right.shape(rx, ry)
+        var vx = l[0] + r[0]
+        var vy = l[1] + r[1]
+        val len = hypot(vx, vy)
+        if (len < 0.001f) return false
+        if (len > 1f) {
+            vx /= len; vy /= len
+        }
+        val speed = 1400f * CtrlSettings.mouseSpeed * (minOf(screenW, screenH) / 1080f)
+        mouseX = (mouseX + vx * speed * dt).coerceIn(0f, screenW - 1f)
+        mouseY = (mouseY + vy * speed * dt).coerceIn(0f, screenH - 1f)
+        moveCursor()
+        mouseFinger?.let { engine.move(it, mouseX, mouseY) }
+        return true
+    }
+
+    private fun overlayLp(w: Int, h: Int) = WindowManager.LayoutParams(
+        w, h,
+        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+        PixelFormat.TRANSLUCENT,
+    ).apply {
+        if (Build.VERSION.SDK_INT >= 28) {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
+    }
+
+    private fun showCursor() {
+        val w = wm ?: return
+        if (cursor != null) return
+        val size = dp(26)
+        val stroke = dp(1.5f).toFloat()
+        val v = object : View(ctx) {
+            private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            private val path = Path()
+
+            override fun onDraw(c: Canvas) {
+                val s = width.toFloat()
+                path.reset()
+                path.moveTo(stroke, stroke)
+                path.lineTo(stroke, s * 0.84f)
+                path.lineTo(s * 0.30f, s * 0.62f)
+                path.lineTo(s * 0.50f, s * 0.97f)
+                path.lineTo(s * 0.66f, s * 0.90f)
+                path.lineTo(s * 0.46f, s * 0.56f)
+                path.lineTo(s * 0.80f, s * 0.56f)
+                path.close()
+                paint.style = Paint.Style.FILL
+                paint.color = Color.WHITE
+                c.drawPath(path, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = stroke
+                paint.color = Color.BLACK
+                c.drawPath(path, paint)
+            }
+        }
+        val lp = overlayLp(size, size)
+        lp.gravity = Gravity.TOP or Gravity.START
+        lp.x = mouseX.roundToInt()
+        lp.y = mouseY.roundToInt()
+        try {
+            w.addView(v, lp)
+            cursor = v
+            cursorLp = lp
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun moveCursor() {
+        val v = cursor ?: return
+        val lp = cursorLp ?: return
+        val nx = mouseX.roundToInt()
+        val ny = mouseY.roundToInt()
+        if (nx == lp.x && ny == lp.y) return
+        lp.x = nx
+        lp.y = ny
+        try {
+            wm?.updateViewLayout(v, lp)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun hideCursor() {
+        cursor?.let { v ->
+            try {
+                wm?.removeView(v)
+            } catch (_: Exception) {
+            }
+        }
+        cursor = null
+        cursorLp = null
+    }
+
+    // ================= Kurzer Hinweis oben (Profil, Maus) =================
+
+    private fun showPill(text: String) {
+        val w = wm ?: return
+        handler.removeCallbacks(hidePill)
+        var v = pill
+        if (v == null) {
+            val nv = TextView(ctx).apply {
+                textSize = 14f
+                setTextColor(Color.WHITE)
+                setPadding(dp(16), dp(8), dp(16), dp(8))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(20).toFloat()
+                    setColor(0xE61C1F26.toInt())
+                    setStroke(dp(1), 0x55FFFFFF)
+                }
+            }
+            val lp = overlayLp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+            lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            lp.y = dp(18)
+            try {
+                w.addView(nv, lp)
+            } catch (_: Exception) {
+                return
+            }
+            pill = nv
+            v = nv
+        }
+        v.text = text
+        handler.postDelayed(hidePill, 1800)
+    }
+
+    private fun removePill() {
+        handler.removeCallbacks(hidePill)
+        pill?.let { v ->
+            try {
+                wm?.removeView(v)
+            } catch (_: Exception) {
+            }
+        }
+        pill = null
     }
 }

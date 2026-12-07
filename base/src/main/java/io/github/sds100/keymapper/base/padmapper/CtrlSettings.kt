@@ -14,6 +14,9 @@ object CtrlSettings {
         private set
     private var loaded = false
 
+    /** Mausmodus (L3+R3): Zeiger-Geschwindigkeit, 0,2 … 3,0 (1,0 = normal) */
+    var mouseSpeed = 1f
+
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("controller", Context.MODE_PRIVATE)
 
     fun init(ctx: Context) {
@@ -23,6 +26,7 @@ object CtrlSettings {
         try {
             p.getString("left", null)?.let { left = StickSettings.fromJson(JSONObject(it)) }
             p.getString("right", null)?.let { right = StickSettings.fromJson(JSONObject(it)) }
+            mouseSpeed = p.getFloat("mouse", 1f).coerceIn(0.2f, 3f)
         } catch (_: Exception) {
         }
     }
@@ -31,6 +35,7 @@ object CtrlSettings {
         loaded = false
         left = StickSettings()
         right = StickSettings(curve = CurveType.EXPO)
+        mouseSpeed = 1f
         init(ctx)
     }
 
@@ -38,6 +43,7 @@ object CtrlSettings {
         prefs(ctx).edit()
             .putString("left", left.toJson().toString())
             .putString("right", right.toJson().toString())
+            .putFloat("mouse", mouseSpeed)
             .apply()
     }
 }

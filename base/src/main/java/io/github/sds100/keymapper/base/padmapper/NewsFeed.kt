@@ -16,6 +16,8 @@ class NewsItem(
     private val textDe: String,
     private val titleEn: String,
     private val textEn: String,
+    /** Optional: Link, der mit A / Tippen geöffnet wird (z. B. Update-Download) */
+    val link: String? = null,
 ) {
     fun title() = tr(titleDe, titleEn.ifEmpty { titleDe })
     fun text() = tr(textDe, textEn.ifEmpty { textDe })

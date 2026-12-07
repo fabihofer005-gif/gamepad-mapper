@@ -85,6 +85,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BugReport
@@ -97,6 +98,7 @@ import androidx.compose.material.icons.rounded.Photo
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Mouse
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
@@ -530,8 +532,21 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var newsRow by remember { mutableIntStateOf(0) }
     var newsSel by remember { mutableIntStateOf(0) }
     // Glocke: eigene Meldungen + Neuerscheinungen im Store, neueste zuerst
-    val news = remember(newsManual, hubReleases, Lang.en) {
-        (
+    val update by UpdateCheck.available
+    val news = remember(newsManual, hubReleases, Lang.en, update) {
+        listOfNotNull(
+            update?.let { u ->
+                NewsItem(
+                    "upd-km-${u.number}",
+                    u.date,
+                    "Update verfügbar: KM-${u.number}",
+                    "Neue PadMapper-Version. Mit A oder Tippen herunterladen und installieren.",
+                    "Update available: KM-${u.number}",
+                    "New PadMapper version. Press A or tap to download and install.",
+                    link = u.url,
+                )
+            },
+        ) + (
             newsManual + hubReleases.map { r ->
                 NewsItem(
                     "rel-" + r.pkg,
@@ -593,6 +608,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     LaunchedEffect(Unit) {
         launch { NewsFeed.refresh(ctx) }
         launch { NewsHub.refresh(ctx) }
+        launch { UpdateCheck.check(ctx) }
         StoreCatalog.refresh(ctx)
     }
     LaunchedEffect(sections, tick) {
@@ -758,6 +774,22 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onA = { importFile.launch(arrayOf("application/json", "application/octet-stream", "*/*")) },
             ),
             SRow(RowKind.HEADER, tr("Sonstiges", "Other")),
+            run {
+                val u = update
+                val cur = UpdateCheck.currentNumber(ctx)
+                SRow(
+                    RowKind.ACTION,
+                    tr("PadMapper-Version", "PadMapper version"),
+                    Icons.Rounded.SystemUpdate,
+                    subtitle = if (u != null) {
+                        tr("KM-${u.number} ist da – zum Herunterladen öffnen", "KM-${u.number} is out – open to download")
+                    } else {
+                        (if (cur > 0) "KM-$cur" else "?") + tr(" · aktuell", " · up to date")
+                    },
+                    ok = u == null,
+                    onA = { u?.let { actions.openUrl(it.url) } },
+                )
+            },
             SRow(
                 RowKind.SWITCH,
                 tr("Diagnose im Spiel anzeigen", "Show diagnostics in game"),
@@ -830,7 +862,31 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         ) +
             stickRows(CtrlSettings.left) +
             listOf(SRow(RowKind.HEADER, tr("Rechter Stick – Umsehen", "Right stick – look"))) +
-            stickRows(CtrlSettings.right)
+            stickRows(CtrlSettings.right) +
+            listOf(
+                SRow(RowKind.HEADER, tr("Maus (L3 + R3 gleichzeitig drücken)", "Mouse (press L3 + R3 together)")),
+                SRow(
+                    RowKind.SLIDER,
+                    tr("Mausgeschwindigkeit", "Mouse speed"),
+                    Icons.Rounded.Mouse,
+                    subtitle = tr(
+                        "Sticks bewegen den Zeiger, A klickt, A halten zieht, B = zurück",
+                        "Sticks move the pointer, A clicks, hold A to drag, B = back",
+                    ),
+                    value = (CtrlSettings.mouseSpeed - 0.2f) / 2.8f,
+                    valueText = "${(CtrlSettings.mouseSpeed * 100).roundToInt()} %",
+                    onStep = { d ->
+                        CtrlSettings.mouseSpeed = ((CtrlSettings.mouseSpeed * 10).roundToInt() + d).coerceIn(2, 30) / 10f
+                        CtrlSettings.save(ctx)
+                        ctrlVer++
+                    },
+                    onSlide = { f ->
+                        CtrlSettings.mouseSpeed = ((0.2f + f * 2.8f) * 10).roundToInt().coerceIn(2, 30) / 10f
+                        CtrlSettings.save(ctx)
+                        ctrlVer++
+                    },
+                ),
+            )
     }
 
     val focus = remember { FocusRequester() }
@@ -955,6 +1011,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     return@onPreviewKeyEvent false
                 }
                 if (newsOpen) {
+                    val link = news.firstOrNull()?.link
+                    if (code == KeyEvent.KEYCODE_BUTTON_A && link != null) {
+                        SoundFx.confirm()
+                        newsOpen = false
+                        actions.openUrl(link)
+                        return@onPreviewKeyEvent true
+                    }
                     if (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_BUTTON_SELECT) {
                         SoundFx.back()
                         newsOpen = false
@@ -1280,7 +1343,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
 
         if (newsOpen) {
-            NewsPanel(news, accent) {
+            NewsPanel(
+                news,
+                accent,
+                onLink = { url ->
+                    SoundFx.confirm()
+                    newsOpen = false
+                    actions.openUrl(url)
+                },
+            ) {
                 SoundFx.back()
                 newsOpen = false
             }
@@ -2523,7 +2594,7 @@ private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: (
 // ----------------------- News -----------------------
 
 @Composable
-private fun NewsPanel(items: List<NewsItem>, accent: Color, onClose: () -> Unit) {
+private fun NewsPanel(items: List<NewsItem>, accent: Color, onLink: (String) -> Unit, onClose: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
@@ -2551,9 +2622,21 @@ private fun NewsPanel(items: List<NewsItem>, accent: Color, onClose: () -> Unit)
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 itemsIndexed(items) { _, n ->
-                    Column {
+                    val link = n.link
+                    Column(
+                        if (link != null) {
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(accent.copy(alpha = 0.18f))
+                                .clickable { onLink(link) }
+                                .padding(12.dp)
+                        } else {
+                            Modifier
+                        },
+                    ) {
                         Text(n.date, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp)
-                        Text(n.title(), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(n.title(), color = if (link != null) accent else Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                         Text(n.text(), color = Color.White.copy(alpha = 0.75f), fontSize = 14.sp)
                     }
                 }

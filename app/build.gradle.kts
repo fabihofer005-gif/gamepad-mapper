@@ -68,7 +68,7 @@ android {
 
         debug {
             applicationIdSuffix = ""
-            versionNameSuffix = "-padmapper"
+            versionNameSuffix = "-padmapper.${versionProperties.getProperty("VERSION_NUM") ?: "0"}"
             signingConfig = signingConfigs.getByName("padmapper")
         }
 

@@ -47,9 +47,14 @@ class EditorOverlay(
     val learning get() = learnStep != 0
 
     private var selected: Element? = null
+        set(v) {
+            field = v
+            if (v != null) copyOpen = false
+        }
 
     /** Zahnrad am Stick geöffnet: Empfindlichkeit einstellen */
     private var gearOpen = false
+    private var copyOpen = false
 
     private fun stickSettings(e: Element) =
         if (e.type == ElemType.CAMERA || e.src == StickSrc.RIGHT) CtrlSettings.right else CtrlSettings.left
@@ -85,6 +90,16 @@ class EditorOverlay(
             if (!used) c.alpha = 0.45f
             bar.addInline(c, if (i == ProfileStore.MAX_SLOTS - 1) 14 else 4)
         }
+        bar.addInline(
+            svc.chip(tr("Kopieren", "Copy")) {
+                copyOpen = !copyOpen
+                learnStep = 0
+                selected = null
+                refreshPanel()
+                board.invalidate()
+            },
+            14,
+        )
         bar.addInline(svc.chip(tr("+ Taste", "+ Button")) { startLearn(1) }, 6)
         bar.addInline(svc.chip(tr("+ Kombi", "+ Combo")) { startLearn(2) }, 6)
         bar.addInline(svc.chip("+ L-Stick") { addStick(StickSrc.LEFT) }, 6)
@@ -175,6 +190,7 @@ class EditorOverlay(
     }
 
     private fun startLearn(step: Int) {
+        copyOpen = false
         learnStep = step
         comboFirst = 0
         selected = null
@@ -306,6 +322,23 @@ class EditorOverlay(
                 hint.text = tr("Kombi: jetzt die zweite Taste (z. B. RT) …", "Combo: now the second button (e.g. RT) …") +
                     "  ·  ${Keys.name(comboFirst)} + ?"
                 rows.add(chipRow("", tr("Abbrechen", "Cancel") to (false to { learnStep = 0 })))
+            }
+            copyOpen -> {
+                val from = (0 until ProfileStore.MAX_SLOTS).filter { i ->
+                    i != profile.slot && ProfileStore.slot(profile.pkg, i)?.elements?.isNotEmpty() == true
+                }
+                if (from.isEmpty()) {
+                    hint.text = tr("Noch kein anderes Profil mit Belegung zum Kopieren.", "No other profile with mappings to copy yet.")
+                    rows.add(chipRow("", tr("OK", "OK") to (true to { copyOpen = false })))
+                } else {
+                    hint.text = tr(
+                        "Welches Profil soll in P${profile.slot + 1} kopiert werden? Die Belegung von P${profile.slot + 1} wird ersetzt.",
+                        "Which profile should be copied into P${profile.slot + 1}? The mapping of P${profile.slot + 1} is replaced.",
+                    )
+                    val chips = from.map { i -> "P${i + 1}" to (false to { copyOpen = false; gm.copyFromSlot(i) }) } +
+                        (tr("Abbrechen", "Cancel") to (false to { copyOpen = false }))
+                    rows.add(chipRow(tr("Von", "From"), *chips.toTypedArray()))
+                }
             }
             e != null && e.type == ElemType.BUTTON -> {
                 hint.text = buildString {
