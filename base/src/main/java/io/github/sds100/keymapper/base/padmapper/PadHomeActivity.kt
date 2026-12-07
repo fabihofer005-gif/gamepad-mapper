@@ -12,6 +12,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import io.github.sds100.keymapper.base.R
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
@@ -66,6 +67,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -186,6 +188,7 @@ class PadHomeActivity : ComponentActivity() {
                     openAccessibility = { openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
+                    openUrl = { url -> openUrl(url) },
                 ),
             )
         }
@@ -225,6 +228,14 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    /** Video oder Artikel öffnen (YouTube-App bzw. Browser). */
+    private fun openUrl(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+        }
+    }
+
     private fun openSettings(action: String) {
         try {
             startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -238,6 +249,7 @@ class HomeActions(
     val openAccessibility: () -> Unit,
     val openKeyboards: () -> Unit,
     val openStore: (String) -> Unit,
+    val openUrl: (String) -> Unit,
 )
 
 private class GameEntry(
@@ -440,8 +452,11 @@ private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
 
 private const val TAB_GAMES = 0
 private const val TAB_STORE = 1
-private const val TAB_CONTROLLER = 2
-private const val TAB_SETTINGS = 3
+private const val TAB_NEWS = 2
+private const val TAB_CONTROLLER = 3
+private const val TAB_SETTINGS = 4
+private const val TOP_BELL = 5
+private const val TOP_PROFILE = 6
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -474,7 +489,27 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var ctrlVer by remember { mutableIntStateOf(0) }
     var avatar by remember { mutableStateOf(loadAvatar(ctx)) }
     val sections by StoreCatalog.sections
-    val news by NewsFeed.items
+    val newsManual by NewsFeed.items
+    val hubVideos by NewsHub.videos
+    val hubArticles by NewsHub.articles
+    val hubReleases by NewsHub.releases
+    var newsRow by remember { mutableIntStateOf(0) }
+    var newsSel by remember { mutableIntStateOf(0) }
+    // Glocke: eigene Meldungen + Neuerscheinungen im Store, neueste zuerst
+    val news = remember(newsManual, hubReleases, Lang.en) {
+        (
+            newsManual + hubReleases.map { r ->
+                NewsItem(
+                    "rel-" + r.pkg,
+                    r.date,
+                    "Neu im Store: ${r.name}",
+                    "Kategorie ${r.section()} – im Store-Reiter ansehen.",
+                    "New in store: ${r.name}",
+                    "Category ${r.section()} – see the Store tab.",
+                )
+            }
+            ).sortedByDescending { it.date }
+    }
     val accent = ui.accentColor()
 
     fun updateUi(n: UiPrefs) {
@@ -505,12 +540,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     // Store-Katalog und News im Hintergrund laden
     LaunchedEffect(Unit) {
         launch { NewsFeed.refresh(ctx) }
+        launch { NewsHub.refresh(ctx) }
         StoreCatalog.refresh(ctx)
     }
     LaunchedEffect(sections, tick) {
         val all = sections.flatMap { it.games }
         installedIcons = withContext(Dispatchers.Default) { loadInstalledIcons(ctx, all.map { it.pkg }.toSet()) }
         StoreCatalog.loadIcons(ctx, all.filter { it.pkg !in installedIcons })
+    }
+    LaunchedEffect(hubVideos, hubArticles, hubReleases) {
+        NewsHub.loadImages(ctx, hubVideos.map { it.image } + hubReleases.map { it.icon } + hubArticles.map { it.image })
     }
     // Einrichtung / Controller laufend prüfen (beim Start öfter)
     LaunchedEffect(booting) {
@@ -525,6 +564,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val bgColor = when {
         booting -> BootBlue
         tab == TAB_STORE -> Color(0xFF0E2A3A)
+        tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
         tab == TAB_SETTINGS -> Color(0xFF1B1D24)
         else -> current?.color ?: Color(0xFF1A1A19)
@@ -753,6 +793,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
+    fun newsRowSize(r: Int) = when (r) {
+        0 -> hubVideos.size
+        1 -> hubReleases.size
+        else -> hubArticles.size
+    }
+
     fun storeRowSize(r: Int) = if (r == 0) storeLinks.size else sections.getOrNull(r - 1)?.games?.size ?: 0
 
     fun moveInRows(rows: List<SRow>, cur: Int, dir: Int): Int {
@@ -788,6 +834,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 storeLinks.getOrNull(storeSel)?.let { actions.openStore(it.url) }
             } else {
                 sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel)?.let { actions.openStore(storeUrl(it.pkg)) }
+            }
+            TAB_NEWS -> when (newsRow) {
+                0 -> hubVideos.getOrNull(newsSel)?.let { actions.openUrl(it.url) }
+                1 -> hubReleases.getOrNull(newsSel)?.let { actions.openStore(storeUrl(it.pkg)) }
+                else -> hubArticles.getOrNull(newsSel)?.let { actions.openUrl(it.url) }
             }
             TAB_CONTROLLER -> rowA(ctrlRows.getOrNull(ctrlSel))
             else -> rowA(settingsRows.getOrNull(settingSel))
@@ -855,7 +906,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                             topFocus--
                             SoundFx.move()
                         }
-                        KeyEvent.KEYCODE_DPAD_RIGHT -> if (topFocus < 5) {
+                        KeyEvent.KEYCODE_DPAD_RIGHT -> if (topFocus < TOP_PROFILE) {
                             topFocus++
                             SoundFx.move()
                         }
@@ -867,11 +918,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                             val f = topFocus
                             topFocus = -1
                             when {
-                                f < 4 -> {
+                                f <= TAB_SETTINGS -> {
                                     SoundFx.confirm()
                                     tab = f
                                 }
-                                f == 4 -> openNews()
+                                f == TOP_BELL -> openNews()
                                 else -> {
                                     SoundFx.confirm()
                                     tab = TAB_SETTINGS
@@ -892,6 +943,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 storeSel--
                                 SoundFx.move()
                             }
+                            TAB_NEWS -> if (newsSel > 0) {
+                                newsSel--
+                                SoundFx.move()
+                            }
                             TAB_CONTROLLER -> rowStep(ctrlRows.getOrNull(ctrlSel), -1)
                             else -> rowStep(settingsRows.getOrNull(settingSel), -1)
                         }
@@ -902,6 +957,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                             TAB_GAMES -> select((selected + 1).coerceAtMost(addIndex))
                             TAB_STORE -> if (storeSel < storeRowSize(storeRow) - 1) {
                                 storeSel++
+                                SoundFx.move()
+                            }
+                            TAB_NEWS -> if (newsSel < newsRowSize(newsRow) - 1) {
+                                newsSel++
                                 SoundFx.move()
                             }
                             TAB_CONTROLLER -> rowStep(ctrlRows.getOrNull(ctrlSel), 1)
@@ -924,6 +983,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 if (nr != storeRow) {
                                     storeRow = nr
                                     storeSel = storeSel.coerceAtMost(max(0, storeRowSize(nr) - 1))
+                                    SoundFx.move()
+                                }
+                            }
+                            TAB_NEWS -> if (dir < 0 && newsRow == 0) {
+                                topFocus = TAB_NEWS
+                                SoundFx.move()
+                            } else {
+                                val nr = (newsRow + dir).coerceIn(0, 2)
+                                if (nr != newsRow) {
+                                    newsRow = nr
+                                    newsSel = newsSel.coerceAtMost(max(0, newsRowSize(nr) - 1))
                                     SoundFx.move()
                                 }
                             }
@@ -1058,6 +1128,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onStore = { row, i ->
                     storeRow = row
                     storeSel = i
+                    primary()
+                },
+                newsRow = newsRow,
+                newsSel = newsSel,
+                onNewsItem = { row, i ->
+                    newsRow = row
+                    newsSel = i
                     primary()
                 },
                 onRow = { isCtrl, i ->
@@ -1572,6 +1649,9 @@ private fun HomeScreen(
     onPlay: () -> Unit,
     onAdd: () -> Unit,
     onStore: (Int, Int) -> Unit,
+    newsRow: Int,
+    newsSel: Int,
+    onNewsItem: (Int, Int) -> Unit,
     onRow: (Boolean, Int) -> Unit,
     onRowFocus: (Boolean, Int) -> Unit,
     onNews: () -> Unit,
@@ -1600,6 +1680,8 @@ private fun HomeScreen(
                 Spacer(Modifier.width(22.dp))
                 TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(22.dp))
+                TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent) { onTab(TAB_NEWS) }
+                Spacer(Modifier.width(22.dp))
                 TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
                 Spacer(Modifier.width(22.dp))
                 TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
@@ -1627,8 +1709,8 @@ private fun HomeScreen(
                     Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .border(if (topFocus == 4) 2.dp else 0.dp, if (topFocus == 4) accent else Color.Transparent, CircleShape)
-                        .background(if (topFocus == 4) Color.White.copy(alpha = 0.15f) else Color.Transparent)
+                        .border(if (topFocus == TOP_BELL) 2.dp else 0.dp, if (topFocus == TOP_BELL) accent else Color.Transparent, CircleShape)
+                        .background(if (topFocus == TOP_BELL) Color.White.copy(alpha = 0.15f) else Color.Transparent)
                         .clickable(onClick = onNews),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1650,8 +1732,8 @@ private fun HomeScreen(
                 Row(
                     Modifier
                         .clip(CircleShape)
-                        .background(if (topFocus == 5) Color.White.copy(alpha = 0.15f) else Color.Transparent)
-                        .border(if (topFocus == 5) 2.dp else 0.dp, if (topFocus == 5) Color.White else Color.Transparent, CircleShape)
+                        .background(if (topFocus == TOP_PROFILE) Color.White.copy(alpha = 0.15f) else Color.Transparent)
+                        .border(if (topFocus == TOP_PROFILE) 2.dp else 0.dp, if (topFocus == TOP_PROFILE) Color.White else Color.Transparent, CircleShape)
                         .clickable(onClick = onProfile)
                         .padding(3.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1690,6 +1772,7 @@ private fun HomeScreen(
                         onTab(TAB_SETTINGS)
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore)
+                    TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp)) {
@@ -1715,6 +1798,7 @@ private fun HomeScreen(
                 val hint = when (tab) {
                     TAB_GAMES -> tr("A Spielen   Y Entfernen   ▲ Leiste (News, Profil)   L1/R1 Reiter", "A Play   Y Remove   ▲ Top bar (news, profile)   L1/R1 Tabs")
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
                 Text(hint, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
@@ -2047,6 +2131,168 @@ private fun StoreTab(
                 }
             }
         }
+    }
+}
+
+// ----------------------- News -----------------------
+
+@Composable
+private fun NewsTab(accent: Color, row: Int, sel: Int, onOpen: (Int, Int) -> Unit) {
+    val videos by NewsHub.videos
+    val releases by NewsHub.releases
+    val articles by NewsHub.articles
+    val images = NewsHub.images
+    val outer = rememberLazyListState()
+    LaunchedEffect(row) {
+        try {
+            outer.animateScrollToItem(row)
+        } catch (_: Exception) {
+        }
+    }
+    if (videos.isEmpty() && articles.isEmpty() && releases.isEmpty()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(tr("News werden geladen …", "Loading news …"), color = Color.White.copy(alpha = 0.6f), fontSize = 15.sp)
+        }
+        return
+    }
+    LazyColumn(
+        state = outer,
+        verticalArrangement = Arrangement.spacedBy(26.dp),
+        contentPadding = PaddingValues(bottom = 120.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        item(key = "videos") {
+            NewsRow(tr("Neu von Mobile-Creatorn", "New from mobile creators"), row == 0, sel) { st ->
+                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                    itemsIndexed(videos) { i, v ->
+                        MediaCard(
+                            image = images[v.image],
+                            title = v.title,
+                            sub = v.source + "  ·  " + ago(v.date),
+                            width = 260.dp,
+                            height = 146.dp,
+                            selected = row == 0 && i == sel,
+                            accent = accent,
+                            isVideo = true,
+                        ) { onOpen(0, i) }
+                    }
+                }
+            }
+        }
+        item(key = "releases") {
+            NewsRow(tr("Neu im Store", "New in the store"), row == 1, sel) { st ->
+                if (releases.isEmpty()) {
+                    Text(
+                        tr("Neue Spiele erscheinen hier nach dem nächsten Katalog-Lauf (montags).", "New games show up here after the next catalogue run (Mondays)."),
+                        color = Color.White.copy(alpha = 0.55f),
+                        fontSize = 13.sp,
+                    )
+                } else {
+                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                        itemsIndexed(releases) { i, r ->
+                            MediaCard(
+                                image = images[r.icon],
+                                title = r.name,
+                                sub = r.section(),
+                                width = 130.dp,
+                                height = 130.dp,
+                                selected = row == 1 && i == sel,
+                                accent = accent,
+                                isVideo = false,
+                            ) { onOpen(1, i) }
+                        }
+                    }
+                }
+            }
+        }
+        item(key = "articles") {
+            NewsRow(tr("Mobile-Gaming-News", "Mobile gaming news"), row == 2, sel) { st ->
+                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                    itemsIndexed(articles) { i, a ->
+                        MediaCard(
+                            image = images[a.image],
+                            title = a.title,
+                            sub = a.source + "  ·  " + ago(a.date),
+                            width = 260.dp,
+                            height = 146.dp,
+                            selected = row == 2 && i == sel,
+                            accent = accent,
+                            isVideo = false,
+                        ) { onOpen(2, i) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NewsRow(
+    title: String,
+    active: Boolean,
+    sel: Int,
+    content: @Composable (LazyListState) -> Unit,
+) {
+    val st = rememberLazyListState()
+    LaunchedEffect(active, sel) {
+        if (active) {
+            try {
+                st.animateScrollToItem(max(0, sel - 1))
+            } catch (_: Exception) {
+            }
+        }
+    }
+    Column {
+        Text(title, color = Color.White.copy(alpha = 0.75f), fontSize = 16.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(12.dp))
+        content(st)
+    }
+}
+
+@Composable
+private fun MediaCard(
+    image: ImageBitmap?,
+    title: String,
+    sub: String,
+    width: Dp,
+    height: Dp,
+    selected: Boolean,
+    accent: Color,
+    isVideo: Boolean,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier
+            .width(width)
+            .clickable(onClick = onClick),
+    ) {
+        Box(
+            Modifier
+                .width(width)
+                .height(height)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color.White.copy(alpha = 0.1f))
+                .border(if (selected) 3.dp else 0.dp, if (selected) accent else Color.Transparent, RoundedCornerShape(20.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (image != null) {
+                Image(image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            }
+            if (isVideo) {
+                Box(
+                    Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.55f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(sub, color = Color.White.copy(alpha = 0.55f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

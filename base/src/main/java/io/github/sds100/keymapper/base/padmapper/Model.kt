@@ -40,7 +40,11 @@ class Element(
     /** MOBA: Zielweite (Anteil der kürzeren Bildschirmseite) und Ziel-Stick */
     var aimR: Float = 0.12f,
     var aimSrc: StickSrc = StickSrc.RIGHT,
+    /** Kombi: zweite Taste, die gleichzeitig gehalten werden muss (0 = keine Kombi) */
+    var key2: Int = 0,
 ) {
+    val isCombo get() = type == ElemType.BUTTON && key2 != 0
+
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("type", type.name)
         .put("x", x.toDouble()).put("y", y.toDouble()).put("size", size.toDouble())
@@ -48,6 +52,7 @@ class Element(
         .put("key", key).put("mode", mode.name).put("turboHz", turboHz.toDouble()).put("src", src.name)
         .put("press", press.name).put("seq", seq).put("longMs", longMs)
         .put("aimR", aimR.toDouble()).put("aimSrc", aimSrc.name)
+        .put("key2", key2)
 
     companion object {
         fun fromJson(o: JSONObject) = Element(
@@ -67,6 +72,7 @@ class Element(
             longMs = o.optInt("longMs", 1000),
             aimR = o.optDouble("aimR", 0.12).toFloat(),
             aimSrc = enumOr(o.optString("aimSrc"), StickSrc.RIGHT),
+            key2 = o.optInt("key2", 0),
         )
     }
 }

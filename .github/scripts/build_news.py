@@ -25,7 +25,7 @@ SITES = [
 
 # YouTube-Handles von Mobile-Gaming-Creatorn (Kanal-ID wird automatisch ermittelt)
 CREATORS = [
-    "iFerg", "HawksNest", "Levinho", "Wynnsanity", "DynamoGaming",
+    "iFerg", "Levinho", "Wynnsanity", "DynamoGaming",
     "JessNoLimit", "TotalGaming093", "iTzSTU4RT", "BobbyPlays", "AnonymousYT",
 ]
 PER_SITE = 8

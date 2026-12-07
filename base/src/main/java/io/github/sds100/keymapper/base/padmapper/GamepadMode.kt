@@ -73,6 +73,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private class MobaState(val el: Element, val finger: Int)
 
     private val mobas = HashMap<Long, MobaState>()
+    private val comboActive = HashSet<Long>()
 
     private class CamState(var finger: Int, var x: Float, var y: Float, var idle: Float = 0f)
 
@@ -470,7 +471,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun isMapped(p: Profile, code: Int): Boolean =
         code == CtrlSettings.left.aimKey || code == CtrlSettings.right.aimKey ||
-            p.elements.any { it.type == ElemType.BUTTON && it.key == code } ||
+            p.elements.any { it.type == ElemType.BUTTON && (it.key == code || it.key2 == code) } ||
             (code in Keys.DPADS && hasDpadJoystick(p))
 
     /** Taste gedrückt/losgelassen. true = Taste wurde von uns verwendet (Spiel bekommt sie nicht). */
@@ -495,7 +496,17 @@ class GamepadMode(private val svc: AccessibilityService) {
             dpx = x; dpy = y
             ensureTick()
         }
-        val btns = p.elements.filter { it.type == ElemType.BUTTON && it.key == code }
+        // Kombis (z. B. LT+RT): aktiv, solange beide Tasten gehalten werden
+        for (c in p.elements) {
+            if (!c.isCombo || (c.key != code && c.key2 != code)) continue
+            val both = c.key in pressed && c.key2 in pressed
+            if (both && comboActive.add(c.id)) {
+                pressButton(c)
+            } else if (!both && comboActive.remove(c.id)) {
+                releaseButton(c)
+            }
+        }
+        val btns = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.key2 == 0 }
         if (btns.isNotEmpty()) {
             val timed = btns.any { it.press != PressType.ANY }
             if (down) {
@@ -529,7 +540,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     /** Löst alle Tasten einer Gruppe aus; bei einer Reihenfolge nur den nächsten Punkt. */
     private fun fireGroup(p: Profile, code: Int, kind: PressType, down: Boolean) {
-        val els = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.press == kind }
+        val els = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.key2 == 0 && it.press == kind }
         if (els.isEmpty()) return
         val k = "$code:$kind"
         for (e in els) {
@@ -827,6 +838,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         activeSeq.clear()
         seqCounter.clear()
         mobas.clear()
+        comboActive.clear()
         btnFingers.clear()
         joyFingers.clear()
         cams.clear()
