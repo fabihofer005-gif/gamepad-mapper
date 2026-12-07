@@ -826,23 +826,66 @@ class GamepadMode(private val svc: AccessibilityService) {
         val cy = el.y * screenH
         val hw = el.w * screenW / 2f
         val hh = el.h * screenH / 2f
+        // Wisch-Grenzen: eigener Bereich oder (fast) ganzer Bildschirm
+        val margin = 0.02f * minOf(screenW, screenH)
+        val minX = if (el.camFull) margin else cx - hw
+        val maxX = if (el.camFull) screenW - margin else cx + hw
+        val minY = if (el.camFull) margin else cy - hh
+        val maxY = if (el.camFull) screenH - margin else cy + hh
         if (st == null) {
-            cams[el.id] = CamState(engine.down(cx, cy), cx, cy)
+            val (lx0, ly0) = landingPoint(el, p, v[0], v[1])
+            cams[el.id] = CamState(engine.down(lx0, ly0), lx0, ly0)
             return true
         }
         st.idle = 0f
         val speed = 1200f * s.speed * multiplier(s, hold) * (minOf(screenW, screenH) / 1080f)
-        val nx = st.x + v[0] * s.sensX * speed * dt
-        val ny = st.y + v[1] * s.sensY * speed * dt
-        if (nx < cx - hw || nx > cx + hw || ny < cy - hh || ny > cy + hh) {
+        val dx = v[0] * s.sensX * speed * dt
+        val dy = v[1] * s.sensY * speed * dt
+        val nx = st.x + dx
+        val ny = st.y + dy
+        if (nx < minX || nx > maxX || ny < minY || ny > maxY) {
+            // Rand erreicht: abheben, neu aufsetzen und die Bewegung im selben Zug fortsetzen
+            // (alles in einer Nachricht – so geht kein Bild verloren)
             engine.up(st.finger)
-            cams.remove(el.id) // nächster Durchlauf setzt in der Mitte neu an
+            val (lx1, ly1) = landingPoint(el, p, v[0], v[1])
+            val nf = engine.down(lx1, ly1)
+            val tx = (lx1 + dx).coerceIn(minX, maxX)
+            val ty = (ly1 + dy).coerceIn(minY, maxY)
+            engine.move(nf, tx, ty)
+            cams[el.id] = CamState(nf, tx, ty)
         } else {
             st.x = nx
             st.y = ny
             engine.move(st.finger, nx, ny)
         }
         return true
+    }
+
+    /**
+     * Wo der Kamera-Finger aufsetzt: möglichst weit entgegen der Bewegungsrichtung im Bereich
+     * (dann hat er den längsten Weg vor sich), aber nie auf oder neben einem Spiel-Knopf.
+     */
+    private fun landingPoint(el: Element, p: Profile, vx: Float, vy: Float): Pair<Float, Float> {
+        val cx = el.x * screenW
+        val cy = el.y * screenH
+        val hw = el.w * screenW / 2f
+        val hh = el.h * screenH / 2f
+        val len = hypot(vx, vy)
+        if (len < 0.05f) return Pair(cx, cy)
+        val ux = vx / len
+        val uy = vy / len
+        val m = minOf(screenW, screenH).toFloat()
+        val safe = 0.045f * m // Mindestabstand zu Knöpfen
+        for (k in floatArrayOf(0.7f, 0.5f, 0.3f)) {
+            val x = cx - ux * hw * k
+            val y = cy - uy * hh * k
+            val free = p.elements.none { b ->
+                b.type == ElemType.BUTTON &&
+                    hypot(x - b.x * screenW, y - b.y * screenH) < (if (b.isCombo) 0.02f * m else b.size * m / 2f) + safe
+            }
+            if (free) return Pair(x, y)
+        }
+        return Pair(cx, cy)
     }
 
     private fun releaseAll() {

@@ -350,6 +350,16 @@ class EditorOverlay(
                     tr("  ·  gilt für alle Spiele", "  ·  applies to all games")
                 rows.add(sensSlider(tr("Empfindlichkeit X (links/rechts)", "Sensitivity X (left/right)"), st.sensX) { st.sensX = it })
                 rows.add(sensSlider(tr("Empfindlichkeit Y (oben/unten)", "Sensitivity Y (up/down)"), st.sensY) { st.sensY = it }, 4)
+                if (e.type == ElemType.CAMERA) {
+                    rows.add(
+                        chipRow(
+                            tr("Wischen in", "Swipe in"),
+                            tr("Bereich", "Area") to ((!e.camFull) to { e.camFull = false }),
+                            tr("Ganzer Bildschirm", "Whole screen") to (e.camFull to { e.camFull = true }),
+                        ),
+                        8,
+                    )
+                }
                 rows.add(
                     chipRow(
                         "",
@@ -542,6 +552,7 @@ class EditorOverlay(
                         c.drawRect(x - hw, y - hh, x + hw, y + hh, fillArea)
                         c.drawRect(x - hw, y - hh, x + hw, y + hh, dashed)
                         text(c, tr("R-Stick (Umsehen)", "R stick (look)"), x, y)
+                        if (e.camFull) text(c, tr("wischt über ganzen Bildschirm", "swipes whole screen"), x, y + 18 * dens, small)
                         if (e === selected) c.drawRect(x - hw, y - hh, x + hw, y + hh, selPaint)
                     }
                     ElemType.JOYSTICK -> {

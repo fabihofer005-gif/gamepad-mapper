@@ -42,6 +42,8 @@ class Element(
     var aimSrc: StickSrc = StickSrc.RIGHT,
     /** Kombi: zweite Taste, die gleichzeitig gehalten werden muss (0 = keine Kombi) */
     var key2: Int = 0,
+    /** R-Stick: true = Finger darf über den ganzen Bildschirm wischen (setzt aber im Bereich auf) */
+    var camFull: Boolean = false,
 ) {
     val isCombo get() = type == ElemType.BUTTON && key2 != 0
 
@@ -53,6 +55,7 @@ class Element(
         .put("press", press.name).put("seq", seq).put("longMs", longMs)
         .put("aimR", aimR.toDouble()).put("aimSrc", aimSrc.name)
         .put("key2", key2)
+        .put("camFull", camFull)
 
     companion object {
         fun fromJson(o: JSONObject) = Element(
@@ -73,6 +76,7 @@ class Element(
             aimR = o.optDouble("aimR", 0.12).toFloat(),
             aimSrc = enumOr(o.optString("aimSrc"), StickSrc.RIGHT),
             key2 = o.optInt("key2", 0),
+            camFull = o.optBoolean("camFull", false),
         )
     }
 }
