@@ -57,12 +57,12 @@ class EditorOverlay(
     private var copyOpen = false
 
     private fun stickSettings(e: Element) =
-        if (e.type == ElemType.CAMERA || e.src == StickSrc.RIGHT) CtrlSettings.right else CtrlSettings.left
+        if (e.type == ElemType.CAMERA || e.src == StickSrc.RIGHT) profile.right else profile.left
 
     private fun sensSlider(title: String, value: Float, onChange: (Float) -> Unit): View =
         svc.slider(title, 0.1f, 3f, value, { fmtPct(it) }) {
             onChange((Math.round(it * 20f) / 20f).coerceIn(0.1f, 3f))
-            CtrlSettings.save(svc)
+            ProfileStore.save()
         }.apply {
             minimumWidth = svc.dp(320)
             getChildAt(1)?.minimumWidth = svc.dp(320)
@@ -164,7 +164,7 @@ class EditorOverlay(
             4 -> {
                 learnStep = 0
                 selected?.let { stickSettings(it).aimKey = code }
-                CtrlSettings.save(svc)
+                ProfileStore.save()
             }
             1 -> {
                 learnStep = 0
@@ -392,7 +392,7 @@ class EditorOverlay(
             e != null && gearOpen && e.type != ElemType.BUTTON -> {
                 val st = stickSettings(e)
                 hint.text = (if (e.type == ElemType.JOYSTICK) tr("⚙ L-Stick – Empfindlichkeit", "⚙ L stick – sensitivity") else tr("⚙ R-Stick – Empfindlichkeit", "⚙ R stick – sensitivity")) +
-                    tr("  ·  gilt für alle Spiele", "  ·  applies to all games")
+                    tr("  ·  nur für dieses Spiel (P${profile.slot + 1})", "  ·  this game only (P${profile.slot + 1})")
                 rows.add(sensSlider(tr("Empfindlichkeit X (links/rechts)", "Sensitivity X (left/right)"), st.sensX) { st.sensX = it })
                 rows.add(sensSlider(tr("Empfindlichkeit Y (oben/unten)", "Sensitivity Y (up/down)"), st.sensY) { st.sensY = it }, 4)
                 if (e.type == ElemType.CAMERA) {
@@ -405,7 +405,7 @@ class EditorOverlay(
                             tr("Ändern", "Change") to (false to { learnStep = 4 }),
                             tr("Entfernen", "Remove") to (false to {
                                 st.aimKey = 0
-                                CtrlSettings.save(svc)
+                                ProfileStore.save()
                             }),
                         ),
                         4,
@@ -414,7 +414,7 @@ class EditorOverlay(
                         rows.add(
                             svc.slider(tr("Sensi beim Zielen", "Sensitivity while aiming"), 0.2f, 1f, st.aimSens, { fmtPct(it) }) {
                                 st.aimSens = (Math.round(it * 20f) / 20f).coerceIn(0.2f, 1f)
-                                CtrlSettings.save(svc)
+                                ProfileStore.save()
                             }.apply {
                                 minimumWidth = svc.dp(320)
                                 getChildAt(1)?.minimumWidth = svc.dp(320)
@@ -427,11 +427,11 @@ class EditorOverlay(
                             tr("Dreh-Boost", "Turn boost"),
                             tr("Aus", "Off") to ((!st.accel) to {
                                 st.accel = false
-                                CtrlSettings.save(svc)
+                                ProfileStore.save()
                             }),
                             tr("An", "On") to (st.accel to {
                                 st.accel = true
-                                CtrlSettings.save(svc)
+                                ProfileStore.save()
                             }),
                         ),
                         4,
@@ -451,7 +451,7 @@ class EditorOverlay(
                         tr("Zurücksetzen", "Reset") to (false to {
                             st.sensX = 1f
                             st.sensY = 1f
-                            CtrlSettings.save(svc)
+                            ProfileStore.save()
                         }),
                         "OK" to (true to {
                             gearOpen = false

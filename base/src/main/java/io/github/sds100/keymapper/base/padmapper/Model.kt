@@ -126,6 +126,8 @@ class StickSettings(
         return curveValue(n)
     }
 
+    fun copy(): StickSettings = fromJson(toJson())
+
     /** Wendet Deadzone, Kurve und Achsen-Umkehr an. Sensi wird separat angewendet. */
     fun shape(x: Float, y: Float): FloatArray {
         val mag = hypot(x, y)
@@ -182,12 +184,14 @@ class Profile(
     var slot: Int = 0,
     var left: StickSettings = StickSettings(),
     var right: StickSettings = StickSettings(curve = CurveType.EXPO),
+    /** true = Sensi/Zielhilfe gehören zu diesem Profil (seit KM-56); sonst einmalig aus den alten globalen Werten übernehmen */
+    var ownSens: Boolean = false,
 ) {
     fun toJson(): JSONObject {
         val arr = JSONArray()
         elements.forEach { arr.put(it.toJson()) }
         return JSONObject().put("name", name).put("pkg", pkg).put("slot", slot).put("elements", arr)
-            .put("left", left.toJson()).put("right", right.toJson())
+            .put("left", left.toJson()).put("right", right.toJson()).put("ownSens", ownSens)
     }
 
     companion object {
@@ -197,6 +201,7 @@ class Profile(
             if (arr != null) for (i in 0 until arr.length()) p.elements.add(Element.fromJson(arr.getJSONObject(i)))
             p.left = StickSettings.fromJson(o.optJSONObject("left"))
             p.right = StickSettings.fromJson(o.optJSONObject("right"))
+            p.ownSens = o.optBoolean("ownSens", false)
             return p
         }
     }
@@ -238,6 +243,20 @@ object ProfileStore {
             for (i in 0 until arr.length()) profiles.add(Profile.fromJson(arr.getJSONObject(i)))
         } catch (_: Exception) {
         }
+        // Umstellung: Sensi war früher für alle Spiele gleich -> jedes Profil startet mit den bisherigen Werten
+        val old = profiles.filter { !it.ownSens }
+        if (old.isNotEmpty()) {
+            CtrlSettings.init(ctx)
+            old.forEach { adoptGlobalSens(it) }
+            save()
+        }
+    }
+
+    /** Sensi und Zielhilfe aus den (alten) globalen Werten übernehmen */
+    fun adoptGlobalSens(p: Profile) {
+        p.left = CtrlSettings.left.copy()
+        p.right = CtrlSettings.right.copy()
+        p.ownSens = true
     }
 
     fun save() {

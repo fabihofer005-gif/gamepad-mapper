@@ -62,8 +62,9 @@ object Backup {
             }
             ed.commit()
         }
-        ProfileStore.reload(ctx)
+        // erst die globalen Werte, dann die Profile (alte Sicherungen übernehmen daraus ihre Sensi)
         CtrlSettings.reload(ctx)
+        ProfileStore.reload(ctx)
         true
     } catch (_: Exception) {
         false

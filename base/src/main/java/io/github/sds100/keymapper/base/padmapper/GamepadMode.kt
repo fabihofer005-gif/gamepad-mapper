@@ -449,6 +449,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
             val slot = ProfileStore.activeSlot(pkg)
             p = Profile(if (slot == 0) label else "$label – " + tr("Profil", "Profile") + " ${slot + 1}", pkg, slot = slot)
+            ProfileStore.adoptGlobalSens(p)
             ProfileStore.profiles.add(p)
             profile = p
         }
@@ -487,6 +488,9 @@ class GamepadMode(private val svc: AccessibilityService) {
         val dst = profile ?: return
         if (src === dst) return
         dst.elements.clear()
+        dst.left = src.left.copy()
+        dst.right = src.right.copy()
+        dst.ownSens = true
         src.elements.forEach { e ->
             dst.elements.add(Element.fromJson(e.toJson()).also { it.id = System.nanoTime() + dst.elements.size })
         }
@@ -532,7 +536,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         p.elements.any { it.type == ElemType.JOYSTICK && it.src == StickSrc.DPAD }
 
     private fun isMapped(p: Profile, code: Int): Boolean =
-        code == CtrlSettings.left.aimKey || code == CtrlSettings.right.aimKey ||
+        code == p.left.aimKey || code == p.right.aimKey ||
             p.elements.any { it.type == ElemType.BUTTON && (it.key == code || it.key2 == code) } ||
             (code in Keys.DPADS && hasDpadJoystick(p))
 
@@ -612,7 +616,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 }
             }
         }
-        if (code == CtrlSettings.left.aimKey || code == CtrlSettings.right.aimKey) ensureTick()
+        if (code == p.left.aimKey || code == p.right.aimKey) ensureTick()
         return true
     }
 
@@ -838,7 +842,9 @@ class GamepadMode(private val svc: AccessibilityService) {
         StickSrc.DPAD -> floatArrayOf(dpx, dpy)
     }
 
-    private fun settingsFor(el: Element, p: Profile) = if (el.src == StickSrc.RIGHT) CtrlSettings.right else CtrlSettings.left
+    /** Sensi und Zielhilfe: pro Profil (Spiel). Deadzone und Kurve kommen weiter aus CtrlSettings (für alle Spiele). */
+    private fun settingsFor(el: Element, p: Profile) =
+        if (el.type == ElemType.CAMERA || el.src == StickSrc.RIGHT) p.right else p.left
 
     private fun multiplier(s: StickSettings, hold: Float): Float {
         var m = 1f
