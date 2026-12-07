@@ -26,7 +26,7 @@ import kotlin.math.hypot
  * - "+ Taste": Controller-Taste drücken -> Knopf erscheint -> hinschieben
  * - "+ Kombi": zwei Tasten nacheinander drücken (z. B. LT + RT) -> kleiner Tipp-Punkt
  * - "+ L-Stick" / "+ R-Stick": Joystick bzw. Kamera-Bereich
- * - Element antippen -> Einstellungen: Klick (normal / kurz / 1 s halten),
+ * - Element antippen -> Einstellungen: Klick (normal / 0,5 s halten – kurz ergibt sich automatisch),
  *   Art (halten / tippen / MOBA mit Stick-Wahl), Reihenfolge (1X, 2X, 3X …), Löschen
  * - Pfeil am ausgewählten Element ziehen = Größe ändern (MOBA: zweiter Pfeil = Zielweite)
  *
@@ -252,9 +252,8 @@ class EditorOverlay(
     private fun tagOf(e: Element): String {
         val parts = mutableListOf<String>()
         when (e.press) {
-            PressType.SHORT -> parts.add(tr("kurz", "short"))
-            PressType.LONG -> parts.add("1 s")
-            PressType.ANY -> {}
+            PressType.LONG -> parts.add(tr("0,5 s", "0.5 s"))
+            else -> {}
         }
         when (e.mode) {
             BtnMode.TAP -> parts.add(tr("tippen", "tap"))
@@ -311,9 +310,8 @@ class EditorOverlay(
                     rows.add(
                         chipRow(
                             tr("Klick", "Press"),
-                            tr("Normal", "Normal") to ((e.press == PressType.ANY) to { setPress(e, PressType.ANY) }),
-                            tr("Kurz", "Short") to ((e.press == PressType.SHORT) to { setPress(e, PressType.SHORT) }),
-                            tr("1 s halten", "Hold 1 s") to ((e.press == PressType.LONG) to { setPress(e, PressType.LONG) }),
+                            tr("Normal", "Normal") to ((e.press != PressType.LONG) to { setPress(e, PressType.ANY) }),
+                            tr("0,5 s halten", "Hold 0.5 s") to ((e.press == PressType.LONG) to { setPress(e, PressType.LONG) }),
                         ),
                     )
                 }
@@ -576,8 +574,7 @@ class EditorOverlay(
                         val r = e.size * m / 2f
                         val fill = when (e.press) {
                             PressType.LONG -> fillLong
-                            PressType.SHORT -> fillShort
-                            PressType.ANY -> fillBtn
+                            else -> fillBtn
                         }
                         if (e.mode == BtnMode.MOBA) c.drawCircle(x, y, e.aimR * m, aimPaint)
                         c.drawCircle(x, y, r, fill)

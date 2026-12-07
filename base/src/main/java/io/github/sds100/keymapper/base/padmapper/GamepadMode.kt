@@ -38,6 +38,9 @@ import kotlin.math.roundToInt
  * - Tasten kommen über die Bedienungshilfe (onKeyEvent)
  * - Sticks kommen über Key Mappers Tastatur (onMotion), die im Spiel automatisch aktiviert wird
  */
+/** Ab so langem Drücken gilt eine Taste als "gehalten" */
+const val LONG_MS = 500L
+
 class GamepadMode(private val svc: AccessibilityService) {
 
     val ctx: Context get() = svc
@@ -524,11 +527,13 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         val btns = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.key2 == 0 }
         if (btns.isNotEmpty()) {
-            val timed = btns.any { it.press != PressType.ANY }
+            // Liegt auf der Taste etwas mit "halten", warten die normalen Knöpfe automatisch
+            // bis zum Loslassen (kurzer Druck) – sonst lösen sie sofort aus.
+            val timed = btns.any { it.press == PressType.LONG }
             if (down) {
                 fireGroup(p, code, PressType.ANY, true)
                 if (timed) {
-                    val ms = btns.filter { it.press == PressType.LONG }.minOfOrNull { it.longMs } ?: 1000
+                    val ms = LONG_MS
                     val r = Runnable {
                         longTimers.remove(code)
                         longFired.add(code)
@@ -556,7 +561,15 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     /** Löst alle Tasten einer Gruppe aus; bei einer Reihenfolge nur den nächsten Punkt. */
     private fun fireGroup(p: Profile, code: Int, kind: PressType, down: Boolean) {
-        val els = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.key2 == 0 && it.press == kind }
+        val same = p.elements.filter { it.type == ElemType.BUTTON && it.key == code && it.key2 == 0 }
+        val hasLong = same.any { it.press == PressType.LONG }
+        // Wirksame Art: halten bleibt halten; normal wird automatisch "kurz", wenn es auf der Taste ein Halten gibt
+        fun eff(e: Element) = when {
+            e.press == PressType.LONG -> PressType.LONG
+            hasLong -> PressType.SHORT
+            else -> PressType.ANY
+        }
+        val els = same.filter { eff(it) == kind }
         if (els.isEmpty()) return
         val k = "$code:$kind"
         for (e in els) {

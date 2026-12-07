@@ -70,7 +70,8 @@ class Element(
             mode = enumOr(o.optString("mode"), BtnMode.HOLD),
             turboHz = o.optDouble("turboHz", 10.0).toFloat(),
             src = enumOr(o.optString("src"), StickSrc.LEFT),
-            press = enumOr(o.optString("press"), PressType.ANY),
+            // "Kurz" gibt es nicht mehr als Option – ergibt sich automatisch
+            press = enumOr(o.optString("press"), PressType.ANY).let { if (it == PressType.SHORT) PressType.ANY else it },
             seq = o.optInt("seq", 0),
             longMs = o.optInt("longMs", 1000),
             aimR = o.optDouble("aimR", 0.12).toFloat(),
