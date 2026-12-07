@@ -3,6 +3,7 @@ package io.github.sds100.keymapper.base.padmapper
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.InputDevice
@@ -23,9 +24,11 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
@@ -73,6 +76,11 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.SportsSoccer
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.GpsFixed
+import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
@@ -140,6 +148,7 @@ class PadHomeActivity : ComponentActivity() {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
         ProfileStore.init(this)
+        SoundFx.init()
         val boot = savedInstanceState == null
         setContent {
             PadHome(
@@ -153,12 +162,7 @@ class PadHomeActivity : ComponentActivity() {
                     },
                     openAccessibility = { openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
-                    openAdvanced = {
-                        try {
-                            startActivity(Intent().setClassName(packageName, "io.github.sds100.keymapper.MainActivity"))
-                        } catch (_: Exception) {
-                        }
-                    },
+                    openStore = { url -> openStore(url) },
                 ),
             )
         }
@@ -179,6 +183,26 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    /** Play Store öffnen ("PLAY") oder eine Play-Store-Adresse direkt in der Play-Store-App. */
+    private fun openStore(url: String) {
+        val intent = if (url == "PLAY") {
+            packageManager.getLaunchIntentForPackage("com.android.vending")
+        } else {
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage("com.android.vending")
+        }
+        try {
+            if (intent == null) throw IllegalStateException()
+            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+            // Kein Play Store -> im Browser öffnen
+            try {
+                val web = if (url == "PLAY") "https://play.google.com/store/games" else url
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(web)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (_: Exception) {
+            }
+        }
+    }
+
     private fun openSettings(action: String) {
         try {
             startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -192,7 +216,7 @@ class HomeActions(
     val editControls: (String) -> Unit,
     val openAccessibility: () -> Unit,
     val openKeyboards: () -> Unit,
-    val openAdvanced: () -> Unit,
+    val openStore: (String) -> Unit,
 )
 
 private class GameEntry(
@@ -320,11 +344,61 @@ private fun profileInfo(pkg: String): String {
     return "Steuerung: " + parts.joinToString(" · ")
 }
 
+// ======================= Store =======================
+
+private class StoreLink(val title: String, val subtitle: String, val icon: ImageVector, val url: String)
+
+private val storeLinks = listOf(
+    StoreLink("Play Store", "Öffnen", Icons.Rounded.Storefront, "PLAY"),
+    StoreLink(
+        "Controller-Spiele",
+        "Mit Gamepad spielbar",
+        Icons.Rounded.SportsEsports,
+        "https://play.google.com/store/search?q=controller%20support%20games&c=apps",
+    ),
+    StoreLink("Action", "Shooter und mehr", Icons.Rounded.GpsFixed, "https://play.google.com/store/apps/category/GAME_ACTION"),
+    StoreLink("Rennspiele", "Gas geben", Icons.Rounded.DirectionsCar, "https://play.google.com/store/apps/category/GAME_RACING"),
+    StoreLink("Sport", "Fußball und Co.", Icons.Rounded.SportsSoccer, "https://play.google.com/store/apps/category/GAME_SPORTS"),
+    StoreLink("Rollenspiele", "Abenteuer", Icons.Rounded.AutoAwesome, "https://play.google.com/store/apps/category/GAME_ROLE_PLAYING"),
+)
+
+private class StoreGame(val pkg: String, val name: String, val genre: String, val color: Color)
+
+private val storeGames = listOf(
+    StoreGame("com.activision.callofduty.shooter", "Call of Duty: Mobile", "Shooter", Color(0xFF3C3489)),
+    StoreGame("com.tencent.ig", "PUBG Mobile", "Battle Royale", Color(0xFF854F0B)),
+    StoreGame("com.dts.freefireth", "Free Fire", "Battle Royale", Color(0xFF993C1D)),
+    StoreGame("com.miHoYo.GenshinImpact", "Genshin Impact", "Rollenspiel", Color(0xFF185FA5)),
+    StoreGame("com.HoYoverse.hkrpgoversea", "Honkai: Star Rail", "Rollenspiel", Color(0xFF534AB7)),
+    StoreGame("com.kurogame.wutheringwaves.global", "Wuthering Waves", "Rollenspiel", Color(0xFF0F6E56)),
+    StoreGame("com.ea.gp.fifamobile", "EA SPORTS FC Mobile", "Fußball", Color(0xFF3B6D11)),
+    StoreGame("jp.konami.pesam", "eFootball", "Fußball", Color(0xFF0C447C)),
+    StoreGame("com.gameloft.android.ANMP.GloftA9HM", "Asphalt Legends", "Rennspiel", Color(0xFFA32D2D)),
+    StoreGame("com.mojang.minecraftpe", "Minecraft", "Sandbox", Color(0xFF27500A)),
+    StoreGame("com.supercell.brawlstars", "Brawl Stars", "Action", Color(0xFF993556)),
+    StoreGame("com.blizzard.diablo.immortal", "Diablo Immortal", "Action-RPG", Color(0xFF791F1F)),
+)
+
+private fun storeUrl(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
+
+private fun loadStoreIcons(ctx: Context): Map<String, ImageBitmap> {
+    val pm = ctx.packageManager
+    val out = HashMap<String, ImageBitmap>()
+    for (g in storeGames) {
+        try {
+            out[g.pkg] = pm.getApplicationIcon(g.pkg).toBitmap(192, 192).asImageBitmap()
+        } catch (_: Exception) {
+        }
+    }
+    return out
+}
+
 // ======================= Oberfläche =======================
 
 private const val TAB_GAMES = 0
-private const val TAB_SETTINGS = 1
-private const val SETTINGS_COUNT = 4
+private const val TAB_STORE = 1
+private const val TAB_SETTINGS = 2
+private const val SETTINGS_COUNT = 3
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -332,11 +406,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val scope = rememberCoroutineScope()
 
     var booting by remember { mutableStateOf(startWithBoot) }
+    var padSkipped by remember { mutableStateOf(false) }
     var checks by remember { mutableStateOf(systemChecks(ctx)) }
     var games by remember { mutableStateOf<List<GameEntry>>(emptyList()) }
+    var storeIcons by remember { mutableStateOf<Map<String, ImageBitmap>>(emptyMap()) }
     var selected by remember { mutableIntStateOf(0) }
     var tab by remember { mutableIntStateOf(TAB_GAMES) }
     var settingSel by remember { mutableIntStateOf(0) }
+    var storeRow by remember { mutableIntStateOf(0) }
+    var storeSel by remember { mutableIntStateOf(0) }
     var diagOn by remember { mutableStateOf(GameLibrary.diagEnabled(ctx)) }
     var picker by remember { mutableStateOf(false) }
     var removeAsk by remember { mutableStateOf<GameEntry?>(null) }
@@ -349,18 +427,24 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         games = loaded
         val idx = loaded.indexOfFirst { it.pkg == prevPkg }
         selected = if (idx >= 0) idx else selected.coerceIn(0, loaded.size)
+        storeIcons = withContext(Dispatchers.Default) { loadStoreIcons(ctx) }
     }
-    // Controller an-/abstecken bemerken
-    LaunchedEffect(Unit) {
+    // Einrichtung / Controller laufend prüfen (beim Start öfter)
+    LaunchedEffect(booting) {
         while (true) {
-            delay(3000)
+            delay(if (booting) 800 else 3000)
             checks = systemChecks(ctx)
         }
     }
 
     val addIndex = games.size // letzte Kachel = "Spiel hinzufügen"
     val current = games.getOrNull(selected)
-    val bgColor = if (booting) BootBlue else current?.color ?: Color(0xFF1A1A19)
+    val bgColor = when {
+        booting -> BootBlue
+        tab == TAB_STORE -> Color(0xFF0E2A3A)
+        tab == TAB_SETTINGS -> Color(0xFF1B1D24)
+        else -> current?.color ?: Color(0xFF1A1A19)
+    }
 
     val focus = remember { FocusRequester() }
     LaunchedEffect(booting, picker, removeAsk) {
@@ -370,23 +454,57 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
+    fun select(i: Int) {
+        if (i != selected) {
+            selected = i
+            SoundFx.move()
+        }
+    }
+
+    fun switchTab(t: Int) {
+        if (t != tab) {
+            tab = t
+            SoundFx.move()
+        }
+    }
+
+    fun storeRowSize(r: Int) = if (r == 0) storeLinks.size else storeGames.size
+
     fun primary() {
-        if (tab == TAB_GAMES) {
-            if (selected == addIndex) picker = true else current?.let { actions.play(it.pkg) }
-        } else {
-            when (settingSel) {
+        SoundFx.confirm()
+        when (tab) {
+            TAB_GAMES -> if (selected == addIndex) picker = true else current?.let { actions.play(it.pkg) }
+            TAB_STORE -> if (storeRow == 0) {
+                storeLinks.getOrNull(storeSel)?.let { actions.openStore(it.url) }
+            } else {
+                storeGames.getOrNull(storeSel)?.let { actions.openStore(storeUrl(it.pkg)) }
+            }
+            else -> when (settingSel) {
                 0 -> actions.openAccessibility()
                 1 -> actions.openKeyboards()
                 2 -> {
                     diagOn = !diagOn
                     GameLibrary.setDiag(ctx, diagOn)
                 }
-                3 -> actions.openAdvanced()
             }
         }
     }
 
-    BackHandler(enabled = picker || removeAsk != null || tab != TAB_GAMES) {
+    fun fixFirstMissing() {
+        when {
+            !checks[0].ok -> {
+                SoundFx.confirm()
+                actions.openAccessibility()
+            }
+            !checks[1].ok -> {
+                SoundFx.confirm()
+                actions.openKeyboards()
+            }
+        }
+    }
+
+    BackHandler(enabled = !booting && (picker || removeAsk != null || tab != TAB_GAMES)) {
+        SoundFx.back()
         when {
             removeAsk != null -> removeAsk = null
             picker -> picker = false
@@ -401,23 +519,63 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             .focusRequester(focus)
             .focusable()
             .onPreviewKeyEvent { ev ->
-                if (booting || picker || removeAsk != null) return@onPreviewKeyEvent false
                 if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (ev.nativeKeyEvent.keyCode) {
+                val code = ev.nativeKeyEvent.keyCode
+                if (booting) {
+                    if (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
+                        fixFirstMissing()
+                        return@onPreviewKeyEvent true
+                    }
+                    return@onPreviewKeyEvent false
+                }
+                if (picker || removeAsk != null) return@onPreviewKeyEvent false
+                when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
-                        if (tab == TAB_GAMES) selected = max(0, selected - 1)
+                        when (tab) {
+                            TAB_GAMES -> select(max(0, selected - 1))
+                            TAB_STORE -> if (storeSel > 0) {
+                                storeSel--
+                                SoundFx.move()
+                            }
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_DPAD_RIGHT -> {
-                        if (tab == TAB_GAMES) selected = (selected + 1).coerceAtMost(addIndex)
+                        when (tab) {
+                            TAB_GAMES -> select((selected + 1).coerceAtMost(addIndex))
+                            TAB_STORE -> if (storeSel < storeRowSize(storeRow) - 1) {
+                                storeSel++
+                                SoundFx.move()
+                            }
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_DPAD_UP -> {
-                        if (tab == TAB_SETTINGS) settingSel = max(0, settingSel - 1)
+                        when (tab) {
+                            TAB_SETTINGS -> if (settingSel > 0) {
+                                settingSel--
+                                SoundFx.move()
+                            }
+                            TAB_STORE -> if (storeRow > 0) {
+                                storeRow = 0
+                                storeSel = storeSel.coerceAtMost(storeRowSize(0) - 1)
+                                SoundFx.move()
+                            }
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_DPAD_DOWN -> {
-                        if (tab == TAB_SETTINGS) settingSel = (settingSel + 1).coerceAtMost(SETTINGS_COUNT - 1)
+                        when (tab) {
+                            TAB_SETTINGS -> if (settingSel < SETTINGS_COUNT - 1) {
+                                settingSel++
+                                SoundFx.move()
+                            }
+                            TAB_STORE -> if (storeRow < 1) {
+                                storeRow = 1
+                                storeSel = storeSel.coerceAtMost(storeRowSize(1) - 1)
+                                SoundFx.move()
+                            }
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
@@ -425,23 +583,30 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_X -> {
-                        if (tab == TAB_GAMES && current != null) actions.editControls(current.pkg)
+                        if (tab == TAB_GAMES && current != null) {
+                            SoundFx.confirm()
+                            actions.editControls(current.pkg)
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_Y -> {
-                        if (tab == TAB_GAMES && current != null) removeAsk = current
+                        if (tab == TAB_GAMES && current != null) {
+                            SoundFx.move()
+                            removeAsk = current
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_L1 -> {
-                        tab = TAB_GAMES
+                        switchTab(max(TAB_GAMES, tab - 1))
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_R1 -> {
-                        tab = TAB_SETTINGS
+                        switchTab((tab + 1).coerceAtMost(TAB_SETTINGS))
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B -> {
                         if (tab != TAB_GAMES) {
+                            SoundFx.back()
                             tab = TAB_GAMES
                             true
                         } else {
@@ -459,7 +624,19 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             enter = fadeIn(),
             exit = fadeOut(tween(700)),
         ) {
-            BootScreen(checks) { booting = false }
+            BootScreen(
+                checks = checks,
+                padSkipped = padSkipped,
+                onFix = { i ->
+                    SoundFx.confirm()
+                    if (i == 0) actions.openAccessibility() else actions.openKeyboards()
+                },
+                onSkipPad = {
+                    SoundFx.confirm()
+                    padSkipped = true
+                },
+                onDone = { booting = false },
+            )
         }
 
         AnimatedVisibility(
@@ -474,20 +651,43 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 checks = checks,
                 settingSel = settingSel,
                 diagOn = diagOn,
+                storeIcons = storeIcons,
+                storeRow = storeRow,
+                storeSel = storeSel,
                 onSelect = { i ->
                     if (i == selected) {
+                        SoundFx.confirm()
                         if (i == addIndex) picker = true else games.getOrNull(i)?.let { actions.play(it.pkg) }
                     } else {
-                        selected = i
+                        select(i)
                     }
                 },
-                onLongPress = { i -> games.getOrNull(i)?.let { removeAsk = it } },
-                onTab = { tab = it },
-                onPlay = { current?.let { actions.play(it.pkg) } },
-                onEdit = { current?.let { actions.editControls(it.pkg) } },
-                onAdd = { picker = true },
+                onLongPress = { i ->
+                    games.getOrNull(i)?.let {
+                        SoundFx.move()
+                        removeAsk = it
+                    }
+                },
+                onTab = { switchTab(it) },
+                onPlay = {
+                    SoundFx.confirm()
+                    current?.let { actions.play(it.pkg) }
+                },
+                onEdit = {
+                    SoundFx.confirm()
+                    current?.let { actions.editControls(it.pkg) }
+                },
+                onAdd = {
+                    SoundFx.confirm()
+                    picker = true
+                },
                 onSetting = { i ->
                     settingSel = i
+                    primary()
+                },
+                onStore = { row, i ->
+                    storeRow = row
+                    storeSel = i
                     primary()
                 },
             )
@@ -497,6 +697,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             AppPicker(
                 exclude = games.map { it.pkg }.toSet(),
                 onPick = { pkg ->
+                    SoundFx.confirm()
                     GameLibrary.add(ctx, pkg)
                     picker = false
                     scope.launch {
@@ -505,7 +706,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         selected = loaded.indexOfFirst { it.pkg == pkg }.coerceAtLeast(0)
                     }
                 },
-                onClose = { picker = false },
+                onClose = {
+                    SoundFx.back()
+                    picker = false
+                },
             )
         }
 
@@ -513,11 +717,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ConfirmRemove(
                 game = g,
                 onYes = {
+                    SoundFx.confirm()
                     GameLibrary.remove(ctx, g.pkg)
                     removeAsk = null
                     refresh++
                 },
-                onNo = { removeAsk = null },
+                onNo = {
+                    SoundFx.back()
+                    removeAsk = null
+                },
             )
         }
     }
@@ -626,28 +834,61 @@ private fun frac(v: Float): Float {
 
 // ----------------------- Startvorgang -----------------------
 
+private val setupHints = listOf(
+    "Überträgt deine Eingaben als Berührungen ins Spiel",
+    "Liefert die Stick-Bewegungen – nur im Spiel aktiv",
+    "Schließ deinen Controller an",
+)
+
 @Composable
-private fun BootScreen(checks: List<CheckItem>, onDone: () -> Unit) {
+private fun BootScreen(
+    checks: List<CheckItem>,
+    padSkipped: Boolean,
+    onFix: (Int) -> Unit,
+    onSkipPad: () -> Unit,
+    onDone: () -> Unit,
+) {
     val logoAlpha = remember { Animatable(0f) }
     val spacing = remember { Animatable(28f) }
     val line = remember { Animatable(0f) }
-    var shown by remember { mutableIntStateOf(0) }
-    var resolved by remember { mutableIntStateOf(0) }
+    var logoDone by remember { mutableStateOf(false) }
+    var hadMissing by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
+        SoundFx.startup()
         launch { logoAlpha.animateTo(1f, tween(1000)) }
         launch { spacing.animateTo(8f, tween(1500, easing = FastOutSlowInEasing)) }
         delay(500)
         line.animateTo(1f, tween(800, easing = FastOutSlowInEasing))
-        for (i in checks.indices) {
-            shown = i + 1
-            delay(420)
-            resolved = i + 1
-            delay(200)
-        }
-        delay(1000)
-        onDone()
+        delay(250)
+        logoDone = true
     }
+
+    val missing = listOf(!checks[0].ok, !checks[1].ok, !checks[2].ok && !padSkipped)
+    val ready = missing.none { it }
+
+    LaunchedEffect(logoDone, ready) {
+        if (!logoDone) return@LaunchedEffect
+        if (ready) {
+            if (hadMissing) {
+                SoundFx.unlock()
+                delay(900)
+            } else {
+                delay(350)
+            }
+            onDone()
+        } else {
+            hadMissing = true
+        }
+    }
+
+    val pulseT = rememberInfiniteTransition(label = "padPulse")
+    val pulse by pulseT.animateFloat(
+        0.35f,
+        1f,
+        infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "pulse",
+    )
 
     Column(
         Modifier.fillMaxSize(),
@@ -682,45 +923,72 @@ private fun BootScreen(checks: List<CheckItem>, onDone: () -> Unit) {
                     ),
                 ),
         )
-        Spacer(Modifier.height(30.dp))
-        Column(Modifier.widthIn(max = 360.dp)) {
-            checks.forEachIndexed { i, c ->
-                AnimatedVisibility(
-                    visible = i < shown,
-                    enter = fadeIn(tween(450)) + slideInVertically(tween(450)) { it / 2 },
-                ) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+
+        // Nur wenn etwas fehlt: Einrichtung, ohne die es nicht weitergeht
+        AnimatedVisibility(
+            visible = logoDone && hadMissing && !ready,
+            enter = fadeIn(tween(500)) + expandVertically(tween(500)),
+            exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+        ) {
+            Column(
+                Modifier
+                    .padding(top = 34.dp)
+                    .widthIn(max = 460.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color.Black.copy(alpha = 0.28f))
+                    .padding(horizontal = 22.dp, vertical = 18.dp),
+            ) {
+                Text("Kurz einrichten", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                Text(
+                    "Ohne diese Schritte kann PadMapper nicht starten.",
+                    color = Color.White.copy(alpha = 0.6f),
+                    fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(10.dp))
+                val firstFixable = missing.take(2).indexOfFirst { it }
+                checks.forEachIndexed { i, c ->
+                    AnimatedVisibility(
+                        visible = missing[i],
+                        enter = fadeIn(tween(400)) + expandVertically(tween(400)),
+                        exit = fadeOut(tween(300)) + shrinkVertically(tween(350)),
                     ) {
-                        Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
-                            if (i < resolved) {
-                                Icon(
-                                    if (c.ok) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline,
-                                    contentDescription = null,
-                                    tint = if (c.ok) Color(0xFF7CE0B0) else Color(0xFFFFC46B),
-                                    modifier = Modifier.size(22.dp),
-                                )
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                c.icon,
+                                contentDescription = null,
+                                tint = Color.White.copy(alpha = if (i == 2) pulse else 1f),
+                                modifier = Modifier.size(28.dp),
+                            )
+                            Spacer(Modifier.width(14.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(c.label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                                Text(setupHints[i], color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            if (i < 2) {
+                                ChoiceButton("Einrichten", active = i == firstFixable) { onFix(i) }
                             } else {
-                                CircularProgressIndicator(
-                                    color = Color.White,
-                                    strokeWidth = 2.dp,
-                                    modifier = Modifier.size(16.dp),
-                                )
+                                Text("Warte …", color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
                             }
                         }
-                        Spacer(Modifier.width(14.dp))
-                        Text(c.label, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
-                        Text(
-                            if (i < resolved) c.detail else "",
-                            color = Color.White.copy(alpha = 0.6f),
-                            fontSize = 13.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
                     }
+                }
+                AnimatedVisibility(visible = missing[2]) {
+                    Text(
+                        "Ohne Controller weiter",
+                        color = Color.White.copy(alpha = 0.55f),
+                        fontSize = 13.sp,
+                        modifier = Modifier
+                            .padding(top = 6.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(onClick = onSkipPad)
+                            .padding(6.dp),
+                    )
                 }
             }
         }
@@ -738,6 +1006,9 @@ private fun HomeScreen(
     checks: List<CheckItem>,
     settingSel: Int,
     diagOn: Boolean,
+    storeIcons: Map<String, ImageBitmap>,
+    storeRow: Int,
+    storeSel: Int,
     onSelect: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
     onTab: (Int) -> Unit,
@@ -745,6 +1016,7 @@ private fun HomeScreen(
     onEdit: () -> Unit,
     onAdd: () -> Unit,
     onSetting: (Int) -> Unit,
+    onStore: (Int, Int) -> Unit,
 ) {
     var clock by remember { mutableStateOf(nowClock()) }
     LaunchedEffect(Unit) {
@@ -765,6 +1037,8 @@ private fun HomeScreen(
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TabLabel("Spiele", tab == TAB_GAMES) { onTab(TAB_GAMES) }
+                Spacer(Modifier.width(28.dp))
+                TabLabel("Store", tab == TAB_STORE) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(28.dp))
                 TabLabel("Einstellungen", tab == TAB_SETTINGS) { onTab(TAB_SETTINGS) }
                 Spacer(Modifier.weight(1f))
@@ -795,10 +1069,12 @@ private fun HomeScreen(
                 label = "tab",
                 modifier = Modifier.weight(1f),
             ) { t ->
-                if (t == TAB_GAMES) {
-                    GamesTab(games, selected, checks, onSelect, onLongPress, onPlay, onEdit, onAdd) { onTab(TAB_SETTINGS) }
-                } else {
-                    SettingsTab(checks, settingSel, diagOn, onSetting)
+                when (t) {
+                    TAB_GAMES -> GamesTab(games, selected, checks, onSelect, onLongPress, onPlay, onEdit, onAdd) {
+                        onTab(TAB_SETTINGS)
+                    }
+                    TAB_STORE -> StoreTab(storeIcons, storeRow, storeSel, onStore)
+                    else -> SettingsTab(checks, settingSel, diagOn, onSetting)
                 }
             }
 
@@ -809,12 +1085,126 @@ private fun HomeScreen(
                     .padding(top = 14.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
-                val hint = if (tab == TAB_GAMES) {
-                    "A Spielen   X Steuerung   Y Entfernen   R1 Einstellungen"
-                } else {
-                    "A Auswählen   B Zurück   L1 Spiele"
+                val hint = when (tab) {
+                    TAB_GAMES -> "A Spielen   X Steuerung   Y Entfernen   R1 Store"
+                    TAB_STORE -> "A Im Play Store öffnen   B Zurück   L1/R1 Reiter"
+                    else -> "A Auswählen   B Zurück   L1 Store"
                 }
                 Text(hint, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+// ----------------------- Store -----------------------
+
+@Composable
+private fun StoreTab(
+    icons: Map<String, ImageBitmap>,
+    row: Int,
+    sel: Int,
+    onOpen: (Int, Int) -> Unit,
+) {
+    val linkState = rememberLazyListState()
+    val gameState = rememberLazyListState()
+    LaunchedEffect(row, sel) {
+        try {
+            if (row == 0) linkState.animateScrollToItem(max(0, sel - 1)) else gameState.animateScrollToItem(max(0, sel - 1))
+        } catch (_: Exception) {
+        }
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        Text("Stöbern", color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
+        Spacer(Modifier.height(12.dp))
+        LazyRow(
+            state = linkState,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(end = 40.dp),
+        ) {
+            itemsIndexed(storeLinks) { i, l ->
+                val s = row == 0 && i == sel
+                Row(
+                    Modifier
+                        .width(220.dp)
+                        .height(86.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Color.White.copy(alpha = if (s) 0.24f else 0.1f))
+                        .border(if (s) 3.dp else 0.dp, Color.White, RoundedCornerShape(22.dp))
+                        .clickable { onOpen(0, i) }
+                        .padding(horizontal = 18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(l.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text(l.title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                        Text(l.subtitle, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(30.dp))
+        Text("Beliebt mit Controller", color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
+        Spacer(Modifier.height(12.dp))
+        LazyRow(
+            state = gameState,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(end = 40.dp),
+        ) {
+            itemsIndexed(storeGames) { i, g ->
+                val s = row == 1 && i == sel
+                val size by animateDpAsState(if (s) 150.dp else 128.dp, tween(250), label = "storeTile")
+                Column(
+                    Modifier
+                        .width(150.dp)
+                        .clickable { onOpen(1, i) },
+                ) {
+                    Box(
+                        Modifier
+                            .height(150.dp)
+                            .fillMaxWidth(),
+                        contentAlignment = Alignment.BottomStart,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(size)
+                                .clip(RoundedCornerShape(26.dp))
+                                .background(
+                                    Brush.linearGradient(listOf(lerp(g.color, Color.White, 0.15f), lerp(g.color, Color.Black, 0.45f))),
+                                )
+                                .border(if (s) 3.dp else 0.dp, Color.White, RoundedCornerShape(26.dp)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val icon = icons[g.pkg]
+                            if (icon != null) {
+                                Image(icon, contentDescription = g.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            } else {
+                                Text(
+                                    g.name.take(1),
+                                    color = Color.White,
+                                    fontSize = 52.sp,
+                                    fontWeight = FontWeight.Light,
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        g.name,
+                        color = Color.White,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        if (icons.containsKey(g.pkg)) "Installiert" else g.genre,
+                        color = if (icons.containsKey(g.pkg)) Color(0xFF7CE0B0) else Color.White.copy(alpha = 0.6f),
+                        fontSize = 12.sp,
+                    )
+                }
             }
         }
     }
@@ -1032,14 +1422,6 @@ private fun SettingsTab(checks: List<CheckItem>, sel: Int, diagOn: Boolean, onSe
                     ),
                 )
             },
-        )
-        SettingRow(
-            icon = Icons.Rounded.Settings,
-            title = "Erweiterte Einstellungen",
-            status = "Key-Mapper-Oberfläche öffnen",
-            ok = null,
-            selected = sel == 3,
-            onClick = { onSetting(3) },
         )
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
