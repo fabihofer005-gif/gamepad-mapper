@@ -106,6 +106,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (started) return
         started = true
         ProfileStore.init(ctx)
+        CtrlSettings.init(ctx)
         ProfileStore.onChange = { handler.post { reloadProfile() } }
         engine = TouchEngine(svc)
         wm = svc.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
@@ -468,7 +469,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         p.elements.any { it.type == ElemType.JOYSTICK && it.src == StickSrc.DPAD }
 
     private fun isMapped(p: Profile, code: Int): Boolean =
-        code == p.left.aimKey || code == p.right.aimKey ||
+        code == CtrlSettings.left.aimKey || code == CtrlSettings.right.aimKey ||
             p.elements.any { it.type == ElemType.BUTTON && it.key == code } ||
             (code in Keys.DPADS && hasDpadJoystick(p))
 
@@ -522,7 +523,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 }
             }
         }
-        if (code == p.left.aimKey || code == p.right.aimKey) ensureTick()
+        if (code == CtrlSettings.left.aimKey || code == CtrlSettings.right.aimKey) ensureTick()
         return true
     }
 
@@ -705,8 +706,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         for (m in mobas.values) {
             aimSrcs.add(m.el.aimSrc)
             val v = when (m.el.aimSrc) {
-                StickSrc.LEFT -> p.left.shape(lx, ly)
-                StickSrc.RIGHT -> p.right.shape(rx, ry)
+                StickSrc.LEFT -> CtrlSettings.left.shape(lx, ly)
+                StickSrc.RIGHT -> CtrlSettings.right.shape(rx, ry)
                 StickSrc.DPAD -> floatArrayOf(dpx, dpy)
             }
             val r = m.el.aimR * minOf(screenW, screenH)
@@ -730,12 +731,12 @@ class GamepadMode(private val svc: AccessibilityService) {
     }
 
     private fun input(el: Element, p: Profile): FloatArray = when (el.src) {
-        StickSrc.LEFT -> p.left.shape(lx, ly)
-        StickSrc.RIGHT -> p.right.shape(rx, ry)
+        StickSrc.LEFT -> CtrlSettings.left.shape(lx, ly)
+        StickSrc.RIGHT -> CtrlSettings.right.shape(rx, ry)
         StickSrc.DPAD -> floatArrayOf(dpx, dpy)
     }
 
-    private fun settingsFor(el: Element, p: Profile) = if (el.src == StickSrc.RIGHT) p.right else p.left
+    private fun settingsFor(el: Element, p: Profile) = if (el.src == StickSrc.RIGHT) CtrlSettings.right else CtrlSettings.left
 
     private fun multiplier(s: StickSettings, hold: Float): Float {
         var m = 1f

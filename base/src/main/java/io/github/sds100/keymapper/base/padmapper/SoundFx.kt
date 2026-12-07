@@ -39,6 +39,9 @@ object SoundFx {
     fun init(ctx: Context) {
         volume = ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
             .getInt("volume", 80)
+        val p = ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
+        startupOn = p.getBoolean("sndStartup", true)
+        clicksOn = p.getBoolean("sndClicks", true)
         if (ready) return
         try {
             startup = build(makeStartup())
@@ -62,11 +65,36 @@ object SoundFx {
         }
     }
 
-    fun startup() = play(startup)
-    fun move() = play(move)
-    fun confirm() = play(confirm)
-    fun back() = play(back)
-    fun unlock() = play(unlock)
+    /** Startklang bzw. Menü-Klicks einzeln an/aus (Einstellungen). */
+    var startupOn = true
+    var clicksOn = true
+
+    fun setToggles(ctx: Context, startup: Boolean, clicks: Boolean) {
+        startupOn = startup
+        clicksOn = clicks
+        ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE).edit()
+            .putBoolean("sndStartup", startup).putBoolean("sndClicks", clicks).apply()
+    }
+
+    fun startup() {
+        if (startupOn) play(startup)
+    }
+
+    fun unlock() {
+        if (startupOn) play(unlock)
+    }
+
+    fun move() {
+        if (clicksOn) play(move)
+    }
+
+    fun confirm() {
+        if (clicksOn) play(confirm)
+    }
+
+    fun back() {
+        if (clicksOn) play(back)
+    }
 
     private fun play(t: AudioTrack?) {
         t ?: return

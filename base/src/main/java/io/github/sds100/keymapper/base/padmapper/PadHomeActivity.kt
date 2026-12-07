@@ -3,6 +3,7 @@ package io.github.sds100.keymapper.base.padmapper
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -11,7 +12,10 @@ import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -50,10 +54,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -66,23 +72,34 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.GpsFixed
+import androidx.compose.material.icons.rounded.Photo
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsEsports
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.SportsSoccer
-import androidx.compose.material.icons.rounded.DirectionsCar
-import androidx.compose.material.icons.rounded.GpsFixed
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -106,6 +123,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.KeyEventType
@@ -130,11 +148,12 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
  * Startbildschirm von PadMapper im Konsolen-Stil (eigenes Design).
- * Bedienbar per Touch und per Controller (Steuerkreuz/Stick, A, B, X, Y, L1/R1).
+ * Bedienbar per Touch und per Controller (Steuerkreuz/Stick, A, B, Y, L1/R1, Select).
  */
 class PadHomeActivity : ComponentActivity() {
 
@@ -148,7 +167,9 @@ class PadHomeActivity : ComponentActivity() {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
         ProfileStore.init(this)
-        SoundFx.init()
+        CtrlSettings.init(this)
+        Lang.init(this)
+        SoundFx.init(this)
         val boot = savedInstanceState == null
         setContent {
             PadHome(
@@ -156,10 +177,6 @@ class PadHomeActivity : ComponentActivity() {
                 startWithBoot = boot,
                 actions = HomeActions(
                     play = { pkg -> launchGame(pkg) },
-                    editControls = { pkg ->
-                        GameLibrary.requestEditor(this, pkg)
-                        launchGame(pkg)
-                    },
                     openAccessibility = { openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
@@ -194,7 +211,6 @@ class PadHomeActivity : ComponentActivity() {
             if (intent == null) throw IllegalStateException()
             startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
-            // Kein Play Store -> im Browser öffnen
             try {
                 val web = if (url == "PLAY") "https://play.google.com/store/games" else url
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(web)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -213,7 +229,6 @@ class PadHomeActivity : ComponentActivity() {
 
 class HomeActions(
     val play: (String) -> Unit,
-    val editControls: (String) -> Unit,
     val openAccessibility: () -> Unit,
     val openKeyboards: () -> Unit,
     val openStore: (String) -> Unit,
@@ -234,6 +249,8 @@ private class CheckItem(
 )
 
 private val BootBlue = Color(0xFF0B1530)
+private val OkGreen = Color(0xFF7CE0B0)
+private val WarnAmber = Color(0xFFFFC46B)
 
 // ======================= Zustand des Systems =======================
 
@@ -267,9 +284,9 @@ private fun systemChecks(ctx: Context): List<CheckItem> {
     val ime = imeEnabled(ctx)
     val pad = controllerName()
     return listOf(
-        CheckItem(Icons.Rounded.Accessibility, "Bedienungshilfe", if (acc) "aktiv" else "ausgeschaltet", acc),
-        CheckItem(Icons.Rounded.Keyboard, "PadMapper-Tastatur", if (ime) "bereit" else "nicht aktiviert", ime),
-        CheckItem(Icons.Rounded.SportsEsports, "Controller", pad ?: "nicht verbunden", pad != null),
+        CheckItem(Icons.Rounded.Accessibility, tr("Bedienungshilfe", "Accessibility service"), if (acc) tr("aktiv", "on") else tr("ausgeschaltet", "off"), acc),
+        CheckItem(Icons.Rounded.Keyboard, tr("PadMapper-Tastatur", "PadMapper keyboard"), if (ime) tr("bereit", "ready") else tr("nicht aktiviert", "not enabled"), ime),
+        CheckItem(Icons.Rounded.SportsEsports, "Controller", pad ?: tr("nicht verbunden", "not connected"), pad != null),
     )
 }
 
@@ -291,7 +308,6 @@ private fun dominantColor(b: Bitmap): Color {
             val cb = (c and 0xFF) / 255.0
             val mx = maxOf(cr, cg, cb)
             val mn = minOf(cr, cg, cb)
-            // Kräftige Farben zählen mehr als Grau/Weiß/Schwarz
             val weight = 0.15 + (mx - mn) * 2.0
             r += cr * weight
             g += cg * weight
@@ -301,7 +317,6 @@ private fun dominantColor(b: Bitmap): Color {
     }
     if (w <= 0.0) return BootBlue
     val base = Color((r / w).toFloat(), (g / w).toFloat(), (bl / w).toFloat())
-    // Dunkel und satt für den Hintergrund
     return lerp(base, Color.Black, 0.55f)
 }
 
@@ -333,72 +348,94 @@ private fun loadAddable(ctx: Context, exclude: Set<String>): List<GameEntry> {
     }.sortedBy { it.label.lowercase() }
 }
 
-private fun profileInfo(pkg: String): String {
-    val p = ProfileStore.forPackage(pkg) ?: return "Noch keine Steuerung – mit X einrichten"
-    if (p.elements.isEmpty()) return "Noch keine Steuerung – mit X einrichten"
-    val buttons = p.elements.count { it.type == ElemType.BUTTON }
-    val parts = mutableListOf<String>()
-    if (buttons > 0) parts.add(if (buttons == 1) "1 Taste" else "$buttons Tasten")
-    if (p.elements.any { it.type == ElemType.JOYSTICK }) parts.add("L-Stick")
-    if (p.elements.any { it.type == ElemType.CAMERA }) parts.add("R-Stick")
-    return "Steuerung: " + parts.joinToString(" · ")
-}
-
-// ======================= Store =======================
-
-private class StoreLink(val title: String, val subtitle: String, val icon: ImageVector, val url: String)
-
-private val storeLinks = listOf(
-    StoreLink("Play Store", "Öffnen", Icons.Rounded.Storefront, "PLAY"),
-    StoreLink(
-        "Controller-Spiele",
-        "Mit Gamepad spielbar",
-        Icons.Rounded.SportsEsports,
-        "https://play.google.com/store/search?q=controller%20support%20games&c=apps",
-    ),
-    StoreLink("Action", "Shooter und mehr", Icons.Rounded.GpsFixed, "https://play.google.com/store/apps/category/GAME_ACTION"),
-    StoreLink("Rennspiele", "Gas geben", Icons.Rounded.DirectionsCar, "https://play.google.com/store/apps/category/GAME_RACING"),
-    StoreLink("Sport", "Fußball und Co.", Icons.Rounded.SportsSoccer, "https://play.google.com/store/apps/category/GAME_SPORTS"),
-    StoreLink("Rollenspiele", "Abenteuer", Icons.Rounded.AutoAwesome, "https://play.google.com/store/apps/category/GAME_ROLE_PLAYING"),
-)
-
-private class StoreGame(val pkg: String, val name: String, val genre: String, val color: Color)
-
-private val storeGames = listOf(
-    StoreGame("com.activision.callofduty.shooter", "Call of Duty: Mobile", "Shooter", Color(0xFF3C3489)),
-    StoreGame("com.tencent.ig", "PUBG Mobile", "Battle Royale", Color(0xFF854F0B)),
-    StoreGame("com.dts.freefireth", "Free Fire", "Battle Royale", Color(0xFF993C1D)),
-    StoreGame("com.miHoYo.GenshinImpact", "Genshin Impact", "Rollenspiel", Color(0xFF185FA5)),
-    StoreGame("com.HoYoverse.hkrpgoversea", "Honkai: Star Rail", "Rollenspiel", Color(0xFF534AB7)),
-    StoreGame("com.kurogame.wutheringwaves.global", "Wuthering Waves", "Rollenspiel", Color(0xFF0F6E56)),
-    StoreGame("com.ea.gp.fifamobile", "EA SPORTS FC Mobile", "Fußball", Color(0xFF3B6D11)),
-    StoreGame("jp.konami.pesam", "eFootball", "Fußball", Color(0xFF0C447C)),
-    StoreGame("com.gameloft.android.ANMP.GloftA9HM", "Asphalt Legends", "Rennspiel", Color(0xFFA32D2D)),
-    StoreGame("com.mojang.minecraftpe", "Minecraft", "Sandbox", Color(0xFF27500A)),
-    StoreGame("com.supercell.brawlstars", "Brawl Stars", "Action", Color(0xFF993556)),
-    StoreGame("com.blizzard.diablo.immortal", "Diablo Immortal", "Action-RPG", Color(0xFF791F1F)),
-)
-
-private fun storeUrl(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
-
-private fun loadStoreIcons(ctx: Context): Map<String, ImageBitmap> {
+/** Symbole der bereits installierten Store-Spiele (echte App-Symbole). */
+private fun loadInstalledIcons(ctx: Context, pkgs: Collection<String>): Map<String, ImageBitmap> {
     val pm = ctx.packageManager
     val out = HashMap<String, ImageBitmap>()
-    for (g in storeGames) {
+    for (pkg in pkgs) {
         try {
-            out[g.pkg] = pm.getApplicationIcon(g.pkg).toBitmap(192, 192).asImageBitmap()
+            out[pkg] = pm.getApplicationIcon(pkg).toBitmap(192, 192).asImageBitmap()
         } catch (_: Exception) {
         }
     }
     return out
 }
 
+private fun loadAvatar(ctx: Context): ImageBitmap? = try {
+    val f = UiPrefs.avatarFile(ctx)
+    if (f.exists()) BitmapFactory.decodeFile(f.absolutePath)?.asImageBitmap() else null
+} catch (_: Exception) {
+    null
+}
+
+private fun profileInfo(pkg: String): String {
+    val p = ProfileStore.forPackage(pkg)
+    if (p == null || p.elements.isEmpty()) {
+        return tr("Noch keine Steuerung – im Spiel über 🎮 einrichten", "No controls yet – set them up in game via 🎮")
+    }
+    val buttons = p.elements.count { it.type == ElemType.BUTTON }
+    val parts = mutableListOf<String>()
+    if (buttons > 0) parts.add(if (buttons == 1) tr("1 Taste", "1 button") else tr("$buttons Tasten", "$buttons buttons"))
+    if (p.elements.any { it.type == ElemType.JOYSTICK }) parts.add(tr("L-Stick", "L stick"))
+    if (p.elements.any { it.type == ElemType.CAMERA }) parts.add(tr("R-Stick", "R stick"))
+    return tr("Steuerung: ", "Controls: ") + parts.joinToString(" · ")
+}
+
+// ======================= Store =======================
+
+private class StoreLink(val de: String, val en: String, val subDe: String, val subEn: String, val icon: ImageVector, val url: String)
+
+private val storeLinks = listOf(
+    StoreLink("Play Store", "Play Store", "Öffnen", "Open", Icons.Rounded.Storefront, "PLAY"),
+    StoreLink(
+        "Controller-Spiele",
+        "Controller games",
+        "Mit Gamepad spielbar",
+        "Play with a gamepad",
+        Icons.Rounded.SportsEsports,
+        "https://play.google.com/store/search?q=controller%20support%20games&c=apps",
+    ),
+    StoreLink("Action", "Action", "Shooter und mehr", "Shooters and more", Icons.Rounded.GpsFixed, "https://play.google.com/store/apps/category/GAME_ACTION"),
+    StoreLink("Rennspiele", "Racing", "Gas geben", "Floor it", Icons.Rounded.DirectionsCar, "https://play.google.com/store/apps/category/GAME_RACING"),
+    StoreLink("Sport", "Sports", "Fußball und Co.", "Football and more", Icons.Rounded.SportsSoccer, "https://play.google.com/store/apps/category/GAME_SPORTS"),
+    StoreLink("Rollenspiele", "Role-playing", "Abenteuer", "Adventures", Icons.Rounded.AutoAwesome, "https://play.google.com/store/apps/category/GAME_ROLE_PLAYING"),
+)
+
+private fun storeUrl(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
+
+// ======================= Einstellungs-Zeilen (Einstellungen & Controller) =======================
+
+private enum class RowKind { HEADER, ACTION, SWITCH, SLIDER, CHOICE }
+
+private class SRow(
+    val kind: RowKind,
+    val title: String,
+    val icon: ImageVector? = null,
+    val subtitle: String = "",
+    val ok: Boolean? = null,
+    val checked: Boolean = false,
+    val value: Float = 0f,
+    val valueText: String = "",
+    val choices: List<String> = emptyList(),
+    val choiceColors: List<Color>? = null,
+    val choice: Int = 0,
+    val onA: () -> Unit = {},
+    val onStep: (Int) -> Unit = {},
+    val onSlide: (Float) -> Unit = {},
+    val onChoose: (Int) -> Unit = {},
+    val preview: (@Composable () -> Unit)? = null,
+) {
+    val selectable get() = kind != RowKind.HEADER
+}
+
+private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
+
 // ======================= Oberfläche =======================
 
 private const val TAB_GAMES = 0
 private const val TAB_STORE = 1
-private const val TAB_SETTINGS = 2
-private const val SETTINGS_COUNT = 3
+private const val TAB_CONTROLLER = 2
+private const val TAB_SETTINGS = 3
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -409,16 +446,45 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var padSkipped by remember { mutableStateOf(false) }
     var checks by remember { mutableStateOf(systemChecks(ctx)) }
     var games by remember { mutableStateOf<List<GameEntry>>(emptyList()) }
-    var storeIcons by remember { mutableStateOf<Map<String, ImageBitmap>>(emptyMap()) }
+    var installedIcons by remember { mutableStateOf<Map<String, ImageBitmap>>(emptyMap()) }
     var selected by remember { mutableIntStateOf(0) }
     var tab by remember { mutableIntStateOf(TAB_GAMES) }
-    var settingSel by remember { mutableIntStateOf(0) }
+    var settingSel by remember { mutableIntStateOf(1) }
+    var ctrlSel by remember { mutableIntStateOf(1) }
     var storeRow by remember { mutableIntStateOf(0) }
     var storeSel by remember { mutableIntStateOf(0) }
     var diagOn by remember { mutableStateOf(GameLibrary.diagEnabled(ctx)) }
     var picker by remember { mutableStateOf(false) }
     var removeAsk by remember { mutableStateOf<GameEntry?>(null) }
+    var newsOpen by remember { mutableStateOf(false) }
+    var nameEdit by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
+    var ui by remember { mutableStateOf(UiPrefs.load(ctx)) }
+    var volume by remember { mutableIntStateOf(SoundFx.volume) }
+    var sndStartup by remember { mutableStateOf(SoundFx.startupOn) }
+    var sndClicks by remember { mutableStateOf(SoundFx.clicksOn) }
+    var ctrlVer by remember { mutableIntStateOf(0) }
+    var avatar by remember { mutableStateOf(loadAvatar(ctx)) }
+    val sections by StoreCatalog.sections
+    val news by NewsFeed.items
+    val accent = ui.accentColor()
+
+    fun updateUi(n: UiPrefs) {
+        ui = n
+        UiPrefs.save(ctx, n)
+    }
+
+    val pickAvatar = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { UiPrefs.saveAvatar(ctx, uri) }
+                if (ok) {
+                    avatar = loadAvatar(ctx)
+                    updateUi(UiPrefs.load(ctx))
+                }
+            }
+        }
+    }
 
     LaunchedEffect(tick, refresh) {
         checks = systemChecks(ctx)
@@ -427,7 +493,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         games = loaded
         val idx = loaded.indexOfFirst { it.pkg == prevPkg }
         selected = if (idx >= 0) idx else selected.coerceIn(0, loaded.size)
-        storeIcons = withContext(Dispatchers.Default) { loadStoreIcons(ctx) }
+    }
+    // Store-Katalog und News im Hintergrund laden
+    LaunchedEffect(Unit) {
+        launch { NewsFeed.refresh(ctx) }
+        StoreCatalog.refresh(ctx)
+    }
+    LaunchedEffect(sections, tick) {
+        val all = sections.flatMap { it.games }
+        installedIcons = withContext(Dispatchers.Default) { loadInstalledIcons(ctx, all.map { it.pkg }.toSet()) }
+        StoreCatalog.loadIcons(ctx, all.filter { it.pkg !in installedIcons })
     }
     // Einrichtung / Controller laufend prüfen (beim Start öfter)
     LaunchedEffect(booting) {
@@ -442,12 +517,210 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val bgColor = when {
         booting -> BootBlue
         tab == TAB_STORE -> Color(0xFF0E2A3A)
+        tab == TAB_CONTROLLER -> Color(0xFF221A3A)
         tab == TAB_SETTINGS -> Color(0xFF1B1D24)
         else -> current?.color ?: Color(0xFF1A1A19)
     }
+    val unreadNews = news.isNotEmpty() && news.first().id != ui.lastNews
+
+    // ---------- Zeilen für Einstellungen ----------
+    val settingsRows: List<SRow> = run {
+        val acc = checks[0]
+        val ime = checks[1]
+        listOf(
+            SRow(RowKind.HEADER, tr("Profil", "Profile")),
+            SRow(
+                RowKind.ACTION,
+                tr("Spielername", "Player name"),
+                Icons.Rounded.Person,
+                subtitle = ui.name.ifEmpty { tr("Noch kein Name – zum Ändern öffnen", "No name yet – open to change") },
+                onA = { nameEdit = true },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Profilbild", "Profile picture"),
+                Icons.Rounded.Photo,
+                subtitle = if (avatar != null) tr("Gesetzt – zum Ändern öffnen", "Set – open to change") else tr("Bild aus der Galerie wählen", "Pick an image from your gallery"),
+                onA = { pickAvatar.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            ),
+            SRow(RowKind.HEADER, tr("Einrichtung", "Setup")),
+            SRow(
+                RowKind.ACTION,
+                tr("Bedienungshilfe", "Accessibility service"),
+                Icons.Rounded.Accessibility,
+                subtitle = if (acc.ok) tr("Aktiv", "On") else tr("Aus – zum Einschalten öffnen", "Off – open to turn on"),
+                ok = acc.ok,
+                onA = { actions.openAccessibility() },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("PadMapper-Tastatur", "PadMapper keyboard"),
+                Icons.Rounded.Keyboard,
+                subtitle = if (ime.ok) tr("Aktiviert – schaltet im Spiel automatisch um", "Enabled – switches automatically in games") else tr("Nicht aktiviert – zum Aktivieren öffnen", "Not enabled – open to enable"),
+                ok = ime.ok,
+                onA = { actions.openKeyboards() },
+            ),
+            SRow(RowKind.HEADER, tr("Töne", "Sounds")),
+            SRow(
+                RowKind.SLIDER,
+                tr("Lautstärke", "Volume"),
+                Icons.Rounded.MusicNote,
+                value = volume / 100f,
+                valueText = "$volume %",
+                onStep = { d ->
+                    volume = (volume + d * 5).coerceIn(0, 100)
+                    SoundFx.setVolume(ctx, volume)
+                },
+                onSlide = { f ->
+                    volume = (f * 100).roundToInt().coerceIn(0, 100)
+                    SoundFx.setVolume(ctx, volume)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Startklang", "Startup sound"),
+                Icons.Rounded.MusicNote,
+                checked = sndStartup,
+                onA = {
+                    sndStartup = !sndStartup
+                    SoundFx.setToggles(ctx, sndStartup, sndClicks)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Menü-Klicks", "Menu clicks"),
+                Icons.Rounded.MusicNote,
+                checked = sndClicks,
+                onA = {
+                    sndClicks = !sndClicks
+                    SoundFx.setToggles(ctx, sndStartup, sndClicks)
+                },
+            ),
+            SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
+            SRow(
+                RowKind.CHOICE,
+                tr("Akzentfarbe", "Accent colour"),
+                Icons.Rounded.Palette,
+                choices = UiPrefs.ACCENTS.map { tr(it.first.first, it.first.second) },
+                choiceColors = UiPrefs.ACCENTS.map { it.second },
+                choice = ui.accent,
+                onChoose = { updateUi(ui.copy(accent = it)) },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Hintergrund", "Background"),
+                Icons.Rounded.Wallpaper,
+                choices = UiPrefs.BG_STYLES.map { tr(it.first, it.second) },
+                choice = ui.bgStyle,
+                onChoose = { updateUi(ui.copy(bgStyle = it)) },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Sprache", "Language"),
+                Icons.Rounded.Language,
+                choices = listOf("Deutsch", "English"),
+                choice = if (Lang.en) 1 else 0,
+                onChoose = {
+                    Lang.set(ctx, it == 1)
+                    checks = systemChecks(ctx)
+                },
+            ),
+            SRow(RowKind.HEADER, tr("Sonstiges", "Other")),
+            SRow(
+                RowKind.SWITCH,
+                tr("Diagnose im Spiel anzeigen", "Show diagnostics in game"),
+                Icons.Rounded.BugReport,
+                checked = diagOn,
+                onA = {
+                    diagOn = !diagOn
+                    GameLibrary.setDiag(ctx, diagOn)
+                },
+            ),
+        )
+    }
+
+    // ---------- Zeilen für den Controller-Reiter ----------
+    @Suppress("UNUSED_EXPRESSION")
+    val ctrlRows: List<SRow> = run {
+        ctrlVer // bei Änderungen neu aufbauen
+        fun stickRows(s: StickSettings): List<SRow> {
+            fun changed() {
+                CtrlSettings.save(ctx)
+                ctrlVer++
+            }
+            val curves = listOf(CurveType.LINEAR, CurveType.EXPO, CurveType.SCURVE)
+            return listOf(
+                SRow(
+                    RowKind.SLIDER,
+                    "Deadzone",
+                    Icons.Rounded.GpsFixed,
+                    subtitle = tr("Kleine Bewegungen um die Mitte ignorieren", "Ignore small movements around the centre"),
+                    value = s.dzIn / 0.3f,
+                    valueText = pct(s.dzIn),
+                    onStep = { d ->
+                        s.dzIn = ((s.dzIn * 100).roundToInt() + d).coerceIn(0, 30) / 100f
+                        changed()
+                    },
+                    onSlide = { f ->
+                        s.dzIn = (f * 30).roundToInt().coerceIn(0, 30) / 100f
+                        changed()
+                    },
+                ),
+                SRow(
+                    RowKind.SLIDER,
+                    tr("Empfindlichkeit X", "Sensitivity X"),
+                    Icons.Rounded.Tune,
+                    subtitle = tr("Links / rechts", "Left / right"),
+                    value = (s.sensX - 0.1f) / 2.9f,
+                    valueText = pct(s.sensX),
+                    onStep = { d ->
+                        s.sensX = ((s.sensX * 100).roundToInt() + d * 5).coerceIn(10, 300) / 100f
+                        changed()
+                    },
+                    onSlide = { f ->
+                        s.sensX = (10 + (f * 290).roundToInt()).coerceIn(10, 300) / 100f
+                        changed()
+                    },
+                ),
+                SRow(
+                    RowKind.SLIDER,
+                    tr("Empfindlichkeit Y", "Sensitivity Y"),
+                    Icons.Rounded.Tune,
+                    subtitle = tr("Oben / unten", "Up / down"),
+                    value = (s.sensY - 0.1f) / 2.9f,
+                    valueText = pct(s.sensY),
+                    onStep = { d ->
+                        s.sensY = ((s.sensY * 100).roundToInt() + d * 5).coerceIn(10, 300) / 100f
+                        changed()
+                    },
+                    onSlide = { f ->
+                        s.sensY = (10 + (f * 290).roundToInt()).coerceIn(10, 300) / 100f
+                        changed()
+                    },
+                ),
+                SRow(
+                    RowKind.CHOICE,
+                    tr("Stick-Kurve", "Stick curve"),
+                    Icons.Rounded.AutoAwesome,
+                    choices = listOf(tr("Linear", "Linear"), tr("Expo", "Expo"), tr("S-Kurve", "S-curve")),
+                    choice = curves.indexOf(s.curve).coerceAtLeast(0),
+                    onChoose = {
+                        s.curve = curves[it]
+                        changed()
+                    },
+                    preview = { CurvePreview(s, accent) },
+                ),
+            )
+        }
+        listOf(SRow(RowKind.HEADER, tr("Linker Stick – Bewegen", "Left stick – move"))) +
+            stickRows(CtrlSettings.left) +
+            listOf(SRow(RowKind.HEADER, tr("Rechter Stick – Umsehen", "Right stick – look"))) +
+            stickRows(CtrlSettings.right)
+    }
 
     val focus = remember { FocusRequester() }
-    LaunchedEffect(booting, picker, removeAsk) {
+    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit) {
+        if (nameEdit) return@LaunchedEffect
         try {
             focus.requestFocus()
         } catch (_: Exception) {
@@ -468,7 +741,32 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    fun storeRowSize(r: Int) = if (r == 0) storeLinks.size else storeGames.size
+    fun storeRowSize(r: Int) = if (r == 0) storeLinks.size else sections.getOrNull(r - 1)?.games?.size ?: 0
+
+    fun moveInRows(rows: List<SRow>, cur: Int, dir: Int): Int {
+        var i = cur + dir
+        while (i in rows.indices && !rows[i].selectable) i += dir
+        return if (i in rows.indices) i else cur
+    }
+
+    fun rowA(r: SRow?) {
+        r ?: return
+        when (r.kind) {
+            RowKind.ACTION, RowKind.SWITCH -> r.onA()
+            RowKind.CHOICE -> r.onChoose((r.choice + 1) % r.choices.size.coerceAtLeast(1))
+            else -> {}
+        }
+    }
+
+    fun rowStep(r: SRow?, d: Int) {
+        r ?: return
+        when (r.kind) {
+            RowKind.SLIDER -> r.onStep(d)
+            RowKind.CHOICE -> r.onChoose((r.choice + d).coerceIn(0, r.choices.size - 1))
+            else -> return
+        }
+        SoundFx.move()
+    }
 
     fun primary() {
         SoundFx.confirm()
@@ -477,16 +775,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             TAB_STORE -> if (storeRow == 0) {
                 storeLinks.getOrNull(storeSel)?.let { actions.openStore(it.url) }
             } else {
-                storeGames.getOrNull(storeSel)?.let { actions.openStore(storeUrl(it.pkg)) }
+                sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel)?.let { actions.openStore(storeUrl(it.pkg)) }
             }
-            else -> when (settingSel) {
-                0 -> actions.openAccessibility()
-                1 -> actions.openKeyboards()
-                2 -> {
-                    diagOn = !diagOn
-                    GameLibrary.setDiag(ctx, diagOn)
-                }
-            }
+            TAB_CONTROLLER -> rowA(ctrlRows.getOrNull(ctrlSel))
+            else -> rowA(settingsRows.getOrNull(settingSel))
         }
     }
 
@@ -503,9 +795,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    BackHandler(enabled = !booting && (picker || removeAsk != null || tab != TAB_GAMES)) {
+    fun openNews() {
+        SoundFx.confirm()
+        newsOpen = true
+        news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
+    }
+
+    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            nameEdit -> nameEdit = false
+            newsOpen -> newsOpen = false
             removeAsk != null -> removeAsk = null
             picker -> picker = false
             else -> tab = TAB_GAMES
@@ -528,7 +828,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent false
                 }
-                if (picker || removeAsk != null) return@onPreviewKeyEvent false
+                if (newsOpen) {
+                    if (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_BUTTON_SELECT) {
+                        SoundFx.back()
+                        newsOpen = false
+                        return@onPreviewKeyEvent true
+                    }
+                    return@onPreviewKeyEvent false
+                }
+                if (picker || removeAsk != null || nameEdit) return@onPreviewKeyEvent false
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
                         when (tab) {
@@ -537,6 +845,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 storeSel--
                                 SoundFx.move()
                             }
+                            TAB_CONTROLLER -> rowStep(ctrlRows.getOrNull(ctrlSel), -1)
+                            else -> rowStep(settingsRows.getOrNull(settingSel), -1)
                         }
                         true
                     }
@@ -547,33 +857,35 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 storeSel++
                                 SoundFx.move()
                             }
+                            TAB_CONTROLLER -> rowStep(ctrlRows.getOrNull(ctrlSel), 1)
+                            else -> rowStep(settingsRows.getOrNull(settingSel), 1)
                         }
                         true
                     }
-                    KeyEvent.KEYCODE_DPAD_UP -> {
+                    KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        val dir = if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
                         when (tab) {
-                            TAB_SETTINGS -> if (settingSel > 0) {
-                                settingSel--
-                                SoundFx.move()
+                            TAB_STORE -> {
+                                val nr = (storeRow + dir).coerceIn(0, sections.size)
+                                if (nr != storeRow) {
+                                    storeRow = nr
+                                    storeSel = storeSel.coerceAtMost(max(0, storeRowSize(nr) - 1))
+                                    SoundFx.move()
+                                }
                             }
-                            TAB_STORE -> if (storeRow > 0) {
-                                storeRow = 0
-                                storeSel = storeSel.coerceAtMost(storeRowSize(0) - 1)
-                                SoundFx.move()
+                            TAB_CONTROLLER -> {
+                                val n = moveInRows(ctrlRows, ctrlSel, dir)
+                                if (n != ctrlSel) {
+                                    ctrlSel = n
+                                    SoundFx.move()
+                                }
                             }
-                        }
-                        true
-                    }
-                    KeyEvent.KEYCODE_DPAD_DOWN -> {
-                        when (tab) {
-                            TAB_SETTINGS -> if (settingSel < SETTINGS_COUNT - 1) {
-                                settingSel++
-                                SoundFx.move()
-                            }
-                            TAB_STORE -> if (storeRow < 1) {
-                                storeRow = 1
-                                storeSel = storeSel.coerceAtMost(storeRowSize(1) - 1)
-                                SoundFx.move()
+                            TAB_SETTINGS -> {
+                                val n = moveInRows(settingsRows, settingSel, dir)
+                                if (n != settingSel) {
+                                    settingSel = n
+                                    SoundFx.move()
+                                }
                             }
                         }
                         true
@@ -582,18 +894,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         primary()
                         true
                     }
-                    KeyEvent.KEYCODE_BUTTON_X -> {
-                        if (tab == TAB_GAMES && current != null) {
-                            SoundFx.confirm()
-                            actions.editControls(current.pkg)
-                        }
-                        true
-                    }
                     KeyEvent.KEYCODE_BUTTON_Y -> {
                         if (tab == TAB_GAMES && current != null) {
                             SoundFx.move()
                             removeAsk = current
                         }
+                        true
+                    }
+                    KeyEvent.KEYCODE_BUTTON_SELECT -> {
+                        openNews()
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_L1 -> {
@@ -617,7 +926,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
             },
     ) {
-        LivingBackground(bgColor)
+        LivingBackground(bgColor, ui.bgStyle)
 
         AnimatedVisibility(
             visible = booting,
@@ -627,6 +936,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             BootScreen(
                 checks = checks,
                 padSkipped = padSkipped,
+                accent = accent,
                 onFix = { i ->
                     SoundFx.confirm()
                     if (i == 0) actions.openAccessibility() else actions.openKeyboards()
@@ -649,11 +959,18 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 selected = selected,
                 tab = tab,
                 checks = checks,
-                settingSel = settingSel,
-                diagOn = diagOn,
-                storeIcons = storeIcons,
+                accent = accent,
+                ui = ui,
+                avatar = avatar,
+                unreadNews = unreadNews,
+                sections = sections,
+                installedIcons = installedIcons,
                 storeRow = storeRow,
                 storeSel = storeSel,
+                settingsRows = settingsRows,
+                settingSel = settingSel,
+                ctrlRows = ctrlRows,
+                ctrlSel = ctrlSel,
                 onSelect = { i ->
                     if (i == selected) {
                         SoundFx.confirm()
@@ -673,22 +990,26 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     SoundFx.confirm()
                     current?.let { actions.play(it.pkg) }
                 },
-                onEdit = {
-                    SoundFx.confirm()
-                    current?.let { actions.editControls(it.pkg) }
-                },
                 onAdd = {
                     SoundFx.confirm()
                     picker = true
-                },
-                onSetting = { i ->
-                    settingSel = i
-                    primary()
                 },
                 onStore = { row, i ->
                     storeRow = row
                     storeSel = i
                     primary()
+                },
+                onRow = { isCtrl, i ->
+                    if (isCtrl) ctrlSel = i else settingSel = i
+                    primary()
+                },
+                onRowFocus = { isCtrl, i ->
+                    if (isCtrl) ctrlSel = i else settingSel = i
+                },
+                onNews = { openNews() },
+                onProfile = {
+                    switchTab(TAB_SETTINGS)
+                    settingSel = 1
                 },
             )
         }
@@ -728,19 +1049,44 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
             )
         }
+
+        if (newsOpen) {
+            NewsPanel(news, accent) {
+                SoundFx.back()
+                newsOpen = false
+            }
+        }
+
+        if (nameEdit) {
+            NameDialog(
+                initial = ui.name,
+                accent = accent,
+                onSave = { n ->
+                    SoundFx.confirm()
+                    updateUi(ui.copy(name = n.trim().take(24)))
+                    nameEdit = false
+                },
+                onCancel = {
+                    SoundFx.back()
+                    nameEdit = false
+                },
+            )
+        }
     }
 }
 
 // ----------------------- Bewegter Hintergrund -----------------------
 
+/** style: 0 Wellen, 1 Lichtpunkte, 2 Ruhig, 3 Aus */
 @Composable
-private fun LivingBackground(target: Color) {
+private fun LivingBackground(target: Color, style: Int) {
     val color by animateColorAsState(target, tween(1100), label = "bg")
     val t = rememberInfiniteTransition(label = "bgAnim")
+    val slow = if (style == 2) 2.2f else 1f
     val phase by t.animateFloat(
         0f,
         (2 * PI).toFloat(),
-        infiniteRepeatable(tween(16000, easing = LinearEasing)),
+        infiniteRepeatable(tween((16000 * slow).toInt(), easing = LinearEasing)),
         label = "phase",
     )
     val drift by t.animateFloat(
@@ -758,13 +1104,13 @@ private fun LivingBackground(target: Color) {
     Canvas(Modifier.fillMaxSize()) {
         val w = size.width
         val h = size.height
-        // Grundverlauf
         drawRect(
             Brush.verticalGradient(
                 listOf(lerp(color, Color.White, 0.06f), color, lerp(color, Color.Black, 0.7f)),
             ),
         )
-        // Zwei weiche Lichtflecken, die langsam wandern
+        if (style == 3) return@Canvas
+
         val c1 = Offset(w * (0.22f + 0.08f * sin(phase)), h * (0.18f + 0.05f * sin(phase * 2f)))
         drawCircle(
             Brush.radialGradient(
@@ -785,32 +1131,34 @@ private fun LivingBackground(target: Color) {
             radius = size.minDimension * 0.6f,
             center = c2,
         )
-        // Fließende Lichtbänder
-        for (i in 0 until 4) {
-            val amp = h * (0.03f + i * 0.012f)
-            val yBase = h * (0.58f + i * 0.085f)
-            val k = (2f * PI.toFloat() / w) * (0.9f + i * 0.35f)
-            val speed = 1f + i * 0.45f
-            val path = Path()
-            path.moveTo(0f, h)
-            var x = 0f
-            while (x <= w + 16f) {
-                path.lineTo(x, yBase + amp * sin(k * x + phase * speed + i * 1.3f))
-                x += 16f
+        if (style == 2) return@Canvas
+
+        if (style == 0) {
+            for (i in 0 until 4) {
+                val amp = h * (0.03f + i * 0.012f)
+                val yBase = h * (0.58f + i * 0.085f)
+                val k = (2f * PI.toFloat() / w) * (0.9f + i * 0.35f)
+                val speed = 1f + i * 0.45f
+                val path = Path()
+                path.moveTo(0f, h)
+                var x = 0f
+                while (x <= w + 16f) {
+                    path.lineTo(x, yBase + amp * sin(k * x + phase * speed + i * 1.3f))
+                    x += 16f
+                }
+                path.lineTo(w, h)
+                path.close()
+                drawPath(
+                    path,
+                    Brush.verticalGradient(
+                        listOf(Color.White.copy(alpha = 0.07f), Color.Transparent),
+                        startY = yBase - amp,
+                        endY = h,
+                    ),
+                )
             }
-            path.lineTo(w, h)
-            path.close()
-            drawPath(
-                path,
-                Brush.verticalGradient(
-                    listOf(Color.White.copy(alpha = 0.07f), Color.Transparent),
-                    startY = yBase - amp,
-                    endY = h,
-                ),
-            )
         }
-        // Aufsteigende Lichtpunkte
-        val n = 46
+        val n = if (style == 1) 80 else 46
         for (j in 0 until n) {
             val rx = frac(sin(j * 12.9898f) * 43758.547f)
             val ry = frac(sin(j * 78.233f) * 12345.679f)
@@ -832,22 +1180,46 @@ private fun frac(v: Float): Float {
     return if (f < 0f) f + 1f else f
 }
 
-// ----------------------- Startvorgang -----------------------
+/** Kleine Vorschau der Stick-Kurve. */
+@Composable
+private fun CurvePreview(s: StickSettings, accent: Color) {
+    Canvas(
+        Modifier
+            .size(width = 70.dp, height = 46.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color.Black.copy(alpha = 0.25f)),
+    ) {
+        val pad = 6f
+        val w = size.width - 2 * pad
+        val h = size.height - 2 * pad
+        val path = Path()
+        for (i in 0..30) {
+            val x = i / 30f
+            val y = s.curveValue(x)
+            val px = pad + x * w
+            val py = pad + h - y * h
+            if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+        }
+        drawPath(path, accent, style = Stroke(width = 4f))
+    }
+}
 
-private val setupHints = listOf(
-    "Überträgt deine Eingaben als Berührungen ins Spiel",
-    "Liefert die Stick-Bewegungen – nur im Spiel aktiv",
-    "Schließ deinen Controller an",
-)
+// ----------------------- Startvorgang -----------------------
 
 @Composable
 private fun BootScreen(
     checks: List<CheckItem>,
     padSkipped: Boolean,
+    accent: Color,
     onFix: (Int) -> Unit,
     onSkipPad: () -> Unit,
     onDone: () -> Unit,
 ) {
+    val setupHints = listOf(
+        tr("Überträgt deine Eingaben als Berührungen ins Spiel", "Turns your inputs into touches in the game"),
+        tr("Liefert die Stick-Bewegungen – nur im Spiel aktiv", "Delivers the stick movement – only active in games"),
+        tr("Schließ deinen Controller an", "Connect your controller"),
+    )
     val logoAlpha = remember { Animatable(0f) }
     val spacing = remember { Animatable(28f) }
     val line = remember { Animatable(0f) }
@@ -856,10 +1228,10 @@ private fun BootScreen(
 
     LaunchedEffect(Unit) {
         SoundFx.startup()
-        launch { logoAlpha.animateTo(1f, tween(1000)) }
-        launch { spacing.animateTo(8f, tween(1500, easing = FastOutSlowInEasing)) }
-        delay(500)
-        line.animateTo(1f, tween(800, easing = FastOutSlowInEasing))
+        launch { logoAlpha.animateTo(1f, tween(700)) }
+        launch { spacing.animateTo(8f, tween(1200, easing = FastOutSlowInEasing)) }
+        delay(300)
+        line.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
         delay(250)
         logoDone = true
     }
@@ -872,9 +1244,9 @@ private fun BootScreen(
         if (ready) {
             if (hadMissing) {
                 SoundFx.unlock()
-                delay(900)
+                delay(800)
             } else {
-                delay(350)
+                delay(300)
             }
             onDone()
         } else {
@@ -919,12 +1291,11 @@ private fun BootScreen(
                 .height(1.dp)
                 .background(
                     Brush.horizontalGradient(
-                        listOf(Color.Transparent, Color.White.copy(alpha = 0.8f), Color.Transparent),
+                        listOf(Color.Transparent, accent.copy(alpha = 0.9f), Color.Transparent),
                     ),
                 ),
         )
 
-        // Nur wenn etwas fehlt: Einrichtung, ohne die es nicht weitergeht
         AnimatedVisibility(
             visible = logoDone && hadMissing && !ready,
             enter = fadeIn(tween(500)) + expandVertically(tween(500)),
@@ -938,9 +1309,9 @@ private fun BootScreen(
                     .background(Color.Black.copy(alpha = 0.28f))
                     .padding(horizontal = 22.dp, vertical = 18.dp),
             ) {
-                Text("Kurz einrichten", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                Text(tr("Kurz einrichten", "Quick setup"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
                 Text(
-                    "Ohne diese Schritte kann PadMapper nicht starten.",
+                    tr("Ohne diese Schritte kann PadMapper nicht starten.", "PadMapper can't start without these steps."),
                     color = Color.White.copy(alpha = 0.6f),
                     fontSize = 13.sp,
                 )
@@ -971,16 +1342,16 @@ private fun BootScreen(
                             }
                             Spacer(Modifier.width(10.dp))
                             if (i < 2) {
-                                ChoiceButton("Einrichten", active = i == firstFixable) { onFix(i) }
+                                ChoiceButton(tr("Einrichten", "Set up"), active = i == firstFixable) { onFix(i) }
                             } else {
-                                Text("Warte …", color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
+                                Text(tr("Warte …", "Waiting …"), color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
                             }
                         }
                     }
                 }
                 AnimatedVisibility(visible = missing[2]) {
                     Text(
-                        "Ohne Controller weiter",
+                        tr("Ohne Controller weiter", "Continue without controller"),
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 13.sp,
                         modifier = Modifier
@@ -997,26 +1368,34 @@ private fun BootScreen(
 
 // ----------------------- Startbildschirm -----------------------
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HomeScreen(
     games: List<GameEntry>,
     selected: Int,
     tab: Int,
     checks: List<CheckItem>,
-    settingSel: Int,
-    diagOn: Boolean,
-    storeIcons: Map<String, ImageBitmap>,
+    accent: Color,
+    ui: UiPrefs,
+    avatar: ImageBitmap?,
+    unreadNews: Boolean,
+    sections: List<CatalogSection>,
+    installedIcons: Map<String, ImageBitmap>,
     storeRow: Int,
     storeSel: Int,
+    settingsRows: List<SRow>,
+    settingSel: Int,
+    ctrlRows: List<SRow>,
+    ctrlSel: Int,
     onSelect: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
     onTab: (Int) -> Unit,
     onPlay: () -> Unit,
-    onEdit: () -> Unit,
     onAdd: () -> Unit,
-    onSetting: (Int) -> Unit,
     onStore: (Int, Int) -> Unit,
+    onRow: (Boolean, Int) -> Unit,
+    onRowFocus: (Boolean, Int) -> Unit,
+    onNews: () -> Unit,
+    onProfile: () -> Unit,
 ) {
     var clock by remember { mutableStateOf(nowClock()) }
     LaunchedEffect(Unit) {
@@ -1028,40 +1407,92 @@ private fun HomeScreen(
     val pad = checks.getOrNull(2)
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val side = if (maxWidth > 700.dp) 48.dp else 24.dp
+        val wide = maxWidth > 760.dp
+        val side = if (maxWidth > 700.dp) 48.dp else 22.dp
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = side, vertical = 26.dp),
+                .padding(horizontal = side, vertical = 24.dp),
         ) {
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TabLabel("Spiele", tab == TAB_GAMES) { onTab(TAB_GAMES) }
-                Spacer(Modifier.width(28.dp))
-                TabLabel("Store", tab == TAB_STORE) { onTab(TAB_STORE) }
-                Spacer(Modifier.width(28.dp))
-                TabLabel("Einstellungen", tab == TAB_SETTINGS) { onTab(TAB_SETTINGS) }
+                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, accent) { onTab(TAB_GAMES) }
+                Spacer(Modifier.width(22.dp))
+                TabLabel("Store", tab == TAB_STORE, accent) { onTab(TAB_STORE) }
+                Spacer(Modifier.width(22.dp))
+                TabLabel("Controller", tab == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
+                Spacer(Modifier.width(22.dp))
+                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
                 Spacer(Modifier.weight(1f))
-                Icon(
-                    Icons.Rounded.SportsEsports,
-                    contentDescription = null,
-                    tint = if (pad?.ok == true) Color.White else Color.White.copy(alpha = 0.35f),
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    if (pad?.ok == true) pad.detail else "Kein Controller",
-                    color = Color.White.copy(alpha = 0.8f),
-                    fontSize = 13.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = 180.dp),
-                )
-                Spacer(Modifier.width(18.dp))
+                if (wide) {
+                    Icon(
+                        Icons.Rounded.SportsEsports,
+                        contentDescription = null,
+                        tint = if (pad?.ok == true) Color.White else Color.White.copy(alpha = 0.35f),
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        if (pad?.ok == true) pad.detail else tr("Kein Controller", "No controller"),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 160.dp),
+                    )
+                    Spacer(Modifier.width(16.dp))
+                }
+                // News-Glocke
+                Box(
+                    Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onNews),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.Notifications, contentDescription = "News", tint = Color.White, modifier = Modifier.size(22.dp))
+                    if (unreadNews) {
+                        Box(
+                            Modifier
+                                .offset(x = 7.dp, y = (-7).dp)
+                                .size(9.dp)
+                                .clip(CircleShape)
+                                .background(accent),
+                        )
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
                 Text(clock, color = Color.White, fontSize = 15.sp)
+                Spacer(Modifier.width(14.dp))
+                // Profil
+                Row(
+                    Modifier
+                        .clip(CircleShape)
+                        .clickable(onClick = onProfile),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(accent.copy(alpha = 0.35f))
+                            .border(2.dp, accent, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (avatar != null) {
+                            Image(avatar, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                        } else {
+                            Icon(Icons.Rounded.Person, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                    if (wide && ui.name.isNotEmpty()) {
+                        Spacer(Modifier.width(8.dp))
+                        Text(ui.name, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 140.dp))
+                    }
+                }
             }
 
-            Spacer(Modifier.height(26.dp))
+            Spacer(Modifier.height(22.dp))
 
             AnimatedContent(
                 targetState = tab,
@@ -1070,11 +1501,22 @@ private fun HomeScreen(
                 modifier = Modifier.weight(1f),
             ) { t ->
                 when (t) {
-                    TAB_GAMES -> GamesTab(games, selected, checks, onSelect, onLongPress, onPlay, onEdit, onAdd) {
+                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd) {
                         onTab(TAB_SETTINGS)
                     }
-                    TAB_STORE -> StoreTab(storeIcons, storeRow, storeSel, onStore)
-                    else -> SettingsTab(checks, settingSel, diagOn, onSetting)
+                    TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore)
+                    TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
+                    else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp)) {
+                            Icon(Icons.Rounded.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                tr("PadMapper basiert auf Key Mapper von sds100 (GPL-3.0).", "PadMapper is based on Key Mapper by sds100 (GPL-3.0)."),
+                                color = Color.White.copy(alpha = 0.5f),
+                                fontSize = 12.sp,
+                            )
+                        }
+                    }
                 }
             }
 
@@ -1082,129 +1524,15 @@ private fun HomeScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .padding(top = 14.dp),
+                    .padding(top = 12.dp),
                 horizontalArrangement = Arrangement.End,
             ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> "A Spielen   X Steuerung   Y Entfernen   R1 Store"
-                    TAB_STORE -> "A Im Play Store öffnen   B Zurück   L1/R1 Reiter"
-                    else -> "A Auswählen   B Zurück   L1 Store"
+                    TAB_GAMES -> tr("A Spielen   Y Entfernen   Select News   L1/R1 Reiter", "A Play   Y Remove   Select News   L1/R1 Tabs")
+                    TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
                 Text(hint, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
-            }
-        }
-    }
-}
-
-// ----------------------- Store -----------------------
-
-@Composable
-private fun StoreTab(
-    icons: Map<String, ImageBitmap>,
-    row: Int,
-    sel: Int,
-    onOpen: (Int, Int) -> Unit,
-) {
-    val linkState = rememberLazyListState()
-    val gameState = rememberLazyListState()
-    LaunchedEffect(row, sel) {
-        try {
-            if (row == 0) linkState.animateScrollToItem(max(0, sel - 1)) else gameState.animateScrollToItem(max(0, sel - 1))
-        } catch (_: Exception) {
-        }
-    }
-
-    Column(Modifier.fillMaxSize()) {
-        Text("Stöbern", color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
-        Spacer(Modifier.height(12.dp))
-        LazyRow(
-            state = linkState,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(end = 40.dp),
-        ) {
-            itemsIndexed(storeLinks) { i, l ->
-                val s = row == 0 && i == sel
-                Row(
-                    Modifier
-                        .width(220.dp)
-                        .height(86.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(Color.White.copy(alpha = if (s) 0.24f else 0.1f))
-                        .border(if (s) 3.dp else 0.dp, Color.White, RoundedCornerShape(22.dp))
-                        .clickable { onOpen(0, i) }
-                        .padding(horizontal = 18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(l.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
-                    Spacer(Modifier.width(14.dp))
-                    Column {
-                        Text(l.title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                        Text(l.subtitle, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
-                    }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(30.dp))
-        Text("Beliebt mit Controller", color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
-        Spacer(Modifier.height(12.dp))
-        LazyRow(
-            state = gameState,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            contentPadding = PaddingValues(end = 40.dp),
-        ) {
-            itemsIndexed(storeGames) { i, g ->
-                val s = row == 1 && i == sel
-                val size by animateDpAsState(if (s) 150.dp else 128.dp, tween(250), label = "storeTile")
-                Column(
-                    Modifier
-                        .width(150.dp)
-                        .clickable { onOpen(1, i) },
-                ) {
-                    Box(
-                        Modifier
-                            .height(150.dp)
-                            .fillMaxWidth(),
-                        contentAlignment = Alignment.BottomStart,
-                    ) {
-                        Box(
-                            Modifier
-                                .size(size)
-                                .clip(RoundedCornerShape(26.dp))
-                                .background(
-                                    Brush.linearGradient(listOf(lerp(g.color, Color.White, 0.15f), lerp(g.color, Color.Black, 0.45f))),
-                                )
-                                .border(if (s) 3.dp else 0.dp, Color.White, RoundedCornerShape(26.dp)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            val icon = icons[g.pkg]
-                            if (icon != null) {
-                                Image(icon, contentDescription = g.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                            } else {
-                                Text(
-                                    g.name.take(1),
-                                    color = Color.White,
-                                    fontSize = 52.sp,
-                                    fontWeight = FontWeight.Light,
-                                )
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        g.name,
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        if (icons.containsKey(g.pkg)) "Installiert" else g.genre,
-                        color = if (icons.containsKey(g.pkg)) Color(0xFF7CE0B0) else Color.White.copy(alpha = 0.6f),
-                        fontSize = 12.sp,
-                    )
-                }
             }
         }
     }
@@ -1213,7 +1541,7 @@ private fun StoreTab(
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
 
 @Composable
-private fun TabLabel(text: String, active: Boolean, onClick: () -> Unit) {
+private fun TabLabel(text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
     Column(
         Modifier.clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1221,8 +1549,9 @@ private fun TabLabel(text: String, active: Boolean, onClick: () -> Unit) {
         Text(
             text,
             color = if (active) Color.White else Color.White.copy(alpha = 0.55f),
-            fontSize = 18.sp,
+            fontSize = 17.sp,
             fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
+            maxLines = 1,
         )
         Spacer(Modifier.height(5.dp))
         val w by animateDpAsState(if (active) 26.dp else 0.dp, tween(300), label = "tabLine")
@@ -1231,7 +1560,7 @@ private fun TabLabel(text: String, active: Boolean, onClick: () -> Unit) {
                 .width(w)
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(Color.White),
+                .background(accent),
         )
     }
 }
@@ -1242,10 +1571,10 @@ private fun GamesTab(
     games: List<GameEntry>,
     selected: Int,
     checks: List<CheckItem>,
+    accent: Color,
     onSelect: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
     onPlay: () -> Unit,
-    onEdit: () -> Unit,
     onAdd: () -> Unit,
     onFixSetup: () -> Unit,
 ) {
@@ -1275,7 +1604,7 @@ private fun GamesTab(
                     Modifier
                         .size(s)
                         .clip(RoundedCornerShape(22.dp))
-                        .border(if (sel) 3.dp else 0.dp, Color.White, RoundedCornerShape(22.dp))
+                        .border(if (sel) 3.dp else 0.dp, accent, RoundedCornerShape(22.dp))
                         .combinedClickable(
                             onClick = { onSelect(i) },
                             onLongClick = { onLongPress(i) },
@@ -1297,11 +1626,11 @@ private fun GamesTab(
                         .size(s)
                         .clip(RoundedCornerShape(22.dp))
                         .background(Color.White.copy(alpha = if (sel) 0.22f else 0.12f))
-                        .border(if (sel) 3.dp else 0.dp, Color.White, RoundedCornerShape(22.dp))
+                        .border(if (sel) 3.dp else 0.dp, accent, RoundedCornerShape(22.dp))
                         .clickable { onSelect(addIndex) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.Add, contentDescription = "Spiel hinzufügen", tint = Color.White, modifier = Modifier.size(36.dp))
+                    Icon(Icons.Rounded.Add, contentDescription = tr("Spiel hinzufügen", "Add game"), tint = Color.White, modifier = Modifier.size(36.dp))
                 }
             }
         }
@@ -1317,9 +1646,13 @@ private fun GamesTab(
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = Color(0xFFFFC46B), modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = WarnAmber, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
-                Text("Einrichtung unvollständig – in den Einstellungen beheben", color = Color.White, fontSize = 14.sp)
+                Text(
+                    tr("Einrichtung unvollständig – in den Einstellungen beheben", "Setup incomplete – fix it in settings"),
+                    color = Color.White,
+                    fontSize = 14.sp,
+                )
             }
             Spacer(Modifier.height(18.dp))
         }
@@ -1335,7 +1668,7 @@ private fun GamesTab(
             val g = games.firstOrNull { it.pkg == key }
             Column {
                 Text(
-                    g?.label ?: "Spiel hinzufügen",
+                    g?.label ?: tr("Spiel hinzufügen", "Add game"),
                     color = Color.White,
                     fontSize = 44.sp,
                     fontWeight = FontWeight.Medium,
@@ -1344,18 +1677,15 @@ private fun GamesTab(
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    if (g != null) profileInfo(g.pkg) else "Wähle eine installierte App aus, die PadMapper steuern soll",
+                    if (g != null) profileInfo(g.pkg) else tr("Wähle eine installierte App aus, die PadMapper steuern soll", "Pick an installed app for PadMapper to control"),
                     color = Color.White.copy(alpha = 0.75f),
                     fontSize = 16.sp,
                 )
                 Spacer(Modifier.height(22.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (g != null) {
-                        PillButton("Spielen", Icons.Rounded.PlayArrow, primary = true, onClick = onPlay)
-                        PillButton("Steuerung", Icons.Rounded.Tune, primary = false, onClick = onEdit)
-                    } else {
-                        PillButton("App auswählen", Icons.Rounded.Add, primary = true, onClick = onAdd)
-                    }
+                if (g != null) {
+                    PillButton(tr("Spielen", "Play"), Icons.Rounded.PlayArrow, primary = true, onClick = onPlay)
+                } else {
+                    PillButton(tr("App auswählen", "Choose app"), Icons.Rounded.Add, primary = true, onClick = onAdd)
                 }
             }
         }
@@ -1369,7 +1699,7 @@ private fun PillButton(text: String, icon: ImageVector, primary: Boolean, onClic
             .clip(CircleShape)
             .background(if (primary) Color.White else Color.White.copy(alpha = 0.18f))
             .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+            .padding(horizontal = 26.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val fg = if (primary) Color(0xFF111111) else Color.White
@@ -1379,94 +1709,373 @@ private fun PillButton(text: String, icon: ImageVector, primary: Boolean, onClic
     }
 }
 
+// ----------------------- Store -----------------------
+
 @Composable
-private fun SettingsTab(checks: List<CheckItem>, sel: Int, diagOn: Boolean, onSetting: (Int) -> Unit) {
-    val acc = checks[0]
-    val ime = checks[1]
-    Column(
-        Modifier
-            .fillMaxSize()
-            .widthIn(max = 720.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+private fun StoreTab(
+    sections: List<CatalogSection>,
+    installedIcons: Map<String, ImageBitmap>,
+    accent: Color,
+    row: Int,
+    sel: Int,
+    onOpen: (Int, Int) -> Unit,
+) {
+    val outer = rememberLazyListState()
+    LaunchedEffect(row) {
+        try {
+            outer.animateScrollToItem(row)
+        } catch (_: Exception) {
+        }
+    }
+    val remoteIcons = StoreCatalog.icons
+
+    LazyColumn(
+        state = outer,
+        verticalArrangement = Arrangement.spacedBy(26.dp),
+        contentPadding = PaddingValues(bottom = 120.dp),
+        modifier = Modifier.fillMaxSize(),
     ) {
-        SettingRow(
-            icon = Icons.Rounded.Accessibility,
-            title = "Bedienungshilfe",
-            status = if (acc.ok) "Aktiv" else "Aus – zum Einschalten öffnen",
-            ok = acc.ok,
-            selected = sel == 0,
-            onClick = { onSetting(0) },
-        )
-        SettingRow(
-            icon = Icons.Rounded.Keyboard,
-            title = "PadMapper-Tastatur",
-            status = if (ime.ok) "Aktiviert – schaltet im Spiel automatisch um" else "Nicht aktiviert – zum Aktivieren öffnen",
-            ok = ime.ok,
-            selected = sel == 1,
-            onClick = { onSetting(1) },
-        )
-        SettingRow(
-            icon = Icons.Rounded.BugReport,
-            title = "Diagnose im Spiel anzeigen",
-            status = if (diagOn) "An" else "Aus",
-            ok = null,
-            selected = sel == 2,
-            onClick = { onSetting(2) },
-            trailing = {
-                Switch(
-                    checked = diagOn,
-                    onCheckedChange = { onSetting(2) },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = Color.White.copy(alpha = 0.4f),
-                    ),
-                )
-            },
-        )
-        Spacer(Modifier.height(10.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(
-                "PadMapper basiert auf Key Mapper von sds100 (GPL-3.0).",
-                color = Color.White.copy(alpha = 0.5f),
-                fontSize = 12.sp,
-            )
+        item(key = "links") {
+            val st = rememberLazyListState()
+            LaunchedEffect(row, sel) {
+                if (row == 0) {
+                    try {
+                        st.animateScrollToItem(max(0, sel - 1))
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+            Column {
+                Text(tr("Stöbern", "Browse"), color = Color.White.copy(alpha = 0.75f), fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(12.dp))
+                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                    itemsIndexed(storeLinks) { i, l ->
+                        val s = row == 0 && i == sel
+                        Row(
+                            Modifier
+                                .width(220.dp)
+                                .height(80.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(Color.White.copy(alpha = if (s) 0.24f else 0.1f))
+                                .border(if (s) 3.dp else 0.dp, accent, RoundedCornerShape(22.dp))
+                                .clickable { onOpen(0, i) }
+                                .padding(horizontal = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(l.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+                            Spacer(Modifier.width(14.dp))
+                            Column {
+                                Text(tr(l.de, l.en), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                                Text(tr(l.subDe, l.subEn), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        sections.forEachIndexed { si, sec ->
+            val r = si + 1
+            item(key = "sec_" + sec.de) {
+                val st = rememberLazyListState()
+                LaunchedEffect(row, sel) {
+                    if (row == r) {
+                        try {
+                            st.animateScrollToItem(max(0, sel - 1))
+                        } catch (_: Exception) {
+                        }
+                    }
+                }
+                Column {
+                    Text(sec.title(), color = Color.White.copy(alpha = 0.75f), fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                    Spacer(Modifier.height(12.dp))
+                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                        itemsIndexed(sec.games, key = { _, g -> g.pkg }) { i, g ->
+                            val s = row == r && i == sel
+                            val size by animateDpAsState(if (s) 140.dp else 120.dp, tween(250), label = "storeTile")
+                            val installed = installedIcons[g.pkg]
+                            val icon = installed ?: remoteIcons[g.pkg]
+                            Column(
+                                Modifier
+                                    .width(140.dp)
+                                    .clickable { onOpen(r, i) },
+                            ) {
+                                Box(
+                                    Modifier
+                                        .height(140.dp)
+                                        .fillMaxWidth(),
+                                    contentAlignment = Alignment.BottomStart,
+                                ) {
+                                    Box(
+                                        Modifier
+                                            .size(size)
+                                            .clip(RoundedCornerShape(26.dp))
+                                            .background(Color.White.copy(alpha = 0.1f))
+                                            .border(if (s) 3.dp else 0.dp, accent, RoundedCornerShape(26.dp)),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        if (icon != null) {
+                                            Image(icon, contentDescription = g.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                                        } else {
+                                            Text(g.name.take(1), color = Color.White, fontSize = 48.sp, fontWeight = FontWeight.Light)
+                                        }
+                                    }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    g.name,
+                                    color = Color.White,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    if (installed != null) {
+                                        Text(tr("Installiert", "Installed"), color = OkGreen, fontSize = 12.sp)
+                                    } else {
+                                        if (g.score > 0) {
+                                            Icon(Icons.Rounded.Star, contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(12.dp))
+                                            Spacer(Modifier.width(3.dp))
+                                            Text(
+                                                String.format(Locale.GERMAN, "%.1f", g.score),
+                                                color = Color.White.copy(alpha = 0.7f),
+                                                fontSize = 12.sp,
+                                            )
+                                            Spacer(Modifier.width(6.dp))
+                                        }
+                                        Text(
+                                            g.genre.ifEmpty { sec.title() },
+                                            color = Color.White.copy(alpha = 0.55f),
+                                            fontSize = 12.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
+// ----------------------- Einstellungs-Listen -----------------------
+
 @Composable
-private fun SettingRow(
-    icon: ImageVector,
-    title: String,
-    status: String,
-    ok: Boolean?,
-    selected: Boolean,
-    onClick: () -> Unit,
-    trailing: (@Composable () -> Unit)? = null,
+private fun RowsTab(
+    rows: List<SRow>,
+    sel: Int,
+    accent: Color,
+    onClick: (Int) -> Unit,
+    onFocus: (Int) -> Unit,
+    footer: (@Composable () -> Unit)? = null,
 ) {
-    Row(
+    val st = rememberLazyListState()
+    LaunchedEffect(sel) {
+        try {
+            st.animateScrollToItem(max(0, sel - 2))
+        } catch (_: Exception) {
+        }
+    }
+    LazyColumn(
+        state = st,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(bottom = 80.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .widthIn(max = 760.dp),
+    ) {
+        itemsIndexed(rows) { i, r ->
+            if (r.kind == RowKind.HEADER) {
+                Text(
+                    r.title,
+                    color = Color.White.copy(alpha = 0.6f),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.padding(top = if (i == 0) 0.dp else 14.dp, bottom = 2.dp, start = 4.dp),
+                )
+            } else {
+                SettingRowView(r, i == sel, accent, onClick = { onClick(i) }, onFocus = { onFocus(i) })
+            }
+        }
+        if (footer != null) item { footer() }
+    }
+}
+
+@Composable
+private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: () -> Unit, onFocus: () -> Unit) {
+    Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(Color.White.copy(alpha = if (selected) 0.2f else 0.08f))
-            .border(if (selected) 2.dp else 0.dp, Color.White.copy(alpha = 0.8f), RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .border(if (selected) 2.dp else 0.dp, accent.copy(alpha = 0.9f), RoundedCornerShape(18.dp))
+            .clickable(enabled = r.kind == RowKind.ACTION || r.kind == RowKind.SWITCH, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
-        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
-        Spacer(Modifier.width(16.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-            Text(status, color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (r.icon != null) {
+                Icon(r.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                Spacer(Modifier.width(16.dp))
+            }
+            Column(Modifier.weight(1f)) {
+                Text(r.title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                if (r.subtitle.isNotEmpty()) {
+                    Text(r.subtitle, color = Color.White.copy(alpha = 0.62f), fontSize = 13.sp)
+                }
+            }
+            when (r.kind) {
+                RowKind.SWITCH -> Switch(
+                    checked = r.checked,
+                    onCheckedChange = { onClick() },
+                    colors = SwitchDefaults.colors(
+                        checkedThumbColor = Color.White,
+                        checkedTrackColor = accent.copy(alpha = 0.7f),
+                    ),
+                )
+                RowKind.SLIDER -> Text(r.valueText, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                RowKind.ACTION -> when (r.ok) {
+                    true -> Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = OkGreen)
+                    false -> Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = WarnAmber)
+                    else -> Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = Color.White.copy(alpha = 0.6f))
+                }
+                RowKind.CHOICE -> r.preview?.invoke()
+                else -> {}
+            }
         }
-        when {
-            trailing != null -> trailing()
-            ok == true -> Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = Color(0xFF7CE0B0))
-            ok == false -> Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = Color(0xFFFFC46B))
-            else -> Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = Color.White.copy(alpha = 0.6f))
+        if (r.kind == RowKind.SLIDER) {
+            Slider(
+                value = r.value.coerceIn(0f, 1f),
+                onValueChange = {
+                    onFocus()
+                    r.onSlide(it)
+                },
+                colors = SliderDefaults.colors(
+                    thumbColor = Color.White,
+                    activeTrackColor = accent,
+                    inactiveTrackColor = Color.White.copy(alpha = 0.2f),
+                ),
+            )
+        }
+        if (r.kind == RowKind.CHOICE) {
+            Spacer(Modifier.height(10.dp))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                itemsIndexed(r.choices) { ci, c ->
+                    val on = ci == r.choice
+                    val col = r.choiceColors?.getOrNull(ci)
+                    Row(
+                        Modifier
+                            .clip(CircleShape)
+                            .background(if (on) Color.White else Color.White.copy(alpha = 0.12f))
+                            .clickable {
+                                onFocus()
+                                r.onChoose(ci)
+                            }
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (col != null) {
+                            Box(
+                                Modifier
+                                    .size(14.dp)
+                                    .clip(CircleShape)
+                                    .background(col)
+                                    .border(1.dp, Color.Black.copy(alpha = 0.3f), CircleShape),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(c, color = if (on) Color(0xFF111111) else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ----------------------- News -----------------------
+
+@Composable
+private fun NewsPanel(items: List<NewsItem>, accent: Color, onClose: () -> Unit) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.6f))
+            .clickable(onClick = onClose),
+        contentAlignment = Alignment.TopEnd,
+    ) {
+        Column(
+            Modifier
+                .padding(top = 70.dp, end = 30.dp, start = 30.dp)
+                .widthIn(max = 460.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(Color(0xFF15171C))
+                .clickable(enabled = false) {}
+                .padding(22.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Notifications, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(10.dp))
+                Text(tr("Neuigkeiten", "News"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+            }
+            Spacer(Modifier.height(14.dp))
+            if (items.isEmpty()) {
+                Text(tr("Noch keine Neuigkeiten.", "No news yet."), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
+            }
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                itemsIndexed(items) { _, n ->
+                    Column {
+                        Text(n.date, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp)
+                        Text(n.title(), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(n.text(), color = Color.White.copy(alpha = 0.75f), fontSize = 14.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ----------------------- Name ändern -----------------------
+
+@Composable
+private fun NameDialog(initial: String, accent: Color, onSave: (String) -> Unit, onCancel: () -> Unit) {
+    var text by remember { mutableStateOf(initial) }
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f))
+            .clickable(onClick = onCancel),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .widthIn(max = 420.dp)
+                .clip(RoundedCornerShape(26.dp))
+                .background(Color(0xFF15171C))
+                .clickable(enabled = false) {}
+                .padding(24.dp),
+        ) {
+            Text(tr("Spielername", "Player name"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(14.dp))
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it.take(24) },
+                singleLine = true,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    focusedBorderColor = accent,
+                    unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
+                    cursorColor = accent,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(18.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ChoiceButton(tr("Abbrechen", "Cancel"), active = false, onClick = onCancel)
+                ChoiceButton(tr("Speichern", "Save"), active = true) { onSave(text) }
+            }
         }
     }
 }
@@ -1545,8 +2154,8 @@ private fun AppPicker(exclude: Set<String>, onPick: (String) -> Unit, onClose: (
                 .clickable(enabled = false) {}
                 .padding(24.dp),
         ) {
-            Text("Spiel hinzufügen", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Medium)
-            Text("Wähle eine App aus, die in deiner Spielereihe erscheinen soll", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
+            Text(tr("Spiel hinzufügen", "Add game"), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Medium)
+            Text(tr("Wähle eine App aus, die in deiner Spielereihe erscheinen soll", "Pick an app to show in your game row"), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
             Spacer(Modifier.height(18.dp))
             val list = apps
             if (list == null) {
@@ -1649,12 +2258,12 @@ private fun ConfirmRemove(game: GameEntry, onYes: () -> Unit, onNo: () -> Unit) 
                     .clip(RoundedCornerShape(18.dp)),
             )
             Spacer(Modifier.height(14.dp))
-            Text("${game.label} aus der Liste entfernen?", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
-            Text("Das Spiel bleibt installiert. Die Belegung ist dann aus.", color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp)
+            Text(tr("${game.label} aus der Liste entfernen?", "Remove ${game.label} from the list?"), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+            Text(tr("Das Spiel bleibt installiert. Die Belegung ist dann aus.", "The game stays installed. Mapping is turned off."), color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp)
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                ChoiceButton("Behalten", active = !yes, onClick = onNo)
-                ChoiceButton("Entfernen", active = yes, onClick = onYes)
+                ChoiceButton(tr("Behalten", "Keep"), active = !yes, onClick = onNo)
+                ChoiceButton(tr("Entfernen", "Remove"), active = yes, onClick = onYes)
             }
         }
     }

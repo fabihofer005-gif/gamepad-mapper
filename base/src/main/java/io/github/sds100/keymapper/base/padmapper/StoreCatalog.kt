@@ -20,7 +20,7 @@ import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 
-class CatalogGame(val pkg: String, val name: String)
+class CatalogGame(val pkg: String, val name: String, val icon: String = "", val genre: String = "", val score: Double = 0.0)
 
 class CatalogSection(val de: String, val en: String, val games: List<CatalogGame>) {
     fun title(): String = tr(de, en)
@@ -57,7 +57,13 @@ object StoreCatalog {
                 s.optString("en", s.optString("de")),
                 (0 until g.length()).map { j ->
                     val x = g.getJSONObject(j)
-                    CatalogGame(x.getString("pkg"), x.optString("name", x.getString("pkg")))
+                    CatalogGame(
+                        x.getString("pkg"),
+                        x.optString("name", x.getString("pkg")),
+                        x.optString("icon", ""),
+                        x.optString("genre", ""),
+                        x.optDouble("score", 0.0),
+                    )
                 },
             )
         }
@@ -93,13 +99,14 @@ object StoreCatalog {
     }
 
     /** Fehlende Bilder laden (zuerst aus dem Speicher, sonst von der Play-Store-Seite). */
-    suspend fun loadIcons(ctx: Context, pkgs: List<String>) = withContext(Dispatchers.IO) {
+    suspend fun loadIcons(ctx: Context, games: List<CatalogGame>) = withContext(Dispatchers.IO) {
         val gate = Semaphore(4)
         coroutineScope {
-            pkgs.filter { it !in icons && it !in failed }.map { pkg ->
+            games.filter { it.pkg !in icons && it.pkg !in failed }.distinctBy { it.pkg }.map { g ->
+                val pkg = g.pkg
                 async {
                     gate.withPermit {
-                        val img = loadIcon(ctx, pkg)
+                        val img = loadIcon(ctx, pkg, g.icon)
                         if (img != null) icons[pkg] = img else failed.add(pkg)
                     }
                 }
@@ -107,7 +114,7 @@ object StoreCatalog {
         }
     }
 
-    private fun loadIcon(ctx: Context, pkg: String): ImageBitmap? {
+    private fun loadIcon(ctx: Context, pkg: String, knownUrl: String): ImageBitmap? {
         val file = File(iconDir(ctx), "$pkg.png")
         try {
             if (file.exists()) {
@@ -115,7 +122,7 @@ object StoreCatalog {
             }
         } catch (_: Exception) {
         }
-        val url = findIconUrl(pkg) ?: return null
+        val url = knownUrl.ifEmpty { null } ?: findIconUrl(pkg) ?: return null
         return try {
             val c = URL(url).openConnection() as HttpURLConnection
             c.setRequestProperty("User-Agent", UA)
