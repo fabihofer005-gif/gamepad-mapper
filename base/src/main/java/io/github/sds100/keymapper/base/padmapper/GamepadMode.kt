@@ -4,7 +4,6 @@ import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
-import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Point
@@ -196,13 +195,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun currentImePkg(): String? =
         Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
 
-    @Suppress("DEPRECATION")
-    private fun isGame(pkg: String): Boolean = try {
-        val ai = svc.packageManager.getApplicationInfo(pkg, 0)
-        ai.category == ApplicationInfo.CATEGORY_GAME || (ai.flags and ApplicationInfo.FLAG_IS_GAME) != 0
-    } catch (_: Exception) {
-        false
-    }
+    private fun isGame(pkg: String): Boolean = GameLibrary.isGame(ctx, pkg)
 
     private fun switchTo(pkg: String?) {
         if (editor != null) closeEditor()
@@ -218,6 +211,12 @@ class GamepadMode(private val svc: AccessibilityService) {
         updateScreen()
         updateFab()
         applyKeyboard()
+        // "Steuerung" im Startbildschirm gedrückt -> Editor gleich öffnen
+        if (pkg != null && GameLibrary.consumeEditorRequest(ctx, pkg)) {
+            handler.postDelayed({
+                if (started && currentPkg == pkg && editor == null) openEditor()
+            }, 1200)
+        }
     }
 
     private fun reloadProfile() {
@@ -392,7 +391,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         val f = fab ?: return
         val show = (profile != null || currentIsGame) && editor == null
         f.visibility = if (show) View.VISIBLE else View.GONE
-        updateDiag(show)
+        updateDiag(show && GameLibrary.diagEnabled(ctx))
         f.alpha = if (mappingOn) 1f else 0.4f
     }
 

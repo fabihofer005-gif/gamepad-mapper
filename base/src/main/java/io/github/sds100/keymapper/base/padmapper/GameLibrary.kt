@@ -1,0 +1,104 @@
+package io.github.sds100.keymapper.base.padmapper
+
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.os.SystemClock
+
+/**
+ * Welche Apps in der Spielereihe stehen.
+ * Automatisch: alle installierten Apps, die Android als Spiel kennt.
+ * Dazu kommen selbst hinzugefügte Apps; selbst entfernte werden ausgeblendet.
+ */
+object GameLibrary {
+    private fun prefs(ctx: Context): SharedPreferences =
+        ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
+
+    private fun set(ctx: Context, key: String): Set<String> =
+        prefs(ctx).getStringSet(key, emptySet())?.toSet() ?: emptySet()
+
+    fun add(ctx: Context, pkg: String) {
+        prefs(ctx).edit()
+            .putStringSet("added", set(ctx, "added") + pkg)
+            .putStringSet("hidden", set(ctx, "hidden") - pkg)
+            .apply()
+    }
+
+    fun remove(ctx: Context, pkg: String) {
+        prefs(ctx).edit()
+            .putStringSet("added", set(ctx, "added") - pkg)
+            .putStringSet("hidden", set(ctx, "hidden") + pkg)
+            .apply()
+    }
+
+    fun isHidden(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "hidden")
+
+    fun isAdded(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "added")
+
+    @Suppress("DEPRECATION")
+    fun isSystemGame(pm: PackageManager, pkg: String): Boolean = try {
+        val ai = pm.getApplicationInfo(pkg, 0)
+        ai.category == ApplicationInfo.CATEGORY_GAME || (ai.flags and ApplicationInfo.FLAG_IS_GAME) != 0
+    } catch (_: Exception) {
+        false
+    }
+
+    /** Für die Spielerkennung im Hintergrund. */
+    fun isGame(ctx: Context, pkg: String): Boolean {
+        if (isHidden(ctx, pkg)) return false
+        return isAdded(ctx, pkg) || isSystemGame(ctx.packageManager, pkg)
+    }
+
+    /** Alle Apps mit Startsymbol (Paketnamen), ohne uns selbst. */
+    fun launchablePackages(ctx: Context): List<String> {
+        val pm = ctx.packageManager
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        return try {
+            pm.queryIntentActivities(intent, 0)
+                .map { it.activityInfo.packageName }
+                .filter { it != ctx.packageName }
+                .distinct()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    /** Paketnamen der Spielereihe. */
+    fun games(ctx: Context): List<String> {
+        val pm = ctx.packageManager
+        val added = set(ctx, "added")
+        val hidden = set(ctx, "hidden")
+        val withProfile = ProfileStore.profiles.filter { it.elements.isNotEmpty() }.map { it.pkg }.toSet()
+        return launchablePackages(ctx).filter { pkg ->
+            pkg !in hidden && (pkg in added || pkg in withProfile || isSystemGame(pm, pkg))
+        }
+    }
+
+    // ---------- Diagnose-Anzeige im Spiel ----------
+
+    fun diagEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean("diag", false)
+
+    fun setDiag(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("diag", on).apply()
+    }
+
+    // ---------- "Steuerung" aus dem Startbildschirm ----------
+
+    /** Beim nächsten Öffnen dieses Spiels gleich den Editor zeigen. */
+    fun requestEditor(ctx: Context, pkg: String) {
+        prefs(ctx).edit()
+            .putString("editorPkg", pkg)
+            .putLong("editorAt", SystemClock.elapsedRealtime())
+            .apply()
+    }
+
+    fun consumeEditorRequest(ctx: Context, pkg: String): Boolean {
+        val p = prefs(ctx)
+        val want = p.getString("editorPkg", null) ?: return false
+        val at = p.getLong("editorAt", 0L)
+        p.edit().remove("editorPkg").apply()
+        return want == pkg && SystemClock.elapsedRealtime() - at < 30_000
+    }
+}
