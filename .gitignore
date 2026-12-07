@@ -100,4 +100,4 @@ evdev/.cxx
 evdev/src/main/rust/*/target
 .kotlin/*
 # PadMapper-Signaturschlüssel (nur für Eigengebrauch) mitversionieren
-!app/padmapper.jks
+app/padmapper.jks

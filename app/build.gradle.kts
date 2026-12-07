@@ -38,12 +38,13 @@ android {
     }
 
     signingConfigs {
-        // Fester Schlüssel für PadMapper, damit neue Versionen über die alte installiert werden können
+        // Fester Schlüssel für PadMapper. Er liegt nur verschlüsselt im Repository (padmapper.jks.enc);
+        // der Build-Server entschlüsselt ihn mit dem geheimen Passwort PM_KEY_PASS (GitHub-Secret).
         create("padmapper") {
             storeFile = file("padmapper.jks")
-            storePassword = "padmapper"
+            storePassword = System.getenv("PM_KEY_PASS")
             keyAlias = "padmapper"
-            keyPassword = "padmapper"
+            keyPassword = System.getenv("PM_KEY_PASS")
         }
         create("release") {
             storeFile = file("keystore.jks")
