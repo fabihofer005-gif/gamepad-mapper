@@ -1029,16 +1029,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
                 if (picker || removeAsk != null || nameEdit) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
-                    val startFocus = topFocus
                     when (code) {
-                        KeyEvent.KEYCODE_DPAD_LEFT -> if (topFocus > 0) {
-                            topFocus--
-                            SoundFx.move()
-                        }
-                        KeyEvent.KEYCODE_DPAD_RIGHT -> if (topFocus < TOP_PROFILE) {
-                            topFocus++
-                            SoundFx.move()
-                        }
+                        // Pfeile links/rechts bewegen oben nichts mehr – dafür L1/R1
+                        KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP -> {}
                         KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_BUTTON_B -> {
                             topFocus = -1
                             SoundFx.back()
@@ -1059,13 +1052,25 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 }
                             }
                         }
-                        // L1/R1 wechseln nur die Reiter (Glocke und Profil: ▲ und dann ◀ ▶)
-                        KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L1 -> topFocus = -1
+                        // L1/R1: … Einstellungen → Glocke → Profil und zurück
+                        KeyEvent.KEYCODE_BUTTON_R1 -> if (topFocus == TOP_BELL) {
+                            topFocus = TOP_PROFILE
+                            SoundFx.move()
+                        }
+                        KeyEvent.KEYCODE_BUTTON_L1 -> when (topFocus) {
+                            TOP_PROFILE -> {
+                                topFocus = TOP_BELL
+                                SoundFx.move()
+                            }
+                            else -> {
+                                topFocus = -1
+                                tab = TAB_SETTINGS
+                                SoundFx.move()
+                            }
+                        }
                         else -> return@onPreviewKeyEvent false
                     }
-                    // L1/R1 auf einem Reiter in der Leiste: normal weiter zum nächsten Reiter
-                    val shoulder = code == KeyEvent.KEYCODE_BUTTON_L1 || code == KeyEvent.KEYCODE_BUTTON_R1
-                    if (!shoulder) return@onPreviewKeyEvent true
+                    return@onPreviewKeyEvent true
                 }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
@@ -1103,14 +1108,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                         val dir = if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
                         when (tab) {
-                            TAB_GAMES -> if (dir < 0) {
-                                topFocus = TAB_GAMES
-                                SoundFx.move()
-                            }
-                            TAB_STORE -> if (dir < 0 && storeRow == 0) {
-                                topFocus = TAB_STORE
-                                SoundFx.move()
-                            } else {
+                            TAB_GAMES -> {}
+                            TAB_STORE -> {
                                 val nr = (storeRow + dir).coerceIn(0, sections.size)
                                 if (nr != storeRow) {
                                     storeRow = nr
@@ -1118,10 +1117,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                     SoundFx.move()
                                 }
                             }
-                            TAB_NEWS -> if (dir < 0 && newsRow == 0) {
-                                topFocus = TAB_NEWS
-                                SoundFx.move()
-                            } else {
+                            TAB_NEWS -> {
                                 val nr = (newsRow + dir).coerceIn(0, 2)
                                 if (nr != newsRow) {
                                     newsRow = nr
@@ -1134,18 +1130,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 if (n != ctrlSel) {
                                     ctrlSel = n
                                     SoundFx.move()
-                                } else if (dir < 0) {
-                                    topFocus = TAB_CONTROLLER
-                                    SoundFx.move()
                                 }
                             }
                             TAB_SETTINGS -> {
                                 val n = moveInRows(settingsRows, settingSel, dir)
                                 if (n != settingSel) {
                                     settingSel = n
-                                    SoundFx.move()
-                                } else if (dir < 0) {
-                                    topFocus = TAB_SETTINGS
                                     SoundFx.move()
                                 }
                             }
@@ -1172,7 +1162,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_R1 -> {
-                        switchTab(min(TAB_SETTINGS, tab + 1))
+                        if (tab == TAB_SETTINGS) {
+                            topFocus = TOP_BELL
+                            SoundFx.move()
+                        } else {
+                            switchTab(tab + 1)
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B -> {
