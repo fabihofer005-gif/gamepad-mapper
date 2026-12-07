@@ -18,7 +18,10 @@ object UpdateCheck {
     /** Neuere Version, falls vorhanden */
     val available = mutableStateOf<Update?>(null)
 
-    private var checked = false
+    /** Letzte erfolgreiche Prüfung. Die App läuft dank Bedienungshilfe dauerhaft weiter,
+     *  darum wird beim Öffnen erneut geprüft, höchstens alle 10 Minuten. */
+    private var lastCheck = 0L
+    private var running = false
 
     /** Nummer dieser Version (aus "4.7.2-padmapper.53"), 0 wenn unbekannt */
     fun currentNumber(ctx: Context): Int = try {
@@ -29,10 +32,14 @@ object UpdateCheck {
     }
 
     suspend fun check(ctx: Context) = withContext(Dispatchers.IO) {
-        if (checked) return@withContext
-        checked = true
+        val now = System.currentTimeMillis()
+        if (running || now - lastCheck < 10 * 60 * 1000L) return@withContext
+        running = true
         val current = currentNumber(ctx)
-        if (current <= 0) return@withContext
+        if (current <= 0) {
+            running = false
+            return@withContext
+        }
         try {
             val o = JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadMapper"))
             val tag = o.optString("tag_name")
@@ -42,8 +49,11 @@ object UpdateCheck {
                 val date = o.optString("published_at").take(10)
                 available.value = Update(n, date)
             }
+            lastCheck = now
         } catch (_: Exception) {
-            checked = false // beim nächsten Start nochmal versuchen
+            // nicht erreichbar: beim nächsten Öffnen nochmal versuchen
+        } finally {
+            running = false
         }
     }
 }

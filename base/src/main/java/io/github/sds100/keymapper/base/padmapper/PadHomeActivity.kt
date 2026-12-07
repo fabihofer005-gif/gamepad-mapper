@@ -152,6 +152,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -165,6 +166,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -208,6 +210,7 @@ class PadHomeActivity : ComponentActivity() {
         super.onResume()
         ProfileStore.init(this)
         resumeTick++
+        lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
     }
 
     private fun launchGame(pkg: String) {
@@ -608,7 +611,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     LaunchedEffect(Unit) {
         launch { NewsFeed.refresh(ctx) }
         launch { NewsHub.refresh(ctx) }
-        launch { UpdateCheck.check(ctx) }
         StoreCatalog.refresh(ctx)
     }
     LaunchedEffect(sections, tick) {
@@ -1057,31 +1059,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 }
                             }
                         }
-                        KeyEvent.KEYCODE_BUTTON_R1 -> if (topFocus >= TOP_BELL) {
-                            if (topFocus < TOP_PROFILE) {
-                                topFocus++
-                                SoundFx.move()
-                            }
-                        } else {
-                            topFocus = -1
-                        }
-                        KeyEvent.KEYCODE_BUTTON_L1 -> when {
-                            topFocus == TOP_PROFILE -> {
-                                topFocus = TOP_BELL
-                                SoundFx.move()
-                            }
-                            topFocus == TOP_BELL -> {
-                                topFocus = -1
-                                tab = TAB_SETTINGS
-                                SoundFx.move()
-                            }
-                            else -> topFocus = -1
-                        }
+                        // L1/R1 wechseln nur die Reiter (Glocke und Profil: ▲ und dann ◀ ▶)
+                        KeyEvent.KEYCODE_BUTTON_R1, KeyEvent.KEYCODE_BUTTON_L1 -> topFocus = -1
                         else -> return@onPreviewKeyEvent false
                     }
                     // L1/R1 auf einem Reiter in der Leiste: normal weiter zum nächsten Reiter
                     val shoulder = code == KeyEvent.KEYCODE_BUTTON_L1 || code == KeyEvent.KEYCODE_BUTTON_R1
-                    if (!shoulder || startFocus >= TOP_BELL) return@onPreviewKeyEvent true
+                    if (!shoulder) return@onPreviewKeyEvent true
                 }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
@@ -1188,13 +1172,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_R1 -> {
-                        // Nach dem letzten Reiter geht es weiter zur Glocke und zum Profil
-                        if (tab == TAB_SETTINGS) {
-                            topFocus = TOP_BELL
-                            SoundFx.move()
-                        } else {
-                            switchTab(tab + 1)
-                        }
+                        switchTab(min(TAB_SETTINGS, tab + 1))
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B -> {
