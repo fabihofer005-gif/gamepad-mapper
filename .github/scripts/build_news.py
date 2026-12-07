@@ -60,6 +60,66 @@ def rss_image(item, html):
     return m.group(1) if m else ""
 
 
+def small_image(url):
+    """Große Originalbilder auf eine kleine Vorschau-Version umstellen (schneller, kleiner)."""
+    if not url:
+        return url
+    if "futurecdn.net" in url:
+        # TechRadar: .../ID-1920-80.png -> .../ID-480-80.jpg
+        return re.sub(r"-(\d+)-(\d+)\.(jpg|jpeg|png|webp)$", r"-480-80.jpg", url.split("?")[0])
+    if "gamerantimages.com" in url:
+        # Game Rant: Bildserver kann verkleinern
+        return url.split("?")[0] + "?q=60&fit=crop&w=480&h=270&dpr=1"
+    return url
+
+
+def og_image(page_url):
+    """Bild aus dem Kopf der Artikelseite (og:image), falls der Feed keins liefert."""
+    try:
+        html = fetch(page_url)[:400_000].decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html)
+    return m.group(1) if m else ""
+
+
+def image_ok(url):
+    """Prüft, ob das Bild wirklich ladbar ist (JPEG/PNG/WebP, nicht zu groß)."""
+    if not url.startswith("https://"):
+        return False
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/jpeg,image/png,image/webp,*/*;q=0.5"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            data = r.read(2_500_001)
+        if len(data) > 2_500_000:
+            return False
+        head = data[:12]
+        is_img = head.startswith(b"\xff\xd8") or head.startswith(b"\x89PNG") or (head[:4] == b"RIFF" and head[8:12] == b"WEBP")
+        return is_img and ("image" in ctype or ctype == "")
+    except Exception:
+        return False
+
+
+def best_image(raw, page_url):
+    """Kleine Version nehmen; wenn die nicht geht, das Original; sonst Bild der Artikelseite."""
+    cands = []
+    if raw:
+        cands += [small_image(raw), raw]
+    else:
+        og = og_image(page_url)
+        if og:
+            cands += [small_image(og), og]
+    seen = set()
+    for c in cands:
+        if c and c not in seen:
+            seen.add(c)
+            if image_ok(c):
+                return c
+    return ""
+
+
 def site_items(name, url):
     root = ET.fromstring(fetch(url))
     out = []
@@ -75,7 +135,7 @@ def site_items(name, url):
         html = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
         out.append({
             "kind": "article", "source": name, "title": title[:160], "url": link,
-            "image": rss_image(item, html), "date": date,
+            "image": best_image(rss_image(item, html), link), "date": date,
         })
         if len(out) >= PER_SITE:
             break
