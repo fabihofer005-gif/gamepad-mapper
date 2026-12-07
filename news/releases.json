@@ -1,1 +1,108 @@
-{"items": []}
+{
+ "items": [
+  {
+   "pkg": "com.abedalkareem.minigames",
+   "name": "Mini Games - Retro-Arcade",
+   "icon": "https://play-lh.googleusercontent.com/qletEaUQ9N_RiYLw1PZ_8DEQ8b09Rx93yFVOBUWyIKvj3B3qBB4-DjuUPC7eEwve-zMZJClDb3pONY-nnV-yEA=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.heatherglade.idleguy",
+   "name": "Idle Guy: Lebens simulator",
+   "icon": "https://play-lh.googleusercontent.com/iIrVVN1bZOhOhaWuzyPayViBH9E186IHiX0cxt7vRbu_4oqnGNOfqn5-FkGhMPGyRdyVdEvGUe58FBonzEdi=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.luckyskeletonstudios.idlebanktycoon",
+   "name": "Idle Bank Tycoon: Money Empire",
+   "icon": "https://play-lh.googleusercontent.com/CqknSvZU7GfmIbVM3_omawc_-ffVsV527EpMNRjkfK4FJSlT82VXUqhAUHd1D3sUeEFmSONKiXL9PzSVHk4cDA=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.candywriter.bitlife",
+   "name": "BitLife – Lebenssimulation",
+   "icon": "https://play-lh.googleusercontent.com/0D-AXMVTIpwN_Oz-OZcmnvYfm4VHK-eBZ3fSrbCFp5e-WcxCxURFGqYWLhCdx4MkxSRK7RlYKBgOsgZTpSFtUw=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.gameinsight.airport",
+   "name": "Airport City: Tycoon Manager",
+   "icon": "https://play-lh.googleusercontent.com/EXYyu4wbl02PQhvwjfKtjon_pqO0tB3taDXt7BbrnKQNFkQ7lwKxLXvsOIS_Ve3RkRkWSNnERzEK9aRn851o=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.tzargamestudio.endless",
+   "name": "Total RPG im klassischen Stil",
+   "icon": "https://play-lh.googleusercontent.com/5f6FxbG8kv3PDcUrl22maIQn4J4evaS4FDfv5L2YYf8ZF-12ueHoWWxJi5SnUdS6IlpIpjrpl_F92aMKFWt36w=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.aldagames.polygonfantasy",
+   "name": "Polygon Fantasy: Action-RPG",
+   "icon": "https://play-lh.googleusercontent.com/1DLgTBuq4x7TDecOEjRE7muvBztdLnHfva9byGmL3TLwaM5lMl9jQZTqcULA4HmjiBqSZooOYWjV4OoRjCEUdCY=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.flaregames.nonstop.action.rpg",
+   "name": "Nonstop Knight 2 - Action RPG",
+   "icon": "https://play-lh.googleusercontent.com/DQnghJ3m8JKd0IE0FUECvHT_oeMPhHUUIg5O5HAAV5QftM3dP9D9cw8FTz54ITDCRijSpOGSd_M2bXhfVjVflbk=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "net.hexage.reaper",
+   "name": "Reaper",
+   "icon": "https://play-lh.googleusercontent.com/ZimmNl8ZtwtvzE1w34aZw_40y5fZPZrBgP3erwhr4K_ekLIIkkyILIAsBmh4zJjAqPj5hhKx5N3ctOCaZX4=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.AlfaBravo.CombatMaster",
+   "name": "Combat Master Mobile FPS",
+   "icon": "https://play-lh.googleusercontent.com/en3g1dM5nDUEcoeGkSsCkj7BXOU7afvfuas7xUnu-PkQNg9DoiOX-NJFpBPczYXCKkN9IFSA9stBPnyf-cSs=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.gamedevltd.wwh",
+   "name": "World War Heroes: Ballerspiele",
+   "icon": "https://play-lh.googleusercontent.com/A3vX6NM_pZY-PJ0NE7awYXai8bav5OF7fDlmIF72JCfdaOjW6aL9dI4S64JBY76Ax8UFoehMrdDO9mjoFEjG=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.edkongames.ww2",
+   "name": "World War 2: Online Spiele FPS",
+   "icon": "https://play-lh.googleusercontent.com/xCx5h2Mht_IqWPS52sJCUT9f_RJPjqcyXiOpx-0dpbyljPR6qriwLVkbEQBqBHsZeO8sVq23B3WhsJuvWv7ph00=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-07"
+  },
+  {
+   "pkg": "com.my.warface.online.fps.pvp.action.shooter",
+   "name": "Warface GO: Ballerspiele FPS",
+   "icon": "https://play-lh.googleusercontent.com/kGRImBJg9Tvt74HZUZlipKW9whE9VYBYSfA5JwEZ6wzBtnqfyagJ1-2HHqFdtL8nQdIVHdS2zbco1xCVkCiP=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-07"
+  }
+ ]
+}
