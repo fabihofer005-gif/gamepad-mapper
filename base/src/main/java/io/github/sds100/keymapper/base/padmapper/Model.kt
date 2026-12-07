@@ -172,19 +172,21 @@ class Profile(
     var name: String,
     var pkg: String,
     val elements: MutableList<Element> = mutableListOf(),
+    /** Platz 0..4 (= Profil 1..5) pro Spiel */
+    var slot: Int = 0,
     var left: StickSettings = StickSettings(),
     var right: StickSettings = StickSettings(curve = CurveType.EXPO),
 ) {
     fun toJson(): JSONObject {
         val arr = JSONArray()
         elements.forEach { arr.put(it.toJson()) }
-        return JSONObject().put("name", name).put("pkg", pkg).put("elements", arr)
+        return JSONObject().put("name", name).put("pkg", pkg).put("slot", slot).put("elements", arr)
             .put("left", left.toJson()).put("right", right.toJson())
     }
 
     companion object {
         fun fromJson(o: JSONObject): Profile {
-            val p = Profile(o.optString("name", "Profil"), o.optString("pkg", ""))
+            val p = Profile(o.optString("name", "Profil"), o.optString("pkg", ""), slot = o.optInt("slot", 0).coerceIn(0, ProfileStore.MAX_SLOTS - 1))
             val arr = o.optJSONArray("elements")
             if (arr != null) for (i in 0 until arr.length()) p.elements.add(Element.fromJson(arr.getJSONObject(i)))
             p.left = StickSettings.fromJson(o.optJSONObject("left"))
@@ -196,8 +198,14 @@ class Profile(
 
 /** Speichert alle Profile. App und Dienste laufen im selben Prozess und teilen sich dieses Objekt. */
 object ProfileStore {
+    /** Höchstens so viele Profile pro Spiel */
+    const val MAX_SLOTS = 5
+
     private var prefs: SharedPreferences? = null
     val profiles = mutableListOf<Profile>()
+
+    /** Aktives Profil (Platz) pro Spiel */
+    private val active = HashMap<String, Int>()
     var onChange: (() -> Unit)? = null
 
     /** Nach dem Laden einer Sicherung alles neu einlesen. */
@@ -212,6 +220,12 @@ object ProfileStore {
         val p = ctx.applicationContext.getSharedPreferences("profiles", Context.MODE_PRIVATE)
         prefs = p
         profiles.clear()
+        active.clear()
+        try {
+            val a = JSONObject(p.getString("active", "{}") ?: "{}")
+            for (k in a.keys()) active[k] = a.optInt(k, 0).coerceIn(0, MAX_SLOTS - 1)
+        } catch (_: Exception) {
+        }
         val raw = p.getString("data", null) ?: return
         try {
             val arr = JSONArray(raw)
@@ -223,9 +237,23 @@ object ProfileStore {
     fun save() {
         val arr = JSONArray()
         profiles.forEach { arr.put(it.toJson()) }
-        prefs?.edit()?.putString("data", arr.toString())?.apply()
+        val a = JSONObject()
+        for ((k, v) in active) a.put(k, v)
+        prefs?.edit()?.putString("data", arr.toString())?.putString("active", a.toString())?.apply()
         onChange?.invoke()
     }
 
-    fun forPackage(pkg: String?): Profile? = if (pkg == null) null else profiles.firstOrNull { it.pkg == pkg }
+    fun activeSlot(pkg: String): Int = active[pkg] ?: 0
+
+    fun setActive(pkg: String, slot: Int) {
+        active[pkg] = slot.coerceIn(0, MAX_SLOTS - 1)
+    }
+
+    /** Alle Profile eines Spiels (Plätze 0..4) */
+    fun forGame(pkg: String): List<Profile> = profiles.filter { it.pkg == pkg }.sortedBy { it.slot }
+
+    fun slot(pkg: String, slot: Int): Profile? = profiles.firstOrNull { it.pkg == pkg && it.slot == slot }
+
+    /** Das gerade aktive Profil eines Spiels */
+    fun forPackage(pkg: String?): Profile? = if (pkg == null) null else slot(pkg, activeSlot(pkg))
 }

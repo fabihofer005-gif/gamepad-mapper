@@ -420,7 +420,8 @@ class GamepadMode(private val svc: AccessibilityService) {
             } catch (_: Exception) {
                 pkg
             }
-            p = Profile(label, pkg)
+            val slot = ProfileStore.activeSlot(pkg)
+            p = Profile(if (slot == 0) label else "$label – " + tr("Profil", "Profile") + " ${slot + 1}", pkg, slot = slot)
             ProfileStore.profiles.add(p)
             profile = p
         }
@@ -433,6 +434,21 @@ class GamepadMode(private val svc: AccessibilityService) {
             Toast.makeText(ctx, "Editor konnte nicht geöffnet werden", Toast.LENGTH_SHORT).show()
         }
         updateFab()
+    }
+
+    /** Im Editor auf ein anderes Profil (1..5) dieses Spiels umschalten. */
+    fun switchSlot(slot: Int) {
+        val pkg = currentPkg ?: return
+        if (slot == ProfileStore.activeSlot(pkg)) return
+        // leere Profile nicht aufheben
+        profile?.let { if (it.elements.isEmpty()) ProfileStore.profiles.remove(it) }
+        ProfileStore.setActive(pkg, slot)
+        wm?.let { editor?.dismiss(it) }
+        editor = null
+        ProfileStore.save()
+        profile = ProfileStore.forPackage(pkg)
+        Toast.makeText(ctx, tr("Profil", "Profile") + " ${slot + 1}", Toast.LENGTH_SHORT).show()
+        openEditor()
     }
 
     private fun closeEditor() {

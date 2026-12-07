@@ -396,9 +396,19 @@ private fun loadAvatar(ctx: Context): ImageBitmap? = try {
 
 private fun profileInfo(pkg: String): String {
     val p = ProfileStore.forPackage(pkg)
+    val count = ProfileStore.forGame(pkg).count { it.elements.isNotEmpty() }
+    if (count > 1 || (p != null && p.slot > 0)) {
+        val prefix = tr("Profil", "Profile") + " ${ProfileStore.activeSlot(pkg) + 1}/${ProfileStore.MAX_SLOTS}  ·  "
+        if (p == null || p.elements.isEmpty()) return prefix + tr("leer – im Spiel über 🎮 einrichten", "empty – set up in game via 🎮")
+        return prefix + controlsText(p)
+    }
     if (p == null || p.elements.isEmpty()) {
         return tr("Noch keine Steuerung – im Spiel über 🎮 einrichten", "No controls yet – set them up in game via 🎮")
     }
+    return controlsText(p)
+}
+
+private fun controlsText(p: Profile): String {
     val buttons = p.elements.count { it.type == ElemType.BUTTON }
     val parts = mutableListOf<String>()
     if (buttons > 0) parts.add(if (buttons == 1) tr("1 Taste", "1 button") else tr("$buttons Tasten", "$buttons buttons"))
@@ -774,7 +784,18 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 ),
             )
         }
-        listOf(SRow(RowKind.HEADER, tr("Linker Stick – Bewegen", "Left stick – move"))) +
+        val pad = checks[2]
+        listOf(
+            SRow(RowKind.HEADER, tr("Verbunden", "Connected")),
+            SRow(
+                RowKind.ACTION,
+                if (pad.ok) pad.detail else tr("Kein Controller", "No controller"),
+                Icons.Rounded.SportsEsports,
+                subtitle = if (pad.ok) tr("Bereit", "Ready") else tr("Schließ deinen Controller an", "Connect your controller"),
+                ok = pad.ok,
+            ),
+            SRow(RowKind.HEADER, tr("Linker Stick – Bewegen", "Left stick – move")),
+        ) +
             stickRows(CtrlSettings.left) +
             listOf(SRow(RowKind.HEADER, tr("Rechter Stick – Umsehen", "Right stick – look"))) +
             stickRows(CtrlSettings.right)
@@ -1702,10 +1723,9 @@ private fun HomeScreen(
             clock = nowClock()
         }
     }
-    val pad = checks.getOrNull(2)
-
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > 760.dp
+        val tabGap = if (maxWidth > 900.dp) 18.dp else if (maxWidth > 600.dp) 8.dp else 2.dp
         val side = if (maxWidth > 700.dp) 48.dp else 22.dp
         Column(
             Modifier
@@ -1715,33 +1735,15 @@ private fun HomeScreen(
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent) { onTab(TAB_GAMES) }
-                Spacer(Modifier.width(22.dp))
+                Spacer(Modifier.width(tabGap))
                 TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
-                Spacer(Modifier.width(22.dp))
+                Spacer(Modifier.width(tabGap))
                 TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent) { onTab(TAB_NEWS) }
-                Spacer(Modifier.width(22.dp))
+                Spacer(Modifier.width(tabGap))
                 TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
-                Spacer(Modifier.width(22.dp))
+                Spacer(Modifier.width(tabGap))
                 TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
                 Spacer(Modifier.weight(1f))
-                if (wide) {
-                    Icon(
-                        Icons.Rounded.SportsEsports,
-                        contentDescription = null,
-                        tint = if (pad?.ok == true) Color.White else Color.White.copy(alpha = 0.35f),
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        if (pad?.ok == true) pad.detail else tr("Kein Controller", "No controller"),
-                        color = Color.White.copy(alpha = 0.8f),
-                        fontSize = 13.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 160.dp),
-                    )
-                    Spacer(Modifier.width(16.dp))
-                }
                 // News-Glocke
                 Box(
                     Modifier

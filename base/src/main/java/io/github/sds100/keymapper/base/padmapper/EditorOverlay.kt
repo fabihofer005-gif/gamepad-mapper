@@ -77,6 +77,14 @@ class EditorOverlay(
             background = rounded(0xEE1C1F26.toInt(), svc.dp(18).toFloat())
             setPadding(svc.dp(8), svc.dp(6), svc.dp(8), svc.dp(6))
         }
+        // Profile 1..5 dieses Spiels
+        val active = profile.slot
+        for (i in 0 until ProfileStore.MAX_SLOTS) {
+            val used = ProfileStore.slot(profile.pkg, i)?.elements?.isNotEmpty() == true || i == active
+            val c = svc.chip("P${i + 1}", active = i == active) { gm.switchSlot(i) }
+            if (!used) c.alpha = 0.45f
+            bar.addInline(c, if (i == ProfileStore.MAX_SLOTS - 1) 14 else 4)
+        }
         bar.addInline(svc.chip(tr("+ Taste", "+ Button")) { startLearn(1) }, 6)
         bar.addInline(svc.chip(tr("+ Kombi", "+ Combo")) { startLearn(2) }, 6)
         bar.addInline(svc.chip("+ L-Stick") { addStick(StickSrc.LEFT) }, 6)
