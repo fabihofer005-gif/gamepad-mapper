@@ -48,6 +48,21 @@ class EditorOverlay(
 
     private var selected: Element? = null
 
+    /** Zahnrad am Stick geöffnet: Empfindlichkeit einstellen */
+    private var gearOpen = false
+
+    private fun stickSettings(e: Element) =
+        if (e.type == ElemType.CAMERA || e.src == StickSrc.RIGHT) CtrlSettings.right else CtrlSettings.left
+
+    private fun sensSlider(title: String, value: Float, onChange: (Float) -> Unit): View =
+        svc.slider(title, 0.1f, 3f, value, { fmtPct(it) }) {
+            onChange((Math.round(it * 20f) / 20f).coerceIn(0.1f, 3f))
+            CtrlSettings.save(svc)
+        }.apply {
+            minimumWidth = svc.dp(320)
+            getChildAt(1)?.minimumWidth = svc.dp(320)
+        }
+
     private val root = FrameLayout(svc)
     private val board = Board()
     private val hint = svc.label("", 14f)
@@ -321,12 +336,35 @@ class EditorOverlay(
                 actions.add("OK" to (true to { selected = null }))
                 rows.add(chipRow("", *actions.toTypedArray()), 8)
             }
-            e != null -> {
-                hint.text = (if (e.type == ElemType.JOYSTICK) tr("L-Stick (Bewegen)", "L stick (move)") else tr("R-Stick (Umsehen)", "R stick (look)")) +
-                    tr("  ·  Pfeil ziehen = Größe", "  ·  drag arrow = size")
+            e != null && gearOpen && e.type != ElemType.BUTTON -> {
+                val st = stickSettings(e)
+                hint.text = (if (e.type == ElemType.JOYSTICK) tr("⚙ L-Stick – Empfindlichkeit", "⚙ L stick – sensitivity") else tr("⚙ R-Stick – Empfindlichkeit", "⚙ R stick – sensitivity")) +
+                    tr("  ·  gilt für alle Spiele", "  ·  applies to all games")
+                rows.add(sensSlider(tr("Empfindlichkeit X (links/rechts)", "Sensitivity X (left/right)"), st.sensX) { st.sensX = it })
+                rows.add(sensSlider(tr("Empfindlichkeit Y (oben/unten)", "Sensitivity Y (up/down)"), st.sensY) { st.sensY = it }, 4)
                 rows.add(
                     chipRow(
                         "",
+                        tr("Zurücksetzen", "Reset") to (false to {
+                            st.sensX = 1f
+                            st.sensY = 1f
+                            CtrlSettings.save(svc)
+                        }),
+                        "OK" to (true to {
+                            gearOpen = false
+                            selected = null
+                        }),
+                    ),
+                    8,
+                )
+            }
+            e != null -> {
+                hint.text = (if (e.type == ElemType.JOYSTICK) tr("L-Stick (Bewegen)", "L stick (move)") else tr("R-Stick (Umsehen)", "R stick (look)")) +
+                    tr("  ·  Pfeil ziehen = Größe  ·  ⚙ = Empfindlichkeit", "  ·  drag arrow = size  ·  ⚙ = sensitivity")
+                rows.add(
+                    chipRow(
+                        "",
+                        tr("⚙ Empfindlichkeit", "⚙ Sensitivity") to (false to { gearOpen = true }),
                         tr("Löschen", "Delete") to (false to { delete(e) }),
                         "OK" to (true to { selected = null }),
                     ),
@@ -342,6 +380,7 @@ class EditorOverlay(
     }
 
     private fun delete(e: Element) {
+        gearOpen = false
         profile.elements.remove(e)
         if (e.seq > 0) renumber(e.key, e.press)
         selected = null
@@ -397,6 +436,12 @@ class EditorOverlay(
             color = Color.WHITE
         }
         private val handleFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+        private val gearFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xEE1C1F26.toInt() }
+        private val gearTxt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textAlign = Paint.Align.CENTER
+            textSize = 15 * dens
+        }
         private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             textAlign = Paint.Align.CENTER
@@ -451,6 +496,20 @@ class EditorOverlay(
             if (e.type != ElemType.BUTTON || e.mode != BtnMode.MOBA) return null
             val m = minOf(gm.screenW, gm.screenH).toFloat()
             return Pair(e.x * gm.screenW + e.aimR * m, e.y * gm.screenH)
+        }
+
+        /** Position des Zahnrads an einem Stick-Element. */
+        private fun gearPos(e: Element): Pair<Float, Float>? {
+            val w = gm.screenW.toFloat()
+            val h = gm.screenH.toFloat()
+            val m = minOf(w, h)
+            val x = e.x * w
+            val y = e.y * h
+            return when (e.type) {
+                ElemType.JOYSTICK -> Pair(x + e.size * m * 0.7071f, y - e.size * m * 0.7071f)
+                ElemType.CAMERA -> Pair(x + e.w * w / 2f - 22 * dens, y - e.h * h / 2f + 22 * dens)
+                else -> null
+            }
         }
 
         private fun drawHandle(c: Canvas, p: Pair<Float, Float>, label: String) {
@@ -517,6 +576,12 @@ class EditorOverlay(
                     }
                 }
             }
+            for (e in profile.elements) {
+                gearPos(e)?.let {
+                    c.drawCircle(it.first, it.second, handleR, gearFill)
+                    text(c, "⚙", it.first, it.second, gearTxt)
+                }
+            }
             selected?.let { s ->
                 sizeHandle(s)?.let { drawHandle(c, it, "↘") }
                 aimHandle(s)?.let { drawHandle(c, it, "↔") }
@@ -557,6 +622,20 @@ class EditorOverlay(
                     downY = ev.rawY
                     moved = false
                     dragKind = 0
+                    // Zahnrad an einem Stick?
+                    val gearHit = profile.elements.firstOrNull { el ->
+                        gearPos(el)?.let { g -> hypot(ev.rawX - g.first, ev.rawY - g.second) <= handleR * 1.6f } == true
+                    }
+                    if (gearHit != null) {
+                        selected = gearHit
+                        gearOpen = true
+                        learnStep = 0
+                        drag = null
+                        dragKind = -1
+                        refreshPanel()
+                        invalidate()
+                        return true
+                    }
                     val sel = selected
                     val sh = sel?.let { sizeHandle(it) }
                     val ah = sel?.let { aimHandle(it) }
@@ -580,6 +659,7 @@ class EditorOverlay(
                     }
                 }
                 MotionEvent.ACTION_MOVE -> {
+                    if (dragKind == -1) return true
                     val d = drag ?: return true
                     if (!moved && abs(ev.rawX - downX) + abs(ev.rawY - downY) > 8 * dens) moved = true
                     if (!moved) return true
@@ -607,7 +687,12 @@ class EditorOverlay(
                     invalidate()
                 }
                 MotionEvent.ACTION_UP -> {
+                    if (dragKind == -1) {
+                        dragKind = 0
+                        return true
+                    }
                     if (!moved && dragKind == 0) {
+                        gearOpen = false
                         selected = drag
                         learnStep = 0
                         refreshPanel()

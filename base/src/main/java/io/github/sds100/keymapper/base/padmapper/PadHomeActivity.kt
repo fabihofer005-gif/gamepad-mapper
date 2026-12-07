@@ -715,38 +715,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     },
                 ),
                 SRow(
-                    RowKind.SLIDER,
-                    tr("Empfindlichkeit X", "Sensitivity X"),
-                    Icons.Rounded.Tune,
-                    subtitle = tr("Links / rechts", "Left / right"),
-                    value = (s.sensX - 0.1f) / 2.9f,
-                    valueText = pct(s.sensX),
-                    onStep = { d ->
-                        s.sensX = ((s.sensX * 100).roundToInt() + d * 5).coerceIn(10, 300) / 100f
-                        changed()
-                    },
-                    onSlide = { f ->
-                        s.sensX = (10 + (f * 290).roundToInt()).coerceIn(10, 300) / 100f
-                        changed()
-                    },
-                ),
-                SRow(
-                    RowKind.SLIDER,
-                    tr("Empfindlichkeit Y", "Sensitivity Y"),
-                    Icons.Rounded.Tune,
-                    subtitle = tr("Oben / unten", "Up / down"),
-                    value = (s.sensY - 0.1f) / 2.9f,
-                    valueText = pct(s.sensY),
-                    onStep = { d ->
-                        s.sensY = ((s.sensY * 100).roundToInt() + d * 5).coerceIn(10, 300) / 100f
-                        changed()
-                    },
-                    onSlide = { f ->
-                        s.sensY = (10 + (f * 290).roundToInt()).coerceIn(10, 300) / 100f
-                        changed()
-                    },
-                ),
-                SRow(
                     RowKind.CHOICE,
                     tr("Stick-Kurve", "Stick curve"),
                     Icons.Rounded.AutoAwesome,
