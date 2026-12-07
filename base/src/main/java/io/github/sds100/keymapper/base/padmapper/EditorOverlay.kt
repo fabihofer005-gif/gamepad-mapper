@@ -288,18 +288,18 @@ class EditorOverlay(
                     rows.add(
                         chipRow(
                             tr("Klick", "Press"),
-                            tr("Normal", "Normal") to (e.press == PressType.ANY to { setPress(e, PressType.ANY) }),
-                            tr("Kurz", "Short") to (e.press == PressType.SHORT to { setPress(e, PressType.SHORT) }),
-                            tr("1 s halten", "Hold 1 s") to (e.press == PressType.LONG to { setPress(e, PressType.LONG) }),
+                            tr("Normal", "Normal") to ((e.press == PressType.ANY) to { setPress(e, PressType.ANY) }),
+                            tr("Kurz", "Short") to ((e.press == PressType.SHORT) to { setPress(e, PressType.SHORT) }),
+                            tr("1 s halten", "Hold 1 s") to ((e.press == PressType.LONG) to { setPress(e, PressType.LONG) }),
                         ),
                     )
                 }
                 rows.add(
                     chipRow(
                         tr("Art", "Type"),
-                        tr("Halten", "Hold") to (e.mode == BtnMode.HOLD to { e.mode = BtnMode.HOLD }),
-                        tr("Tippen", "Tap") to (e.mode == BtnMode.TAP to { e.mode = BtnMode.TAP }),
-                        "MOBA" to (e.mode == BtnMode.MOBA to { e.mode = BtnMode.MOBA }),
+                        tr("Halten", "Hold") to ((e.mode == BtnMode.HOLD) to { e.mode = BtnMode.HOLD }),
+                        tr("Tippen", "Tap") to ((e.mode == BtnMode.TAP) to { e.mode = BtnMode.TAP }),
+                        "MOBA" to ((e.mode == BtnMode.MOBA) to { e.mode = BtnMode.MOBA }),
                     ),
                     6,
                 )
@@ -307,8 +307,8 @@ class EditorOverlay(
                     rows.add(
                         chipRow(
                             tr("Zielen mit", "Aim with"),
-                            "L-Stick" to (e.aimSrc == StickSrc.LEFT to { e.aimSrc = StickSrc.LEFT }),
-                            "R-Stick" to (e.aimSrc == StickSrc.RIGHT to { e.aimSrc = StickSrc.RIGHT }),
+                            "L-Stick" to ((e.aimSrc == StickSrc.LEFT) to { e.aimSrc = StickSrc.LEFT }),
+                            "R-Stick" to ((e.aimSrc == StickSrc.RIGHT) to { e.aimSrc = StickSrc.RIGHT }),
                         ),
                         6,
                     )
