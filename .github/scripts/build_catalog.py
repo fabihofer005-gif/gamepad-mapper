@@ -139,7 +139,29 @@ def main():
     if total < 20:
         print("Zu wenige Spiele gefunden – alter Katalog bleibt.", file=sys.stderr)
         return
-    out = {"version": 2, "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sections": sections}
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = {"version": 2, "updated": today, "sections": sections}
+    # Neuerscheinungen für die Glocke: Spiele, die letzte Woche noch nicht im Katalog waren
+    try:
+        old = json.load(open("catalog/games.json", encoding="utf-8"))
+        old_ids = {g["pkg"] for s in old.get("sections", []) for g in s.get("games", [])}
+    except Exception:
+        old_ids = set()
+    if old_ids:
+        try:
+            rel = json.load(open("news/releases.json", encoding="utf-8"))
+        except Exception:
+            rel = {"items": []}
+        known = {r["pkg"] for r in rel["items"]}
+        for s in sections:
+            for g in s["games"]:
+                if g["pkg"] not in old_ids and g["pkg"] not in known:
+                    rel["items"].insert(0, {"pkg": g["pkg"], "name": g["name"], "icon": g["icon"],
+                                            "section_de": s["de"], "section_en": s["en"], "date": today})
+                    known.add(g["pkg"])
+        rel["items"] = rel["items"][:40]
+        with open("news/releases.json", "w", encoding="utf-8") as f:
+            json.dump(rel, f, ensure_ascii=False, indent=1)
     with open("catalog/games.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("ok", total)

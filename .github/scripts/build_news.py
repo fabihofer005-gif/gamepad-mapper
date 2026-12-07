@@ -1,0 +1,146 @@
+"""Baut news/feed.json für den News-Reiter von PadMapper.
+
+Läuft alle 6 Stunden als GitHub Action:
+- Schlagzeilen von Mobile-Gaming-Seiten (RSS)
+- neueste Videos bekannter Mobile-Gaming-Creator (YouTube-RSS)
+Gespeichert werden nur Titel, Quelle, Datum, Vorschaubild und Link – kein Artikeltext.
+"""
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+SITES = [
+    ("TouchArcade", "https://toucharcade.com/feed/"),
+    ("GamingonPhone", "https://gamingonphone.com/feed/"),
+    ("Mobile Gaming Hub", "https://mobilegaminghub.com/feed/"),
+    ("Game Rant Mobile", "https://gamerant.com/feed/tag/mobile/"),
+    ("TechRadar Mobile Gaming", "https://www.techradar.com/uk/feeds/tag/mobile-gaming"),
+]
+
+# YouTube-Handles von Mobile-Gaming-Creatorn (Kanal-ID wird automatisch ermittelt)
+CREATORS = [
+    "iFerg", "HawksNest", "Levinho", "Wynnsanity", "DynamoGaming",
+    "JessNoLimit", "TotalGaming093", "iTzSTU4RT", "BobbyPlays", "AnonymousYT",
+]
+PER_SITE = 8
+PER_CREATOR = 2
+
+NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "media": "http://search.yahoo.com/mrss/",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+}
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de,en"})
+    return urllib.request.urlopen(req, timeout=25).read()
+
+
+def iso(dt):
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def rss_image(item, html):
+    for tag in ("{http://search.yahoo.com/mrss/}content", "{http://search.yahoo.com/mrss/}thumbnail", "enclosure"):
+        for el in item.findall(tag):
+            u = el.get("url")
+            t = (el.get("type") or "image").lower()
+            if u and ("image" in t or u.lower().split("?")[0].endswith((".jpg", ".jpeg", ".png", ".webp"))):
+                return u
+    m = re.search(r'<img[^>]+src="([^"]+)"', html or "")
+    return m.group(1) if m else ""
+
+
+def site_items(name, url):
+    root = ET.fromstring(fetch(url))
+    out = []
+    for item in root.iter("item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        if not title or not link:
+            continue
+        try:
+            date = iso(parsedate_to_datetime(item.findtext("pubDate") or ""))
+        except Exception:
+            date = iso(datetime.now(timezone.utc))
+        html = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
+        out.append({
+            "kind": "article", "source": name, "title": title[:160], "url": link,
+            "image": rss_image(item, html), "date": date,
+        })
+        if len(out) >= PER_SITE:
+            break
+    return out
+
+
+def channel_id(handle):
+    html = fetch(f"https://www.youtube.com/@{handle}").decode("utf-8", "ignore")
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
+    if not m:
+        m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', html)
+    return m.group(1) if m else None
+
+
+def creator_items(handle):
+    cid = channel_id(handle)
+    if not cid:
+        raise RuntimeError("Kanal nicht gefunden")
+    root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+    author = root.findtext("atom:author/atom:name", default=handle, namespaces=NS)
+    out = []
+    for e in root.findall("atom:entry", NS):
+        vid = e.findtext("yt:videoId", default="", namespaces=NS)
+        title = e.findtext("atom:title", default="", namespaces=NS)
+        if not vid or not title:
+            continue
+        if "#shorts" in title.lower():
+            continue
+        out.append({
+            "kind": "video", "source": author, "title": title[:160],
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "image": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            "date": e.findtext("atom:published", default="", namespaces=NS),
+        })
+        if len(out) >= PER_CREATOR:
+            break
+    return out
+
+
+def main():
+    articles, videos = [], []
+    for name, url in SITES:
+        try:
+            items = site_items(name, url)
+            articles += items
+            print("site", name, len(items))
+        except Exception as ex:
+            print("site fail", name, ex, file=sys.stderr)
+    for h in CREATORS:
+        try:
+            items = creator_items(h)
+            videos += items
+            print("creator", h, len(items))
+        except Exception as ex:
+            print("creator fail", h, ex, file=sys.stderr)
+    if len(articles) + len(videos) < 5:
+        print("Zu wenig gefunden – alte News bleiben.", file=sys.stderr)
+        return
+    articles.sort(key=lambda x: x["date"], reverse=True)
+    videos.sort(key=lambda x: x["date"], reverse=True)
+    out = {"updated": iso(datetime.now(timezone.utc)), "videos": videos[:24], "articles": articles[:40]}
+    with open("news/feed.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("ok", len(videos), len(articles))
+
+
+if __name__ == "__main__":
+    main()

@@ -8,6 +8,7 @@ on:
       - "news/**"
       - ".github/scripts/**"
       - ".github/workflows/catalog.yml"
+      - ".github/workflows/news.yml"
   workflow_dispatch:
 
 permissions:
