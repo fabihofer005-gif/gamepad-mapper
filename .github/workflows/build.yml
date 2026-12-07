@@ -59,6 +59,41 @@ jobs:
           find app/build/outputs/apk -name "*.apk"
           cp "$(find app/build/outputs/apk -name '*.apk' | head -1)" PadMapper.apk
 
+      - name: Sicherheits-Check der fertigen APK
+        continue-on-error: true
+        run: |
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          AAPT2=$(ls -d $ANDROID_HOME/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          echo "== Berechtigungen"
+          $AAPT2 dump permissions "$APK" | grep -o "name='[^']*'" | sort
+          echo "== Nach außen offene Komponenten (exported=true)"
+          $AAPT2 dump xmltree --file AndroidManifest.xml "$APK" > /tmp/manifest.txt
+          python3 - <<'PY'
+          import re
+          lines = open("/tmp/manifest.txt").read().splitlines()
+          cur = None
+          for ln in lines:
+              m = re.search(r"E: (activity|service|receiver|provider|activity-alias)", ln)
+              if m:
+                  cur = {"kind": m.group(1), "name": "", "exp": False, "perm": ""}
+                  comps = globals().setdefault("comps", [])
+                  comps.append(cur)
+                  continue
+              if cur is None:
+                  continue
+              if "android:name(" in ln and not cur["name"]:
+                  cur["name"] = re.search(r'="([^"]+)"', ln).group(1) if '="' in ln else ln
+              if "android:exported(" in ln and "0xffffffff" in ln:
+                  cur["exp"] = True
+              if "android:permission(" in ln and '="' in ln:
+                  cur["perm"] = re.search(r'="([^"]+)"', ln).group(1)
+          for c in globals().get("comps", []):
+              if c["exp"]:
+                  print(f'{c["kind"]:10} {c["name"]}  [{c["perm"] or "OHNE Berechtigung"}]')
+          PY
+          echo "== Klartext-Verbindungen erlaubt?"
+          grep -i "usesCleartextTraffic" /tmp/manifest.txt || echo "nicht gesetzt"
+
       - name: Als Download bereitstellen
         uses: softprops/action-gh-release@v2
         with:

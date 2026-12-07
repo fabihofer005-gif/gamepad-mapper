@@ -106,14 +106,16 @@ object StoreCatalog {
     private fun parse(raw: String): List<CatalogSection> = try {
         val o = JSONObject(raw)
         val arr = o.getJSONArray("sections")
-        (0 until arr.length()).map { i ->
+        (0 until minOf(arr.length(), 40)).map { i ->
             val s = arr.getJSONObject(i)
             val g = s.getJSONArray("games")
             CatalogSection(
                 s.optString("de"),
                 s.optString("en", s.optString("de")),
-                (0 until g.length()).map { j ->
+                (0 until g.length()).mapNotNull { j ->
                     val x = g.getJSONObject(j)
+                    // Ungültige Paketnamen überspringen (Schutz für Dateinamen und Links)
+                    if (!NetGuard.validPackage(x.optString("pkg"))) return@mapNotNull null
                     CatalogGame(
                         x.getString("pkg"),
                         x.optString("name", x.getString("pkg")),
@@ -140,11 +142,7 @@ object StoreCatalog {
         }
         if (refreshed) return@withContext
         try {
-            val c = URL(REMOTE).openConnection() as HttpURLConnection
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
-            val raw = c.inputStream.bufferedReader().use { it.readText() }
-            c.disconnect()
+            val raw = NetGuard.getText(REMOTE)
             val p = parse(raw)
             if (p.isNotEmpty()) {
                 sections.value = p
@@ -179,15 +177,19 @@ object StoreCatalog {
             }
         } catch (_: Exception) {
         }
+        if (!NetGuard.validPackage(pkg)) return null
         val url = knownUrl.ifEmpty { null } ?: findIconUrl(pkg) ?: return null
+        if (!NetGuard.isImageOk(url)) return null
         return try {
-            val c = URL(url).openConnection() as HttpURLConnection
-            c.setRequestProperty("User-Agent", UA)
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
-            val bytes = c.inputStream.use { it.readBytes() }
-            c.disconnect()
-            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+            val bytes = NetGuard.getImage(url, UA)
+            // Größe prüfen und bei Bedarf verkleinert laden
+            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+            if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
+            var sample = 1
+            while (maxOf(opts.outWidth, opts.outHeight) / sample > 512) sample *= 2
+            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
+                ?: return null
             try {
                 file.writeBytes(bytes)
             } catch (_: Exception) {
@@ -201,11 +203,9 @@ object StoreCatalog {
     /** Liest die Bildadresse (og:image) aus dem Kopf der Play-Store-Seite. */
     private fun findIconUrl(pkg: String): String? {
         return try {
-            val c = URL("https://play.google.com/store/apps/details?id=$pkg&hl=de").openConnection() as HttpURLConnection
-            c.setRequestProperty("User-Agent", UA)
+            if (!NetGuard.validPackage(pkg)) return null
+            val c = NetGuard.open("https://play.google.com/store/apps/details?id=$pkg&hl=de", UA)
             c.setRequestProperty("Accept-Language", "de")
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
             val re = Regex("property=\"og:image\"\\s+content=\"([^\"]+)\"")
             var found: String? = null
             BufferedReader(InputStreamReader(c.inputStream)).use { r ->

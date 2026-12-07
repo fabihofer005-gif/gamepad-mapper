@@ -111,7 +111,8 @@ class AndroidPhoneAdapter @Inject constructor(
                 ctx,
                 broadcastReceiver,
                 this,
-                ContextCompat.RECEIVER_EXPORTED,
+                // PadMapper: nur Meldungen aus der eigenen App annehmen
+                ContextCompat.RECEIVER_NOT_EXPORTED,
             )
         }
     }
@@ -191,7 +192,7 @@ class AndroidPhoneAdapter @Inject constructor(
             PendingIntent.getBroadcast(
                 ctx,
                 0,
-                Intent(ACTION_SMS_SENT_RESULT),
+                Intent(ACTION_SMS_SENT_RESULT).setPackage(ctx.packageName),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
 

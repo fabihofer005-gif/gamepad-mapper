@@ -59,12 +59,7 @@ object NewsHub {
     private fun cache(ctx: Context, name: String) = File(ctx.filesDir, "hub_$name")
     private fun imgDir(ctx: Context) = File(ctx.cacheDir, "hub_img").apply { mkdirs() }
 
-    private fun get(url: String): String {
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.connectTimeout = 6000
-        c.readTimeout = 8000
-        return c.inputStream.bufferedReader().use { it.readText() }.also { c.disconnect() }
-    }
+    private fun get(url: String): String = NetGuard.getText(url)
 
     private fun parseItems(o: JSONObject, key: String): List<HubItem> {
         val arr = o.optJSONArray(key) ?: return emptyList()
@@ -83,14 +78,16 @@ object NewsHub {
 
     private fun applyFeed(raw: String) {
         val o = JSONObject(raw)
-        videos.value = parseItems(o, "videos")
-        articles.value = parseItems(o, "articles")
+        // Nur Einträge mit erlaubtem Link übernehmen
+        videos.value = parseItems(o, "videos").filter { NetGuard.isLinkOk(it.url) }.take(60)
+        articles.value = parseItems(o, "articles").filter { NetGuard.isLinkOk(it.url) }.take(80)
     }
 
     private fun applyReleases(raw: String) {
         val arr = JSONObject(raw).optJSONArray("items") ?: return
-        releases.value = (0 until arr.length()).map { i ->
+        releases.value = (0 until arr.length()).mapNotNull { i ->
             val x = arr.getJSONObject(i)
+            if (!NetGuard.validPackage(x.optString("pkg"))) return@mapNotNull null
             ReleaseItem(
                 x.optString("pkg"),
                 x.optString("name"),
@@ -146,17 +143,14 @@ object NewsHub {
             if (f.exists()) BitmapFactory.decodeFile(f.absolutePath)?.let { return it.asImageBitmap() }
         } catch (_: Exception) {
         }
+        if (!NetGuard.isImageOk(url)) return null
         return try {
-            val c = URL(url).openConnection() as HttpURLConnection
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14)")
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
-            val bytes = c.inputStream.use { it.readBytes() }
-            c.disconnect()
+            val bytes = NetGuard.getImage(url, "Mozilla/5.0 (Linux; Android 14)")
             val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+            if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
             var sample = 1
-            while (opts.outWidth / sample > 640) sample *= 2
+            while (maxOf(opts.outWidth, opts.outHeight) / sample > 640) sample *= 2
             val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
                 ?: return null
             try {

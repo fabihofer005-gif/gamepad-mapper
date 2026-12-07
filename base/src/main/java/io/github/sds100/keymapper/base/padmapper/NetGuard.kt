@@ -1,0 +1,101 @@
+package io.github.sds100.keymapper.base.padmapper
+
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+import java.net.URI
+import java.net.URL
+import javax.net.ssl.HttpsURLConnection
+
+/**
+ * Sicherheitsregeln für alles, was PadMapper aus dem Internet lädt oder öffnet:
+ * - nur verschlüsselt (https)
+ * - nur von bekannten Seiten
+ * - mit Größenbegrenzung, damit eine manipulierte Datei die App nicht lahmlegen kann
+ */
+object NetGuard {
+    /** Spielelisten und News kommen nur aus dem eigenen GitHub-Repository. */
+    private val DATA_PREFIX = "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/"
+
+    /** Bilder: Google Play, YouTube und die Bild-Server der News-Seiten. */
+    private val IMAGE_HOSTS = listOf(
+        "googleusercontent.com", "ytimg.com", "gamerantimages.com", "futurecdn.net",
+        "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com", "wp.com",
+    )
+
+    /** Links, die per Tippen geöffnet werden dürfen. */
+    private val LINK_HOSTS = listOf(
+        "youtube.com", "youtu.be", "play.google.com", "gamerant.com", "techradar.com",
+        "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com",
+    )
+
+    /** Play-Store-Seiten nur zum Auslesen der Bildadresse */
+    private val PAGE_HOSTS = listOf("play.google.com")
+
+    const val MAX_DATA = 3_000_000
+    const val MAX_IMAGE = 5_000_000
+    const val MAX_PAGE = 2_000_000
+
+    private val PKG = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$")
+
+    fun validPackage(pkg: String) = pkg.length <= 200 && PKG.matches(pkg)
+
+    private fun hostOk(url: String, hosts: List<String>): Boolean = try {
+        val u = URI(url)
+        val h = u.host?.lowercase() ?: ""
+        u.scheme.equals("https", ignoreCase = true) && u.userInfo == null &&
+            hosts.any { h == it || h.endsWith(".$it") }
+    } catch (_: Exception) {
+        false
+    }
+
+    fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS)
+    fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS)
+
+    private fun allowed(url: String) =
+        url.startsWith(DATA_PREFIX) || hostOk(url, IMAGE_HOSTS) || hostOk(url, PAGE_HOSTS)
+
+    /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
+    fun open(url: String, userAgent: String? = null): HttpsURLConnection {
+        require(allowed(url)) { "Adresse nicht erlaubt" }
+        val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IllegalArgumentException("kein https")
+        c.connectTimeout = 6000
+        c.readTimeout = 8000
+        if (userAgent != null) c.setRequestProperty("User-Agent", userAgent)
+        return c
+    }
+
+    fun readBytes(input: InputStream, max: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(16 * 1024)
+        var total = 0
+        while (true) {
+            val n = input.read(buf)
+            if (n < 0) break
+            total += n
+            if (total > max) throw IllegalStateException("Datei zu groß")
+            out.write(buf, 0, n)
+        }
+        return out.toByteArray()
+    }
+
+    /** Datei herunterladen (Text), nur aus erlaubten Quellen und begrenzt groß. */
+    fun getText(url: String, max: Int = MAX_DATA, userAgent: String? = null): String {
+        val c = open(url, userAgent)
+        try {
+            return c.inputStream.use { readBytes(it, max) }.toString(Charsets.UTF_8)
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    /** Bild herunterladen, nur aus erlaubten Quellen und begrenzt groß. */
+    fun getImage(url: String, userAgent: String? = null): ByteArray {
+        require(isImageOk(url)) { "Bildquelle nicht erlaubt" }
+        val c = open(url, userAgent)
+        try {
+            return c.inputStream.use { readBytes(it, MAX_IMAGE) }
+        } finally {
+            c.disconnect()
+        }
+    }
+}

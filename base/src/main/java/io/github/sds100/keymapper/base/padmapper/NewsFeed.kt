@@ -56,11 +56,7 @@ object NewsFeed {
         }
         if (fetched) return@withContext
         try {
-            val c = URL(REMOTE).openConnection() as HttpURLConnection
-            c.connectTimeout = 6000
-            c.readTimeout = 8000
-            val raw = c.inputStream.bufferedReader().use { it.readText() }
-            c.disconnect()
+            val raw = NetGuard.getText(REMOTE)
             val list = parse(raw)
             if (list.isNotEmpty()) {
                 items.value = list

@@ -74,7 +74,8 @@ class AndroidNotificationAdapter @Inject constructor(
             ctx,
             broadcastReceiver,
             intentFilter,
-            ContextCompat.RECEIVER_EXPORTED,
+            // PadMapper: Benachrichtigungs-Knöpfe kommen nur aus der eigenen App
+            ContextCompat.RECEIVER_NOT_EXPORTED,
         )
     }
 

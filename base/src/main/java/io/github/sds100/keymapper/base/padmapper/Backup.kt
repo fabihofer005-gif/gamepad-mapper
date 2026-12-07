@@ -39,7 +39,7 @@ object Backup {
     }
 
     fun import(ctx: Context, uri: Uri): Boolean = try {
-        val raw = ctx.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+        val raw = ctx.contentResolver.openInputStream(uri)?.use { NetGuard.readBytes(it, 5_000_000).toString(Charsets.UTF_8) }
             ?: throw IllegalStateException()
         val root = JSONObject(raw)
         if (root.optString("app") != "PadMapper") throw IllegalStateException()

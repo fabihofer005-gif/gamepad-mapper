@@ -215,6 +215,8 @@ class PadHomeActivity : ComponentActivity() {
 
     /** Play Store öffnen ("PLAY") oder eine Play-Store-Adresse direkt in der Play-Store-App. */
     private fun openStore(url: String) {
+        // Nur Play-Store-Adressen über https
+        if (url != "PLAY" && !(NetGuard.isLinkOk(url) && url.startsWith("https://play.google.com/"))) return
         val intent = if (url == "PLAY") {
             packageManager.getLaunchIntentForPackage("com.android.vending")
         } else {
@@ -234,6 +236,8 @@ class PadHomeActivity : ComponentActivity() {
 
     /** Video oder Artikel öffnen (YouTube-App bzw. Browser). */
     private fun openUrl(url: String) {
+        // Nur https-Links zu bekannten Seiten (YouTube, Play Store, News-Seiten)
+        if (!NetGuard.isLinkOk(url)) return
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
@@ -423,7 +427,8 @@ private val storeLinks = listOf(
     StoreLink("Rollenspiele", "Role-playing", "Abenteuer", "Adventures", Icons.Rounded.AutoAwesome, "https://play.google.com/store/apps/category/GAME_ROLE_PLAYING"),
 )
 
-private fun storeUrl(pkg: String) = "https://play.google.com/store/apps/details?id=$pkg"
+private fun storeUrl(pkg: String) =
+    if (NetGuard.validPackage(pkg)) "https://play.google.com/store/apps/details?id=$pkg" else "PLAY"
 
 // ======================= Einstellungs-Zeilen (Einstellungen & Controller) =======================
 

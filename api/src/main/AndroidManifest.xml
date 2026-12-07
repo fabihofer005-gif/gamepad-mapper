@@ -3,12 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
+        <!-- PadMapper: Key-Mapper-Schnittstellen für fremde Apps sind geschlossen (exported=false). -->
 
         <!-- Use a different task affinity so this activity doesn't close other activities -->
         <activity
             android:name="io.github.sds100.keymapper.api.LaunchKeyMapShortcutActivity"
             android:excludeFromRecents="true"
-            android:exported="true"
+            android:exported="false"
             android:finishOnTaskLaunch="true"
             android:launchMode="singleInstance"
             android:taskAffinity=""
@@ -20,7 +21,7 @@
 
         <receiver
             android:name=".PauseMappingsBroadcastReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="io.github.sds100.keymapper.ACTION_PAUSE_MAPPINGS" />
                 <action android:name="io.github.sds100.keymapper.ACTION_RESUME_MAPPINGS" />
@@ -30,7 +31,7 @@
 
         <receiver
             android:name=".TriggerKeyMapsBroadcastReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="io.github.sds100.keymapper.ACTION_TRIGGER_KEYMAP_BY_UID" />
             </intent-filter>
@@ -38,7 +39,7 @@
 
         <receiver
             android:name=".EnableKeyMapsBroadcastReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="io.github.sds100.keymapper.ACTION_ENABLE_KEY_MAP" />
                 <action android:name="io.github.sds100.keymapper.ACTION_DISABLE_KEY_MAP" />
@@ -48,7 +49,7 @@
 
         <receiver
             android:name=".EnableGroupBroadcastReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="io.github.sds100.keymapper.ACTION_ENABLE_GROUP" />
                 <action android:name="io.github.sds100.keymapper.ACTION_DISABLE_GROUP" />
@@ -56,13 +57,11 @@
             </intent-filter>
         </receiver>
 
-        <!-- Don't require a permission because we want other apps to bind
-         to this service. The permission wouldn't be signature-level so
-         if a nefarious app wants to talk to Key Mapper they could add the permission anyway. -->
+        <!-- PadMapper: nur die eigene Tastatur/Bedienungshilfe darf sich verbinden (nicht exportiert).
+         Sonst könnten fremde Apps Controller-Eingaben mitlesen oder einschleusen. -->
         <service
             android:name=".KeyEventRelayService"
-            android:exported="true"
-            tools:ignore="ExportedService" />
+            android:exported="false" />
 
     </application>
 </manifest>
