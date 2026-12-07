@@ -39,7 +39,7 @@ class EditorOverlay(
 ) {
     private val svc: Context = gm.ctx
 
-    /** 0 = nichts, 1 = Taste lernen, 2 = Kombi erste Taste, 3 = Kombi zweite Taste */
+    /** 0 = nichts, 1 = Taste lernen, 2 = Kombi erste Taste, 3 = Kombi zweite Taste, 4 = Zielen-Taste */
     private var learnStep = 0
     private var comboFirst = 0
 
@@ -146,6 +146,11 @@ class EditorOverlay(
     /** Controller-Taste gedrückt, während auf eine Taste gewartet wird. */
     fun onLearn(code: Int) {
         when (learnStep) {
+            4 -> {
+                learnStep = 0
+                selected?.let { stickSettings(it).aimKey = code }
+                CtrlSettings.save(svc)
+            }
             1 -> {
                 learnStep = 0
                 val e = Element(type = ElemType.BUTTON, x = 0.5f, y = 0.5f, size = 0.09f, key = code)
@@ -289,6 +294,10 @@ class EditorOverlay(
                 hint.text = tr("Drücke jetzt die Taste am Controller …", "Press the controller button now …")
                 rows.add(chipRow("", tr("Abbrechen", "Cancel") to (false to { learnStep = 0 })))
             }
+            learnStep == 4 -> {
+                hint.text = tr("Drücke jetzt deine Zielen-Taste (z. B. LT) …", "Press your aim button now (e.g. LT) …")
+                rows.add(chipRow("", tr("Abbrechen", "Cancel") to (false to { learnStep = 0 })))
+            }
             learnStep == 2 -> {
                 hint.text = tr("Kombi: erste Taste drücken (z. B. LT) …", "Combo: press the first button (e.g. LT) …")
                 rows.add(chipRow("", tr("Abbrechen", "Cancel") to (false to { learnStep = 0 })))
@@ -349,6 +358,46 @@ class EditorOverlay(
                 rows.add(sensSlider(tr("Empfindlichkeit X (links/rechts)", "Sensitivity X (left/right)"), st.sensX) { st.sensX = it })
                 rows.add(sensSlider(tr("Empfindlichkeit Y (oben/unten)", "Sensitivity Y (up/down)"), st.sensY) { st.sensY = it }, 4)
                 if (e.type == ElemType.CAMERA) {
+                    // Zielhilfe (wie bei Konsolen-Shootern, kein Aimbot)
+                    rows.add(svc.label(tr("Zielhilfe", "Aim help"), 13f, 0xFFFFFFFF.toInt(), true), 10)
+                    rows.add(
+                        chipRow(
+                            tr("Zielen-Taste", "Aim button"),
+                            (if (st.aimKey != 0) Keys.name(st.aimKey) else tr("keine", "none")) to ((st.aimKey != 0) to { learnStep = 4 }),
+                            tr("Ändern", "Change") to (false to { learnStep = 4 }),
+                            tr("Entfernen", "Remove") to (false to {
+                                st.aimKey = 0
+                                CtrlSettings.save(svc)
+                            }),
+                        ),
+                        4,
+                    )
+                    if (st.aimKey != 0) {
+                        rows.add(
+                            svc.slider(tr("Sensi beim Zielen", "Sensitivity while aiming"), 0.2f, 1f, st.aimSens, { fmtPct(it) }) {
+                                st.aimSens = (Math.round(it * 20f) / 20f).coerceIn(0.2f, 1f)
+                                CtrlSettings.save(svc)
+                            }.apply {
+                                minimumWidth = svc.dp(320)
+                                getChildAt(1)?.minimumWidth = svc.dp(320)
+                            },
+                            4,
+                        )
+                    }
+                    rows.add(
+                        chipRow(
+                            tr("Dreh-Boost", "Turn boost"),
+                            tr("Aus", "Off") to ((!st.accel) to {
+                                st.accel = false
+                                CtrlSettings.save(svc)
+                            }),
+                            tr("An", "On") to (st.accel to {
+                                st.accel = true
+                                CtrlSettings.save(svc)
+                            }),
+                        ),
+                        4,
+                    )
                     rows.add(
                         chipRow(
                             tr("Wischen in", "Swipe in"),

@@ -7,6 +7,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.os.StatFs
 import android.provider.Settings
 import android.view.InputDevice
 import android.view.KeyEvent
@@ -103,6 +105,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wallpaper
@@ -192,6 +195,7 @@ class PadHomeActivity : ComponentActivity() {
                     openAccessibility = { openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
+                    openStorage = { openSettings(Settings.ACTION_INTERNAL_STORAGE_SETTINGS) },
                     openUrl = { url -> openUrl(url) },
                 ),
             )
@@ -257,6 +261,7 @@ class HomeActions(
     val openAccessibility: () -> Unit,
     val openKeyboards: () -> Unit,
     val openStore: (String) -> Unit,
+    val openStorage: () -> Unit,
     val openUrl: (String) -> Unit,
 )
 
@@ -442,7 +447,17 @@ private fun storeUrl(pkg: String) =
 
 // ======================= Einstellungs-Zeilen (Einstellungen & Controller) =======================
 
-private enum class RowKind { HEADER, ACTION, SWITCH, SLIDER, CHOICE }
+private enum class RowKind { HEADER, ACTION, SWITCH, SLIDER, CHOICE, SLIDER_INFO }
+
+/** Freier und gesamter interner Speicher in Bytes */
+private fun storageInfo(): Pair<Long, Long> = try {
+    val sf = StatFs(Environment.getDataDirectory().path)
+    Pair(sf.availableBytes, sf.totalBytes)
+} catch (_: Exception) {
+    Pair(0L, 0L)
+}
+
+private fun fmtGb(b: Long): String = String.format(Locale.GERMAN, "%.1f GB", b / 1_000_000_000.0)
 
 private class SRow(
     val kind: RowKind,
@@ -710,6 +725,23 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     checks = systemChecks(ctx)
                 },
             ),
+            SRow(RowKind.HEADER, tr("Gerät", "Device")),
+            run {
+                val st = storageInfo()
+                SRow(
+                    RowKind.SLIDER_INFO,
+                    tr("Speicher", "Storage"),
+                    Icons.Rounded.Storage,
+                    subtitle = tr(
+                        "${fmtGb(st.first)} frei von ${fmtGb(st.second)}",
+                        "${fmtGb(st.first)} free of ${fmtGb(st.second)}",
+                    ),
+                    value = if (st.second > 0) 1f - st.first.toFloat() / st.second else 0f,
+                    valueText = if (st.second > 0) "${((1f - st.first.toFloat() / st.second) * 100).roundToInt()} %" else "",
+                    ok = st.second > 0 && st.first.toFloat() / st.second > 0.1f,
+                    onA = { actions.openStorage() },
+                )
+            },
             SRow(RowKind.HEADER, tr("Sichern", "Backup")),
             SRow(
                 RowKind.ACTION,
@@ -841,7 +873,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun rowA(r: SRow?) {
         r ?: return
         when (r.kind) {
-            RowKind.ACTION, RowKind.SWITCH -> r.onA()
+            RowKind.ACTION, RowKind.SWITCH, RowKind.SLIDER_INFO -> r.onA()
             RowKind.CHOICE -> r.onChoose((r.choice + 1) % r.choices.size.coerceAtLeast(1))
             else -> {}
         }
@@ -2387,7 +2419,7 @@ private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: (
             .clip(RoundedCornerShape(18.dp))
             .background(Color.White.copy(alpha = if (selected) 0.2f else 0.08f))
             .border(if (selected) 2.dp else 0.dp, accent.copy(alpha = 0.9f), RoundedCornerShape(18.dp))
-            .clickable(enabled = r.kind == RowKind.ACTION || r.kind == RowKind.SWITCH, onClick = onClick)
+            .clickable(enabled = r.kind == RowKind.ACTION || r.kind == RowKind.SWITCH || r.kind == RowKind.SLIDER_INFO, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2410,7 +2442,7 @@ private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: (
                         checkedTrackColor = accent.copy(alpha = 0.7f),
                     ),
                 )
-                RowKind.SLIDER -> Text(r.valueText, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                RowKind.SLIDER, RowKind.SLIDER_INFO -> Text(r.valueText, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 RowKind.ACTION -> when (r.ok) {
                     true -> Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = OkGreen)
                     false -> Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = WarnAmber)
@@ -2433,6 +2465,25 @@ private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: (
                     inactiveTrackColor = Color.White.copy(alpha = 0.2f),
                 ),
             )
+        }
+        if (r.kind == RowKind.SLIDER_INFO) {
+            Spacer(Modifier.height(10.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.15f)),
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(r.value.coerceIn(0f, 1f))
+                        .height(8.dp)
+                        .clip(CircleShape)
+                        .background(if (r.ok == false) WarnAmber else accent),
+                )
+            }
+            Spacer(Modifier.height(4.dp))
         }
         if (r.kind == RowKind.CHOICE) {
             Spacer(Modifier.height(10.dp))
