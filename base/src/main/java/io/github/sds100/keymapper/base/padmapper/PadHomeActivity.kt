@@ -11,6 +11,12 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
+import io.github.sds100.keymapper.base.R
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -459,6 +465,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var newsOpen by remember { mutableStateOf(false) }
     var nameEdit by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
+    // Obere Leiste mit dem Controller: 0–3 Reiter, 4 Glocke, 5 Profil (-1 = nicht in der Leiste)
+    var topFocus by remember { mutableIntStateOf(-1) }
     var ui by remember { mutableStateOf(UiPrefs.load(ctx)) }
     var volume by remember { mutableIntStateOf(SoundFx.volume) }
     var sndStartup by remember { mutableStateOf(SoundFx.startupOn) }
@@ -841,6 +849,41 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     return@onPreviewKeyEvent false
                 }
                 if (picker || removeAsk != null || nameEdit) return@onPreviewKeyEvent false
+                if (topFocus >= 0) {
+                    when (code) {
+                        KeyEvent.KEYCODE_DPAD_LEFT -> if (topFocus > 0) {
+                            topFocus--
+                            SoundFx.move()
+                        }
+                        KeyEvent.KEYCODE_DPAD_RIGHT -> if (topFocus < 5) {
+                            topFocus++
+                            SoundFx.move()
+                        }
+                        KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_BUTTON_B -> {
+                            topFocus = -1
+                            SoundFx.back()
+                        }
+                        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                            val f = topFocus
+                            topFocus = -1
+                            when {
+                                f < 4 -> {
+                                    SoundFx.confirm()
+                                    tab = f
+                                }
+                                f == 4 -> openNews()
+                                else -> {
+                                    SoundFx.confirm()
+                                    tab = TAB_SETTINGS
+                                    settingSel = 1
+                                }
+                            }
+                        }
+                        KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1 -> topFocus = -1
+                        else -> return@onPreviewKeyEvent false
+                    }
+                    if (code != KeyEvent.KEYCODE_BUTTON_L1 && code != KeyEvent.KEYCODE_BUTTON_R1) return@onPreviewKeyEvent true
+                }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
                         when (tab) {
@@ -869,7 +912,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                         val dir = if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
                         when (tab) {
-                            TAB_STORE -> {
+                            TAB_GAMES -> if (dir < 0) {
+                                topFocus = TAB_GAMES
+                                SoundFx.move()
+                            }
+                            TAB_STORE -> if (dir < 0 && storeRow == 0) {
+                                topFocus = TAB_STORE
+                                SoundFx.move()
+                            } else {
                                 val nr = (storeRow + dir).coerceIn(0, sections.size)
                                 if (nr != storeRow) {
                                     storeRow = nr
@@ -882,12 +932,18 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 if (n != ctrlSel) {
                                     ctrlSel = n
                                     SoundFx.move()
+                                } else if (dir < 0) {
+                                    topFocus = TAB_CONTROLLER
+                                    SoundFx.move()
                                 }
                             }
                             TAB_SETTINGS -> {
                                 val n = moveInRows(settingsRows, settingSel, dir)
                                 if (n != settingSel) {
                                     settingSel = n
+                                    SoundFx.move()
+                                } else if (dir < 0) {
+                                    topFocus = TAB_SETTINGS
                                     SoundFx.move()
                                 }
                             }
@@ -967,6 +1023,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 ui = ui,
                 avatar = avatar,
                 unreadNews = unreadNews,
+                topFocus = topFocus,
                 sections = sections,
                 installedIcons = installedIcons,
                 storeRow = storeRow,
@@ -1225,19 +1282,53 @@ private fun BootScreen(
         tr("Liefert die Stick-Bewegungen – nur im Spiel aktiv", "Delivers the stick movement – only active in games"),
         tr("Schließ deinen Controller an", "Connect your controller"),
     )
-    val logoAlpha = remember { Animatable(0f) }
-    val spacing = remember { Animatable(28f) }
+    // Phase 1: Sog (schwarzes Loch zieht an) – passend zum Anrauschen des Startklangs
+    val suck = remember { Animatable(0f) }
+    // Phase 2: Einschlag – Logo bricht auf, Schockwelle, Blitz, Wackeln
+    var hit by remember { mutableStateOf(false) }
+    val logoScale = remember { Animatable(0.04f) }
+    val logoRot = remember { Animatable(-220f) }
+    val shock = remember { Animatable(0f) }
+    val flash = remember { Animatable(0f) }
+    var shakeX by remember { mutableStateOf(0f) }
+    var shakeY by remember { mutableStateOf(0f) }
+    // Phase 3: Schrift
+    val textAlpha = remember { Animatable(0f) }
+    val spacing = remember { Animatable(30f) }
     val line = remember { Animatable(0f) }
+    val powered = remember { Animatable(0f) }
     var logoDone by remember { mutableStateOf(false) }
     var hadMissing by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         SoundFx.startup()
-        launch { logoAlpha.animateTo(1f, tween(700)) }
-        launch { spacing.animateTo(8f, tween(1200, easing = FastOutSlowInEasing)) }
+        suck.animateTo(1f, tween(320, easing = LinearEasing))
+        hit = true
+        launch { logoScale.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 260f)) }
+        launch { logoRot.animateTo(0f, tween(1100, easing = FastOutSlowInEasing)) }
+        launch { shock.animateTo(1f, tween(1000, easing = LinearOutSlowInEasing)) }
+        launch {
+            flash.snapTo(0.6f)
+            flash.animateTo(0f, tween(500))
+        }
+        launch {
+            var amp = 26f
+            repeat(12) {
+                shakeX = (Math.random().toFloat() * 2f - 1f) * amp
+                shakeY = (Math.random().toFloat() * 2f - 1f) * amp
+                amp *= 0.72f
+                delay(28)
+            }
+            shakeX = 0f
+            shakeY = 0f
+        }
+        delay(420)
+        launch { textAlpha.animateTo(1f, tween(600)) }
+        launch { spacing.animateTo(8f, tween(1100, easing = FastOutSlowInEasing)) }
         delay(300)
-        line.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
-        delay(250)
+        line.animateTo(1f, tween(600, easing = FastOutSlowInEasing))
+        powered.animateTo(1f, tween(500))
+        delay(150)
         logoDone = true
     }
 
@@ -1251,7 +1342,7 @@ private fun BootScreen(
                 SoundFx.unlock()
                 delay(800)
             } else {
-                delay(300)
+                delay(350)
             }
             onDone()
         } else {
@@ -1259,115 +1350,198 @@ private fun BootScreen(
         }
     }
 
-    val pulseT = rememberInfiniteTransition(label = "padPulse")
-    val pulse by pulseT.animateFloat(
+    val inf = rememberInfiniteTransition(label = "bootInf")
+    val pulse by inf.animateFloat(
         0.35f,
         1f,
         infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "pulse",
     )
+    // Das Logo dreht sich danach ganz langsam weiter (wie eine Blende)
+    val spin by inf.animateFloat(
+        0f,
+        360f,
+        infiniteRepeatable(tween(60000, easing = LinearEasing)),
+        label = "spin",
+    )
 
-    Column(
-        Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(
-            Icons.Rounded.SportsEsports,
-            contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier
-                .size(64.dp)
-                .alpha(logoAlpha.value),
-        )
-        Spacer(Modifier.height(14.dp))
-        Text(
-            "PADMAPPER",
-            color = Color.White,
-            fontSize = 34.sp,
-            fontWeight = FontWeight.Light,
-            letterSpacing = spacing.value.sp,
-            modifier = Modifier.alpha(logoAlpha.value),
-        )
-        Spacer(Modifier.height(18.dp))
-        Box(
-            Modifier
-                .width(260.dp * line.value)
-                .height(1.dp)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(Color.Transparent, accent.copy(alpha = 0.9f), Color.Transparent),
-                    ),
-                ),
-        )
-
-        AnimatedVisibility(
-            visible = logoDone && hadMissing && !ready,
-            enter = fadeIn(tween(500)) + expandVertically(tween(500)),
-            exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
-        ) {
-            Column(
-                Modifier
-                    .padding(top = 34.dp)
-                    .widthIn(max = 460.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .background(Color.Black.copy(alpha = 0.28f))
-                    .padding(horizontal = 22.dp, vertical = 18.dp),
-            ) {
-                Text(tr("Kurz einrichten", "Quick setup"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
-                Text(
-                    tr("Ohne diese Schritte kann PadMapper nicht starten.", "PadMapper can't start without these steps."),
-                    color = Color.White.copy(alpha = 0.6f),
-                    fontSize = 13.sp,
-                )
-                Spacer(Modifier.height(10.dp))
-                val firstFixable = missing.take(2).indexOfFirst { it }
-                checks.forEachIndexed { i, c ->
-                    AnimatedVisibility(
-                        visible = missing[i],
-                        enter = fadeIn(tween(400)) + expandVertically(tween(400)),
-                        exit = fadeOut(tween(300)) + shrinkVertically(tween(350)),
-                    ) {
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                c.icon,
-                                contentDescription = null,
-                                tint = Color.White.copy(alpha = if (i == 2) pulse else 1f),
-                                modifier = Modifier.size(28.dp),
-                            )
-                            Spacer(Modifier.width(14.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(c.label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                                Text(setupHints[i], color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            if (i < 2) {
-                                ChoiceButton(tr("Einrichten", "Set up"), active = i == firstFixable) { onFix(i) }
-                            } else {
-                                Text(tr("Warte …", "Waiting …"), color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
-                            }
-                        }
-                    }
+    Box(Modifier.fillMaxSize()) {
+        // Sog-Ringe, Kern und Schockwelle
+        Canvas(Modifier.fillMaxSize()) {
+            val c = Offset(size.width / 2f, size.height * 0.36f)
+            val maxR = size.maxDimension * 0.75f
+            if (!hit) {
+                for (i in 0 until 6) {
+                    val p = (suck.value * 1.6f + i / 6f) % 1f
+                    val r = maxR * 0.5f * (1f - p)
+                    drawCircle(
+                        accent.copy(alpha = 0.08f + 0.35f * p),
+                        radius = r.coerceAtLeast(1f),
+                        center = c,
+                        style = Stroke(width = 2f + 6f * p),
+                    )
                 }
-                AnimatedVisibility(visible = missing[2]) {
-                    Text(
-                        tr("Ohne Controller weiter", "Continue without controller"),
-                        color = Color.White.copy(alpha = 0.55f),
-                        fontSize = 13.sp,
-                        modifier = Modifier
-                            .padding(top = 6.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable(onClick = onSkipPad)
-                            .padding(6.dp),
+                val core = 6f + 34f * suck.value
+                drawCircle(
+                    Brush.radialGradient(
+                        listOf(Color.Black, Color.Black, accent.copy(alpha = 0.6f), Color.Transparent),
+                        center = c,
+                        radius = core * 2.2f,
+                    ),
+                    radius = core * 2.2f,
+                    center = c,
+                )
+            } else {
+                // Leuchten hinter dem Logo
+                drawCircle(
+                    Brush.radialGradient(
+                        listOf(accent.copy(alpha = 0.35f * (1f - shock.value * 0.6f)), Color.Transparent),
+                        center = c,
+                        radius = 360f,
+                    ),
+                    radius = 360f,
+                    center = c,
+                )
+                // Zwei Schockwellen
+                for (k in 0 until 2) {
+                    val sv = (shock.value - k * 0.18f).coerceIn(0f, 1f)
+                    if (sv <= 0f || sv >= 1f) continue
+                    drawCircle(
+                        Color.White.copy(alpha = 0.75f * (1f - sv)),
+                        radius = maxR * sv,
+                        center = c,
+                        style = Stroke(width = 14f * (1f - sv) + 1f),
                     )
                 }
             }
         }
+
+        Column(
+            Modifier
+                .fillMaxSize()
+                .offset { IntOffset(shakeX.roundToInt(), shakeY.roundToInt()) },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Spacer(Modifier.weight(0.36f))
+            Box(Modifier.size(170.dp), contentAlignment = Alignment.Center) {
+                Image(
+                    painterResource(R.drawable.pm_logo_emblem),
+                    contentDescription = "OsirisLabs",
+                    modifier = Modifier
+                        .size(170.dp)
+                        .graphicsLayer {
+                            scaleX = logoScale.value
+                            scaleY = logoScale.value
+                            rotationZ = logoRot.value + spin
+                            alpha = if (hit) 1f else 0f
+                        },
+                )
+            }
+            Spacer(Modifier.height(22.dp))
+            Text(
+                "PADMAPPER",
+                color = Color.White,
+                fontSize = 34.sp,
+                fontWeight = FontWeight.Light,
+                letterSpacing = spacing.value.sp,
+                modifier = Modifier.alpha(textAlpha.value),
+            )
+            Spacer(Modifier.height(14.dp))
+            Box(
+                Modifier
+                    .width(260.dp * line.value)
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, accent.copy(alpha = 0.9f), Color.Transparent),
+                        ),
+                    ),
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "powered by OsirisLabs",
+                color = Color.White.copy(alpha = 0.55f),
+                fontSize = 12.sp,
+                letterSpacing = 2.sp,
+                modifier = Modifier.alpha(powered.value),
+            )
+
+            AnimatedVisibility(
+                visible = logoDone && hadMissing && !ready,
+                enter = fadeIn(tween(500)) + expandVertically(tween(500)),
+                exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+            ) {
+                Column(
+                    Modifier
+                        .padding(top = 28.dp)
+                        .widthIn(max = 460.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(Color.Black.copy(alpha = 0.32f))
+                        .padding(horizontal = 22.dp, vertical = 18.dp),
+                ) {
+                    Text(tr("Kurz einrichten", "Quick setup"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                    Text(
+                        tr("Ohne diese Schritte kann PadMapper nicht starten.", "PadMapper can't start without these steps."),
+                        color = Color.White.copy(alpha = 0.6f),
+                        fontSize = 13.sp,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    val firstFixable = missing.take(2).indexOfFirst { it }
+                    checks.forEachIndexed { i, c ->
+                        AnimatedVisibility(
+                            visible = missing[i],
+                            enter = fadeIn(tween(400)) + expandVertically(tween(400)),
+                            exit = fadeOut(tween(300)) + shrinkVertically(tween(350)),
+                        ) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    c.icon,
+                                    contentDescription = null,
+                                    tint = Color.White.copy(alpha = if (i == 2) pulse else 1f),
+                                    modifier = Modifier.size(28.dp),
+                                )
+                                Spacer(Modifier.width(14.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(c.label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                                    Text(setupHints[i], color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+                                }
+                                Spacer(Modifier.width(10.dp))
+                                if (i < 2) {
+                                    ChoiceButton(tr("Einrichten", "Set up"), active = i == firstFixable) { onFix(i) }
+                                } else {
+                                    Text(tr("Warte …", "Waiting …"), color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
+                                }
+                            }
+                        }
+                    }
+                    AnimatedVisibility(visible = missing[2]) {
+                        Text(
+                            tr("Ohne Controller weiter", "Continue without controller"),
+                            color = Color.White.copy(alpha = 0.55f),
+                            fontSize = 13.sp,
+                            modifier = Modifier
+                                .padding(top = 6.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable(onClick = onSkipPad)
+                                .padding(6.dp),
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.weight(0.64f))
+        }
+
+        // Blitz beim Einschlag
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color.White.copy(alpha = flash.value)),
+        )
     }
 }
 
@@ -1383,6 +1557,7 @@ private fun HomeScreen(
     ui: UiPrefs,
     avatar: ImageBitmap?,
     unreadNews: Boolean,
+    topFocus: Int,
     sections: List<CatalogSection>,
     installedIcons: Map<String, ImageBitmap>,
     storeRow: Int,
@@ -1421,13 +1596,13 @@ private fun HomeScreen(
         ) {
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, accent) { onTab(TAB_GAMES) }
+                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent) { onTab(TAB_GAMES) }
                 Spacer(Modifier.width(22.dp))
-                TabLabel("Store", tab == TAB_STORE, accent) { onTab(TAB_STORE) }
+                TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(22.dp))
-                TabLabel("Controller", tab == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
+                TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
                 Spacer(Modifier.width(22.dp))
-                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
+                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
                 Spacer(Modifier.weight(1f))
                 if (wide) {
                     Icon(
@@ -1450,8 +1625,10 @@ private fun HomeScreen(
                 // News-Glocke
                 Box(
                     Modifier
-                        .size(36.dp)
+                        .size(40.dp)
                         .clip(CircleShape)
+                        .border(if (topFocus == 4) 2.dp else 0.dp, if (topFocus == 4) accent else Color.Transparent, CircleShape)
+                        .background(if (topFocus == 4) Color.White.copy(alpha = 0.15f) else Color.Transparent)
                         .clickable(onClick = onNews),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1473,7 +1650,10 @@ private fun HomeScreen(
                 Row(
                     Modifier
                         .clip(CircleShape)
-                        .clickable(onClick = onProfile),
+                        .background(if (topFocus == 5) Color.White.copy(alpha = 0.15f) else Color.Transparent)
+                        .border(if (topFocus == 5) 2.dp else 0.dp, if (topFocus == 5) Color.White else Color.Transparent, CircleShape)
+                        .clickable(onClick = onProfile)
+                        .padding(3.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
@@ -1533,7 +1713,7 @@ private fun HomeScreen(
                 horizontalArrangement = Arrangement.End,
             ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> tr("A Spielen   Y Entfernen   Select News   L1/R1 Reiter", "A Play   Y Remove   Select News   L1/R1 Tabs")
+                    TAB_GAMES -> tr("A Spielen   Y Entfernen   ▲ Leiste (News, Profil)   L1/R1 Reiter", "A Play   Y Remove   ▲ Top bar (news, profile)   L1/R1 Tabs")
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
@@ -1546,9 +1726,13 @@ private fun HomeScreen(
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
 
 @Composable
-private fun TabLabel(text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
+private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Color, onClick: () -> Unit) {
     Column(
-        Modifier.clickable(onClick = onClick),
+        Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .border(if (focused) 2.dp else 0.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
