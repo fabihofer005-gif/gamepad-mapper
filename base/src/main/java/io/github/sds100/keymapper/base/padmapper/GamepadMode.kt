@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -529,7 +530,27 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
             return false
         }
+        // Razer-/Home-Taste am Controller: PadMapper öffnen (außer sie ist im Profil belegt)
+        if (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE && currentPkg != ctx.packageName) {
+            val p = profile
+            if (p == null || !isMapped(p, event.keyCode)) {
+                if (down && event.repeatCount == 0) openHome()
+                return true
+            }
+        }
         return handleKey(event.keyCode, down)
+    }
+
+    private fun openHome() {
+        setMouse(false)
+        releaseAll()
+        try {
+            ctx.startActivity(
+                Intent(ctx, PadHomeActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+            )
+        } catch (_: Exception) {
+        }
     }
 
     private fun hasDpadJoystick(p: Profile) =
