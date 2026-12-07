@@ -66,6 +66,77 @@
         android:name="com.termux.permission.RUN_COMMAND"
         tools:node="remove" />
 
+
+    <!-- PadMapper: weitere Key-Mapper-Rechte, die PadMapper nicht braucht -->
+    <uses-permission
+        android:name="android.permission.USE_FINGERPRINT"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NOTIFICATION_POLICY"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.EXPAND_STATUS_BAR"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.REORDER_TASKS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.MODIFY_AUDIO_SETTINGS"
+        tools:node="remove" />
+    <uses-permission
+        android:name="moe.shizuku.manager.permission.API_V23"
+        tools:node="remove" />
+    <!-- Alte Bluetooth-Rechte nur noch für Android 11 und älter (dort ohne Rückfrage, ab Android 12 wirkungslos). -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30"
+        tools:node="replace" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30"
+        tools:node="replace" />
+
+    <uses-feature android:name="android.hardware.camera" tools:node="remove" />
+    <uses-feature android:name="android.hardware.telephony" tools:node="remove" />
+    <uses-feature android:name="android.hardware.location.gps" tools:node="remove" />
+    <uses-feature android:name="android.hardware.wifi" tools:node="remove" />
+    <uses-feature android:name="android.hardware.bluetooth" tools:node="remove" />
+
+    <!-- PadMapper: statt "alle Apps sehen" nur Apps mit Startsymbol (Spiele, Play Store),
+         Tastaturen, Browser- und Store-Links. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+    </queries>
+
     <!--  This is required because sysbridge has a min sdk of 29 since it depends
       on the binder-ndk library. Building will fail without this because the min sdk
       of the app is 26.-->
@@ -141,6 +212,24 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/config_accessibility_service" />
         </service>
+
+        <!-- PadMapper: Key-Mapper-Teile ohne Funktion in PadMapper (Kacheln, Autostart, Geräteadministrator,
+             Benachrichtigungen mitlesen, Shizuku/Root-Brücke, Verknüpfungen, alte Schnittstellen). -->
+        <service android:name="io.github.sds100.keymapper.tiles.ToggleMappingsTile" tools:node="remove" />
+        <service android:name="io.github.sds100.keymapper.tiles.ToggleKeyMapperKeyboardTile" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.base.BootBroadcastReceiver" tools:node="remove" />
+        <activity android:name="io.github.sds100.keymapper.base.shortcuts.CreateKeyMapShortcutActivity" tools:node="remove" />
+        <activity android:name="io.github.sds100.keymapper.base.backup.RestoreKeyMapsActivity" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.system.bluetooth.BluetoothBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.system.DeviceAdmin" tools:node="remove" />
+        <provider android:name="rikka.shizuku.ShizukuProvider" tools:node="remove" />
+        <service android:name="io.github.sds100.keymapper.system.notifications.NotificationReceiver" tools:node="remove" />
+        <provider android:name="io.github.sds100.keymapper.sysbridge.provider.SystemBridgeBinderProvider" tools:node="remove" />
+        <activity android:name="io.github.sds100.keymapper.api.LaunchKeyMapShortcutActivity" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.api.PauseMappingsBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.api.TriggerKeyMapsBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.api.EnableKeyMapsBroadcastReceiver" tools:node="remove" />
+        <receiver android:name="io.github.sds100.keymapper.api.EnableGroupBroadcastReceiver" tools:node="remove" />
 
     </application>
 </manifest>

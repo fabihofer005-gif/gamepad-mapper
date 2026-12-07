@@ -131,6 +131,17 @@ android {
             // libraries are extracted to a location on disk where the system bridge process
             // can access them. Start in Android 6.0, they are no longer extracted by default.
             useLegacyPackaging = true
+
+            // PadMapper: Root/Shizuku-Brücke (sysbridge, evdev, adb, conscrypt) wird nie gestartet,
+            // und Emulator-Bibliotheken (x86) braucht kein Handy. Spart ~25 MB.
+            excludes += setOf(
+                "lib/x86/**",
+                "lib/x86_64/**",
+                "**/libevdev_manager.so",
+                "**/libsysbridge.so",
+                "**/libadb.so",
+                "**/libconscrypt_jni.so",
+            )
         }
     }
 
