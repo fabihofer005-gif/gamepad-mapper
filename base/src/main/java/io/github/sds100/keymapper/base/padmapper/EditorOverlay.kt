@@ -26,8 +26,8 @@ import kotlin.math.hypot
  * - "+ Taste": Controller-Taste drücken -> Knopf erscheint -> hinschieben
  * - "+ Kombi": zwei Tasten nacheinander drücken (z. B. LT + RT) -> kleiner Tipp-Punkt
  * - "+ L-Stick" / "+ R-Stick": Joystick bzw. Kamera-Bereich
- * - Element antippen -> Einstellungen: Klick (normal / 0,5 s halten – kurz ergibt sich automatisch),
- *   Art (halten / tippen / MOBA mit Stick-Wahl), Reihenfolge (1X, 2X, 3X …), Löschen
+ * - Element antippen -> Einstellungen: Klick (normal / 0,5 s halten / MOBA mit Stick-Wahl;
+ *   kurz ergibt sich automatisch), Reihenfolge (1X, 2X, 3X …), Löschen
  * - Pfeil am ausgewählten Element ziehen = Größe ändern (MOBA: zweiter Pfeil = Zielweite)
  *
  * Getippt wird immer genau in der Mitte (dem kleinen +), egal wie groß das Element ist.
@@ -315,24 +315,29 @@ class EditorOverlay(
                     if (t.isNotEmpty()) append("  ·  ").append(t)
                     append(tr("  ·  Pfeil ziehen = Größe", "  ·  drag arrow = size"))
                 }
+                // Nur noch: Normal / 0,5 s halten / MOBA (Taste hält den Finger, solange sie gedrückt ist)
+                val moba = e.mode == BtnMode.MOBA
+                val clickChips = mutableListOf(
+                    tr("Normal", "Normal") to ((!moba && e.press != PressType.LONG) to {
+                        e.mode = BtnMode.HOLD
+                        if (!e.isCombo) setPress(e, PressType.ANY)
+                    }),
+                )
                 if (!e.isCombo) {
-                    rows.add(
-                        chipRow(
-                            tr("Klick", "Press"),
-                            tr("Normal", "Normal") to ((e.press != PressType.LONG) to { setPress(e, PressType.ANY) }),
-                            tr("0,5 s halten", "Hold 0.5 s") to ((e.press == PressType.LONG) to { setPress(e, PressType.LONG) }),
-                        ),
+                    clickChips.add(
+                        tr("0,5 s halten", "Hold 0.5 s") to ((!moba && e.press == PressType.LONG) to {
+                            e.mode = BtnMode.HOLD
+                            setPress(e, PressType.LONG)
+                        }),
                     )
                 }
-                rows.add(
-                    chipRow(
-                        tr("Art", "Type"),
-                        tr("Halten", "Hold") to ((e.mode == BtnMode.HOLD) to { e.mode = BtnMode.HOLD }),
-                        tr("Tippen", "Tap") to ((e.mode == BtnMode.TAP) to { e.mode = BtnMode.TAP }),
-                        "MOBA" to ((e.mode == BtnMode.MOBA) to { e.mode = BtnMode.MOBA }),
-                    ),
-                    6,
+                clickChips.add(
+                    "MOBA" to (moba to {
+                        e.mode = BtnMode.MOBA
+                        if (!e.isCombo && e.press == PressType.LONG) setPress(e, PressType.ANY)
+                    }),
                 )
+                rows.add(chipRow(tr("Klick", "Press"), *clickChips.toTypedArray()), 6)
                 if (e.mode == BtnMode.MOBA) {
                     rows.add(
                         chipRow(

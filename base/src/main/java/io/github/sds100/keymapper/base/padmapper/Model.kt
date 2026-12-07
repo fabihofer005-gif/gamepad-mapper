@@ -67,7 +67,8 @@ class Element(
             w = o.optDouble("w", 0.45).toFloat(),
             h = o.optDouble("h", 0.6).toFloat(),
             key = o.optInt("key", 0),
-            mode = enumOr(o.optString("mode"), BtnMode.HOLD),
+            // "Tippen"/"Dauerfeuer" gibt es nicht mehr als Option – alte Profile werden zu "Halten"
+            mode = enumOr(o.optString("mode"), BtnMode.HOLD).let { if (it == BtnMode.MOBA) it else BtnMode.HOLD },
             turboHz = o.optDouble("turboHz", 10.0).toFloat(),
             src = enumOr(o.optString("src"), StickSrc.LEFT),
             // "Kurz" gibt es nicht mehr als Option – ergibt sich automatisch
