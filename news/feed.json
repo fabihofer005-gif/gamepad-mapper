@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-07T14:42:03Z",
+ "updated": "2026-12-07T20:06:21Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴[LIVE] - SPLIT FICTION w/ Bacchu | BGMI Done",
+   "url": "https://www.youtube.com/watch?v=9f2Upd_FCP8",
+   "image": "https://i.ytimg.com/vi/9f2Upd_FCP8/hqdefault.jpg",
+   "date": "2026-12-07T17:02:09+00:00"
+  },
   {
    "kind": "video",
    "source": "Jess No Limit",
@@ -8,14 +16,6 @@
    "url": "https://www.youtube.com/watch?v=ERbt3FWWCiU",
    "image": "https://i.ytimg.com/vi/ERbt3FWWCiU/hqdefault.jpg",
    "date": "2026-12-07T10:42:03+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴[LIVE] - CONQUEROR LOBBY THEN SPLIT FICTION",
-   "url": "https://www.youtube.com/watch?v=9f2Upd_FCP8",
-   "image": "https://i.ytimg.com/vi/9f2Upd_FCP8/hqdefault.jpg",
-   "date": "2026-12-07T09:37:25+00:00"
   },
   {
    "kind": "video",
@@ -133,6 +133,14 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Petit Planet: How to Level Up the Luca Arbor Fast (All Level Rewards)",
+   "url": "https://gamerant.com/petit-planet-level-up-luca-arbor-fast-rewards/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/petit-planet-luca-arbor-level-up-feature.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-07T16:55:50Z"
+  },
+  {
+   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Roblox Face Codes (December 2026): Free and Cheap Dynamic Head IDs",
    "url": "https://mobilegaminghub.com/roblox-face-codes/",
@@ -184,7 +192,7 @@
    "source": "Mobile Gaming Hub",
    "title": "HITBLOX Night Express Walkthrough (Roblox): Ghost Run",
    "url": "https://mobilegaminghub.com/hitblox-night-express-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/hitblox-night-express-00-cover.jpg?w=480",
+   "image": "",
    "date": "2026-12-05T06:27:44Z"
   },
   {
@@ -250,14 +258,6 @@
    "url": "https://gamerant.com/pokemon-go-bringing-back-rarest-pokemon/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/11/pokemon-go-towers-raids.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-01T03:28:30Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Best Yellow Wargreymon Deck in Digimon Alysion",
-   "url": "https://gamerant.com/digimon-alysion-yellow-wargreymon-deck-guide-build-strategy/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/11/digimon-alysion-how-to-build-use-yellow-wargreymon-deck-deck.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-11-29T21:16:36Z"
   },
   {
    "kind": "article",
