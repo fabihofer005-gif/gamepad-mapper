@@ -3,6 +3,11 @@ name: APK bauen
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "catalog/**"
+      - "news/**"
+      - ".github/scripts/**"
+      - ".github/workflows/catalog.yml"
   workflow_dispatch:
 
 permissions:

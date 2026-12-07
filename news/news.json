@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "id": "2026-12-07-konsole",
+   "date": "2026-12-07",
+   "title_de": "Neue Konsolen-Oberfläche",
+   "text_de": "PadMapper hat jetzt einen eigenen Startbildschirm mit Spielereihe, Store, Controller-Einstellungen und Sounds.",
+   "title_en": "New console interface",
+   "text_en": "PadMapper now has its own home screen with a game row, store, controller settings and sounds."
+  },
+  {
+   "id": "2026-12-07-stabil",
+   "date": "2026-12-07",
+   "title_de": "Viele Eingaben gleichzeitig",
+   "text_de": "Fünf und mehr Eingaben gleichzeitig laufen jetzt stabil – ohne Abbrüche.",
+   "title_en": "Many inputs at once",
+   "text_en": "Five or more simultaneous inputs now run reliably without dropouts."
+  }
+ ]
+}

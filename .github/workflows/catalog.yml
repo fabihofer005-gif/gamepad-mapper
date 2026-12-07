@@ -1,0 +1,29 @@
+name: Store-Katalog aktualisieren
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # jeden Montag
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-play-scraper==1.2.7
+      - run: python .github/scripts/build_catalog.py
+      - name: Änderungen speichern
+        run: |
+          git config user.name "padmapper-bot"
+          git config user.email "padmapper-bot@users.noreply.github.com"
+          git add catalog/catalog.json
+          git diff --cached --quiet && echo "keine Änderung" && exit 0
+          git commit -m "chore: Store-Katalog aktualisiert"
+          git pull --rebase
+          git push
