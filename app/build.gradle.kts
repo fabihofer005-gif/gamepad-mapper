@@ -67,6 +67,8 @@ android {
         }
 
         debug {
+            // PadMapper: keine Entwickler-Hintertür (kein Auslesen der App-Daten per USB/ADB)
+            isDebuggable = false
             applicationIdSuffix = ""
             versionNameSuffix = "-padmapper.${versionProperties.getProperty("VERSION_NUM") ?: "0"}"
             signingConfig = signingConfigs.getByName("padmapper")
