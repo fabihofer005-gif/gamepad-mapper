@@ -869,6 +869,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
                 if (picker || removeAsk != null || nameEdit) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
+                    val startFocus = topFocus
                     when (code) {
                         KeyEvent.KEYCODE_DPAD_LEFT -> if (topFocus > 0) {
                             topFocus--
@@ -898,10 +899,31 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 }
                             }
                         }
-                        KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1 -> topFocus = -1
+                        KeyEvent.KEYCODE_BUTTON_R1 -> if (topFocus >= TOP_BELL) {
+                            if (topFocus < TOP_PROFILE) {
+                                topFocus++
+                                SoundFx.move()
+                            }
+                        } else {
+                            topFocus = -1
+                        }
+                        KeyEvent.KEYCODE_BUTTON_L1 -> when {
+                            topFocus == TOP_PROFILE -> {
+                                topFocus = TOP_BELL
+                                SoundFx.move()
+                            }
+                            topFocus == TOP_BELL -> {
+                                topFocus = -1
+                                tab = TAB_SETTINGS
+                                SoundFx.move()
+                            }
+                            else -> topFocus = -1
+                        }
                         else -> return@onPreviewKeyEvent false
                     }
-                    if (code != KeyEvent.KEYCODE_BUTTON_L1 && code != KeyEvent.KEYCODE_BUTTON_R1) return@onPreviewKeyEvent true
+                    // L1/R1 auf einem Reiter in der Leiste: normal weiter zum nächsten Reiter
+                    val shoulder = code == KeyEvent.KEYCODE_BUTTON_L1 || code == KeyEvent.KEYCODE_BUTTON_R1
+                    if (!shoulder || startFocus >= TOP_BELL) return@onPreviewKeyEvent true
                 }
                 when (code) {
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
@@ -1008,7 +1030,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_R1 -> {
-                        switchTab((tab + 1).coerceAtMost(TAB_SETTINGS))
+                        // Nach dem letzten Reiter geht es weiter zur Glocke und zum Profil
+                        if (tab == TAB_SETTINGS) {
+                            topFocus = TOP_BELL
+                            SoundFx.move()
+                        } else {
+                            switchTab(tab + 1)
+                        }
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B -> {

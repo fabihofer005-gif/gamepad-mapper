@@ -5,6 +5,8 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.media.SoundPool
+import java.io.File
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.min
@@ -17,11 +19,14 @@ import kotlin.math.sin
 object SoundFx {
     private const val RATE = 44100
 
-    private var startup: AudioTrack? = null
-    private var move: AudioTrack? = null
-    private var confirm: AudioTrack? = null
-    private var back: AudioTrack? = null
-    private var unlock: AudioTrack? = null
+    // SoundPool spielt mehrere Klänge gleichzeitig – schnelle Klicks schneiden sich nicht mehr ab
+    private var pool: SoundPool? = null
+    private var startup = 0
+    private var move = 0
+    private var confirm = 0
+    private var back = 0
+    private var unlock = 0
+    private val loaded = HashSet<Int>()
     private var ready = false
 
     /** Lautstärke 0..100 % */
@@ -44,25 +49,49 @@ object SoundFx {
         clicksOn = p.getBoolean("sndClicks", true)
         if (ready) return
         try {
-            startup = build(makeStartup())
-            move = build(makeMove())
-            confirm = build(makeTwoTone(330.0, 495.0))
-            back = build(makeTwoTone(495.0, 330.0))
-            unlock = build(makeUnlock())
+            val attrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            val sp = SoundPool.Builder().setMaxStreams(8).setAudioAttributes(attrs).build()
+            sp.setOnLoadCompleteListener { _, id, status ->
+                if (status == 0) {
+                    synchronized(loaded) { loaded.add(id) }
+                    // Startklang wurde angefordert, bevor er fertig geladen war
+                    if (id == startup && pendingStartup) {
+                        pendingStartup = false
+                        play(startup)
+                    }
+                }
+            }
+            val dir = File(ctx.cacheDir, "pm_sounds").apply { mkdirs() }
+            fun load(name: String, pcm: ShortArray): Int {
+                val f = File(dir, "$name.wav")
+                f.writeBytes(wav(pcm))
+                return sp.load(f.absolutePath, 1)
+            }
+            startup = load("startup_v3", makeStartup())
+            move = load("move_v3", makeMove())
+            confirm = load("confirm_v3", makeTwoTone(1318.5, 1975.5))
+            back = load("back_v3", makeTwoTone(1975.5, 1318.5))
+            unlock = load("unlock_v3", makeUnlock())
+            pool = sp
             ready = true
         } catch (_: Exception) {
         }
-        applyVolume()
     }
 
-    private fun applyVolume() {
-        val g = (volume / 100f).let { it * it } // gehörrichtiger Verlauf
-        listOf(startup, move, confirm, back, unlock).forEach {
-            try {
-                it?.setVolume(g)
-            } catch (_: Exception) {
-            }
-        }
+    private fun applyVolume() {}
+
+    /** PCM in eine WAV-Datei verpacken (16 Bit, mono). */
+    private fun wav(pcm: ShortArray): ByteArray {
+        val data = pcm.size * 2
+        val b = java.nio.ByteBuffer.allocate(44 + data).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        b.put("RIFF".toByteArray()).putInt(36 + data).put("WAVE".toByteArray())
+        b.put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1).putInt(RATE).putInt(RATE * 2).putShort(2).putShort(16)
+        b.put("data".toByteArray()).putInt(data)
+        for (v in pcm) b.putShort(v)
+        return b.array()
     }
 
     /** Startklang bzw. Menü-Klicks einzeln an/aus (Einstellungen). */
@@ -76,8 +105,12 @@ object SoundFx {
             .putBoolean("sndStartup", startup).putBoolean("sndClicks", clicks).apply()
     }
 
+    @Volatile
+    private var pendingStartup = false
+
     fun startup() {
-        if (startupOn) play(startup)
+        if (!startupOn) return
+        if (synchronized(loaded) { startup in loaded }) play(startup) else pendingStartup = true
     }
 
     fun unlock() {
@@ -96,13 +129,13 @@ object SoundFx {
         if (clicksOn) play(back)
     }
 
-    private fun play(t: AudioTrack?) {
-        t ?: return
-        if (volume <= 0) return
+    private fun play(id: Int, gain: Float = 1f) {
+        val sp = pool ?: return
+        if (volume <= 0 || id == 0) return
+        if (!synchronized(loaded) { id in loaded }) return
+        val v = ((volume / 100f).let { it * it } * gain).coerceIn(0f, 1f) // gehörrichtiger Verlauf
         try {
-            t.stop()
-            t.reloadStaticData()
-            t.play()
+            sp.play(id, v, v, 1, 0, 1f)
         } catch (_: Exception) {
         }
     }
@@ -184,33 +217,32 @@ object SoundFx {
         return toPcm(buf, 0.92)
     }
 
-    /** Kurzer, knackiger Klick mit etwas Druck. */
+    /** Heller, knackiger Klick (~30 ms): scharfer Anschlag + kurzer heller Ton. */
     private fun makeMove(): ShortArray {
-        val n = (RATE * 0.045).toInt()
+        val n = (RATE * 0.03).toInt()
         val buf = DoubleArray(n)
         var seed = 12345
-        var ph = 0.0
         for (i in 0 until n) {
             val t = i.toDouble() / RATE
             seed = seed * 1103515245 + 12345
             val noise = ((seed ushr 16) and 0x7FFF) / 16384.0 - 1.0
-            val f = 160.0 + 260.0 * exp(-t / 0.008)
-            ph += 2 * PI * f / RATE
-            buf[i] = 0.8 * exp(-t / 0.014) * sin(ph) + 0.35 * exp(-t / 0.0025) * tw(1900.0, t) + 0.12 * exp(-t / 0.0015) * noise
+            buf[i] = 0.9 * exp(-t / 0.0035) * tw(3400.0, t) +
+                0.35 * exp(-t / 0.006) * tw(1700.0, t) +
+                0.3 * exp(-t / 0.0009) * noise
         }
-        return toPcm(buf, 0.55)
+        return toPcm(buf, 0.6)
     }
 
     /** Zwei kurze, warme Töne mit Bass (Bestätigen bzw. Zurück). */
     private fun makeTwoTone(f1: Double, f2: Double): ShortArray {
-        val n = (RATE * 0.2).toInt()
+        val n = (RATE * 0.16).toInt()
         val buf = DoubleArray(n)
         for (i in 0 until n) {
             val t = i.toDouble() / RATE
-            var v = min(1.0, t / 0.002) * exp(-t / 0.04) * (tw(f1, t) + 0.5 * tw(f1 / 2, t) + 0.2 * tw(f1 * 2, t))
-            if (t > 0.05) {
-                val d = t - 0.05
-                v += min(1.0, d / 0.002) * exp(-d / 0.07) * (tw(f2, t) + 0.5 * tw(f2 / 2, t) + 0.2 * tw(f2 * 2, t))
+            var v = min(1.0, t / 0.001) * exp(-t / 0.025) * (tw(f1, t) + 0.25 * tw(f1 * 2, t))
+            if (t > 0.045) {
+                val d = t - 0.045
+                v += min(1.0, d / 0.001) * exp(-d / 0.045) * (tw(f2, t) + 0.25 * tw(f2 * 2, t))
             }
             buf[i] = v
         }
