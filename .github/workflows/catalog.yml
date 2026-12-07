@@ -22,7 +22,7 @@ jobs:
         run: |
           git config user.name "padmapper-bot"
           git config user.email "padmapper-bot@users.noreply.github.com"
-          git add catalog/catalog.json
+          git add catalog/games.json
           git diff --cached --quiet && echo "keine Änderung" && exit 0
           git commit -m "chore: Store-Katalog aktualisiert"
           git pull --rebase
