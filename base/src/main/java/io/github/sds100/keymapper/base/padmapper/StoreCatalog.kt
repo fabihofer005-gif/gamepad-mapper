@@ -36,6 +36,63 @@ object StoreCatalog {
         "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/main/catalog/games.json"
     private const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
 
+    private val BUILTIN = """
+{
+  "version": 1,
+  "sections": [
+    {"de": "Shooter", "en": "Shooters", "games": [
+      {"pkg": "com.activision.callofduty.shooter", "name": "Call of Duty: Mobile"},
+      {"pkg": "com.axlebolt.standoff2", "name": "Standoff 2"},
+      {"pkg": "com.criticalforceentertainment.criticalops", "name": "Critical Ops"},
+      {"pkg": "com.madfingergames.legends", "name": "Shadowgun Legends"},
+      {"pkg": "com.gameloft.android.ANMP.GloftM5HM", "name": "Modern Combat 5"}
+    ]},
+    {"de": "Battle Royale", "en": "Battle Royale", "games": [
+      {"pkg": "com.tencent.ig", "name": "PUBG Mobile"},
+      {"pkg": "com.dts.freefireth", "name": "Free Fire"},
+      {"pkg": "com.dts.freefiremax", "name": "Free Fire MAX"},
+      {"pkg": "com.miraclegames.farlight84", "name": "Farlight 84"},
+      {"pkg": "com.netease.newspike", "name": "Blood Strike"}
+    ]},
+    {"de": "MOBA", "en": "MOBA", "games": [
+      {"pkg": "com.mobile.legends", "name": "Mobile Legends: Bang Bang"},
+      {"pkg": "com.riotgames.league.wildrift", "name": "League of Legends: Wild Rift"},
+      {"pkg": "jp.pokemon.pokemonunite", "name": "Pokémon UNITE"},
+      {"pkg": "com.levelinfinite.sgameGlobal", "name": "Honor of Kings"},
+      {"pkg": "com.supercell.brawlstars", "name": "Brawl Stars"}
+    ]},
+    {"de": "Rennspiele", "en": "Racing", "games": [
+      {"pkg": "com.gameloft.android.ANMP.GloftA9HM", "name": "Asphalt Legends"},
+      {"pkg": "com.ea.games.r3_row", "name": "Real Racing 3"},
+      {"pkg": "com.carxtech.carxdr2", "name": "CarX Drift Racing 2"},
+      {"pkg": "com.naturalmotion.customstreetracer2", "name": "CSR 2"},
+      {"pkg": "com.ea.game.nfs14_row", "name": "Need for Speed No Limits"}
+    ]},
+    {"de": "Sport", "en": "Sports", "games": [
+      {"pkg": "com.ea.gp.fifamobile", "name": "EA SPORTS FC Mobile"},
+      {"pkg": "jp.konami.pesam", "name": "eFootball"},
+      {"pkg": "com.t2ksports.myteam", "name": "NBA 2K Mobile"},
+      {"pkg": "com.Psyonix.RL2D", "name": "Rocket League Sideswipe"}
+    ]},
+    {"de": "Rollenspiele", "en": "Role-playing", "games": [
+      {"pkg": "com.miHoYo.GenshinImpact", "name": "Genshin Impact"},
+      {"pkg": "com.HoYoverse.hkrpgoversea", "name": "Honkai: Star Rail"},
+      {"pkg": "com.HoYoverse.Nap", "name": "Zenless Zone Zero"},
+      {"pkg": "com.kurogame.wutheringwaves.global", "name": "Wuthering Waves"},
+      {"pkg": "com.blizzard.diablo.immortal", "name": "Diablo Immortal"},
+      {"pkg": "com.pearlabyss.blackdesertm.gl", "name": "Black Desert Mobile"}
+    ]},
+    {"de": "Abenteuer", "en": "Adventure", "games": [
+      {"pkg": "com.mojang.minecraftpe", "name": "Minecraft"},
+      {"pkg": "com.roblox.client", "name": "Roblox"},
+      {"pkg": "com.rockstargames.gtasa", "name": "GTA: San Andreas"},
+      {"pkg": "com.playdigious.deadcells.mobile", "name": "Dead Cells"},
+      {"pkg": "com.chucklefish.stardewvalley", "name": "Stardew Valley"}
+    ]}
+  ]
+}
+    """.trimIndent()
+
     val sections = mutableStateOf(parse(BUILTIN))
 
     /** Bilder der Spiele (Paketname -> Bild); die Oberfläche aktualisiert sich automatisch. */
@@ -169,60 +226,4 @@ object StoreCatalog {
         }
     }
 
-    private val BUILTIN = """
-{
-  "version": 1,
-  "sections": [
-    {"de": "Shooter", "en": "Shooters", "games": [
-      {"pkg": "com.activision.callofduty.shooter", "name": "Call of Duty: Mobile"},
-      {"pkg": "com.axlebolt.standoff2", "name": "Standoff 2"},
-      {"pkg": "com.criticalforceentertainment.criticalops", "name": "Critical Ops"},
-      {"pkg": "com.madfingergames.legends", "name": "Shadowgun Legends"},
-      {"pkg": "com.gameloft.android.ANMP.GloftM5HM", "name": "Modern Combat 5"}
-    ]},
-    {"de": "Battle Royale", "en": "Battle Royale", "games": [
-      {"pkg": "com.tencent.ig", "name": "PUBG Mobile"},
-      {"pkg": "com.dts.freefireth", "name": "Free Fire"},
-      {"pkg": "com.dts.freefiremax", "name": "Free Fire MAX"},
-      {"pkg": "com.miraclegames.farlight84", "name": "Farlight 84"},
-      {"pkg": "com.netease.newspike", "name": "Blood Strike"}
-    ]},
-    {"de": "MOBA", "en": "MOBA", "games": [
-      {"pkg": "com.mobile.legends", "name": "Mobile Legends: Bang Bang"},
-      {"pkg": "com.riotgames.league.wildrift", "name": "League of Legends: Wild Rift"},
-      {"pkg": "jp.pokemon.pokemonunite", "name": "Pokémon UNITE"},
-      {"pkg": "com.levelinfinite.sgameGlobal", "name": "Honor of Kings"},
-      {"pkg": "com.supercell.brawlstars", "name": "Brawl Stars"}
-    ]},
-    {"de": "Rennspiele", "en": "Racing", "games": [
-      {"pkg": "com.gameloft.android.ANMP.GloftA9HM", "name": "Asphalt Legends"},
-      {"pkg": "com.ea.games.r3_row", "name": "Real Racing 3"},
-      {"pkg": "com.carxtech.carxdr2", "name": "CarX Drift Racing 2"},
-      {"pkg": "com.naturalmotion.customstreetracer2", "name": "CSR 2"},
-      {"pkg": "com.ea.game.nfs14_row", "name": "Need for Speed No Limits"}
-    ]},
-    {"de": "Sport", "en": "Sports", "games": [
-      {"pkg": "com.ea.gp.fifamobile", "name": "EA SPORTS FC Mobile"},
-      {"pkg": "jp.konami.pesam", "name": "eFootball"},
-      {"pkg": "com.t2ksports.myteam", "name": "NBA 2K Mobile"},
-      {"pkg": "com.Psyonix.RL2D", "name": "Rocket League Sideswipe"}
-    ]},
-    {"de": "Rollenspiele", "en": "Role-playing", "games": [
-      {"pkg": "com.miHoYo.GenshinImpact", "name": "Genshin Impact"},
-      {"pkg": "com.HoYoverse.hkrpgoversea", "name": "Honkai: Star Rail"},
-      {"pkg": "com.HoYoverse.Nap", "name": "Zenless Zone Zero"},
-      {"pkg": "com.kurogame.wutheringwaves.global", "name": "Wuthering Waves"},
-      {"pkg": "com.blizzard.diablo.immortal", "name": "Diablo Immortal"},
-      {"pkg": "com.pearlabyss.blackdesertm.gl", "name": "Black Desert Mobile"}
-    ]},
-    {"de": "Abenteuer", "en": "Adventure", "games": [
-      {"pkg": "com.mojang.minecraftpe", "name": "Minecraft"},
-      {"pkg": "com.roblox.client", "name": "Roblox"},
-      {"pkg": "com.rockstargames.gtasa", "name": "GTA: San Andreas"},
-      {"pkg": "com.playdigious.deadcells.mobile", "name": "Dead Cells"},
-      {"pkg": "com.chucklefish.stardewvalley", "name": "Stardew Valley"}
-    ]}
-  ]
-}
-    """.trimIndent()
 }
