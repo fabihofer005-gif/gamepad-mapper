@@ -83,7 +83,7 @@ jobs:
                   continue
               if "android:name(" in ln and not cur["name"]:
                   cur["name"] = re.search(r'="([^"]+)"', ln).group(1) if '="' in ln else ln
-              if "android:exported(" in ln and "0xffffffff" in ln:
+              if "android:exported(" in ln and ln.rstrip().endswith("=true"):
                   cur["exp"] = True
               if "android:permission(" in ln and '="' in ln:
                   cur["perm"] = re.search(r'="([^"]+)"', ln).group(1)
