@@ -708,7 +708,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         s.curve = curves[it]
                         changed()
                     },
-                    preview = { CurvePreview(s, accent) },
+                    preview = {
+                        val c = s.curve
+                        val e = s.expo
+                        CurvePreview(c, e, accent)
+                    },
                 ),
             )
         }
@@ -1180,9 +1184,10 @@ private fun frac(v: Float): Float {
     return if (f < 0f) f + 1f else f
 }
 
-/** Kleine Vorschau der Stick-Kurve. */
+/** Kleine Vorschau der Stick-Kurve (bekommt die Werte direkt, damit sie sich bei jeder Änderung neu zeichnet). */
 @Composable
-private fun CurvePreview(s: StickSettings, accent: Color) {
+private fun CurvePreview(curve: CurveType, expo: Float, accent: Color) {
+    val s = StickSettings(curve = curve, expo = expo)
     Canvas(
         Modifier
             .size(width = 70.dp, height = 46.dp)

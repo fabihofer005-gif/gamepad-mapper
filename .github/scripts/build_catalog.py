@@ -21,6 +21,7 @@ COUNTRY = "at"
 PER_SECTION = 16
 UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
 
+# Suchbegriffe je Kategorie
 QUERIES = {
     "Shooter": ["fps shooter", "shooter controller"],
     "Battle Royale": ["battle royale"],
@@ -29,6 +30,32 @@ QUERIES = {
     "Sport": ["fußball spiel", "basketball"],
     "Rollenspiele": ["open world rpg", "action rpg controller"],
     "Abenteuer": ["adventure game controller"],
+    "Open World": ["open world game"],
+    "Kampfspiele": ["fighting game", "kampfspiel"],
+    "Horror": ["horror game"],
+    "Survival": ["survival crafting", "survival game"],
+    "Strategie": ["strategy game", "strategiespiel"],
+    "Simulation": ["simulator game"],
+    "Arcade & Retro": ["retro arcade game", "platformer controller"],
+}
+
+# Nur Spiele mit passendem Play-Store-Genre kommen aus der Suche in die Kategorie
+# (sonst landet z. B. Clash Royale unter Battle Royale). Die feste Auswahl ist ausgenommen.
+GENRES = {
+    "Shooter": {"GAME_ACTION"},
+    "Battle Royale": {"GAME_ACTION"},
+    "MOBA": {"GAME_ACTION", "GAME_STRATEGY"},
+    "Rennspiele": {"GAME_RACING"},
+    "Sport": {"GAME_SPORTS"},
+    "Rollenspiele": {"GAME_ROLE_PLAYING"},
+    "Abenteuer": {"GAME_ADVENTURE", "GAME_ACTION"},
+    "Open World": {"GAME_ACTION", "GAME_ADVENTURE", "GAME_ROLE_PLAYING"},
+    "Kampfspiele": {"GAME_ACTION", "GAME_ARCADE"},
+    "Horror": {"GAME_ACTION", "GAME_ADVENTURE", "GAME_PUZZLE"},
+    "Survival": {"GAME_ACTION", "GAME_ADVENTURE", "GAME_SIMULATION"},
+    "Strategie": {"GAME_STRATEGY"},
+    "Simulation": {"GAME_SIMULATION"},
+    "Arcade & Retro": {"GAME_ARCADE", "GAME_ACTION"},
 }
 
 ID_RE = re.compile(r"/store/apps/details\?id=([A-Za-z0-9._]+)")
@@ -63,11 +90,11 @@ def details(pkg):
     return d
 
 
-def game_entry(pkg, name_hint=None, require_game=False):
+def game_entry(pkg, name_hint=None, genres=None):
     d = details(pkg)
     if not d or not d.get("icon"):
         return None
-    if require_game and not str(d.get("genreId") or "").upper().startswith("GAME"):
+    if genres is not None and str(d.get("genreId") or "").upper() not in genres:
         return None
     icon = d["icon"].split("=")[0] + "=s256" if "googleusercontent" in d["icon"] else d["icon"]
     return {
@@ -100,7 +127,7 @@ def main():
                     break
                 if pkg in seen:
                     continue
-                e = game_entry(pkg, require_game=True)
+                e = game_entry(pkg, genres=GENRES.get(sec["de"], {"GAME_ACTION"}))
                 if e:
                     games.append(e)
                     seen.add(pkg)
