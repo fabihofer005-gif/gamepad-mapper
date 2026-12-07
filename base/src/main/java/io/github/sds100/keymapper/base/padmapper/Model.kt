@@ -200,6 +200,13 @@ object ProfileStore {
     val profiles = mutableListOf<Profile>()
     var onChange: (() -> Unit)? = null
 
+    /** Nach dem Laden einer Sicherung alles neu einlesen. */
+    fun reload(ctx: Context) {
+        prefs = null
+        init(ctx)
+        onChange?.invoke()
+    }
+
     fun init(ctx: Context) {
         if (prefs != null) return
         val p = ctx.applicationContext.getSharedPreferences("profiles", Context.MODE_PRIVATE)

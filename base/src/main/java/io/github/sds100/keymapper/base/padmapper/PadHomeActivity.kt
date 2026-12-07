@@ -1,5 +1,6 @@
 package io.github.sds100.keymapper.base.padmapper
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -9,6 +10,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.widget.Toast
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import io.github.sds100.keymapper.base.R
@@ -80,6 +82,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -529,6 +533,24 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
+    val exportFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { Backup.export(ctx, uri) }
+                Toast.makeText(ctx, if (ok) tr("Belegungen gesichert", "Mappings saved") else tr("Sichern fehlgeschlagen", "Saving failed"), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { Backup.import(ctx, uri) }
+                Toast.makeText(ctx, if (ok) tr("Belegungen geladen", "Mappings loaded") else tr("Datei konnte nicht geladen werden", "Couldn't load the file"), Toast.LENGTH_SHORT).show()
+                if (ok) (ctx as? Activity)?.recreate()
+            }
+        }
+    }
+
     LaunchedEffect(tick, refresh) {
         checks = systemChecks(ctx)
         val loaded = withContext(Dispatchers.Default) { loadGames(ctx) }
@@ -672,6 +694,21 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     Lang.set(ctx, it == 1)
                     checks = systemChecks(ctx)
                 },
+            ),
+            SRow(RowKind.HEADER, tr("Sichern", "Backup")),
+            SRow(
+                RowKind.ACTION,
+                tr("Belegungen sichern", "Save mappings"),
+                Icons.Rounded.Download,
+                subtitle = tr("Alle Belegungen und Einstellungen als Datei speichern", "Save all mappings and settings to a file"),
+                onA = { exportFile.launch("PadMapper-Sicherung.json") },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Belegungen laden", "Load mappings"),
+                Icons.Rounded.Upload,
+                subtitle = tr("Eine gespeicherte Sicherung wiederherstellen", "Restore a saved backup"),
+                onA = { importFile.launch(arrayOf("application/json", "application/octet-stream", "*/*")) },
             ),
             SRow(RowKind.HEADER, tr("Sonstiges", "Other")),
             SRow(

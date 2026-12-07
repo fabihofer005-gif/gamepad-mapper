@@ -27,6 +27,13 @@ object CtrlSettings {
         }
     }
 
+    fun reload(ctx: Context) {
+        loaded = false
+        left = StickSettings()
+        right = StickSettings(curve = CurveType.EXPO)
+        init(ctx)
+    }
+
     fun save(ctx: Context) {
         prefs(ctx).edit()
             .putString("left", left.toJson().toString())
