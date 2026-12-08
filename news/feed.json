@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-08T13:53:37Z",
+ "updated": "2026-12-08T19:42:46Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - CONQUEROR LOBBY - RANK 200 | CEGC GODLIKE FINALS WatchParty on KICK",
+   "url": "https://www.youtube.com/watch?v=7dG5sqD027Y",
+   "image": "https://i.ytimg.com/vi/7dG5sqD027Y/hqdefault.jpg",
+   "date": "2026-12-08T18:30:17+00:00"
+  },
   {
    "kind": "video",
    "source": "Jess No Limit",
@@ -24,14 +32,6 @@
    "url": "https://www.youtube.com/watch?v=zHOZHzaqems",
    "image": "https://i.ytimg.com/vi/zHOZHzaqems/hqdefault.jpg",
    "date": "2026-12-08T04:00:18+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴[LIVE] - SPLIT FICTION w/ Bacchu | BGMI Done",
-   "url": "https://www.youtube.com/watch?v=9f2Upd_FCP8",
-   "image": "https://i.ytimg.com/vi/9f2Upd_FCP8/hqdefault.jpg",
-   "date": "2026-12-07T17:02:09+00:00"
   },
   {
    "kind": "video",
