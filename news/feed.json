@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08T08:00:59Z",
+ "updated": "2026-12-08T13:53:37Z",
  "videos": [
   {
    "kind": "video",
-   "source": "Total Gaming",
-   "title": "I PLAYED SHERU BHAI CRINGE GAME",
-   "url": "https://www.youtube.com/watch?v=zHOZHzaqems",
-   "image": "https://i.ytimg.com/vi/zHOZHzaqems/hqdefault.jpg",
-   "date": "2026-12-08T04:00:18+00:00"
+   "source": "Jess No Limit",
+   "title": "Unboxing & Rakit Action Figure Granger M7 Cosmic Finality! Keren Banget!",
+   "url": "https://www.youtube.com/watch?v=PWiMJ_7fCmQ",
+   "image": "https://i.ytimg.com/vi/PWiMJ_7fCmQ/hqdefault.jpg",
+   "date": "2026-12-08T09:24:24+00:00"
   },
   {
    "kind": "video",
@@ -15,7 +15,15 @@
    "title": "🔴LIVE - SERIOUS RANK PUSH ONLY | ROAD TO CONQUEROR",
    "url": "https://www.youtube.com/watch?v=u9_xJZyk-Us",
    "image": "https://i.ytimg.com/vi/u9_xJZyk-Us/hqdefault.jpg",
-   "date": "2026-12-08T03:51:18+00:00"
+   "date": "2026-12-08T09:02:32+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Total Gaming",
+   "title": "I PLAYED SHERU BHAI CRINGE GAME",
+   "url": "https://www.youtube.com/watch?v=zHOZHzaqems",
+   "image": "https://i.ytimg.com/vi/zHOZHzaqems/hqdefault.jpg",
+   "date": "2026-12-08T04:00:18+00:00"
   },
   {
    "kind": "video",
@@ -48,14 +56,6 @@
    "url": "https://www.youtube.com/watch?v=Oz2-Luk0hcQ",
    "image": "https://i.ytimg.com/vi/Oz2-Luk0hcQ/hqdefault.jpg",
    "date": "2026-12-05T04:00:26+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Jess No Limit",
-   "title": "AKU COBA MINI GAME BARU DI MOBILE LEGENDS! FARM PALS!",
-   "url": "https://www.youtube.com/watch?v=tvXUkqH6km4",
-   "image": "https://i.ytimg.com/vi/tvXUkqH6km4/hqdefault.jpg",
-   "date": "2026-12-04T09:00:13+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Girls’ Frontline 2: Exilium 2nd Anniversary Events and Updates",
+   "url": "https://gamerant.com/girls-frontline-2-exilium-2nd-anniversary-celebration-new-dolls-free-pulls/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/girls-frontline-2-exilium-2nd-anniversary.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-08T12:17:33Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -250,14 +258,6 @@
    "url": "https://gamerant.com/dcko-dc-fighting-game-release-date-flash/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/07/wonderwomansupermanvslexluthordoomsday.png?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-02T17:01:15Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Final Fantasy 9 Remake Seems Less Likely Than Ever Now",
-   "url": "https://gamerant.com/final-fantasy-9-remake-less-likely-than-ever/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/final-fantasy-9-remake-seems-less-likely-than-ever-now.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-02T00:15:14Z"
   },
   {
    "kind": "article",
