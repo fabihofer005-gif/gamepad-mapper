@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:28:27Z",
+ "updated": "2026-12-09T19:46:51Z",
  "videos": [
   {
    "kind": "video",
@@ -133,6 +133,14 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Codes for Cookie Run Kingdom",
+   "url": "https://gamerant.com/cookie-run-kingdom-codes/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/08/cookie-run-kingdom-codes.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-09T15:31:25Z"
+  },
+  {
+   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Little Mouse Story 1 Full Walkthrough (Roblox): Easy Guide",
    "url": "https://mobilegaminghub.com/little-mouse-story-1-walkthrough-roblox/",
@@ -250,14 +258,6 @@
    "url": "https://gamerant.com/pokemon-go-tour-alola-raid-spawn-new-debuts/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/wm/2026/12/pokemon-go-fest-2027-teaser.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-03T10:21:57Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "How to Beat Regidrago in Pokemon GO: Full Raid Strategy Guide",
-   "url": "https://gamerant.com/pokemon-go-regidrago-raid-guide/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/how-to-beat-regidrago-in-pokemon-go.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-02T19:02:35Z"
   },
   {
    "kind": "article",
