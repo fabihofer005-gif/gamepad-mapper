@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-10T02:30:51Z",
+ "updated": "2026-12-10T08:53:15Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - BGMI AIR IS HERE | CEGC GODLIKE FINALS WatchParty on KICK",
+   "url": "https://www.youtube.com/watch?v=Ta5_cTR00ro",
+   "image": "https://i.ytimg.com/vi/Ta5_cTR00ro/hqdefault.jpg",
+   "date": "2026-12-10T08:46:30+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "\"do they have any cool inspects?\"",
+   "url": "https://www.youtube.com/watch?v=y1le9v7dx0w",
+   "image": "https://i.ytimg.com/vi/y1le9v7dx0w/hqdefault.jpg",
+   "date": "2026-12-10T04:36:06+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -8,14 +24,6 @@
    "url": "https://www.youtube.com/watch?v=7QJNvAptQe4",
    "image": "https://i.ytimg.com/vi/7QJNvAptQe4/hqdefault.jpg",
    "date": "2026-12-10T01:51:14+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "The first free legendary sniper is everything I hoped it would be",
-   "url": "https://www.youtube.com/watch?v=lBDE83YonqU",
-   "image": "https://i.ytimg.com/vi/lBDE83YonqU/hqdefault.jpg",
-   "date": "2026-12-10T01:06:29+00:00"
   },
   {
    "kind": "video",
@@ -48,14 +56,6 @@
    "url": "https://www.youtube.com/watch?v=PWiMJ_7fCmQ",
    "image": "https://i.ytimg.com/vi/PWiMJ_7fCmQ/hqdefault.jpg",
    "date": "2026-12-08T09:24:24+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴LIVE - SERIOUS RANK PUSH ONLY | ROAD TO CONQUEROR",
-   "url": "https://www.youtube.com/watch?v=u9_xJZyk-Us",
-   "image": "https://i.ytimg.com/vi/u9_xJZyk-Us/hqdefault.jpg",
-   "date": "2026-12-08T09:02:32+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Fortnite Complete Guide",
+   "url": "https://gamerant.com/fortnite-complete-guide-beginner-tips-tricks-build-quests-battle-pass-skins-weapons-lego/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/fortnite-infinite-ch8-s1-complete-guide.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-10T02:45:13Z"
+  },
   {
    "kind": "article",
    "source": "Game Rant Mobile",
@@ -250,14 +258,6 @@
    "url": "https://gamerant.com/harry-potter-hogwarts-mystery-free-december-updates-daily-rewards/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/hogwarts-mystery-christmas-2026-events.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-05T18:30:14Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Power Rangers Game is Shutting Down Forever",
-   "url": "https://gamerant.com/power-rangers-legacy-wars-shut-down/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/power-rangers-legacy-wars-shutting-down.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-04T22:49:20Z"
   },
   {
    "kind": "article",
