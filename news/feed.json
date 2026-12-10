@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-10T08:53:15Z",
+ "updated": "2026-12-10T14:35:58Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "I PLAYED A LAN EVENT IN DELHI | REDBULL SOLO LEGENDS VLOG",
+   "url": "https://www.youtube.com/watch?v=eXUcJiU57Js",
+   "image": "https://i.ytimg.com/vi/eXUcJiU57Js/hqdefault.jpg",
+   "date": "2026-12-10T13:30:22+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "I Tested EVERY Season 11 Balance Change So You Don't Have To",
+   "url": "https://www.youtube.com/watch?v=-GcrfwdOpaQ",
+   "image": "https://i.ytimg.com/vi/-GcrfwdOpaQ/hqdefault.jpg",
+   "date": "2026-12-10T09:00:06+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -19,27 +35,11 @@
   },
   {
    "kind": "video",
-   "source": "Bobby Plays",
-   "title": "Fallout in CODM has SO MANY LEGENDARIES",
-   "url": "https://www.youtube.com/watch?v=7QJNvAptQe4",
-   "image": "https://i.ytimg.com/vi/7QJNvAptQe4/hqdefault.jpg",
-   "date": "2026-12-10T01:51:14+00:00"
-  },
-  {
-   "kind": "video",
    "source": "Levinho",
    "title": "Do you remember this? #Levinho #pubgmobile #TeamVASA",
    "url": "https://www.youtube.com/watch?v=sSC9DAPvHYw",
    "image": "https://i.ytimg.com/vi/sSC9DAPvHYw/hqdefault.jpg",
    "date": "2026-12-09T09:00:35+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴LIVE - CONQUEROR LOBBY - RANK 200 | CEGC GODLIKE FINALS WatchParty on KICK",
-   "url": "https://www.youtube.com/watch?v=7dG5sqD027Y",
-   "image": "https://i.ytimg.com/vi/7dG5sqD027Y/hqdefault.jpg",
-   "date": "2026-12-09T08:39:49+00:00"
   },
   {
    "kind": "video",
