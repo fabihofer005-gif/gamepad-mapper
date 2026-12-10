@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-09T19:46:51Z",
+ "updated": "2026-12-10T02:30:51Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "Fallout in CODM has SO MANY LEGENDARIES",
+   "url": "https://www.youtube.com/watch?v=7QJNvAptQe4",
+   "image": "https://i.ytimg.com/vi/7QJNvAptQe4/hqdefault.jpg",
+   "date": "2026-12-10T01:51:14+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "The first free legendary sniper is everything I hoped it would be",
+   "url": "https://www.youtube.com/watch?v=lBDE83YonqU",
+   "image": "https://i.ytimg.com/vi/lBDE83YonqU/hqdefault.jpg",
+   "date": "2026-12-10T01:06:29+00:00"
+  },
   {
    "kind": "video",
    "source": "Levinho",
@@ -83,14 +99,6 @@
   },
   {
    "kind": "video",
-   "source": "Bobby Plays",
-   "title": "Ranking EVERY Team in the CODM World Championship!",
-   "url": "https://www.youtube.com/watch?v=ZTsbWOP2MuI",
-   "image": "https://i.ytimg.com/vi/ZTsbWOP2MuI/hqdefault.jpg",
-   "date": "2026-12-02T04:11:10+00:00"
-  },
-  {
-   "kind": "video",
    "source": "Wynnsanity",
    "title": "🔴 FINISHING GTA 6 TODAY! - PART 8 LIVE",
    "url": "https://www.youtube.com/watch?v=JGSf1rp7Xwg",
@@ -104,14 +112,6 @@
    "url": "https://www.youtube.com/watch?v=tgHJpcZX6eE",
    "image": "https://i.ytimg.com/vi/tgHJpcZX6eE/hqdefault.jpg",
    "date": "2026-12-01T07:00:00+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "Never take an old man's money",
-   "url": "https://www.youtube.com/watch?v=WI1e2Y4oNCs",
-   "image": "https://i.ytimg.com/vi/WI1e2Y4oNCs/hqdefault.jpg",
-   "date": "2026-12-01T04:40:02+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Game of Thrones Video Game Officially Takes Fans Back to Aegon's Conquest",
+   "url": "https://gamerant.com/game-of-thrones-aegons-conquest-last-storm-event-rewards/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/1_gtnbsgr665t0_yfwsxwkmw-1.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-09T21:59:58Z"
+  },
   {
    "kind": "article",
    "source": "Game Rant Mobile",
@@ -250,14 +258,6 @@
    "url": "https://gamerant.com/power-rangers-legacy-wars-shut-down/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/power-rangers-legacy-wars-shutting-down.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-04T22:49:20Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Pokemon GO Tour Alola Raid and Spawn Details With New Debuts",
-   "url": "https://gamerant.com/pokemon-go-tour-alola-raid-spawn-new-debuts/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/wm/2026/12/pokemon-go-fest-2027-teaser.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-03T10:21:57Z"
   },
   {
    "kind": "article",
