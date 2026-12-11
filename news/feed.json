@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-10T20:07:08Z",
+ "updated": "2026-12-11T02:24:15Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "Top 10 META Guns in COD Mobile Season 11 (after balance changes)",
+   "url": "https://www.youtube.com/watch?v=4bchWINmpsQ",
+   "image": "https://i.ytimg.com/vi/4bchWINmpsQ/hqdefault.jpg",
+   "date": "2026-12-11T01:48:07+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -16,14 +24,6 @@
    "url": "https://www.youtube.com/watch?v=eXUcJiU57Js",
    "image": "https://i.ytimg.com/vi/eXUcJiU57Js/hqdefault.jpg",
    "date": "2026-12-10T13:30:22+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "I Tested EVERY Season 11 Balance Change So You Don't Have To",
-   "url": "https://www.youtube.com/watch?v=-GcrfwdOpaQ",
-   "image": "https://i.ytimg.com/vi/-GcrfwdOpaQ/hqdefault.jpg",
-   "date": "2026-12-10T09:00:06+00:00"
   },
   {
    "kind": "video",
