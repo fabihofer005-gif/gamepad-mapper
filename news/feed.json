@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-11T14:25:26Z",
+ "updated": "2026-12-11T20:02:47Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 1 | PUBG MOBILE Global Championship",
+   "url": "https://www.youtube.com/watch?v=UrbARJFdnVc",
+   "image": "https://i.ytimg.com/vi/UrbARJFdnVc/hqdefault.jpg",
+   "date": "2026-12-11T17:22:12+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iFerg",
+   "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...(VERTICAL)",
+   "url": "https://www.youtube.com/watch?v=Miht9oECQAM",
+   "image": "https://i.ytimg.com/vi/Miht9oECQAM/hqdefault.jpg",
+   "date": "2026-12-11T16:42:57+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iFerg",
+   "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...",
+   "url": "https://www.youtube.com/watch?v=c9Z0A8WLgtY",
+   "image": "https://i.ytimg.com/vi/c9Z0A8WLgtY/hqdefault.jpg",
+   "date": "2026-12-11T16:41:46+00:00"
+  },
   {
    "kind": "video",
    "source": "Levinho",
@@ -8,14 +32,6 @@
    "url": "https://www.youtube.com/watch?v=yzttE5CxDWk",
    "image": "https://i.ytimg.com/vi/yzttE5CxDWk/hqdefault.jpg",
    "date": "2026-12-11T08:00:01+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 1 | PUBG MOBILE Global Championship",
-   "url": "https://www.youtube.com/watch?v=UrbARJFdnVc",
-   "image": "https://i.ytimg.com/vi/UrbARJFdnVc/hqdefault.jpg",
-   "date": "2026-12-11T07:20:39+00:00"
   },
   {
    "kind": "video",
@@ -91,27 +107,11 @@
   },
   {
    "kind": "video",
-   "source": "iFerg",
-   "title": "TOP 5 BEST Snipers in COD Mobile Season 10",
-   "url": "https://www.youtube.com/watch?v=TYW04GMUb8k",
-   "image": "https://i.ytimg.com/vi/TYW04GMUb8k/hqdefault.jpg",
-   "date": "2026-12-03T07:00:12+00:00"
-  },
-  {
-   "kind": "video",
    "source": "Wynnsanity",
    "title": "🔴 FINISHING GTA 6 TODAY! - PART 8 LIVE",
    "url": "https://www.youtube.com/watch?v=JGSf1rp7Xwg",
    "image": "https://i.ytimg.com/vi/JGSf1rp7Xwg/hqdefault.jpg",
    "date": "2026-12-01T10:56:45+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "iFerg",
-   "title": "Top 5 BEST Assault Rifles in COD Mobile Season 10",
-   "url": "https://www.youtube.com/watch?v=tgHJpcZX6eE",
-   "image": "https://i.ytimg.com/vi/tgHJpcZX6eE/hqdefault.jpg",
-   "date": "2026-12-01T07:00:00+00:00"
   },
   {
    "kind": "video",
@@ -134,18 +134,66 @@
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
-   "title": "Murder a King Endings Guide (Roblox): 17 of 21 Endings",
-   "url": "https://mobilegaminghub.com/murder-a-king-all-endings-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/murder-a-king-00-cover.jpg?w=480",
-   "date": "2026-12-11T02:53:24Z"
+   "title": "Mobile Legends Tier List (December 2026): Best Heroes Ranked",
+   "url": "https://mobilegaminghub.com/mobile-legends-tier-list/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/mobile-legends-tier-list-cover.jpg?w=480",
+   "date": "2026-12-11T16:19:38Z"
   },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
-   "title": "Stickman Prison Story Walkthrough: All 3 Endings (Roblox)",
-   "url": "https://mobilegaminghub.com/stickman-prison-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/stickman-prison-00-cover.jpg?w=480",
-   "date": "2026-12-11T02:41:30Z"
+   "title": "Zenless Zone Zero Tier List (December 2026): Best Characters Ranked",
+   "url": "https://mobilegaminghub.com/zenless-zone-zero-tier-list/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/zenless-zone-zero-tier-list-cover.jpg?w=480",
+   "date": "2026-12-11T16:19:35Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Upcoming Mobile Games January 2027: Release Dates for iOS and Android",
+   "url": "https://mobilegaminghub.com/upcoming-mobile-games-january-2027/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/upcoming-mobile-games-january-2027-cover.jpg?w=480",
+   "date": "2026-12-11T16:16:55Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "DIGIMON ALYSION Release Date: Out Now, Rewards and Requirements",
+   "url": "https://mobilegaminghub.com/digimon-alysion-release-date/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/digimon-alysion-release-date-cover.jpg?w=480",
+   "date": "2026-12-11T16:16:52Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Ananta Release Date: January 15, 2027 Launch Time and Rewards",
+   "url": "https://mobilegaminghub.com/ananta-release-date/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/ananta-release-date-cover.jpg?w=480",
+   "date": "2026-12-11T16:16:50Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "AFK Journey Tier List (December 2026): Best Heroes Ranked",
+   "url": "https://mobilegaminghub.com/afk-journey-tier-list/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/afk-journey-tier-list-cover.jpg?w=480",
+   "date": "2026-12-11T16:16:47Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Roblox Avatar Ideas: Outfits, Free Items, Usernames and Bios",
+   "url": "https://mobilegaminghub.com/roblox-avatar-ideas/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-avatar-ideas-cover.jpg?w=480",
+   "date": "2026-12-11T16:12:40Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Roblox Trading for Beginners: Limiteds, Trade Rules and Scams",
+   "url": "https://mobilegaminghub.com/roblox-trading-guide/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-trading-guide-cover.jpg?w=480",
+   "date": "2026-12-11T16:12:36Z"
   },
   {
    "kind": "article",
@@ -173,22 +221,6 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Little Mouse Story 1 Full Walkthrough (Roblox): Easy Guide",
-   "url": "https://mobilegaminghub.com/little-mouse-story-1-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/little-mouse-story-1-00-cover.jpg?w=480",
-   "date": "2026-12-09T05:46:53Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "On Christmas Night All 4 Endings Walkthrough (Roblox)",
-   "url": "https://mobilegaminghub.com/on-christmas-night-all-endings-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/on-christmas-night-00-cover.jpg?w=480",
-   "date": "2026-12-09T05:46:47Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Top 4 Free Open-World RPGs With Creature Companions",
    "url": "https://gamerant.com/free-open-world-rpgs-creature-companions-ranked/",
@@ -202,38 +234,6 @@
    "url": "https://gamerant.com/girls-frontline-2-exilium-2nd-anniversary-celebration-new-dolls-free-pulls/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/girls-frontline-2-exilium-2nd-anniversary.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-08T12:17:33Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Escape Club Zero Express Walkthrough (Roblox)",
-   "url": "https://mobilegaminghub.com/escape-club-zero-express-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/escape-club-zero-express-00-cover.jpg?w=480",
-   "date": "2026-12-08T05:57:18Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Escape From Brother Walkthrough (Roblox): All Keys and Code",
-   "url": "https://mobilegaminghub.com/escape-from-brother-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/escape-from-brother-00-cover.jpg?w=480",
-   "date": "2026-12-08T05:56:47Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "HITBLOX The Hartwell Walkthrough (Roblox): Ghost Run",
-   "url": "https://mobilegaminghub.com/hitblox-the-hartwell-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/hitblox-the-hartwell-00-cover.jpg?w=480",
-   "date": "2026-12-08T05:53:39Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "How to Get the Hidden Vehicle in Southern Mudding (Roblox)",
-   "url": "https://mobilegaminghub.com/southern-mudding-hidden-vehicle-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/southern-mudding-hidden-vehicle-00-cover.jpg?w=480",
-   "date": "2026-12-08T05:52:53Z"
   },
   {
    "kind": "article",
