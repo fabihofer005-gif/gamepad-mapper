@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-11T02:24:15Z",
+ "updated": "2026-12-11T08:36:22Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "Thank you Delta Force 💚 #dfm #Deltaforcemobile",
+   "url": "https://www.youtube.com/watch?v=yzttE5CxDWk",
+   "image": "https://i.ytimg.com/vi/yzttE5CxDWk/hqdefault.jpg",
+   "date": "2026-12-11T08:00:01+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 1 | PUBG MOBILE Global Championship",
+   "url": "https://www.youtube.com/watch?v=UrbARJFdnVc",
+   "image": "https://i.ytimg.com/vi/UrbARJFdnVc/hqdefault.jpg",
+   "date": "2026-12-11T07:20:39+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -24,14 +40,6 @@
    "url": "https://www.youtube.com/watch?v=eXUcJiU57Js",
    "image": "https://i.ytimg.com/vi/eXUcJiU57Js/hqdefault.jpg",
    "date": "2026-12-10T13:30:22+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴LIVE - BGMI AIR IS HERE | CEGC GODLIKE FINALS WatchParty on KICK",
-   "url": "https://www.youtube.com/watch?v=Ta5_cTR00ro",
-   "image": "https://i.ytimg.com/vi/Ta5_cTR00ro/hqdefault.jpg",
-   "date": "2026-12-10T08:46:30+00:00"
   },
   {
    "kind": "video",
@@ -72,14 +80,6 @@
    "url": "https://www.youtube.com/watch?v=ERbt3FWWCiU",
    "image": "https://i.ytimg.com/vi/ERbt3FWWCiU/hqdefault.jpg",
    "date": "2026-12-07T10:42:03+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "Sev you there? 🤔 #dfm #Deltaforcemobile",
-   "url": "https://www.youtube.com/watch?v=8QfkBkmzReE",
-   "image": "https://i.ytimg.com/vi/8QfkBkmzReE/hqdefault.jpg",
-   "date": "2026-12-07T09:00:14+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,22 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Murder a King Endings Guide (Roblox): 17 of 21 Endings",
+   "url": "https://mobilegaminghub.com/murder-a-king-all-endings-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/murder-a-king-00-cover.jpg?w=480",
+   "date": "2026-12-11T02:53:24Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Stickman Prison Story Walkthrough: All 3 Endings (Roblox)",
+   "url": "https://mobilegaminghub.com/stickman-prison-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/stickman-prison-00-cover.jpg?w=480",
+   "date": "2026-12-11T02:41:30Z"
+  },
   {
    "kind": "article",
    "source": "Game Rant Mobile",
@@ -234,22 +250,6 @@
    "url": "https://gamerant.com/petit-planet-level-up-luca-arbor-fast-rewards/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/petit-planet-luca-arbor-level-up-feature.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-07T16:55:50Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Roblox Face Codes (December 2026): Free and Cheap Dynamic Head IDs",
-   "url": "https://mobilegaminghub.com/roblox-face-codes/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-face-codes-cover.jpg?w=480",
-   "date": "2026-12-06T08:01:52Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Roblox Hair Codes (December 2026): 40 Free and 20 Cheap Hair IDs",
-   "url": "https://mobilegaminghub.com/roblox-hair-codes/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-hair-codes-cover.jpg?w=480",
-   "date": "2026-12-06T08:01:49Z"
   },
   {
    "kind": "article",
