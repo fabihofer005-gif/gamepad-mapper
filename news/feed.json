@@ -1,13 +1,21 @@
 {
- "updated": "2026-12-12T13:58:40Z",
+ "updated": "2026-12-12T19:55:01Z",
  "videos": [
   {
    "kind": "video",
-   "source": "iFerg",
-   "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...(VERTICAL)",
-   "url": "https://www.youtube.com/watch?v=r5QDTEWTJhU",
-   "image": "https://i.ytimg.com/vi/r5QDTEWTJhU/hqdefault.jpg",
-   "date": "2026-12-12T12:08:30+00:00"
+   "source": "Dynamo Gaming",
+   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 2 w/ DYNAMO GAMING",
+   "url": "https://www.youtube.com/watch?v=GsdXmexmcNo",
+   "image": "https://i.ytimg.com/vi/GsdXmexmcNo/hqdefault.jpg",
+   "date": "2026-12-12T16:43:15+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "🔴 €8,000 Rift Legends Semi-Finals | Subsidiary vs Backdoor | Bo5 Fearless",
+   "url": "https://www.youtube.com/watch?v=fj7NhiAmC_s",
+   "image": "https://i.ytimg.com/vi/fj7NhiAmC_s/hqdefault.jpg",
+   "date": "2026-12-12T16:25:08+00:00"
   },
   {
    "kind": "video",
@@ -15,7 +23,15 @@
    "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...",
    "url": "https://www.youtube.com/watch?v=iMZT0bPwfmA",
    "image": "https://i.ytimg.com/vi/iMZT0bPwfmA/hqdefault.jpg",
-   "date": "2026-12-12T12:07:02+00:00"
+   "date": "2026-12-12T16:07:17+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iFerg",
+   "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...(VERTICAL)",
+   "url": "https://www.youtube.com/watch?v=r5QDTEWTJhU",
+   "image": "https://i.ytimg.com/vi/r5QDTEWTJhU/hqdefault.jpg",
+   "date": "2026-12-12T16:02:21+00:00"
   },
   {
    "kind": "video",
@@ -24,14 +40,6 @@
    "url": "https://www.youtube.com/watch?v=TsSF-kjzvQI",
    "image": "https://i.ytimg.com/vi/TsSF-kjzvQI/hqdefault.jpg",
    "date": "2026-12-12T10:48:29+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 2 w/ DYNAMO GAMING",
-   "url": "https://www.youtube.com/watch?v=GsdXmexmcNo",
-   "image": "https://i.ytimg.com/vi/GsdXmexmcNo/hqdefault.jpg",
-   "date": "2026-12-12T10:02:12+00:00"
   },
   {
    "kind": "video",
@@ -120,17 +128,17 @@
    "url": "https://www.youtube.com/watch?v=SVgNmrilOWo",
    "image": "https://i.ytimg.com/vi/SVgNmrilOWo/hqdefault.jpg",
    "date": "2026-11-29T06:59:05+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "iTzSTU4RT",
-   "title": "NEW TIER LIST for PATCH 7.3C - Wild Rift",
-   "url": "https://www.youtube.com/watch?v=atKxapExKxA",
-   "image": "https://i.ytimg.com/vi/atKxapExKxA/hqdefault.jpg",
-   "date": "2026-10-21T11:04:26+00:00"
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "TechRadar Mobile Gaming",
+   "title": "Krillion has taken the internet by storm — I spoke to gamers and publishers to find out why",
+   "url": "https://www.techradar.com/phones/krillion-has-taken-the-internet-by-storm-i-spoke-to-gamers-and-publishers-about-what-the-browser-based-trivia-phenomenon-could-mean-for-the-future-of-mobile-gaming-i-play-it-every-day-when-i-wake-up",
+   "image": "https://cdn.mos.cms.futurecdn.net/fdNNWghrf8jiDuiwBddHL9-480-80.jpg",
+   "date": "2026-12-12T18:00:00Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -314,14 +322,6 @@
    "url": "https://www.techradar.com/gaming/mobile-gaming/this-new-vampire-the-masquerade-digital-card-game-is-perfect-for-quick-matches-on-my-commute-heres-why-its-replaced-marvel-snap-on-my-phone",
    "image": "https://cdn.mos.cms.futurecdn.net/Kw8k7KYU34TuS74oE7jTC-480-80.jpg",
    "date": "2026-09-11T16:11:29Z"
-  },
-  {
-   "kind": "article",
-   "source": "TechRadar Mobile Gaming",
-   "title": "Honkai: Nexus Anima could be the free-to-play Pokémon killer",
-   "url": "https://www.techradar.com/gaming/mobile-gaming/honkai-nexus-anima-could-be-the-free-to-play-pokemon-killer",
-   "image": "https://cdn.mos.cms.futurecdn.net/KSn32MDjjBTUPPTyeqS52R-480-80.jpg",
-   "date": "2026-09-07T17:00:00Z"
   }
  ]
 }
