@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13 18:52",
+ "updated": "2026-12-13 19:17",
  "games": {
   "com.activision.callofduty.shooter": {
    "v": "1.0.60",
@@ -886,6 +886,11 @@
    "v": "2.3.9",
    "date": "2026-11-03",
    "text": "💾🔟 10 save slots!\n🎉 No more forced ads - enjoy!\n💜🔮 New Knight skin with a Cursed Girl companion!\n💀🗡️ Unleash the new Reaper sword, loaded with unique abilities!\n🏅📊 Achievements, leaderboards, and cloud save return stronger than ever!\n⚡💨 Huge speed + performance upgrade for buttery-smooth action!\n🔧✅ Some bug fixes, tweaks, and overall improvements.\n\nVersion: 23900"
+  },
+  "com.proxima.dfm": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Delta Force – Neue Saison AURORA!\n\n[NEUE KOLLABORATION] DELTA FORCE × PHANTOM BLADE ZERO\nEntdecke Kungfupunk – eine Neuinterpretation chinesischer Kampfkunst. Befristete Crossover-Waffen- und Nahkampf-Erscheinungen.\n\n[NEUER KÄMPFER] MARTELO: RACHE KOMMT.\n\n[BRAKKESH-KARTEN-UPGRADE] Wähle deine Seite.\nHochwertig – Kopfgeld: Jagd ist da.\n\n[KRIEG] Neue KARTE: ZENIT-HAFEN\nErklimme die Spitze, fühl dich mitten im Geschehen.\n\n[SCHIESSSTAND-UPDATE]\nVerbessere deine Zielsicherheit, teste Ausrüstung."
   }
  }
 }
