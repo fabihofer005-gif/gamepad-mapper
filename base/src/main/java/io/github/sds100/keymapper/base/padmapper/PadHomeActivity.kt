@@ -105,7 +105,6 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
@@ -699,13 +698,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             SRow(RowKind.HEADER, tr("Profil", "Profile")),
             SRow(
                 RowKind.ACTION,
-                tr("Wochenrückblick", "Weekly recap"),
-                Icons.Rounded.BarChart,
-                subtitle = tr("Spielzeit der letzten 7 Tage, meistgespielt, längste Session", "Play time of the last 7 days, most played, longest session"),
-                onA = { statsOpen = true },
-            ),
-            SRow(
-                RowKind.ACTION,
                 tr("Spielername", "Player name"),
                 Icons.Rounded.Person,
                 subtitle = ui.name.ifEmpty { tr("Noch kein Name – zum Ändern öffnen", "No name yet – open to change") },
@@ -1106,6 +1098,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         if (c == KeyEvent.KEYCODE_BUTTON_B || c == KeyEvent.KEYCODE_BUTTON_A || c == KeyEvent.KEYCODE_DPAD_CENTER) {
                             SoundFx.back()
                             statsOpen = false
+                        } else if (c == KeyEvent.KEYCODE_BUTTON_X) {
+                            SoundFx.confirm()
+                            statsOpen = false
+                            topFocus = -1
+                            tab = TAB_SETTINGS
+                            settingSel = 1
                         }
                     }
                     return@onPreviewKeyEvent true
@@ -1165,8 +1163,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 f == TOP_BELL -> openNews()
                                 else -> {
                                     SoundFx.confirm()
-                                    tab = TAB_SETTINGS
-                                    settingSel = 1
+                                    statsOpen = true
                                 }
                             }
                         }
@@ -1417,8 +1414,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
                 onNews = { openNews() },
                 onProfile = {
-                    switchTab(TAB_SETTINGS)
-                    settingSel = 1
+                    SoundFx.confirm()
+                    statsOpen = true
                 },
             )
         }
@@ -1481,7 +1478,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
 
         if (statsOpen) {
-            WeekReview(accent) {
+            WeekReview(
+                accent = accent,
+                name = ui.name,
+                onEditProfile = {
+                    SoundFx.confirm()
+                    statsOpen = false
+                    topFocus = -1
+                    tab = TAB_SETTINGS
+                    settingSel = 1
+                },
+            ) {
                 SoundFx.back()
                 statsOpen = false
             }

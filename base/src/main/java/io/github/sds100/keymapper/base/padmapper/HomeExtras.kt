@@ -379,7 +379,7 @@ fun GameOptions(
 // =====================================================================
 
 @Composable
-fun WeekReview(accent: Color, onClose: () -> Unit) {
+fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onClose: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val week = remember { PlayTime.week(ctx) }
     val labels = remember {
@@ -406,6 +406,24 @@ fun WeekReview(accent: Color, onClose: () -> Unit) {
                 .widthIn(max = 760.dp)
                 .padding(24.dp),
         ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    if (name.isNotBlank()) name else tr("Dein Profil", "Your profile"),
+                    color = Color.White.copy(alpha = 0.7f),
+                    fontSize = 16.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Box(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.15f))
+                        .clickable(onClick = onEditProfile)
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                ) {
+                    Text(tr("X  Profil bearbeiten", "X  Edit profile"), color = Color.White, fontSize = 13.sp)
+                }
+            }
+            Spacer(Modifier.height(6.dp))
             Text(tr("Deine Woche", "Your week"), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Medium)
             Text(tr("Die letzten 7 Tage", "The last 7 days"), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
             Spacer(Modifier.height(20.dp))
