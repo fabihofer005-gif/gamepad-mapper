@@ -273,7 +273,7 @@ class PadHomeActivity : ComponentActivity() {
             try {
                 val cn = ComponentName(packageName, "io.github.sds100.keymapper.system.accessibility.MyAccessibilityService")
                 startActivity(
-                    Intent(Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS)
+                    Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
                         .putExtra(Intent.EXTRA_COMPONENT_NAME, cn.flattenToString())
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
