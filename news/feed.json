@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-12T19:55:01Z",
+ "updated": "2026-12-13T02:22:47Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "🔴 €8,000 Rift Legends Semi-Finals | Subsidiary vs Backdoor | Manifest vs Baguette | Bo5 Fearless",
+   "url": "https://www.youtube.com/watch?v=fj7NhiAmC_s",
+   "image": "https://i.ytimg.com/vi/fj7NhiAmC_s/hqdefault.jpg",
+   "date": "2026-12-13T00:08:00+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -8,14 +16,6 @@
    "url": "https://www.youtube.com/watch?v=GsdXmexmcNo",
    "image": "https://i.ytimg.com/vi/GsdXmexmcNo/hqdefault.jpg",
    "date": "2026-12-12T16:43:15+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "iTzSTU4RT",
-   "title": "🔴 €8,000 Rift Legends Semi-Finals | Subsidiary vs Backdoor | Bo5 Fearless",
-   "url": "https://www.youtube.com/watch?v=fj7NhiAmC_s",
-   "image": "https://i.ytimg.com/vi/fj7NhiAmC_s/hqdefault.jpg",
-   "date": "2026-12-12T16:25:08+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Discord Officially Launches Project Phoenix Early Access for Nitro Subscribers",
+   "url": "https://gamerant.com/discord-project-phoenix-early-access-nitro/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/discord-officially-launches-project-phoenix-early-access-for-nitro-subscribers.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-12T21:40:23Z"
+  },
   {
    "kind": "article",
    "source": "TechRadar Mobile Gaming",
@@ -258,14 +266,6 @@
    "url": "https://gamerant.com/petit-planet-level-up-luca-arbor-fast-rewards/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/petit-planet-luca-arbor-level-up-feature.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-07T16:55:50Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Harry Potter: Hogwarts Mystery Giving Away Free Daily Rewards This Month",
-   "url": "https://gamerant.com/harry-potter-hogwarts-mystery-free-december-updates-daily-rewards/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/hogwarts-mystery-christmas-2026-events.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-05T18:30:14Z"
   },
   {
    "kind": "article",
