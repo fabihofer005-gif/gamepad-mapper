@@ -1,6 +1,10 @@
 package io.github.sds100.keymapper.base.padmapper
 
 import android.app.Activity
+import android.content.ComponentName
+import android.os.Build
+import android.content.pm.PackageInstaller
+import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -199,7 +203,8 @@ class PadHomeActivity : ComponentActivity() {
                 startWithBoot = boot,
                 actions = HomeActions(
                     play = { pkg -> launchGame(pkg) },
-                    openAccessibility = { openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+                    openAccessibility = { openAccessibilityDirect() },
+                    openAppInfo = { openAppInfo() },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
                     openStorage = { openSettings(Settings.ACTION_INTERNAL_STORAGE_SETTINGS) },
@@ -262,6 +267,33 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    /** Ab Android 13 direkt die Seite mit dem PadMapper-Schalter öffnen, sonst die Liste */
+    private fun openAccessibilityDirect() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                val cn = ComponentName(packageName, "io.github.sds100.keymapper.system.accessibility.MyAccessibilityService")
+                startActivity(
+                    Intent(Settings.ACTION_ACCESSIBILITY_DETAILS_SETTINGS)
+                        .putExtra(Intent.EXTRA_COMPONENT_NAME, cn.flattenToString())
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+                return
+            } catch (_: Exception) {
+            }
+        }
+        openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+    }
+
+    private fun openAppInfo() {
+        try {
+            startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
     private fun openSettings(action: String) {
         try {
             startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -273,6 +305,7 @@ class PadHomeActivity : ComponentActivity() {
 class HomeActions(
     val play: (String) -> Unit,
     val openAccessibility: () -> Unit,
+    val openAppInfo: () -> Unit,
     val openKeyboards: () -> Unit,
     val openStore: (String) -> Unit,
     val openStorage: () -> Unit,
@@ -327,13 +360,49 @@ private fun controllerName(): String? = try {
     null
 }
 
+/** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – die Tastatur ist dann nicht nötig. */
+private val keyboardNeeded get() = Build.VERSION.SDK_INT < 34
+
+/**
+ * Android 13+: bei Apps, die nicht aus einem Store kommen, ist die Bedienungshilfe zuerst gesperrt
+ * ("Eingeschränkte Einstellung"). true = wahrscheinlich gesperrt.
+ */
+private fun restrictedSettings(ctx: Context): Boolean {
+    if (Build.VERSION.SDK_INT < 33) return false
+    return try {
+        val src = ctx.packageManager.getInstallSourceInfo(ctx.packageName).packageSource
+        val sideloaded = src == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE ||
+            src == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE ||
+            src == PackageInstaller.PACKAGE_SOURCE_UNSPECIFIED
+        if (!sideloaded) return false
+        val ops = ctx.getSystemService(AppOpsManager::class.java)
+        val mode = try {
+            ops.unsafeCheckOpNoThrow("android:access_restricted_settings", ctx.applicationInfo.uid, ctx.packageName)
+        } catch (_: Exception) {
+            AppOpsManager.MODE_ERRORED
+        }
+        mode != AppOpsManager.MODE_ALLOWED
+    } catch (_: Exception) {
+        false
+    }
+}
+
 private fun systemChecks(ctx: Context): List<CheckItem> {
     val acc = accessibilityOn(ctx)
-    val ime = imeEnabled(ctx)
+    val ime = !keyboardNeeded || imeEnabled(ctx)
     val pad = controllerName()
     return listOf(
         CheckItem(Icons.Rounded.Accessibility, tr("Bedienungshilfe", "Accessibility service"), if (acc) tr("aktiv", "on") else tr("ausgeschaltet", "off"), acc),
-        CheckItem(Icons.Rounded.Keyboard, tr("PadMapper-Tastatur", "PadMapper keyboard"), if (ime) tr("bereit", "ready") else tr("nicht aktiviert", "not enabled"), ime),
+        CheckItem(
+            Icons.Rounded.Keyboard,
+            tr("PadMapper-Tastatur", "PadMapper keyboard"),
+            when {
+                !keyboardNeeded -> tr("nicht nötig (Android 14+)", "not needed (Android 14+)")
+                ime -> tr("bereit", "ready")
+                else -> tr("nicht aktiviert", "not enabled")
+            },
+            ime,
+        ),
         CheckItem(Icons.Rounded.SportsEsports, "Controller", pad ?: tr("nicht verbunden", "not connected"), pad != null),
     )
 }
@@ -548,6 +617,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
     var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
     var testerOpen by remember { mutableStateOf(false) }
+    var restricted by remember { mutableStateOf(false) }
     var statsOpen by remember { mutableStateOf(false) }
     var launching by remember { mutableStateOf<GameEntry?>(null) }
 
@@ -646,6 +716,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
 
     LaunchedEffect(tick, refresh, filter) {
         checks = systemChecks(ctx)
+        restricted = !checks[0].ok && restrictedSettings(ctx)
         if (filter.isNotEmpty() && filter != FILTER_FAV && filter !in GameLibrary.collections(ctx)) filter = ""
         if (filter == FILTER_FAV && !GameLibrary.hasFavs(ctx)) filter = ""
         val f = filter
@@ -1324,6 +1395,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 checks = checks,
                 padSkipped = padSkipped,
                 accent = accent,
+                restricted = restricted,
+                onUnlock = {
+                    SoundFx.confirm()
+                    actions.openAppInfo()
+                },
                 onFix = { i ->
                     SoundFx.confirm()
                     if (i == 0) actions.openAccessibility() else actions.openKeyboards()
@@ -1691,6 +1767,8 @@ private fun BootScreen(
     checks: List<CheckItem>,
     padSkipped: Boolean,
     accent: Color,
+    restricted: Boolean,
+    onUnlock: () -> Unit,
     onFix: (Int) -> Unit,
     onSkipPad: () -> Unit,
     onDone: () -> Unit,
@@ -1897,57 +1975,109 @@ private fun BootScreen(
                         .background(Color.Black.copy(alpha = 0.32f))
                         .padding(horizontal = 22.dp, vertical = 18.dp),
                 ) {
-                    Text(tr("Kurz einrichten", "Quick setup"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
-                    Text(
-                        tr("Ohne diese Schritte kann PadMapper nicht starten.", "PadMapper can't start without these steps."),
-                        color = Color.White.copy(alpha = 0.6f),
-                        fontSize = 13.sp,
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    val firstFixable = missing.take(2).indexOfFirst { it }
-                    checks.forEachIndexed { i, c ->
-                        AnimatedVisibility(
-                            visible = missing[i],
-                            enter = fadeIn(tween(400)) + expandVertically(tween(400)),
-                            exit = fadeOut(tween(300)) + shrinkVertically(tween(350)),
-                        ) {
-                            Row(
+                    // Einrichtungs-Assistent: immer nur ein Schritt, automatisch weiter
+                    val required = listOf(0, 1, 2).filter { it != 1 || keyboardNeeded }
+                    val cur = required.firstOrNull { missing[it] } ?: 2
+                    val stepNo = required.indexOf(cur) + 1
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            tr("Einrichtung · Schritt $stepNo von ${required.size}", "Setup · step $stepNo of ${required.size}"),
+                            color = accent,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        required.forEachIndexed { k, _ ->
+                            Box(
                                 Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
+                                    .padding(start = 5.dp)
+                                    .size(if (k + 1 == stepNo) 10.dp else 7.dp)
+                                    .clip(CircleShape)
+                                    .background(if (k + 1 <= stepNo) accent else Color.White.copy(alpha = 0.25f)),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    AnimatedContent(targetState = cur, label = "setupStep") { step ->
+                        Column {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    c.icon,
+                                    checks[step].icon,
                                     contentDescription = null,
-                                    tint = Color.White.copy(alpha = if (i == 2) pulse else 1f),
-                                    modifier = Modifier.size(28.dp),
+                                    tint = Color.White.copy(alpha = if (step == 2) pulse else 1f),
+                                    modifier = Modifier.size(34.dp),
                                 )
                                 Spacer(Modifier.width(14.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(c.label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                                    Text(setupHints[i], color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+                                Text(
+                                    when (step) {
+                                        0 -> tr("Bedienungshilfe einschalten", "Turn on the accessibility service")
+                                        1 -> tr("Tastatur aktivieren", "Enable the keyboard")
+                                        else -> tr("Controller anschließen", "Connect your controller")
+                                    },
+                                    color = Color.White,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                when (step) {
+                                    0 -> tr(
+                                        "Damit verwandelt PadMapper deine Tasten in Berührungen im Spiel. PadMapper liest dabei nur, welches Spiel offen ist – sonst nichts.",
+                                        "This lets PadMapper turn your buttons into touches in the game. It only reads which game is open – nothing else.",
+                                    )
+                                    1 -> tr(
+                                        "Darüber kommen die Stick-Bewegungen an. Schalte in der Liste „Key Mapper Input Method“ ein – PadMapper wechselt die Tastatur danach selbst, nur im Spiel.",
+                                        "Stick movement arrives through it. Turn on “Key Mapper Input Method” in the list – PadMapper switches keyboards by itself afterwards, only in games.",
+                                    )
+                                    else -> tr("Steck den Kishi an oder verbinde einen Bluetooth-Controller.", "Plug in your Kishi or connect a Bluetooth controller.")
+                                },
+                                color = Color.White.copy(alpha = 0.7f),
+                                fontSize = 14.sp,
+                            )
+                            if (step == 0 && restricted) {
+                                Spacer(Modifier.height(12.dp))
+                                Column(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(WarnAmber.copy(alpha = 0.14f))
+                                        .padding(12.dp),
+                                ) {
+                                    Text(tr("Schalter grau?", "Switch greyed out?"), color = WarnAmber, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                                    Text(
+                                        tr(
+                                            "Android sperrt das bei Apps außerhalb des Play Stores. 1) Tippe einmal auf den grauen Schalter. 2) Tippe hier auf „Freischalten“. 3) Oben rechts ⋮ → „Eingeschränkte Einstellungen zulassen“. Danach geht der Schalter.",
+                                            "Android blocks this for apps outside the Play Store. 1) Tap the grey switch once. 2) Tap “Unlock” here. 3) Top right ⋮ → “Allow restricted settings”. Then the switch works.",
+                                        ),
+                                        color = Color.White.copy(alpha = 0.8f),
+                                        fontSize = 13.sp,
+                                    )
                                 }
-                                Spacer(Modifier.width(10.dp))
-                                if (i < 2) {
-                                    ChoiceButton(tr("Einrichten", "Set up"), active = i == firstFixable) { onFix(i) }
-                                } else {
-                                    Text(tr("Warte …", "Waiting …"), color = Color.White.copy(alpha = pulse), fontSize = 13.sp)
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                when (step) {
+                                    0 -> {
+                                        ChoiceButton(tr("Jetzt einschalten", "Turn on now"), active = true) { onFix(0) }
+                                        if (restricted) ChoiceButton(tr("Freischalten", "Unlock"), active = false, onClick = onUnlock)
+                                    }
+                                    1 -> ChoiceButton(tr("Tastatur aktivieren", "Enable keyboard"), active = true) { onFix(1) }
+                                    else -> {
+                                        Text(tr("Warte auf Controller …", "Waiting for controller …"), color = Color.White.copy(alpha = pulse), fontSize = 14.sp)
+                                        Text(
+                                            tr("Ohne Controller weiter", "Continue without controller"),
+                                            color = Color.White.copy(alpha = 0.55f),
+                                            fontSize = 13.sp,
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .clickable(onClick = onSkipPad)
+                                                .padding(6.dp),
+                                        )
+                                    }
                                 }
                             }
                         }
-                    }
-                    AnimatedVisibility(visible = missing[2]) {
-                        Text(
-                            tr("Ohne Controller weiter", "Continue without controller"),
-                            color = Color.White.copy(alpha = 0.55f),
-                            fontSize = 13.sp,
-                            modifier = Modifier
-                                .padding(top = 6.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable(onClick = onSkipPad)
-                                .padding(6.dp),
-                        )
                     }
                 }
             }

@@ -13,6 +13,7 @@ import android.graphics.Path
 import android.graphics.Point
 import android.os.Build
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
@@ -313,6 +314,15 @@ abstract class BaseAccessibilityService :
         }
 
         getController()?.onAccessibilityEvent(event)
+    }
+
+    /** PadMapper ab Android 14: Stick-Bewegungen direkt, ohne eigene Tastatur */
+    override fun onMotionEvent(event: MotionEvent) {
+        try {
+            gamepadMode.onMotion(event)
+        } catch (e: Exception) {
+            Timber.e(e, "PadMapper: onMotionEvent")
+        }
     }
 
     override fun onKeyEvent(event: KeyEvent?): Boolean {

@@ -3,6 +3,7 @@ package io.github.sds100.keymapper.base.padmapper
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.ComponentName
+import timber.log.Timber
 import androidx.core.content.ContextCompat
 import android.hardware.input.InputManager
 import android.content.IntentFilter
@@ -258,6 +259,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             profile = null
             applyKeyboard()
         }
+        applyStickSource()
         ProfileStore.onChange = null
         try {
             fab?.let { wm?.removeView(it) }
@@ -383,6 +385,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             profile = np
         }
         updateFab()
+        applyKeyboard()
     }
 
     // ================= Tastatur automatisch umschalten =================
@@ -398,7 +401,42 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun isOurIme(id: String?) = id != null && id.startsWith("${svc.packageName}/")
 
     /** Im Spiel mit Belegung: Key-Mapper-Tastatur (für die Sticks). Sonst: wieder die normale Tastatur. */
+    /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine eigene Tastatur nötig. */
+    private val directSticks get() = Build.VERSION.SDK_INT >= 34
+    private var sticksClaimed = false
+
+    /** Sticks nur abgreifen, solange im Spiel eine Belegung aktiv ist (sonst gehen sie ganz normal ans System). */
+    private fun applyStickSource() {
+        if (Build.VERSION.SDK_INT < 34) return
+        val p = profile
+        val want = started && p != null && mappingOn && p.elements.isNotEmpty()
+        if (want == sticksClaimed) return
+        try {
+            val info = svc.serviceInfo ?: return
+            info.motionEventSources = if (want) InputDevice.SOURCE_JOYSTICK else 0
+            svc.serviceInfo = info
+            sticksClaimed = want
+        } catch (e: Exception) {
+            Timber.e(e, "PadMapper: motionEventSources")
+        }
+    }
+
     private fun applyKeyboard() {
+        if (directSticks) {
+            applyStickSource()
+            // Früher wurde die PadMapper-Tastatur benutzt: falls sie noch aktiv ist, zurück zur normalen
+            try {
+                val cur = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+                if (isOurIme(cur)) {
+                    val normal = ctx.getSharedPreferences("padmapper_ime", Context.MODE_PRIVATE).getString("normal", null)
+                        ?: svc.getSystemService(InputMethodManager::class.java)
+                            ?.enabledInputMethodList?.firstOrNull { it.packageName != svc.packageName }?.id
+                    if (normal != null) svc.softKeyboardController.switchToInputMethod(normal)
+                }
+            } catch (_: Exception) {
+            }
+            return
+        }
         if (Build.VERSION.SDK_INT < 30) return
         try {
             val prefs = ctx.getSharedPreferences("padmapper_ime", Context.MODE_PRIVATE)
