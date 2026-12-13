@@ -124,12 +124,37 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var pill: TextView? = null
     private val hidePill = Runnable { removePill() }
 
-    // ---- Home-Taste: kurz = Mapping-Menü, halten = PadMapper ----
+    // ---- Home-Taste: kurz = Schnellmenü (im Spiel), halten = Standby ----
     private var homeLongFired = false
     private val homeLong = Runnable {
         homeLongFired = true
+        closeQuickMenu()
         if (editor != null) closeEditor()
-        openHome()
+        releaseAll()
+        if (Build.VERSION.SDK_INT >= 28) {
+            svc.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+        } else {
+            openHome()
+        }
+    }
+
+    // ---- Schnellmenü, Leistungs-Overlay, Akku-Warnung ----
+    private var qam: QuickMenu? = null
+    private var hud: TextView? = null
+    private var sessionStart = 0L
+    private var sessionPkg: String? = null
+    private var statusTicks = 0
+    private var warnedLow = false
+    private var warnedHot = false
+    private val statusTick = object : Runnable {
+        override fun run() {
+            if (!started) return
+            statusTicks++
+            updateHud()
+            qam?.refresh()
+            if (statusTicks % 15 == 0) checkWarnings()
+            handler.postDelayed(this, 2000L)
+        }
     }
 
     // ---- Spielzeit ----
@@ -207,6 +232,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         } catch (_: Exception) {
         }
         handler.postDelayed(playFlush, 60_000L)
+        handler.postDelayed(statusTick, 2000L)
     }
 
     fun stop() {
@@ -215,6 +241,9 @@ class GamepadMode(private val svc: AccessibilityService) {
         removePill()
         handler.removeCallbacks(homeLong)
         handler.removeCallbacks(playFlush)
+        handler.removeCallbacks(statusTick)
+        closeQuickMenu()
+        removeHud()
         PlayTime.onForeground(ctx, null)
         try {
             ctx.unregisterReceiver(screenReceiver)
@@ -308,6 +337,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun switchTo(pkg: String?) {
         if (editor != null) closeEditor()
+        closeQuickMenu()
         setMouse(false)
         thumbL = false
         thumbR = false
@@ -322,6 +352,12 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         profile = np
         if (screenOn) PlayTime.onForeground(ctx, playingPkg())
+        val playing = playingPkg()
+        if (playing != sessionPkg) {
+            sessionPkg = playing
+            sessionStart = SystemClock.elapsedRealtime()
+        }
+        updateHud()
         updateScreen()
         updateFab()
         applyKeyboard()
@@ -613,6 +649,15 @@ class GamepadMode(private val svc: AccessibilityService) {
             Diag.lastKey = Keys.name(event.keyCode)
             Diag.lastKeyUsed = profile?.let { isMapped(it, event.keyCode) } == true
         }
+        val menu = qam
+        if (menu != null) {
+            if (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
+                onHomeKey(down, event.repeatCount)
+            } else {
+                menu.onKey(event.keyCode, down, event.repeatCount)
+            }
+            return true
+        }
         val ed = editor
         if (ed != null && ed.learning) {
             if (down && event.repeatCount == 0) ed.onLearn(event.keyCode)
@@ -643,9 +688,142 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.removeCallbacks(homeLong)
         if (homeLongFired) return
         when {
+            qam != null -> closeQuickMenu()
             editor != null -> closeEditor()
-            currentPkg != null && (currentIsGame || profile != null) -> openEditor()
+            currentPkg != null && (currentIsGame || profile != null) -> openQuickMenu()
             else -> openHome()
+        }
+    }
+
+    // ================= Schnellmenü =================
+
+    private fun openQuickMenu() {
+        val w = wm ?: return
+        if (qam != null) return
+        setMouse(false)
+        releaseAll()
+        SoundFx.init(ctx)
+        val m = QuickMenu(this) { closeQuickMenu() }
+        try {
+            m.show(w)
+            qam = m
+            SoundFx.confirm()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun closeQuickMenu() {
+        val m = qam ?: return
+        qam = null
+        wm?.let { m.dismiss(it) }
+    }
+
+    fun activeSlot(): Int = currentPkg?.let { ProfileStore.activeSlot(it) } ?: 0
+
+    /** Profil (Platz 0..4) direkt wechseln, ohne Editor */
+    fun setSlot(slot: Int) {
+        val pkg = currentPkg ?: return
+        if (slot == ProfileStore.activeSlot(pkg)) return
+        ProfileStore.setActive(pkg, slot)
+        ProfileStore.save()
+        releaseAll()
+        profile = ProfileStore.forPackage(pkg)
+        updateFab()
+        applyKeyboard()
+        val used = profile?.elements?.isNotEmpty() == true
+        showPill("P${slot + 1}  ·  " + if (used) tr("Profil geladen", "profile loaded") else tr("leer – über Mapping einrichten", "empty – set up via mapping"))
+    }
+
+    fun openMappingEditor() {
+        if (currentPkg != null && editor == null) openEditor()
+    }
+
+    fun goHome() = openHome()
+
+    fun sessionMs(): Long? = if (sessionPkg != null) SystemClock.elapsedRealtime() - sessionStart else null
+
+    // ================= Leistungs-Overlay =================
+
+    fun hudOn(): Boolean = GameLibrary.hudEnabled(ctx)
+
+    fun setHud(on: Boolean) {
+        GameLibrary.setHud(ctx, on)
+        updateHud()
+    }
+
+    private fun updateHud() {
+        val show = started && hudOn() && playingPkg() != null && screenOn
+        if (!show) {
+            removeHud()
+            return
+        }
+        val w = wm ?: return
+        var v = hud
+        if (v == null) {
+            val nv = TextView(ctx).apply {
+                textSize = 11f
+                setTextColor(Color.WHITE)
+                setShadowLayer(3f, 0f, 1f, Color.BLACK)
+                setPadding(dp(10), dp(4), dp(10), dp(4))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(10).toFloat()
+                    setColor(0x99000000.toInt())
+                }
+            }
+            val lp = overlayLp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+            lp.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            lp.y = dp(4)
+            try {
+                w.addView(nv, lp)
+            } catch (_: Exception) {
+                return
+            }
+            hud = nv
+            v = nv
+        }
+        if (statusTicks % 3 == 0) DeviceStatus.refreshPing()
+        v.text = hudText()
+    }
+
+    private fun hudText(): String {
+        val parts = mutableListOf<String>()
+        DeviceStatus.battery(ctx)?.let { b ->
+            var t = "🔋 ${b.percent}%" + if (b.charging) " ⚡" else ""
+            DeviceStatus.remainingMinutes(b)?.let { t += " (~" + DeviceStatus.duration(it * 60_000L) + ")" }
+            parts += t
+            parts += "${b.tempC.roundToInt()}°C " + DeviceStatus.thermalText(DeviceStatus.thermal(ctx))
+        }
+        val ping = DeviceStatus.pingMs
+        parts += DeviceStatus.network(ctx) + if (ping >= 0) "  $ping ms" else ""
+        parts += java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date())
+        sessionMs()?.let { parts += "⏱ " + DeviceStatus.duration(it) }
+        return parts.joinToString("   ·   ")
+    }
+
+    private fun removeHud() {
+        hud?.let { v ->
+            try {
+                wm?.removeView(v)
+            } catch (_: Exception) {
+            }
+        }
+        hud = null
+    }
+
+    /** Hinweis bei wenig Akku (15 %) und wenn das Handy zu heiß wird – nur im Spiel */
+    private fun checkWarnings() {
+        val b = DeviceStatus.battery(ctx) ?: return
+        if (b.charging || b.percent > 20) warnedLow = false
+        if (playingPkg() == null || !screenOn) return
+        if (!b.charging && b.percent <= 15 && !warnedLow) {
+            warnedLow = true
+            showPill(tr("🔋 Akku ${b.percent} % – bald laden", "🔋 Battery ${b.percent} % – charge soon"))
+        }
+        val th = DeviceStatus.thermal(ctx)
+        if (th <= 1) warnedHot = false
+        if (th >= 3 && !warnedHot) {
+            warnedHot = true
+            showPill(tr("🌡 Handy ist heiß – Leistung wird gedrosselt", "🌡 Phone is hot – performance is throttled"))
         }
     }
 
@@ -831,6 +1009,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Stick-Bewegung von Key Mappers Tastatur. true = verbraucht. */
     fun onMotion(e: MotionEvent): Boolean {
         if (!started) return false
+        if (qam != null) return true
         Diag.imeMotions++
         editor?.onStickSignal()
 

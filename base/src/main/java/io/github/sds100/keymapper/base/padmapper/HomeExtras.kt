@@ -1,0 +1,375 @@
+package io.github.sds100.keymapper.base.padmapper
+
+import android.view.InputDevice
+import android.view.KeyEvent
+import android.view.MotionEvent
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+// =====================================================================
+//  Rohe Controller-Eingaben für den Tester
+// =====================================================================
+
+object PadInput {
+    @Volatile
+    var active = false
+    val axes = mutableStateMapOf<Int, Float>()
+    val pressed = mutableStateListOf<Int>()
+
+    private val AXES = intArrayOf(
+        MotionEvent.AXIS_X, MotionEvent.AXIS_Y, MotionEvent.AXIS_Z, MotionEvent.AXIS_RZ,
+        MotionEvent.AXIS_RX, MotionEvent.AXIS_RY,
+        MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER, MotionEvent.AXIS_BRAKE, MotionEvent.AXIS_GAS,
+        MotionEvent.AXIS_HAT_X, MotionEvent.AXIS_HAT_Y,
+    )
+
+    /** aus Activity.dispatchGenericMotionEvent; true = verbraucht */
+    fun onMotion(e: MotionEvent): Boolean {
+        if (!active) return false
+        if ((e.source and InputDevice.SOURCE_JOYSTICK) != InputDevice.SOURCE_JOYSTICK) return false
+        for (a in AXES) axes[a] = e.getAxisValue(a)
+        return true
+    }
+
+    fun onKey(e: KeyEvent) {
+        val c = e.keyCode
+        if (e.action == KeyEvent.ACTION_DOWN) {
+            if (c !in pressed) pressed.add(c)
+        } else if (e.action == KeyEvent.ACTION_UP) {
+            pressed.remove(c)
+        }
+    }
+
+    fun open() {
+        axes.clear()
+        pressed.clear()
+        active = true
+    }
+
+    fun close() {
+        active = false
+        pressed.clear()
+    }
+
+    fun axis(a: Int) = axes[a] ?: 0f
+}
+
+// =====================================================================
+//  Controller-Tester
+// =====================================================================
+
+@Composable
+fun ControllerTester(accent: Color, onClose: () -> Unit) {
+    val lx = PadInput.axis(MotionEvent.AXIS_X)
+    val ly = PadInput.axis(MotionEvent.AXIS_Y)
+    // rechter Stick: meist Z/RZ, bei manchen Controllern RX/RY
+    val useRx = abs(PadInput.axis(MotionEvent.AXIS_RX)) + abs(PadInput.axis(MotionEvent.AXIS_RY)) >
+        abs(PadInput.axis(MotionEvent.AXIS_Z)) + abs(PadInput.axis(MotionEvent.AXIS_RZ))
+    val rx = if (useRx) PadInput.axis(MotionEvent.AXIS_RX) else PadInput.axis(MotionEvent.AXIS_Z)
+    val ry = if (useRx) PadInput.axis(MotionEvent.AXIS_RY) else PadInput.axis(MotionEvent.AXIS_RZ)
+    val lt = max(PadInput.axis(MotionEvent.AXIS_LTRIGGER), PadInput.axis(MotionEvent.AXIS_BRAKE))
+    val rt = max(PadInput.axis(MotionEvent.AXIS_RTRIGGER), PadInput.axis(MotionEvent.AXIS_GAS))
+    val hx = PadInput.axis(MotionEvent.AXIS_HAT_X)
+    val hy = PadInput.axis(MotionEvent.AXIS_HAT_Y)
+    val p = PadInput.pressed
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color(0xF00B0C10)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(tr("Controller testen", "Controller test"), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Medium)
+            Text(
+                tr("Drück Tasten und bewege die Sticks. Beenden: B 1 Sekunde halten.", "Press buttons and move the sticks. Exit: hold B for 1 second."),
+                color = Color.White.copy(alpha = 0.6f),
+                fontSize = 14.sp,
+            )
+            Spacer(Modifier.height(22.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    TriggerBar("L2", lt, accent)
+                    Spacer(Modifier.height(14.dp))
+                    StickView(lx, ly, CtrlSettings.left.dzIn, accent, KeyEvent.KEYCODE_BUTTON_THUMBL in p)
+                    Text(tr("Links", "Left") + "  ${fmt(lx)} / ${fmt(ly)}", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
+                }
+                Spacer(Modifier.width(36.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    val rows = listOf(
+                        listOf("L1" to KeyEvent.KEYCODE_BUTTON_L1, "R1" to KeyEvent.KEYCODE_BUTTON_R1),
+                        listOf("Select" to KeyEvent.KEYCODE_BUTTON_SELECT, "Start" to KeyEvent.KEYCODE_BUTTON_START),
+                        listOf("Y" to KeyEvent.KEYCODE_BUTTON_Y, "X" to KeyEvent.KEYCODE_BUTTON_X),
+                        listOf("B" to KeyEvent.KEYCODE_BUTTON_B, "A" to KeyEvent.KEYCODE_BUTTON_A),
+                        listOf("L3" to KeyEvent.KEYCODE_BUTTON_THUMBL, "R3" to KeyEvent.KEYCODE_BUTTON_THUMBR),
+                    )
+                    rows.forEach { r ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            r.forEach { (name, code) -> PadKey(name, code in p, accent) }
+                        }
+                        Spacer(Modifier.height(10.dp))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        PadKey("◀", KeyEvent.KEYCODE_DPAD_LEFT in p || hx < -0.5f, accent)
+                        PadKey("▲", KeyEvent.KEYCODE_DPAD_UP in p || hy < -0.5f, accent)
+                        PadKey("▼", KeyEvent.KEYCODE_DPAD_DOWN in p || hy > 0.5f, accent)
+                        PadKey("▶", KeyEvent.KEYCODE_DPAD_RIGHT in p || hx > 0.5f, accent)
+                    }
+                }
+                Spacer(Modifier.width(36.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    TriggerBar("R2", rt, accent)
+                    Spacer(Modifier.height(14.dp))
+                    StickView(rx, ry, CtrlSettings.right.dzIn, accent, KeyEvent.KEYCODE_BUTTON_THUMBR in p)
+                    Text(tr("Rechts", "Right") + "  ${fmt(rx)} / ${fmt(ry)}", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
+                }
+            }
+            Spacer(Modifier.height(18.dp))
+            Text(
+                tr("Innerer Ring = deine Deadzone. Zittert der Punkt ohne Berührung außerhalb, hat der Stick Drift.", "Inner ring = your deadzone. If the dot jitters outside it untouched, the stick drifts."),
+                color = Color.White.copy(alpha = 0.55f),
+                fontSize = 12.sp,
+            )
+            Spacer(Modifier.height(14.dp))
+            Box(
+                Modifier
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.15f))
+                    .clickable(onClick = onClose)
+                    .padding(horizontal = 22.dp, vertical = 10.dp),
+            ) {
+                Text(tr("Schließen", "Close"), color = Color.White, fontSize = 15.sp)
+            }
+        }
+    }
+}
+
+private fun fmt(v: Float) = ((v * 100).roundToInt() / 100f).toString()
+
+@Composable
+private fun StickView(x: Float, y: Float, dz: Float, accent: Color, pressed: Boolean) {
+    val outside = hypot(x, y) > dz
+    Canvas(Modifier.size(170.dp)) {
+        val r = size.minDimension / 2f
+        val c = Offset(size.width / 2f, size.height / 2f)
+        drawCircle(if (pressed) accent.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.06f), r, c)
+        drawCircle(Color.White.copy(alpha = 0.35f), r - 1f, c, style = Stroke(2f))
+        if (dz > 0f) drawCircle(Color.White.copy(alpha = 0.25f), r * dz, c, style = Stroke(2f))
+        drawLine(Color.White.copy(alpha = 0.12f), Offset(c.x - r, c.y), Offset(c.x + r, c.y), 1f)
+        drawLine(Color.White.copy(alpha = 0.12f), Offset(c.x, c.y - r), Offset(c.x, c.y + r), 1f)
+        val p = Offset(c.x + x.coerceIn(-1f, 1f) * r, c.y + y.coerceIn(-1f, 1f) * r)
+        drawCircle(if (outside) accent else Color.White.copy(alpha = 0.6f), 12f, p)
+    }
+}
+
+@Composable
+private fun TriggerBar(name: String, v: Float, accent: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(name, color = Color.White, fontSize = 13.sp, modifier = Modifier.width(28.dp))
+        Box(
+            Modifier
+                .width(130.dp)
+                .height(10.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.12f)),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(v.coerceIn(0f, 1f))
+                    .height(10.dp)
+                    .background(accent),
+            )
+        }
+        Text(" ${(v * 100).roundToInt()} %", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, modifier = Modifier.width(48.dp))
+    }
+}
+
+@Composable
+private fun PadKey(name: String, on: Boolean, accent: Color) {
+    Box(
+        Modifier
+            .size(width = 64.dp, height = 40.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (on) accent else Color.White.copy(alpha = 0.1f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(name, color = if (on) Color.Black else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
+// =====================================================================
+//  Spiel-Optionen: Favorit, Sammlung, Entfernen (X auf einem Spiel)
+// =====================================================================
+
+@Composable
+fun GameOptions(
+    pkg: String,
+    label: String,
+    icon: ImageBitmap,
+    accent: Color,
+    onNewCollection: () -> Unit,
+    onRemove: () -> Unit,
+    onChanged: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val focus = remember { FocusRequester() }
+    var sel by remember { mutableIntStateOf(0) }
+    var ver by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        try {
+            focus.requestFocus()
+        } catch (_: Exception) {
+        }
+    }
+    @Suppress("UNUSED_EXPRESSION")
+    ver
+    val fav = GameLibrary.isFav(ctx, pkg)
+    val current = GameLibrary.collectionOf(ctx, pkg)
+    val cols = GameLibrary.collections(ctx)
+
+    class Opt(val text: String, val active: Boolean, val run: () -> Unit)
+
+    val opts = buildList {
+        add(
+            Opt(if (fav) tr("★ Favorit (an)", "★ Favourite (on)") else tr("☆ Als Favorit markieren", "☆ Mark as favourite"), fav) {
+                GameLibrary.setFav(ctx, pkg, !fav)
+                ver++
+                onChanged()
+            },
+        )
+        add(
+            Opt(tr("Sammlung: keine", "Collection: none"), current == null) {
+                GameLibrary.setCollection(ctx, pkg, null)
+                ver++
+                onChanged()
+            },
+        )
+        cols.forEach { c ->
+            add(
+                Opt(tr("Sammlung: ", "Collection: ") + c, current == c) {
+                    GameLibrary.setCollection(ctx, pkg, c)
+                    ver++
+                    onChanged()
+                },
+            )
+        }
+        add(Opt(tr("+ Neue Sammlung …", "+ New collection …"), false) { onNewCollection() })
+        add(Opt(tr("Aus der Liste entfernen", "Remove from list"), false) { onRemove() })
+    }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f))
+            .clickable(onClick = onClose)
+            .focusRequester(focus)
+            .focusable()
+            .onPreviewKeyEvent { ev ->
+                if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when (ev.nativeKeyEvent.keyCode) {
+                    KeyEvent.KEYCODE_DPAD_UP -> {
+                        sel = (sel - 1 + opts.size) % opts.size
+                        SoundFx.move()
+                        true
+                    }
+                    KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        sel = (sel + 1) % opts.size
+                        SoundFx.move()
+                        true
+                    }
+                    KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                        SoundFx.confirm()
+                        opts.getOrNull(sel)?.run?.invoke()
+                        true
+                    }
+                    KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_X -> {
+                        SoundFx.back()
+                        onClose()
+                        true
+                    }
+                    else -> false
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .widthIn(min = 320.dp, max = 440.dp)
+                .clip(RoundedCornerShape(26.dp))
+                .background(Color(0xFF15171C))
+                .clickable(enabled = false) {}
+                .padding(22.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(icon, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)))
+                Spacer(Modifier.width(14.dp))
+                Text(label, color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Medium)
+            }
+            Spacer(Modifier.height(14.dp))
+            opts.forEachIndexed { i, o ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (i == sel) accent.copy(alpha = 0.3f) else Color.Transparent)
+                        .clickable {
+                            sel = i
+                            SoundFx.confirm()
+                            o.run()
+                        }
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(o.text, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                    if (o.active) Text("✓", color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}

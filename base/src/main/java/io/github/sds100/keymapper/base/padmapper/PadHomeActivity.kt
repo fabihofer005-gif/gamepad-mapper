@@ -12,6 +12,7 @@ import android.os.StatFs
 import android.provider.Settings
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.widget.Toast
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
@@ -208,6 +209,11 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
+        if (PadInput.onMotion(ev)) return true
+        return super.dispatchGenericMotionEvent(ev)
+    }
+
     override fun onResume() {
         super.onResume()
         ProfileStore.init(this)
@@ -273,11 +279,14 @@ class HomeActions(
     val openUrl: (String) -> Unit,
 )
 
+private const val FILTER_FAV = "\u2605"
+
 private class GameEntry(
     val pkg: String,
     val label: String,
     val icon: ImageBitmap,
     val color: Color,
+    val fav: Boolean = false,
 )
 
 private class CheckItem(
@@ -359,14 +368,25 @@ private fun dominantColor(b: Bitmap): Color {
     return lerp(base, Color.Black, 0.55f)
 }
 
-private fun loadGames(ctx: Context): List<GameEntry> {
+/** Filter für die Spieleliste: Alle, Favoriten (falls vorhanden), dann die Sammlungen */
+private fun gameFilters(ctx: Context): List<String> =
+    listOf("") + (if (GameLibrary.hasFavs(ctx)) listOf(FILTER_FAV) else emptyList()) + GameLibrary.collections(ctx)
+
+/** filter: "" = alle, FILTER_FAV = Favoriten, sonst Name einer Sammlung */
+private fun loadGames(ctx: Context, filter: String = ""): List<GameEntry> {
     val pm = ctx.packageManager
-    return GameLibrary.games(ctx).mapNotNull { pkg ->
+    return GameLibrary.games(ctx).filter { pkg ->
+        when (filter) {
+            "" -> true
+            FILTER_FAV -> GameLibrary.isFav(ctx, pkg)
+            else -> GameLibrary.collectionOf(ctx, pkg) == filter
+        }
+    }.mapNotNull { pkg ->
         try {
             val ai = pm.getApplicationInfo(pkg, 0)
             val label = pm.getApplicationLabel(ai).toString()
             val bmp = pm.getApplicationIcon(pkg).toBitmap(192, 192)
-            GameEntry(pkg, label, bmp.asImageBitmap(), dominantColor(bmp))
+            GameEntry(pkg, label, bmp.asImageBitmap(), dominantColor(bmp), GameLibrary.isFav(ctx, pkg))
         } catch (_: Exception) {
             null
         }
@@ -524,6 +544,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var newsOpen by remember { mutableStateOf(false) }
     var nameEdit by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
+    var filter by remember { mutableStateOf("") }
+    var optFor by remember { mutableStateOf<GameEntry?>(null) }
+    var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
+    var testerOpen by remember { mutableStateOf(false) }
     // Obere Leiste mit dem Controller: 0–3 Reiter, 4 Glocke, 5 Profil (-1 = nicht in der Leiste)
     var topFocus by remember { mutableIntStateOf(-1) }
     var ui by remember { mutableStateOf(UiPrefs.load(ctx)) }
@@ -605,9 +629,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    LaunchedEffect(tick, refresh) {
+    LaunchedEffect(tick, refresh, filter) {
         checks = systemChecks(ctx)
-        val loaded = withContext(Dispatchers.Default) { loadGames(ctx) }
+        if (filter.isNotEmpty() && filter != FILTER_FAV && filter !in GameLibrary.collections(ctx)) filter = ""
+        if (filter == FILTER_FAV && !GameLibrary.hasFavs(ctx)) filter = ""
+        val f = filter
+        val loaded = withContext(Dispatchers.Default) { loadGames(ctx, f) }
         val prevPkg = games.getOrNull(selected)?.pkg
         games = loaded
         val idx = loaded.indexOfFirst { it.pkg == prevPkg }
@@ -889,6 +916,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 subtitle = if (pad.ok) tr("Bereit", "Ready") else tr("Schließ deinen Controller an", "Connect your controller"),
                 ok = pad.ok,
             ),
+            SRow(
+                RowKind.ACTION,
+                tr("Controller testen", "Test controller"),
+                Icons.Rounded.SportsEsports,
+                subtitle = tr("Tasten, Trigger und Sticks live – zeigt auch Stick-Drift", "Buttons, triggers and sticks live – also shows stick drift"),
+                onA = {
+                    PadInput.open()
+                    testerOpen = true
+                },
+            ),
             SRow(RowKind.HEADER, tr("Linker Stick – Bewegen", "Left stick – move")),
         ) +
             stickRows(CtrlSettings.left) +
@@ -1014,9 +1051,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
     }
 
-    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            testerOpen -> {
+                PadInput.close()
+                testerOpen = false
+            }
+            newCollectionFor != null -> newCollectionFor = null
+            optFor != null -> optFor = null
             nameEdit -> nameEdit = false
             newsOpen -> newsOpen = false
             removeAsk != null -> removeAsk = null
@@ -1032,6 +1075,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             .focusRequester(focus)
             .focusable()
             .onPreviewKeyEvent { ev ->
+                if (testerOpen) {
+                    val ne = ev.nativeKeyEvent
+                    PadInput.onKey(ne)
+                    // B 1 Sekunde halten = beenden
+                    if (ne.keyCode == KeyEvent.KEYCODE_BUTTON_B && ne.eventTime - ne.downTime >= 1000) {
+                        PadInput.close()
+                        testerOpen = false
+                        SoundFx.back()
+                    }
+                    return@onPreviewKeyEvent true
+                }
                 if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val code = ev.nativeKeyEvent.keyCode
                 if (booting) {
@@ -1056,7 +1110,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent false
                 }
-                if (picker || removeAsk != null || nameEdit) return@onPreviewKeyEvent false
+                if (picker || removeAsk != null || nameEdit || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
                     when (code) {
                         // Pfeile links/rechts bewegen oben nichts mehr – dafür L1/R1
@@ -1137,7 +1191,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
                         val dir = if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
                         when (tab) {
-                            TAB_GAMES -> {}
+                            TAB_GAMES -> {
+                                val fl = gameFilters(ctx)
+                                if (fl.size > 1) {
+                                    val i = fl.indexOf(filter).coerceAtLeast(0)
+                                    filter = fl[(i + dir + fl.size) % fl.size]
+                                    selected = 0
+                                    SoundFx.move()
+                                }
+                            }
                             TAB_STORE -> {
                                 val nr = (storeRow + dir).coerceIn(0, sections.size)
                                 if (nr != storeRow) {
@@ -1179,6 +1241,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         if (tab == TAB_GAMES && current != null) {
                             SoundFx.move()
                             removeAsk = current
+                        }
+                        true
+                    }
+                    KeyEvent.KEYCODE_BUTTON_X -> {
+                        if (tab == TAB_GAMES && current != null) {
+                            SoundFx.confirm()
+                            optFor = current
                         }
                         true
                     }
@@ -1297,6 +1366,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     SoundFx.confirm()
                     actions.openUrl(url)
                 },
+                filter = filter,
+                onFilter = { f ->
+                    if (f != filter) {
+                        SoundFx.move()
+                        filter = f
+                        selected = 0
+                    }
+                },
                 onRow = { isCtrl, i ->
                     if (isCtrl) ctrlSel = i else settingSel = i
                     primary()
@@ -1330,6 +1407,50 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     picker = false
                 },
             )
+        }
+
+        optFor?.let { g ->
+            GameOptions(
+                pkg = g.pkg,
+                label = g.label,
+                icon = g.icon,
+                accent = accent,
+                onNewCollection = {
+                    optFor = null
+                    newCollectionFor = g
+                },
+                onRemove = {
+                    optFor = null
+                    removeAsk = g
+                },
+                onChanged = { refresh++ },
+                onClose = { optFor = null },
+            )
+        }
+
+        newCollectionFor?.let { g ->
+            NameDialog(
+                initial = "",
+                accent = accent,
+                title = tr("Neue Sammlung für ${g.label}", "New collection for ${g.label}"),
+                onSave = { n ->
+                    SoundFx.confirm()
+                    if (n.isNotBlank()) GameLibrary.setCollection(ctx, g.pkg, n)
+                    newCollectionFor = null
+                    refresh++
+                },
+                onCancel = {
+                    SoundFx.back()
+                    newCollectionFor = null
+                },
+            )
+        }
+
+        if (testerOpen) {
+            ControllerTester(accent) {
+                PadInput.close()
+                testerOpen = false
+            }
         }
 
         removeAsk?.let { g ->
@@ -1821,6 +1942,8 @@ private fun HomeScreen(
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
     onLink: (String) -> Unit,
+    filter: String,
+    onFilter: (String) -> Unit,
     onRow: (Boolean, Int) -> Unit,
     onRowFocus: (Boolean, Int) -> Unit,
     onNews: () -> Unit,
@@ -1918,7 +2041,7 @@ private fun HomeScreen(
                 modifier = Modifier.weight(1f),
             ) { t ->
                 when (t) {
-                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink) {
+                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
                         onTab(TAB_SETTINGS)
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore)
@@ -1946,7 +2069,7 @@ private fun HomeScreen(
                 horizontalArrangement = Arrangement.End,
             ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> tr("A Spielen   Y Entfernen   L1/R1 Reiter, Glocke, Profil", "A Play   Y Remove   L1/R1 Tabs, bell, profile")
+                    TAB_GAMES -> tr("A Spielen   X Optionen   ▲▼ Sammlung   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L1/R1 Tabs")
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
@@ -2057,9 +2180,12 @@ private fun GamesTab(
     onPlay: () -> Unit,
     onAdd: () -> Unit,
     onLink: (String) -> Unit,
+    filter: String,
+    onFilter: (String) -> Unit,
     onFixSetup: () -> Unit,
 ) {
     val listState = rememberLazyListState()
+    val filters = gameFilters(LocalContext.current)
     LaunchedEffect(selected) {
         try {
             listState.animateScrollToItem(max(0, selected - 1))
@@ -2069,6 +2195,31 @@ private fun GamesTab(
     val addIndex = games.size
 
     Column(Modifier.fillMaxSize()) {
+        if (filters.size > 1) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 10.dp)) {
+                filters.forEach { f ->
+                    val on = f == filter
+                    Box(
+                        Modifier
+                            .clip(CircleShape)
+                            .background(if (on) accent.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.12f))
+                            .clickable { onFilter(f) }
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            when (f) {
+                                "" -> tr("Alle", "All")
+                                FILTER_FAV -> tr("★ Favoriten", "★ Favourites")
+                                else -> f
+                            },
+                            color = if (on) Color.Black else Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                }
+            }
+        }
         LazyRow(
             state = listState,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -2097,6 +2248,16 @@ private fun GamesTab(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
+                    if (g.fav) {
+                        Text(
+                            "★",
+                            color = Color(0xFFFFD25A),
+                            fontSize = 18.sp,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(6.dp),
+                        )
+                    }
                 }
             }
             item(key = "add") {
@@ -2175,7 +2336,13 @@ private fun GamesTab(
                 )
                 Spacer(Modifier.height(22.dp))
                 if (g != null) {
-                    PillButton(tr("Spielen", "Play"), Icons.Rounded.PlayArrow, primary = true, onClick = onPlay)
+                    val resume = selected == 0 && filter.isEmpty() && PlayTime.lastPlayed(LocalContext.current, g.pkg) > 0
+                    PillButton(
+                        if (resume) tr("Weiterspielen", "Continue") else tr("Spielen", "Play"),
+                        Icons.Rounded.PlayArrow,
+                        primary = true,
+                        onClick = onPlay,
+                    )
                 } else {
                     PillButton(tr("App auswählen", "Choose app"), Icons.Rounded.Add, primary = true, onClick = onAdd)
                 }
@@ -2737,7 +2904,13 @@ private fun NewsPanel(items: List<NewsItem>, accent: Color, onLink: (String) -> 
 // ----------------------- Name ändern -----------------------
 
 @Composable
-private fun NameDialog(initial: String, accent: Color, onSave: (String) -> Unit, onCancel: () -> Unit) {
+private fun NameDialog(
+    initial: String,
+    accent: Color,
+    onSave: (String) -> Unit,
+    onCancel: () -> Unit,
+    title: String = tr("Spielername", "Player name"),
+) {
     var text by remember { mutableStateOf(initial) }
     Box(
         Modifier
@@ -2754,7 +2927,7 @@ private fun NameDialog(initial: String, accent: Color, onSave: (String) -> Unit,
                 .clickable(enabled = false) {}
                 .padding(24.dp),
         ) {
-            Text(tr("Spielername", "Player name"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+            Text(title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(14.dp))
             OutlinedTextField(
                 value = text,

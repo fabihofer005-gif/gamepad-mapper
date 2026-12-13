@@ -33,6 +33,31 @@ object GameLibrary {
             .apply()
     }
 
+    // ---------- Favoriten und Sammlungen ----------
+
+    fun isFav(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "fav")
+
+    fun setFav(ctx: Context, pkg: String, on: Boolean) {
+        val s = set(ctx, "fav")
+        prefs(ctx).edit().putStringSet("fav", if (on) s + pkg else s - pkg).apply()
+    }
+
+    fun hasFavs(ctx: Context): Boolean = set(ctx, "fav").isNotEmpty()
+
+    fun collectionOf(ctx: Context, pkg: String): String? = prefs(ctx).getString("col_$pkg", null)
+
+    fun setCollection(ctx: Context, pkg: String, name: String?) {
+        val e = prefs(ctx).edit()
+        val n = name?.trim()?.take(24)
+        if (n.isNullOrEmpty()) e.remove("col_$pkg") else e.putString("col_$pkg", n)
+        e.apply()
+    }
+
+    /** alle Sammlungsnamen, die gerade mindestens ein Spiel haben */
+    fun collections(ctx: Context): List<String> =
+        prefs(ctx).all.filterKeys { it.startsWith("col_") }.values.mapNotNull { it as? String }
+            .distinct().sortedBy { it.lowercase() }
+
     fun isHidden(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "hidden")
 
     fun isAdded(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "added")
@@ -83,6 +108,13 @@ object GameLibrary {
 
     fun setAutoOpen(ctx: Context, on: Boolean) {
         prefs(ctx).edit().putBoolean("autoOpen", on).apply()
+    }
+
+    /** Leistungs-Overlay im Spiel */
+    fun hudEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean("hud", false)
+
+    fun setHud(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("hud", on).apply()
     }
 
     fun diagEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean("diag", false)
