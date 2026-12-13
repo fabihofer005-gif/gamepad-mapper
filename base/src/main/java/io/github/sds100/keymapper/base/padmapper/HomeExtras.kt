@@ -373,3 +373,161 @@ fun GameOptions(
         }
     }
 }
+
+// =====================================================================
+//  Wochenrückblick
+// =====================================================================
+
+@Composable
+fun WeekReview(accent: Color, onClose: () -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val week = remember { PlayTime.week(ctx) }
+    val labels = remember {
+        val pm = ctx.packageManager
+        (week.games.map { it.first } + listOfNotNull(week.longestPkg)).distinct().associateWith { pkg ->
+            try {
+                pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+            } catch (_: Exception) {
+                pkg
+            }
+        }
+    }
+    val maxDay = (week.days.maxOfOrNull { it.second } ?: 0L).coerceAtLeast(1L)
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color(0xF00B0C10))
+            .clickable(onClick = onClose),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .widthIn(max = 760.dp)
+                .padding(24.dp),
+        ) {
+            Text(tr("Deine Woche", "Your week"), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Medium)
+            Text(tr("Die letzten 7 Tage", "The last 7 days"), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
+            Spacer(Modifier.height(20.dp))
+            if (week.totalMs < 60_000L) {
+                Text(
+                    tr("Noch keine Spielzeit diese Woche. Ab jetzt wird mitgezählt – schau später wieder rein!", "No play time this week yet. It's being counted from now on – check back later!"),
+                    color = Color.White,
+                    fontSize = 16.sp,
+                )
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    val diff = week.totalMs - week.prevTotalMs
+                    StatCard(
+                        tr("Gesamt", "Total"),
+                        PlayTime.fmt(week.totalMs),
+                        if (week.prevTotalMs > 0) (if (diff >= 0) "+" else "−") + PlayTime.fmt(abs(diff)) + tr(" zur Vorwoche", " vs. last week") else "",
+                        accent,
+                    )
+                    week.games.firstOrNull()?.let { (pkg, ms) ->
+                        StatCard(tr("Meistgespielt", "Most played"), labels[pkg] ?: pkg, PlayTime.fmt(ms), accent)
+                    }
+                    if (week.longestPkg != null && week.longestMs > 0) {
+                        StatCard(tr("Längste Session", "Longest session"), PlayTime.fmt(week.longestMs), labels[week.longestPkg] ?: "", accent)
+                    }
+                }
+                Spacer(Modifier.height(24.dp))
+                // Balken pro Tag
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(150.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    week.days.forEachIndexed { i, (day, ms) ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                            if (ms >= 60_000L) Text(PlayTime.fmt(ms).replace(" Min", "m").replace(" Std", "h"), color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp)
+                            Spacer(Modifier.height(4.dp))
+                            Box(
+                                Modifier
+                                    .width(28.dp)
+                                    .height((100f * ms / maxDay).coerceAtLeast(3f).dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (i == week.days.size - 1) accent else accent.copy(alpha = 0.55f)),
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(day, color = Color.White.copy(alpha = if (i == week.days.size - 1) 1f else 0.6f), fontSize = 12.sp)
+                        }
+                    }
+                }
+                if (week.games.size > 1) {
+                    Spacer(Modifier.height(20.dp))
+                    week.games.take(4).forEach { (pkg, ms) ->
+                        Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(labels[pkg] ?: pkg, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                            Text(PlayTime.fmt(ms), color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp)
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(18.dp))
+            Text(tr("A / B zum Schließen", "A / B to close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun StatCard(title: String, big: String, small: String, accent: Color) {
+    Column(
+        Modifier
+            .widthIn(min = 150.dp, max = 240.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.07f))
+            .padding(16.dp),
+    ) {
+        Text(title, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(4.dp))
+        Text(big, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        if (small.isNotEmpty()) Text(small, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
+    }
+}
+
+// =====================================================================
+//  Startanimation beim Spielstart
+// =====================================================================
+
+@Composable
+fun LaunchOverlay(icon: ImageBitmap, label: String, tint: Color) {
+    val anim = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) {
+        anim.animateTo(1f, androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+    }
+    val t = anim.value
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = (t * 1.4f).coerceAtMost(1f))),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val c = Offset(size.width / 2f, size.height / 2f)
+            val maxR = hypot(size.width, size.height) / 2f
+            // Lichtring, der sich ausbreitet
+            drawCircle(tint.copy(alpha = (0.55f * (1f - t)).coerceAtLeast(0f)), maxR * t, c, style = Stroke(18f * (1f - t) + 2f))
+            drawCircle(tint.copy(alpha = 0.18f * t), maxR * 0.35f * (0.6f + 0.4f * t), c)
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            val s = 0.7f + 0.5f * t
+            Image(
+                icon,
+                contentDescription = null,
+                modifier = Modifier
+                    .size((120 * s).dp)
+                    .clip(RoundedCornerShape((28 * s).dp)),
+            )
+            Spacer(Modifier.height(18.dp))
+            Text(
+                label,
+                color = Color.White.copy(alpha = ((t - 0.3f) * 2f).coerceIn(0f, 1f)),
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+    }
+}

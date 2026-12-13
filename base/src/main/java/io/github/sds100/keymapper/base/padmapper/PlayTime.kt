@@ -3,6 +3,11 @@ package io.github.sds100.keymapper.base.padmapper
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.SystemClock
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 /**
  * Spielzeit pro Spiel, wie bei einer Konsole. Gezählt wird nur, solange das Spiel im Vordergrund
@@ -11,6 +16,12 @@ import android.os.SystemClock
 object PlayTime {
     private var pkg: String? = null
     private var since = 0L
+
+    // laufende Sitzung (für "längste Session")
+    private var sessionStartWall = 0L
+    private var sessionMs = 0L
+
+    private val dayFmt get() = SimpleDateFormat("yyyyMMdd", Locale.US)
 
     /** Längste Zeit, die auf einmal gezählt wird (falls ein Ende verpasst wurde) */
     private const val MAX_STEP_MS = 30 * 60 * 1000L
@@ -21,8 +32,12 @@ object PlayTime {
     /** Spiel im Vordergrund (oder null = kein Spiel / Bildschirm aus) */
     fun onForeground(ctx: Context, game: String?) {
         flush(ctx)
+        if (game == pkg && game != null) return
+        endSession(ctx)
         pkg = game
         since = SystemClock.elapsedRealtime()
+        sessionStartWall = System.currentTimeMillis()
+        sessionMs = 0L
         if (game != null) prefs(ctx).edit().putLong("l_$game", System.currentTimeMillis()).apply()
     }
 
@@ -33,11 +48,141 @@ object PlayTime {
         val d = now - since
         since = now
         if (d <= 0) return
+        val step = d.coerceAtMost(MAX_STEP_MS)
+        sessionMs += step
         val pr = prefs(ctx)
+        val dayKey = "d_" + dayFmt.format(java.util.Date()) + "|" + p
         pr.edit()
-            .putLong("t_$p", pr.getLong("t_$p", 0L) + d.coerceAtMost(MAX_STEP_MS))
+            .putLong("t_$p", pr.getLong("t_$p", 0L) + step)
             .putLong("l_$p", System.currentTimeMillis())
+            .putLong(dayKey, pr.getLong(dayKey, 0L) + step)
             .apply()
+    }
+
+    /** Sitzung abschließen und für den Rückblick merken (ab 1 Minute) */
+    private fun endSession(ctx: Context) {
+        val p = pkg ?: return
+        if (sessionMs < 60_000L) return
+        val pr = prefs(ctx)
+        val arr = try {
+            JSONArray(pr.getString("sessions", "[]"))
+        } catch (_: Exception) {
+            JSONArray()
+        }
+        arr.put(JSONObject().put("p", p).put("t", sessionStartWall).put("ms", sessionMs))
+        // nur die letzten 300 behalten
+        val keep = JSONArray()
+        val from = (arr.length() - 300).coerceAtLeast(0)
+        for (i in from until arr.length()) keep.put(arr.get(i))
+        val e = pr.edit().putString("sessions", keep.toString())
+        // Tageswerte älter als 60 Tage aufräumen
+        val cutoff = dayFmt.format(java.util.Date(System.currentTimeMillis() - 60L * 24 * 60 * 60 * 1000))
+        pr.all.keys.filter { it.startsWith("d_") && it.substring(2, 10) < cutoff }.forEach { e.remove(it) }
+        e.apply()
+        sessionMs = 0L
+    }
+
+    // ================= Wochenrückblick =================
+
+    class Week(
+        /** 7 Tage, ältester zuerst: Kurzname des Wochentags und Spielzeit */
+        val days: List<Pair<String, Long>>,
+        val totalMs: Long,
+        /** Spiele nach Spielzeit, meistgespielt zuerst */
+        val games: List<Pair<String, Long>>,
+        val longestPkg: String?,
+        val longestMs: Long,
+        val prevTotalMs: Long,
+    )
+
+    fun week(ctx: Context): Week {
+        val pr = prefs(ctx)
+        val all = pr.all
+        val cal = Calendar.getInstance()
+        val names = if (Lang.en) {
+            listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+        } else {
+            listOf("So", "Mo", "Di", "Mi", "Do", "Fr", "Sa")
+        }
+        val dayKeys = ArrayList<String>()
+        val labels = ArrayList<String>()
+        cal.add(Calendar.DAY_OF_YEAR, -6)
+        repeat(7) {
+            dayKeys += dayFmt.format(cal.time)
+            labels += names[cal.get(Calendar.DAY_OF_WEEK) - 1]
+            cal.add(Calendar.DAY_OF_YEAR, 1)
+        }
+        val prevKeys = ArrayList<String>()
+        val c2 = Calendar.getInstance()
+        c2.add(Calendar.DAY_OF_YEAR, -13)
+        repeat(7) {
+            prevKeys += dayFmt.format(c2.time)
+            c2.add(Calendar.DAY_OF_YEAR, 1)
+        }
+        val perDay = LongArray(7)
+        val perGame = HashMap<String, Long>()
+        var prev = 0L
+        for ((k, v) in all) {
+            if (!k.startsWith("d_") || v !is Long) continue
+            val day = k.substring(2, 10)
+            val game = k.substringAfter('|')
+            val i = dayKeys.indexOf(day)
+            if (i >= 0) {
+                perDay[i] += v
+                perGame[game] = (perGame[game] ?: 0L) + v
+            } else if (day in prevKeys) {
+                prev += v
+            }
+        }
+        // laufende, noch nicht gemerkte Sitzung mitzählen
+        var longestPkg: String? = pkg?.takeIf { sessionMs > 0 }
+        var longestMs = if (longestPkg != null) sessionMs else 0L
+        val weekAgo = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
+        try {
+            val arr = JSONArray(pr.getString("sessions", "[]"))
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                if (o.optLong("t") < weekAgo) continue
+                val ms = o.optLong("ms")
+                if (ms > longestMs) {
+                    longestMs = ms
+                    longestPkg = o.optString("p")
+                }
+            }
+        } catch (_: Exception) {
+        }
+        return Week(
+            days = labels.zip(perDay.toList()),
+            totalMs = perDay.sum(),
+            games = perGame.entries.sortedByDescending { it.value }.map { it.key to it.value },
+            longestPkg = longestPkg,
+            longestMs = longestMs,
+            prevTotalMs = prev,
+        )
+    }
+
+    /** "3 Std 12 Min" */
+    fun fmt(ms: Long): String {
+        val min = ms / 60_000L
+        val h = min / 60
+        val m = min % 60
+        return when {
+            h == 0L -> "$m Min"
+            m == 0L -> tr("$h Std", "$h h")
+            else -> tr("$h Std $m Min", "$h h $m min")
+        }
+    }
+
+    /** zuletzt gespielte Spiele (neueste zuerst), ohne [except] */
+    fun recent(ctx: Context, except: String?, max: Int): List<String> {
+        val pr = prefs(ctx)
+        return pr.all.entries
+            .filter { it.key.startsWith("l_") && it.value is Long && (it.value as Long) > 0 }
+            .map { it.key.removePrefix("l_") to it.value as Long }
+            .filter { it.first != except && !GameLibrary.isHidden(ctx, it.first) }
+            .sortedByDescending { it.second }
+            .map { it.first }
+            .take(max)
     }
 
     fun totalMs(ctx: Context, game: String): Long = prefs(ctx).getLong("t_$game", 0L)

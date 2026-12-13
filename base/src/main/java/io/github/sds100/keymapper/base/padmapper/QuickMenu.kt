@@ -13,6 +13,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.compose.ui.graphics.toArgb
 import kotlin.math.roundToInt
@@ -26,6 +27,8 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private var root: FrameLayout? = null
     private var list: LinearLayout? = null
     private var info: TextView? = null
+    private var scroll: ScrollView? = null
+    private val rowViews = ArrayList<android.view.View>()
     private var sel = 0
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
@@ -33,6 +36,21 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private enum class Item { MAPPING, PROFILE, VOLUME, HUD, HOME }
 
     private val items = Item.values()
+
+    /** Schnell wechseln: zuletzt gespielte Spiele (ohne das aktuelle) */
+    private val recent: List<Pair<String, String>> = run {
+        val pm = ctx.packageManager
+        PlayTime.recent(ctx, gm.currentGame(), 6).mapNotNull { pkg ->
+            try {
+                if (pm.getLaunchIntentForPackage(pkg) == null) return@mapNotNull null
+                pkg to pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+            } catch (_: Exception) {
+                null
+            }
+        }.take(4)
+    }
+
+    private val count get() = items.size + recent.size
 
     fun show(wm: WindowManager) {
         val dim = FrameLayout(ctx).apply {
@@ -65,7 +83,12 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         card.addView(inf)
         info = inf
         val l = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        card.addView(l)
+        val sc = ScrollView(ctx).apply {
+            isVerticalScrollBarEnabled = false
+            addView(l)
+        }
+        card.addView(sc, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        scroll = sc
         list = l
         card.addView(
             TextView(ctx).apply {
@@ -109,16 +132,19 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         if (!down) return true
         when (code) {
             KeyEvent.KEYCODE_DPAD_UP -> {
-                sel = (sel - 1 + items.size) % items.size
+                sel = (sel - 1 + count) % count
                 SoundFx.move()
             }
             KeyEvent.KEYCODE_DPAD_DOWN -> {
-                sel = (sel + 1) % items.size
+                sel = (sel + 1) % count
                 SoundFx.move()
             }
-            KeyEvent.KEYCODE_DPAD_LEFT -> change(items[sel], -1)
-            KeyEvent.KEYCODE_DPAD_RIGHT -> change(items[sel], +1)
-            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> if (repeat == 0) activate(items[sel])
+            KeyEvent.KEYCODE_DPAD_LEFT -> items.getOrNull(sel)?.let { change(it, -1) }
+            KeyEvent.KEYCODE_DPAD_RIGHT -> items.getOrNull(sel)?.let { change(it, +1) }
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> if (repeat == 0) {
+                val it = items.getOrNull(sel)
+                if (it != null) activate(it) else switchTo(sel - items.size)
+            }
             KeyEvent.KEYCODE_BUTTON_B -> if (repeat == 0) onClose()
         }
         refresh()
@@ -163,10 +189,18 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         }
     }
 
+    private fun switchTo(i: Int) {
+        val pkg = recent.getOrNull(i)?.first ?: return
+        SoundFx.confirm()
+        onClose()
+        gm.launchGame(pkg)
+    }
+
     fun refresh() {
         val l = list ?: return
         info?.text = infoLine()
         l.removeAllViews()
+        rowViews.clear()
         items.forEachIndexed { i, item ->
             val (title, value) = when (item) {
                 Item.MAPPING -> tr("Mapping bearbeiten", "Edit mapping") to ""
@@ -213,6 +247,49 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 )
             }
             l.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ctx.dp(2) })
+            rowViews += row
+        }
+        if (recent.isNotEmpty()) {
+            l.addView(
+                TextView(ctx).apply {
+                    text = tr("Schnell wechseln", "Quick switch")
+                    textSize = 12f
+                    setTextColor(0xFF7E8594.toInt())
+                    setPadding(ctx.dp(14), ctx.dp(12), 0, ctx.dp(4))
+                },
+            )
+            recent.forEachIndexed { j, (_, label) ->
+                val i = items.size + j
+                val row = TextView(ctx).apply {
+                    text = "▶  $label"
+                    textSize = 15f
+                    setTextColor(Color.WHITE)
+                    maxLines = 1
+                    setPadding(ctx.dp(14), ctx.dp(9), ctx.dp(14), ctx.dp(9))
+                    background = GradientDrawable().apply {
+                        cornerRadius = ctx.dp(14).toFloat()
+                        setColor(if (i == sel) (accent and 0x00FFFFFF) or 0x55000000 else 0x00000000)
+                    }
+                    setOnClickListener {
+                        sel = i
+                        switchTo(j)
+                    }
+                }
+                l.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ctx.dp(2) })
+                rowViews += row
+            }
+        }
+        // Auswahl sichtbar halten (kleine Bildschirme)
+        scroll?.let { sc ->
+            sc.post {
+                val v = rowViews.getOrNull(sel) ?: return@post
+                val top = v.top - ctx.dp(24)
+                val bottom = v.bottom + ctx.dp(24) - sc.height
+                when {
+                    top < sc.scrollY -> sc.scrollTo(0, top.coerceAtLeast(0))
+                    bottom > sc.scrollY -> sc.scrollTo(0, bottom)
+                }
+            }
         }
     }
 

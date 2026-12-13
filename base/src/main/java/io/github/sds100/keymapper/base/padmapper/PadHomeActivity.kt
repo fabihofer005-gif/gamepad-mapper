@@ -105,6 +105,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
@@ -548,6 +549,21 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
     var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
     var testerOpen by remember { mutableStateOf(false) }
+    var statsOpen by remember { mutableStateOf(false) }
+    var launching by remember { mutableStateOf<GameEntry?>(null) }
+
+    // Spiel mit kurzer Startanimation öffnen
+    fun startGame(g: GameEntry) {
+        if (launching != null) return
+        launching = g
+        SoundFx.unlock()
+        scope.launch {
+            delay(850)
+            actions.play(g.pkg)
+            delay(1500)
+            launching = null
+        }
+    }
     // Obere Leiste mit dem Controller: 0–3 Reiter, 4 Glocke, 5 Profil (-1 = nicht in der Leiste)
     var topFocus by remember { mutableIntStateOf(-1) }
     var ui by remember { mutableStateOf(UiPrefs.load(ctx)) }
@@ -681,6 +697,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         val ime = checks[1]
         listOf(
             SRow(RowKind.HEADER, tr("Profil", "Profile")),
+            SRow(
+                RowKind.ACTION,
+                tr("Wochenrückblick", "Weekly recap"),
+                Icons.Rounded.BarChart,
+                subtitle = tr("Spielzeit der letzten 7 Tage, meistgespielt, längste Session", "Play time of the last 7 days, most played, longest session"),
+                onA = { statsOpen = true },
+            ),
             SRow(
                 RowKind.ACTION,
                 tr("Spielername", "Player name"),
@@ -1016,7 +1039,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun primary() {
         SoundFx.confirm()
         when (tab) {
-            TAB_GAMES -> if (selected == addIndex) picker = true else current?.let { actions.play(it.pkg) }
+            TAB_GAMES -> if (selected == addIndex) picker = true else current?.let { startGame(it) }
             TAB_STORE -> if (storeRow == 0) {
                 storeLinks.getOrNull(storeSel)?.let { actions.openStore(it.url) }
             } else {
@@ -1051,9 +1074,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
     }
 
-    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            statsOpen -> statsOpen = false
             testerOpen -> {
                 PadInput.close()
                 testerOpen = false
@@ -1075,6 +1099,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             .focusRequester(focus)
             .focusable()
             .onPreviewKeyEvent { ev ->
+                if (launching != null) return@onPreviewKeyEvent true
+                if (statsOpen) {
+                    if (ev.type == KeyEventType.KeyDown) {
+                        val c = ev.nativeKeyEvent.keyCode
+                        if (c == KeyEvent.KEYCODE_BUTTON_B || c == KeyEvent.KEYCODE_BUTTON_A || c == KeyEvent.KEYCODE_DPAD_CENTER) {
+                            SoundFx.back()
+                            statsOpen = false
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
                 if (testerOpen) {
                     val ne = ev.nativeKeyEvent
                     PadInput.onKey(ne)
@@ -1330,7 +1365,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onSelect = { i ->
                     if (i == selected) {
                         SoundFx.confirm()
-                        if (i == addIndex) picker = true else games.getOrNull(i)?.let { actions.play(it.pkg) }
+                        if (i == addIndex) picker = true else games.getOrNull(i)?.let { startGame(it) }
                     } else {
                         select(i)
                     }
@@ -1338,13 +1373,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onLongPress = { i ->
                     games.getOrNull(i)?.let {
                         SoundFx.move()
-                        removeAsk = it
+                        optFor = it
                     }
                 },
                 onTab = { switchTab(it) },
                 onPlay = {
-                    SoundFx.confirm()
-                    current?.let { actions.play(it.pkg) }
+                    current?.let { startGame(it) }
                 },
                 onAdd = {
                     SoundFx.confirm()
@@ -1444,6 +1478,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     newCollectionFor = null
                 },
             )
+        }
+
+        if (statsOpen) {
+            WeekReview(accent) {
+                SoundFx.back()
+                statsOpen = false
+            }
+        }
+
+        launching?.let { g ->
+            LaunchOverlay(g.icon, g.label, g.color)
         }
 
         if (testerOpen) {
