@@ -1,6 +1,7 @@
 package io.github.sds100.keymapper.base.padmapper
 
 import android.content.Context
+import android.content.pm.ActivityInfo
 import android.net.Uri
 import androidx.compose.ui.graphics.Color
 import java.io.File
@@ -13,7 +14,15 @@ data class UiPrefs(
     val hasAvatar: Boolean = false,
     val avatarVersion: Long = 0L,
     val lastNews: String = "",
+    /** 0 = Querformat (Standard), 1 = Automatisch, 2 = Hochformat */
+    val orientation: Int = 0,
 ) {
+    fun orientationFlag(): Int = when (orientation) {
+        1 -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+        2 -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+        else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    }
+
     fun accentColor(): Color = ACCENTS[accent.coerceIn(0, ACCENTS.size - 1)].second
 
     companion object {
@@ -28,6 +37,12 @@ data class UiPrefs(
         )
 
         /** Hintergrund-Stile (de, en) */
+        val ORIENTATIONS = listOf(
+            "Querformat" to "Landscape",
+            "Automatisch" to "Auto-rotate",
+            "Hochformat" to "Portrait",
+        )
+
         val BG_STYLES = listOf(
             "Wellen" to "Waves",
             "Lichtpunkte" to "Particles",
@@ -49,6 +64,7 @@ data class UiPrefs(
                 hasAvatar = f.exists(),
                 avatarVersion = if (f.exists()) f.lastModified() else 0L,
                 lastNews = p.getString("lastNews", "") ?: "",
+                orientation = p.getInt("orientation", 0).coerceIn(0, 2),
             )
         }
 
@@ -58,6 +74,7 @@ data class UiPrefs(
                 .putInt("bgStyle", u.bgStyle)
                 .putString("name", u.name)
                 .putString("lastNews", u.lastNews)
+                .putInt("orientation", u.orientation)
                 .apply()
         }
 

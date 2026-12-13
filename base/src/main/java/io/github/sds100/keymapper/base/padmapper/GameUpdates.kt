@@ -29,7 +29,8 @@ object GameUpdates {
     private var localLoaded = false
     private val busy = HashSet<String>()
 
-    private const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+    // Desktop-Seite wie beim Bot (die Handy-Seite ist anders aufgebaut)
+    private const val UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
     private val WHATS_NEW = Regex("<div itemprop=\"description\">(.*?)</div>", RegexOption.DOT_MATCHES_ALL)
     private val UPDATED = Regex("Aktualisiert am</div><div[^>]*>([^<]{6,20})</div>")
 
@@ -48,10 +49,22 @@ object GameUpdates {
         if (data.value[pkg]?.text?.isNotBlank() == true) return@withContext
         loadLocal(ctx)
         val now = System.currentTimeMillis()
-        if (now - (localAt[pkg] ?: 0L) < 24 * 60 * 60 * 1000L) return@withContext
+        // mit Text: einmal am Tag auffrischen; ohne Text (fehlgeschlagen): nach 1 Stunde nochmal
+        val wait = if (local[pkg]?.text.isNullOrBlank()) 60 * 60 * 1000L else 24 * 60 * 60 * 1000L
+        if (now - (localAt[pkg] ?: 0L) < wait) return@withContext
         synchronized(busy) { if (!busy.add(pkg)) return@withContext }
         try {
-            val page = NetGuard.getText("https://play.google.com/store/apps/details?id=$pkg&hl=de&gl=AT", userAgent = UA)
+            val c = NetGuard.open("https://play.google.com/store/apps/details?id=$pkg&hl=de&gl=AT", UA)
+            // In der EU leitet Google sonst auf die Cookie-Zustimmungsseite um (dort steht nichts)
+            c.instanceFollowRedirects = false
+            c.setRequestProperty("Cookie", "SOCS=CAI; CONSENT=YES+")
+            c.setRequestProperty("Accept-Language", "de-AT,de;q=0.9")
+            val page = try {
+                if (c.responseCode != 200) throw IllegalStateException("HTTP ${c.responseCode}")
+                c.inputStream.use { NetGuard.readBytes(it, NetGuard.MAX_DATA) }.toString(Charsets.UTF_8)
+            } finally {
+                c.disconnect()
+            }
             val raw = WHATS_NEW.find(page)?.groupValues?.get(1) ?: ""
             val text = Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString()
                 .replace(Regex("\\n{3,}"), "\n\n").trim().take(1000)
@@ -61,7 +74,7 @@ object GameUpdates {
             saveLocal(ctx)
         } catch (_: Exception) {
             // z. B. nicht im Play Store: nicht ständig neu versuchen
-            localAt[pkg] = now - 20 * 60 * 60 * 1000L
+            localAt[pkg] = now
         } finally {
             synchronized(busy) { busy.remove(pkg) }
         }

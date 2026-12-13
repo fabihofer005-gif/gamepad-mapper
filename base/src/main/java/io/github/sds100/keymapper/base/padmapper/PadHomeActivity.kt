@@ -104,6 +104,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Star
@@ -185,6 +186,7 @@ class PadHomeActivity : ComponentActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
+        requestedOrientation = UiPrefs.load(this).orientationFlag()
         ProfileStore.init(this)
         CtrlSettings.init(this)
         Lang.init(this)
@@ -736,6 +738,18 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 choices = UiPrefs.BG_STYLES.map { tr(it.first, it.second) },
                 choice = ui.bgStyle,
                 onChoose = { updateUi(ui.copy(bgStyle = it)) },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Bildschirm-Ausrichtung", "Screen orientation"),
+                Icons.Rounded.ScreenRotation,
+                choices = UiPrefs.ORIENTATIONS.map { tr(it.first, it.second) },
+                choice = ui.orientation,
+                onChoose = {
+                    val nu = ui.copy(orientation = it)
+                    updateUi(nu)
+                    (ctx as? Activity)?.requestedOrientation = nu.orientationFlag()
+                },
             ),
             SRow(
                 RowKind.CHOICE,
@@ -1932,7 +1946,7 @@ private fun HomeScreen(
                 horizontalArrangement = Arrangement.End,
             ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> tr("A Spielen   Y Entfernen   ▲ Leiste (News, Profil)   L1/R1 Reiter", "A Play   Y Remove   ▲ Top bar (news, profile)   L1/R1 Tabs")
+                    TAB_GAMES -> tr("A Spielen   Y Entfernen   L1/R1 Reiter, Glocke, Profil", "A Play   Y Remove   L1/R1 Tabs, bell, profile")
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
