@@ -1,0 +1,866 @@
+{
+ "version": 1,
+ "updated": "2026-12-13 18:43",
+ "games": {
+  "com.activision.callofduty.shooter": {
+   "v": "1.0.60",
+   "date": "2026-11-09",
+   "text": ""
+  },
+  "com.axlebolt.standoff2": {
+   "v": "1.1.0",
+   "date": "2026-10-28",
+   "text": ""
+  },
+  "com.criticalforceentertainment.criticalops": {
+   "v": "1.90.1.f3456",
+   "date": "2026-12-06",
+   "text": ""
+  },
+  "com.madfingergames.legends": {
+   "v": "1.8.9",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftM5HM": {
+   "v": "6.0.12a",
+   "date": "2026-10-09",
+   "text": ""
+  },
+  "com.proximabeta.mf.uamo": {
+   "v": "1.0.516.516",
+   "date": "2026-10-19",
+   "text": ""
+  },
+  "com.gamedevltd.modernstrike": {
+   "v": "1.85.8",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.critical.strike2": {
+   "v": "Varies with device",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.my.warface.online.fps.pvp.action.shooter": {
+   "v": "4.18.0",
+   "date": "2026-10-21",
+   "text": ""
+  },
+  "com.edkongames.mobs": {
+   "v": "10.19",
+   "date": "2026-12-01",
+   "text": ""
+  },
+  "com.epicgames.fortnite": {
+   "v": "44.00.0-61384392-Android",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "com.ubisoft.rainbowsixmobile.r6.fps.pvp.shooter": {
+   "v": "2.4.000",
+   "date": "2026-11-02",
+   "text": ""
+  },
+  "com.tencent.ig": {
+   "v": "4.7.0",
+   "date": "2026-11-03",
+   "text": ""
+  },
+  "com.edkongames.ww2": {
+   "v": "5.24",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "com.gamedevltd.wwh": {
+   "v": "1.58.0",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.AlfaBravo.CombatMaster": {
+   "v": "0.30.4",
+   "date": "2026-07-25",
+   "text": ""
+  },
+  "com.dts.freefireth": {
+   "v": "1.132.1",
+   "date": "2026-09-10",
+   "text": ""
+  },
+  "com.dts.freefiremax": {
+   "v": "2.133.1",
+   "date": "2026-09-10",
+   "text": ""
+  },
+  "com.miraclegames.farlight84": {
+   "v": "2.11.0.0.1639369",
+   "date": "2026-04-09",
+   "text": ""
+  },
+  "com.netease.newspike": {
+   "v": "Varies with device",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.wildlife.games.battle.royale.free.zooba": {
+   "v": "7.9.0",
+   "date": "2026-12-04",
+   "text": ""
+  },
+  "com.NeverGames.Gridpunk": {
+   "v": "1.3.01",
+   "date": "2026-11-18",
+   "text": ""
+  },
+  "com.yangcliu.zombsroyale": {
+   "v": "6.0.7",
+   "date": "2026-10-29",
+   "text": ""
+  },
+  "com.appon.epicbrawl": {
+   "v": "3.8",
+   "date": "2026-08-07",
+   "text": ""
+  },
+  "com.tapanywhere.magicarena": {
+   "v": "0.8.13",
+   "date": "2026-07-08",
+   "text": ""
+  },
+  "com.supercell.brawlstars": {
+   "v": "70.888",
+   "date": "2026-11-20",
+   "text": ""
+  },
+  "com.wolffun.herostrike": {
+   "v": "626",
+   "date": "2026-09-25",
+   "text": ""
+  },
+  "com.dfystudios.vara": {
+   "v": "2.0.5",
+   "date": "2026-01-22",
+   "text": ""
+  },
+  "com.hunt.royale": {
+   "v": "3.38.0",
+   "date": "2026-11-30",
+   "text": ""
+  },
+  "com.mobile.legends": {
+   "v": "Varies with device",
+   "date": "2026-11-19",
+   "text": ""
+  },
+  "com.riotgames.league.wildrift": {
+   "v": "7.3.0.2813",
+   "date": "2026-09-13",
+   "text": ""
+  },
+  "jp.pokemon.pokemonunite": {
+   "v": "1.26.1.1",
+   "date": "2026-11-27",
+   "text": ""
+  },
+  "com.levelinfinite.sgameGlobal": {
+   "v": "12.1.1.10",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.wolffun.thetanarena": {
+   "v": "436",
+   "date": "2026-06-16",
+   "text": ""
+  },
+  "com.welove.slg": {
+   "v": "3.1.2",
+   "date": "2026-12-01",
+   "text": ""
+  },
+  "com.hantro.blockblastmaster": {
+   "v": "2.1.4",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.ngame.allstar.eu": {
+   "v": "1.64.1.7",
+   "date": "2026-09-23",
+   "text": ""
+  },
+  "com.supercell.clashroyale": {
+   "v": "17.456.261206",
+   "date": "2026-11-27",
+   "text": ""
+  },
+  "com.wolffun.herostrike.offline": {
+   "v": "92",
+   "date": "2026-10-06",
+   "text": ""
+  },
+  "com.rsg.heroesevolved": {
+   "v": "Varies with device",
+   "date": "2026-11-26",
+   "text": ""
+  },
+  "com.je.supersus": {
+   "v": "1.84.9.032",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftA9HM": {
+   "v": "54.0.5a",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "com.carxtech.carxdr2": {
+   "v": "1.43.0",
+   "date": "2026-09-16",
+   "text": ""
+  },
+  "com.naturalmotion.customstreetracer2": {
+   "v": "6.8.0",
+   "date": "2026-11-25",
+   "text": ""
+  },
+  "com.ea.game.nfs14_row": {
+   "v": "9.7.0",
+   "date": "2026-12-01",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftA8HM": {
+   "v": "9.3.0i",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.gt.rivals.car.racing.game": {
+   "v": "1.1.0",
+   "date": "2026-10-20",
+   "text": ""
+  },
+  "game.revani.racemaxpro": {
+   "v": "2.18.3",
+   "date": "2026-11-19",
+   "text": ""
+  },
+  "com.feralinteractive.gridautosport_edition_android": {
+   "v": "1.10.7RC4",
+   "date": "2026-11-18",
+   "text": ""
+  },
+  "com.aim.racing": {
+   "v": "7.26.0",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.supergears.racingkingdom": {
+   "v": "1.24.14",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "com.vectorunit.purple.googleplay": {
+   "v": "2026.11.02",
+   "date": "2026-11-03",
+   "text": ""
+  },
+  "com.tiramisu.driftmax2": {
+   "v": "Varies with device",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.SpektraGames.HighwayRacerPro.traffic.car.racing.game": {
+   "v": "1.3.2",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.drivezone.car.race.game": {
+   "v": "1.16.0",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.hutchgames.rebelracing": {
+   "v": "27.07.19571",
+   "date": "2026-11-30",
+   "text": ""
+  },
+  "com.Cerberus.StreetDrag2": {
+   "v": "1.34",
+   "date": "2025-12-02",
+   "text": ""
+  },
+  "com.ea.gp.fifamobile": {
+   "v": "28.1.01",
+   "date": "2026-11-25",
+   "text": ""
+  },
+  "jp.konami.pesam": {
+   "v": "11.2.0",
+   "date": "2026-11-16",
+   "text": ""
+  },
+  "com.football.soccer.league": {
+   "v": "0.2.22",
+   "date": "2026-11-26",
+   "text": ""
+  },
+  "eu.nordeus.topeleven.android": {
+   "v": "27.16",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.firsttouchgames.dls7": {
+   "v": "27.020",
+   "date": "2026-12-04",
+   "text": ""
+  },
+  "com.xten.ufl": {
+   "v": "17.0.0",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.masomo.headball2": {
+   "v": "1.650",
+   "date": "2026-11-30",
+   "text": ""
+  },
+  "com.miniclip.minifootball": {
+   "v": "4.18.1",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.soccer.score.star": {
+   "v": "0.3.94",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "app.hometownfc": {
+   "v": "1.4.1",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.footballcareerrise.game": {
+   "v": "2.0.27",
+   "date": "2026-12-12",
+   "text": ""
+  },
+  "com.firsttouchgames.story": {
+   "v": "4.740",
+   "date": "2026-11-03",
+   "text": ""
+  },
+  "com.miniclip.footballstrike": {
+   "v": "1.64.0",
+   "date": "2026-11-19",
+   "text": ""
+  },
+  "com.touch2goal.soccer": {
+   "v": "2.11",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.invinciblesstudioltd.soccermanager2025": {
+   "v": "4.2.2",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.HoYoverse.hkrpgoversea": {
+   "v": "4.7.0",
+   "date": "2026-10-29",
+   "text": ""
+  },
+  "com.HoYoverse.Nap": {
+   "v": "3.4.0",
+   "date": "2026-11-19",
+   "text": ""
+  },
+  "com.blizzard.diablo.immortal": {
+   "v": "5.1.3",
+   "date": "2026-11-24",
+   "text": ""
+  },
+  "com.pearlabyss.blackdesertm.gl": {
+   "v": "4.13.44",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.jagex.runescape.android": {
+   "v": "RuneScape_952_5_5_8",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.pwrd.pwm": {
+   "v": "1.799.0",
+   "date": "2026-11-09",
+   "text": ""
+  },
+  "com.albiononline": {
+   "v": "1.32.050.348616",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.aigrind.skylore": {
+   "v": "2.10.2",
+   "date": "2026-12-01",
+   "text": ""
+  },
+  "com.netmarble.raven2": {
+   "v": "3.06.02",
+   "date": "2026-11-13",
+   "text": ""
+  },
+  "net.hexage.reaper": {
+   "v": "2.0.2",
+   "date": "2024-12-27",
+   "text": ""
+  },
+  "com.flaregames.nonstop.action.rpg": {
+   "v": "3.3.9",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.aldagames.polygonfantasy": {
+   "v": "1.41.0",
+   "date": "2026-03-05",
+   "text": ""
+  },
+  "com.tzargamestudio.endless": {
+   "v": "1.23.2",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "com.mojang.minecraftpe": {
+   "v": "1.26.70.3",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.roblox.client": {
+   "v": "Varies with device",
+   "date": "2026-12-12",
+   "text": ""
+  },
+  "com.rockstargames.gtasa": {
+   "v": "2.11.311",
+   "date": "2026-01-21",
+   "text": ""
+  },
+  "com.playdigious.deadcells.mobile": {
+   "v": "3.5.15",
+   "date": "2026-10-12",
+   "text": ""
+  },
+  "com.chucklefish.stardewvalley": {
+   "v": "1.6.15.3",
+   "date": "2026-06-26",
+   "text": ""
+  },
+  "com.mobge.Oddmar": {
+   "v": "0.111",
+   "date": "2026-06-10",
+   "text": ""
+  },
+  "com.leosfortune": {
+   "v": "Varies with device",
+   "date": "2026-10-30",
+   "text": ""
+  },
+  "com.direlight.grimvalor": {
+   "v": "1.2.13",
+   "date": "2026-08-18",
+   "text": ""
+  },
+  "com.netease.yysls": {
+   "v": "3.9",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftGGHM": {
+   "v": "9.8.0f",
+   "date": "2026-06-30",
+   "text": ""
+  },
+  "com.movile.playkids.pkxd": {
+   "v": "1.95.3",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.hunters.legacy": {
+   "v": "2.0.13",
+   "date": "2026-11-27",
+   "text": ""
+  },
+  "com.wb.goog.mkx": {
+   "v": "7.4.1",
+   "date": "2026-10-27",
+   "text": ""
+  },
+  "air.com.ubisoft.brawl.halla.platform.fighting.action.pvp": {
+   "v": "11.02.2",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.reliancegames.wwemayhem": {
+   "v": "1.108.117",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "jp.co.capcom.sf4ce": {
+   "v": "1.08.03",
+   "date": "2026-09-04",
+   "text": ""
+  },
+  "com.mortal.battle.legend.fighter": {
+   "v": "1.99.1",
+   "date": "2026-12-12",
+   "text": ""
+  },
+  "com.bandainamcoent.dblegends_ww": {
+   "v": "6.34.0",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "vh.one": {
+   "v": "3.82.04",
+   "date": "2026-12-08",
+   "text": ""
+  },
+  "com.sg.lastaura.army.zombie.shooter": {
+   "v": "1.3.0",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.mob.volley": {
+   "v": "0.11.1",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.eyesthegame.eyes": {
+   "v": "8.4.14",
+   "date": "2026-12-11",
+   "text": ""
+  },
+  "com.Goblinz.TrueFear": {
+   "v": "1.6.59",
+   "date": "2026-12-01",
+   "text": ""
+  },
+  "com.jds.batim": {
+   "v": "2.1.0",
+   "date": "2026-06-25",
+   "text": ""
+  },
+  "air.com.hfg.scarysneak": {
+   "v": "15.2",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.madmantragames.kamla": {
+   "v": "1.94",
+   "date": "2026-08-22",
+   "text": ""
+  },
+  "com.pikpok.dr2.play": {
+   "v": "1.89.1",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.agaming.mentalhospitaliv": {
+   "v": "2.68",
+   "date": "2026-10-05",
+   "text": ""
+  },
+  "com.agaming.reporterii": {
+   "v": "1.52",
+   "date": "2026-10-05",
+   "text": ""
+  },
+  "com.madfingergames.deadtrigger": {
+   "v": "2.3.4",
+   "date": "2026-09-01",
+   "text": ""
+  },
+  "com.madfingergames.deadtrigger2": {
+   "v": "3.1.8",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.haiku.adventure.escape.game.mystery.stories": {
+   "v": "42.00",
+   "date": "2026-11-16",
+   "text": ""
+  },
+  "com.scottgames.fivenightsatfreddys": {
+   "v": "2.0.7",
+   "date": "2025-09-08",
+   "text": ""
+  },
+  "com.MegaJoy.HorrorPuzzle68": {
+   "v": "1.58",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.snapbreak.silt": {
+   "v": "1.0.10",
+   "date": "2026-01-30",
+   "text": ""
+  },
+  "com.mega_play_games.ocean.raft.shark.craft.survival_games.crafting.building.last_day.survive.fishing.hungry": {
+   "v": "368",
+   "date": "2025-12-30",
+   "text": ""
+  },
+  "crafterok.survival.gamefirst": {
+   "v": "2.2.65",
+   "date": "2026-11-27",
+   "text": ""
+  },
+  "com.action.survival.craft.rpg": {
+   "v": "5.7",
+   "date": "2026-03-30",
+   "text": ""
+  },
+  "com.survivor.craft": {
+   "v": "2.15.1",
+   "date": "2026-10-13",
+   "text": ""
+  },
+  "com.WinterCraft.ForestSurvival": {
+   "v": "1.2.0.4",
+   "date": "2026-11-06",
+   "text": ""
+  },
+  "com.candyrufusgames.survivalcraft2": {
+   "v": "2.4.10.9",
+   "date": "2026-10-27",
+   "text": ""
+  },
+  "com.candyrufusgames.survivalcraft": {
+   "v": "1.29.57.1",
+   "date": "2026-11-10",
+   "text": ""
+  },
+  "com.SerhiiHryn.SurvivalIsland": {
+   "v": "1.8.2",
+   "date": "2025-10-28",
+   "text": ""
+  },
+  "com.msf.survival.island": {
+   "v": "1.9.3",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.tenstudio.craftbornwilds": {
+   "v": "1.0.5",
+   "date": "2026-10-27",
+   "text": ""
+  },
+  "com.pixelkeep.taptapsurvival": {
+   "v": "1.1.47",
+   "date": "2026-07-05",
+   "text": ""
+  },
+  "com.stellar_forge.beardie": {
+   "v": "1.4.4",
+   "date": "2026-05-05",
+   "text": ""
+  },
+  "com.candyrufusgames.survivalcraft2trial": {
+   "v": "2.4.11.9",
+   "date": "2026-10-21",
+   "text": ""
+  },
+  "com.KG.Craftix": {
+   "v": "Varies with device",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "com.supercell.clashofclans": {
+   "v": "19.32.18",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "com.rome.caesar.war.strategy.conqueror.games": {
+   "v": "1361",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "com.geargames.aow": {
+   "v": "6.11.26",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "com.fun.lastwar.gp": {
+   "v": "1.0.373",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "com.riotgames.league.teamfighttactics": {
+   "v": "19.1-6086653",
+   "date": "2026-12-04",
+   "text": ""
+  },
+  "com.worldwar2.strategygames.tacticsbattle": {
+   "v": "1044",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "com.proximabeta.aoemobile": {
+   "v": "1.15.103.0",
+   "date": "2026-11-13",
+   "text": ""
+  },
+  "com.innogames.foeandroid": {
+   "v": "1.349.15",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.abuksigun.rpg_prototype": {
+   "v": "1.4.0r1",
+   "date": "2026-10-10",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftGHHM": {
+   "v": "Varies with device",
+   "date": "2026-11-13",
+   "text": ""
+  },
+  "azurgames.idle.war": {
+   "v": "3.4.1",
+   "date": "2026-11-26",
+   "text": ""
+  },
+  "com.ea.game.pvzfree_row": {
+   "v": "3.19.0",
+   "date": "2026-11-10",
+   "text": ""
+  },
+  "com.gameloft.android.ANMP.GloftW2HM": {
+   "v": "8.7.0",
+   "date": "2026-10-30",
+   "text": ""
+  },
+  "com.herocraft.game.free.stww2_sandbox": {
+   "v": "1.0.61",
+   "date": "2026-09-14",
+   "text": ""
+  },
+  "com.ea.game.simcitymobile_row": {
+   "v": "1.85.1.16842808",
+   "date": "2026-11-27",
+   "text": ""
+  },
+  "com.ea.games.simsfreeplay_row": {
+   "v": "119.0.286149",
+   "date": "2026-11-13",
+   "text": ""
+  },
+  "com.gameinsight.airport": {
+   "v": "8.54.02",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "com.tdynamics.enginesim": {
+   "v": "1.8.22",
+   "date": "2026-12-12",
+   "text": ""
+  },
+  "com.trophygames.truckmanager": {
+   "v": "1.5.6",
+   "date": "2026-12-10",
+   "text": ""
+  },
+  "com.candywriter.bitlife": {
+   "v": "3.27.0",
+   "date": "2026-12-09",
+   "text": ""
+  },
+  "com.rockbite.zombieoutpost": {
+   "v": "2.1.5",
+   "date": "2026-08-04",
+   "text": ""
+  },
+  "com.luckyskeletonstudios.idlebanktycoon": {
+   "v": "2.6.0",
+   "date": "2026-12-07",
+   "text": ""
+  },
+  "com.shimmergames.tenants.gp": {
+   "v": "1.108.5.2",
+   "date": "2026-11-20",
+   "text": ""
+  },
+  "com.heatherglade.idleguy": {
+   "v": "1.13.1.585",
+   "date": "2026-11-23",
+   "text": ""
+  },
+  "com.sjkim.retroxel2": {
+   "v": "0.5.12",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.markspace.retro": {
+   "v": "Varies with device",
+   "date": "2025-09-11",
+   "text": ""
+  },
+  "com.sjkim.retrodyssey": {
+   "v": "0.5.12",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.os.space.force.galaxy.alien": {
+   "v": "Varies with device",
+   "date": "2026-12-03",
+   "text": ""
+  },
+  "com.nbapps.retroarcade": {
+   "v": "1.1.4",
+   "date": "2026-12-02",
+   "text": ""
+  },
+  "com.os.airforce": {
+   "v": "Varies with device",
+   "date": "2026-11-21",
+   "text": ""
+  },
+  "nes.snes.gba.fcemulator.classic": {
+   "v": "3.0",
+   "date": "2026-11-11",
+   "text": ""
+  },
+  "com.halfbrick.danthemanplus": {
+   "v": "1.14.92",
+   "date": "2025-10-23",
+   "text": ""
+  },
+  "com.portableandroid.classicboyLite": {
+   "v": "6.7.5",
+   "date": "2026-11-17",
+   "text": ""
+  },
+  "com.halfbrick.jetpack.classic": {
+   "v": "1.2.21",
+   "date": "2026-10-19",
+   "text": ""
+  },
+  "online.limitless.appleknight.dungeons": {
+   "v": "2.1.3",
+   "date": "2026-11-04",
+   "text": ""
+  },
+  "com.sevenseas.alexindanger": {
+   "v": "1.3.2",
+   "date": "2026-07-23",
+   "text": ""
+  },
+  "com.dunkingdoggames.blobby": {
+   "v": "Varies with device",
+   "date": "2026-12-12",
+   "text": ""
+  },
+  "online.limitless.appleknight.free": {
+   "v": "2.3.9",
+   "date": "2026-11-03",
+   "text": ""
+  }
+ }
+}
