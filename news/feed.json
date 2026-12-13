@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-13T14:00:38Z",
+ "updated": "2026-12-13T19:54:59Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "🔴 €8,000 Rift Legends 3rd Place & GRAND FINAL | Bo5 Fearless",
+   "url": "https://www.youtube.com/watch?v=bKWzPLcfmx4",
+   "image": "https://i.ytimg.com/vi/bKWzPLcfmx4/hqdefault.jpg",
+   "date": "2026-12-13T16:36:22+00:00"
+  },
   {
    "kind": "video",
    "source": "iTzSTU4RT",
@@ -32,14 +40,6 @@
    "url": "https://www.youtube.com/watch?v=-G3CZGKilpI",
    "image": "https://i.ytimg.com/vi/-G3CZGKilpI/hqdefault.jpg",
    "date": "2026-12-13T04:00:29+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "iTzSTU4RT",
-   "title": "🔴 €8,000 Rift Legends Semi-Finals | Subsidiary vs Backdoor | Manifest vs Baguette | Bo5 Fearless",
-   "url": "https://www.youtube.com/watch?v=fj7NhiAmC_s",
-   "image": "https://i.ytimg.com/vi/fj7NhiAmC_s/hqdefault.jpg",
-   "date": "2026-12-13T00:08:00+00:00"
   },
   {
    "kind": "video",
@@ -222,7 +222,7 @@
   {
    "kind": "article",
    "source": "Game Rant Mobile",
-   "title": "Game of Thrones Video Game Officially Takes Fans Back to Aegon's Conquest",
+   "title": "Game of Thrones: Conquest Officially Takes Fans Back to Aegon's Conquest",
    "url": "https://gamerant.com/game-of-thrones-aegons-conquest-last-storm-event-rewards/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/1_gtnbsgr665t0_yfwsxwkmw-1.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-09T21:59:58Z"
