@@ -78,6 +78,13 @@ object GameLibrary {
 
     // ---------- Diagnose-Anzeige im Spiel ----------
 
+    /** PadMapper öffnen, wenn ein Controller verbunden wird */
+    fun autoOpen(ctx: Context): Boolean = prefs(ctx).getBoolean("autoOpen", true)
+
+    fun setAutoOpen(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("autoOpen", on).apply()
+    }
+
     fun diagEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean("diag", false)
 
     fun setDiag(ctx: Context, on: Boolean) {

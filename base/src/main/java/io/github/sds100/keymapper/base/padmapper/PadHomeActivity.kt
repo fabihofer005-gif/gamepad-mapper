@@ -367,7 +367,9 @@ private fun loadGames(ctx: Context): List<GameEntry> {
         } catch (_: Exception) {
             null
         }
-    }.sortedBy { it.label.lowercase() }
+    }.sortedWith(
+        compareByDescending<GameEntry> { PlayTime.lastPlayed(ctx, it.pkg) }.thenBy { it.label.lowercase() },
+    )
 }
 
 private fun loadAddable(ctx: Context, exclude: Set<String>): List<GameEntry> {
@@ -536,6 +538,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var newsSel by remember { mutableIntStateOf(0) }
     // Glocke: eigene Meldungen + Neuerscheinungen im Store, neueste zuerst
     val update by UpdateCheck.available
+    var autoOpen by remember { mutableStateOf(GameLibrary.autoOpen(ctx)) }
     val news = remember(newsManual, hubReleases, Lang.en, update) {
         listOfNotNull(
             update?.let { u ->
@@ -792,6 +795,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onA = { u?.let { actions.openUrl(it.url) } },
                 )
             },
+            SRow(
+                RowKind.SWITCH,
+                tr("Öffnen, wenn Controller verbunden wird", "Open when a controller connects"),
+                Icons.Rounded.SportsEsports,
+                checked = autoOpen,
+                onA = {
+                    autoOpen = !autoOpen
+                    GameLibrary.setAutoOpen(ctx, autoOpen)
+                },
+            ),
             SRow(
                 RowKind.SWITCH,
                 tr("Diagnose im Spiel anzeigen", "Show diagnostics in game"),
@@ -2065,6 +2078,16 @@ private fun GamesTab(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(4.dp))
+                if (g != null) {
+                    val ctx = LocalContext.current
+                    Text(
+                        PlayTime.describe(ctx, g.pkg),
+                        color = accent,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                }
                 Text(
                     if (g != null) profileInfo(g.pkg) else tr("Wähle eine installierte App aus, die PadMapper steuern soll", "Pick an installed app for PadMapper to control"),
                     color = Color.White.copy(alpha = 0.75f),

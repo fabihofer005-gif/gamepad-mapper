@@ -3,6 +3,10 @@ package io.github.sds100.keymapper.base.padmapper
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.ComponentName
+import androidx.core.content.ContextCompat
+import android.hardware.input.InputManager
+import android.content.IntentFilter
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
@@ -120,6 +124,61 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var pill: TextView? = null
     private val hidePill = Runnable { removePill() }
 
+    // ---- Home-Taste: kurz = Mapping-Menü, halten = PadMapper ----
+    private var homeLongFired = false
+    private val homeLong = Runnable {
+        homeLongFired = true
+        if (editor != null) closeEditor()
+        openHome()
+    }
+
+    // ---- Spielzeit ----
+    private val playFlush = object : Runnable {
+        override fun run() {
+            if (!started) return
+            PlayTime.flush(ctx)
+            handler.postDelayed(this, 60_000L)
+        }
+    }
+    private var screenOn = true
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            when (i.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    screenOn = false
+                    PlayTime.onForeground(ctx, null)
+                }
+                Intent.ACTION_USER_PRESENT, Intent.ACTION_SCREEN_ON -> if (!screenOn) {
+                    screenOn = true
+                    PlayTime.onForeground(ctx, playingPkg())
+                }
+            }
+        }
+    }
+
+    // ---- Controller verbunden -> PadMapper öffnen ----
+    private var lastAutoOpen = 0L
+    private val inputListener = object : InputManager.InputDeviceListener {
+        override fun onInputDeviceAdded(deviceId: Int) {
+            val d = InputDevice.getDevice(deviceId) ?: return
+            if (d.isVirtual) return
+            val src = d.sources
+            val pad = (src and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
+                (src and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
+            if (!pad || !GameLibrary.autoOpen(ctx)) return
+            // im Spiel nicht stören, und nicht mehrmals hintereinander (Wackelkontakt)
+            if (currentIsGame || profile != null) return
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastAutoOpen < 20_000L) return
+            lastAutoOpen = now
+            handler.postDelayed({ if (started) openHome() }, 400)
+        }
+
+        override fun onInputDeviceRemoved(deviceId: Int) {}
+
+        override fun onInputDeviceChanged(deviceId: Int) {}
+    }
+
     private fun dp(v: Number) = ctx.dp(v)
 
     // ================= Lebenszyklus =================
@@ -134,12 +193,37 @@ class GamepadMode(private val svc: AccessibilityService) {
         wm = svc.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
         updateScreen()
         createFab()
+        try {
+            val f = IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_USER_PRESENT)
+            }
+            ContextCompat.registerReceiver(ctx, screenReceiver, f, ContextCompat.RECEIVER_NOT_EXPORTED)
+        } catch (_: Exception) {
+        }
+        try {
+            ctx.getSystemService(InputManager::class.java)?.registerInputDeviceListener(inputListener, handler)
+        } catch (_: Exception) {
+        }
+        handler.postDelayed(playFlush, 60_000L)
     }
 
     fun stop() {
         if (!started) return
         setMouse(false)
         removePill()
+        handler.removeCallbacks(homeLong)
+        handler.removeCallbacks(playFlush)
+        PlayTime.onForeground(ctx, null)
+        try {
+            ctx.unregisterReceiver(screenReceiver)
+        } catch (_: Exception) {
+        }
+        try {
+            ctx.getSystemService(InputManager::class.java)?.unregisterInputDeviceListener(inputListener)
+        } catch (_: Exception) {
+        }
         started = false
         if (profile != null) {
             profile = null
@@ -237,6 +321,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             showPill("🎮  P${np.slot + 1}  ·  ${np.name}")
         }
         profile = np
+        if (screenOn) PlayTime.onForeground(ctx, playingPkg())
         updateScreen()
         updateFab()
         applyKeyboard()
@@ -246,6 +331,12 @@ class GamepadMode(private val svc: AccessibilityService) {
                 if (started && currentPkg == pkg && editor == null) openEditor()
             }, 1200)
         }
+    }
+
+    /** Zählt als "gespielt": erkanntes Spiel oder App mit eigener Belegung */
+    private fun playingPkg(): String? {
+        val pkg = currentPkg ?: return null
+        return if (currentIsGame || profile?.elements?.isNotEmpty() == true) pkg else null
     }
 
     private fun reloadProfile() {
@@ -523,22 +614,39 @@ class GamepadMode(private val svc: AccessibilityService) {
             Diag.lastKeyUsed = profile?.let { isMapped(it, event.keyCode) } == true
         }
         val ed = editor
-        if (ed != null) {
-            if (ed.learning) {
-                if (down && event.repeatCount == 0) ed.onLearn(event.keyCode)
-                return true
-            }
-            return false
+        if (ed != null && ed.learning) {
+            if (down && event.repeatCount == 0) ed.onLearn(event.keyCode)
+            return true
         }
-        // Razer-/Home-Taste am Controller: PadMapper öffnen (außer sie ist im Profil belegt)
-        if (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE && currentPkg != ctx.packageName) {
+        // Home-Taste am Controller: kurz = Mapping-Menü (im Spiel), halten = PadMapper öffnen.
+        // Wer sie im Profil selbst belegt, bekommt seine Belegung.
+        if (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
             val p = profile
-            if (p == null || !isMapped(p, event.keyCode)) {
-                if (down && event.repeatCount == 0) openHome()
+            if (ed != null || p == null || !isMapped(p, event.keyCode)) {
+                onHomeKey(down, event.repeatCount)
                 return true
             }
         }
+        if (ed != null) return false
         return handleKey(event.keyCode, down)
+    }
+
+    private fun onHomeKey(down: Boolean, repeat: Int) {
+        if (down) {
+            if (repeat == 0) {
+                homeLongFired = false
+                handler.removeCallbacks(homeLong)
+                handler.postDelayed(homeLong, 500)
+            }
+            return
+        }
+        handler.removeCallbacks(homeLong)
+        if (homeLongFired) return
+        when {
+            editor != null -> closeEditor()
+            currentPkg != null && (currentIsGame || profile != null) -> openEditor()
+            else -> openHome()
+        }
     }
 
     private fun openHome() {
