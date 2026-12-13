@@ -9,6 +9,7 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/catalog.yml"
       - ".github/workflows/news.yml"
+      - ".github/workflows/updates.yml"
   workflow_dispatch:
 
 permissions:

@@ -211,6 +211,7 @@ class PadHomeActivity : ComponentActivity() {
         ProfileStore.init(this)
         resumeTick++
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
+        lifecycleScope.launch { GameUpdates.refresh(this@PadHomeActivity) }
     }
 
     private fun launchGame(pkg: String) {
@@ -614,6 +615,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     LaunchedEffect(Unit) {
         launch { NewsFeed.refresh(ctx) }
         launch { NewsHub.refresh(ctx) }
+        launch { GameUpdates.refresh(ctx) }
         StoreCatalog.refresh(ctx)
     }
     LaunchedEffect(sections, tick) {
@@ -1277,6 +1279,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     newsSel = i
                     primary()
                 },
+                onLink = { url ->
+                    SoundFx.confirm()
+                    actions.openUrl(url)
+                },
                 onRow = { isCtrl, i ->
                     if (isCtrl) ctrlSel = i else settingSel = i
                     primary()
@@ -1800,6 +1806,7 @@ private fun HomeScreen(
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
+    onLink: (String) -> Unit,
     onRow: (Boolean, Int) -> Unit,
     onRowFocus: (Boolean, Int) -> Unit,
     onNews: () -> Unit,
@@ -1897,7 +1904,7 @@ private fun HomeScreen(
                 modifier = Modifier.weight(1f),
             ) { t ->
                 when (t) {
-                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd) {
+                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink) {
                         onTab(TAB_SETTINGS)
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore)
@@ -1968,6 +1975,60 @@ private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Co
 }
 
 @OptIn(ExperimentalFoundationApi::class)
+/** Rechts neben dem Spieltitel: "Neu im Spiel" aus dem Play Store und passende News */
+@Composable
+private fun GameNewsCard(
+    label: String,
+    info: GameUpdates.Info?,
+    accent: Color,
+    onLink: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val news = GameUpdates.newsFor(label)
+    val hasUpdate = info != null && info.text.isNotBlank()
+    if (!hasUpdate && news.isEmpty()) return
+    Column(
+        modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(Color.Black.copy(alpha = 0.35f))
+            .padding(16.dp),
+    ) {
+        if (info != null && hasUpdate) {
+            val parts = info.date.split("-")
+            val date = if (parts.size == 3) "${parts[2]}.${parts[1]}.${parts[0]}" else info.date
+            val head = tr("Neu im Spiel", "What's new") +
+                (if (date.isNotBlank()) "  ·  $date" else "") +
+                (if (info.version.isNotBlank() && info.version.length <= 16) "  ·  v${info.version}" else "")
+            Text(head, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                info.text,
+                color = Color.White.copy(alpha = 0.85f),
+                fontSize = 14.sp,
+                maxLines = 6,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (news.isNotEmpty()) {
+            if (hasUpdate) Spacer(Modifier.height(12.dp))
+            Text(tr("Aktuelle News", "Latest news"), color = accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            news.forEach { n ->
+                Text(
+                    "• " + n.title,
+                    color = Color.White,
+                    fontSize = 14.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { if (NetGuard.isLinkOk(n.url)) onLink(n.url) }
+                        .padding(vertical = 4.dp),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun GamesTab(
     games: List<GameEntry>,
@@ -1978,6 +2039,7 @@ private fun GamesTab(
     onLongPress: (Int) -> Unit,
     onPlay: () -> Unit,
     onAdd: () -> Unit,
+    onLink: (String) -> Unit,
     onFixSetup: () -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -2068,7 +2130,8 @@ private fun GamesTab(
             label = "hero",
         ) { key ->
             val g = games.firstOrNull { it.pkg == key }
-            Column {
+            Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
                 Text(
                     g?.label ?: tr("Spiel hinzufügen", "Add game"),
                     color = Color.White,
@@ -2099,6 +2162,19 @@ private fun GamesTab(
                 } else {
                     PillButton(tr("App auswählen", "Choose app"), Icons.Rounded.Add, primary = true, onClick = onAdd)
                 }
+            }
+            if (g != null) {
+                Spacer(Modifier.width(24.dp))
+                GameNewsCard(
+                    g.label,
+                    GameUpdates.data.value[g.pkg],
+                    accent,
+                    onLink,
+                    Modifier
+                        .weight(0.9f)
+                        .widthIn(max = 460.dp),
+                )
+            }
             }
         }
     }

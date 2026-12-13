@@ -1,0 +1,34 @@
+name: Spiele-Updates aktualisieren
+
+on:
+  schedule:
+    - cron: "41 5,17 * * *"   # zweimal am Tag
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-bots
+  cancel-in-progress: false
+
+jobs:
+  updates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-play-scraper==1.2.7
+      - run: python .github/scripts/build_updates.py
+      - name: Änderungen speichern
+        run: |
+          git config user.name "padmapper-bot"
+          git config user.email "padmapper-bot@users.noreply.github.com"
+          git add catalog/updates.json
+          git diff --cached --quiet && echo "keine Änderung" && exit 0
+          git commit -m "chore: Spiele-Updates aktualisiert"
+          git pull --rebase
+          git push
