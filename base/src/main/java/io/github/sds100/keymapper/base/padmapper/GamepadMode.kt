@@ -406,10 +406,20 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var sticksClaimed = false
 
     /** Sticks nur abgreifen, solange im Spiel eine Belegung aktiv ist (sonst gehen sie ganz normal ans System). */
+    /** im Spiel ohne Belegung zählt nur, ob es ein Spiel ist */
+    private fun inGame(): Boolean = currentPkg != null && (currentIsGame || profile != null)
+
+    /** Braucht PadMapper gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
+    private fun wantSticks(): Boolean {
+        if (!started) return false
+        if (qam != null || mouseOn) return true
+        val p = profile
+        return p != null && mappingOn && p.elements.isNotEmpty()
+    }
+
     private fun applyStickSource() {
         if (Build.VERSION.SDK_INT < 34) return
-        val p = profile
-        val want = started && p != null && mappingOn && p.elements.isNotEmpty()
+        val want = wantSticks()
         if (want == sticksClaimed) return
         try {
             val info = svc.serviceInfo ?: return
@@ -442,7 +452,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             val prefs = ctx.getSharedPreferences("padmapper_ime", Context.MODE_PRIVATE)
             val cur = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
             val p = profile
-            val wantGamepad = p != null && mappingOn && p.elements.isNotEmpty()
+            val wantGamepad = (p != null && mappingOn && p.elements.isNotEmpty()) || mouseOn
             if (wantGamepad) {
                 if (!isOurIme(cur)) {
                     if (cur != null) prefs.edit().putString("normal", cur).apply()
@@ -745,15 +755,19 @@ class GamepadMode(private val svc: AccessibilityService) {
         try {
             m.show(w)
             qam = m
+            navX = 0
+            navY = 0
             SoundFx.confirm()
         } catch (_: Exception) {
         }
+        applyStickSource()
     }
 
     private fun closeQuickMenu() {
         val m = qam ?: return
         qam = null
         wm?.let { m.dismiss(it) }
+        applyStickSource()
     }
 
     fun activeSlot(): Int = currentPkg?.let { ProfileStore.activeSlot(it) } ?: 0
@@ -900,7 +914,8 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     /** Taste gedrückt/losgelassen. true = Taste wurde von uns verwendet (Spiel bekommt sie nicht). */
     private fun handleKey(code: Int, down: Boolean): Boolean {
-        val p = profile ?: return false
+        val p = profile
+        if (p == null && !inGame()) return false
         if (!mappingOn || editor != null || code == 0) return false
         // L3 + R3 gleichzeitig = Maus an/aus
         if (code == KeyEvent.KEYCODE_BUTTON_THUMBL || code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
@@ -916,6 +931,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
         }
         if (mouseOn) return mouseKey(code, down)
+        if (p == null) return false
         if (!isMapped(p, code)) return false
         val was = code in pressed
         if (down == was) return true
@@ -1060,14 +1076,17 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Stick-Bewegung von Key Mappers Tastatur. true = verbraucht. */
     fun onMotion(e: MotionEvent): Boolean {
         if (!started) return false
-        if (qam != null) return true
+        qam?.let { m ->
+            qamNav(m, e)
+            return true
+        }
         Diag.imeMotions++
         editor?.onStickSignal()
 
         val ed = editor
         val learning = ed?.learning == true
         val p = profile
-        if (!learning && (p == null || !mappingOn || ed != null)) return false
+        if (!learning && !mouseOn && (p == null || !mappingOn || ed != null)) return false
 
         val dev = e.device
         val zRange = dev?.getMotionRange(MotionEvent.AXIS_Z, e.source)
@@ -1127,6 +1146,34 @@ class GamepadMode(private val svc: AccessibilityService) {
         return true
     }
 
+    /** -1/0/1 für hoch/runter und links/rechts (Steuerkreuz oder linker Stick) */
+    private var navY = 0
+    private var navX = 0
+
+    private fun qamNav(m: QuickMenu, e: MotionEvent) {
+        val hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y)
+        val hx = e.getAxisValue(MotionEvent.AXIS_HAT_X)
+        val sy = e.getAxisValue(MotionEvent.AXIS_Y)
+        val sx = e.getAxisValue(MotionEvent.AXIS_X)
+        fun dir(hat: Float, stick: Float, prev: Int): Int = when {
+            hat < -0.5f || stick < -(if (prev == -1) 0.4f else 0.65f) -> -1
+            hat > 0.5f || stick > (if (prev == 1) 0.4f else 0.65f) -> 1
+            else -> 0
+        }
+        val ny = dir(hy, sy, navY)
+        val nx = dir(hx, sx, navX)
+        if (ny != navY) {
+            navY = ny
+            if (ny < 0) m.onKey(KeyEvent.KEYCODE_DPAD_UP, true, 0)
+            if (ny > 0) m.onKey(KeyEvent.KEYCODE_DPAD_DOWN, true, 0)
+        }
+        if (nx != navX) {
+            navX = nx
+            if (nx < 0) m.onKey(KeyEvent.KEYCODE_DPAD_LEFT, true, 0)
+            if (nx > 0) m.onKey(KeyEvent.KEYCODE_DPAD_RIGHT, true, 0)
+        }
+    }
+
     private fun edge(state: Boolean, v: Float, code: Int): Boolean {
         val now = if (state) v > 0.3f else v > 0.6f
         if (now != state) vkey(code, now)
@@ -1149,8 +1196,8 @@ class GamepadMode(private val svc: AccessibilityService) {
     }
 
     private fun tick() {
-        val p = profile
-        if (p == null || !mappingOn || editor != null) {
+        val p0 = profile
+        if ((p0 == null && !mouseOn) || !mappingOn || editor != null) {
             ticking = false
             return
         }
@@ -1162,6 +1209,10 @@ class GamepadMode(private val svc: AccessibilityService) {
 
         if (mouseOn) {
             if (mouseTick(dt)) handler.postDelayed(tickRunnable, 16) else ticking = false
+            return
+        }
+        val p = p0 ?: run {
+            ticking = false
             return
         }
 
@@ -1385,6 +1436,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             mouseFinger = null
             hideCursor()
         }
+        if (started) applyKeyboard()
     }
 
     /** Tasten im Mausmodus: A = klicken / halten zum Ziehen, B = zurück. Alle anderen Tasten ruhen. */
