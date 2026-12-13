@@ -1,6 +1,8 @@
 package io.github.sds100.keymapper.base.padmapper
 
 import android.content.Context
+import android.text.Html
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -20,6 +22,78 @@ object GameUpdates {
     val data = mutableStateOf<Map<String, Info>>(emptyMap())
 
     private var lastLoad = 0L
+
+    /** Selbst geholt (für Spiele, die nicht im Katalog sind): pkg -> Info */
+    private val local = mutableStateMapOf<String, Info>()
+    private val localAt = HashMap<String, Long>()
+    private var localLoaded = false
+    private val busy = HashSet<String>()
+
+    private const val UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
+    private val WHATS_NEW = Regex("<div itemprop=\"description\">(.*?)</div>", RegexOption.DOT_MATCHES_ALL)
+    private val UPDATED = Regex("Aktualisiert am</div><div[^>]*>([^<]{6,20})</div>")
+
+    private fun localFile(ctx: Context) = File(ctx.filesDir, "game_updates_local.json")
+
+    /** Info zum Spiel: zuerst vom Bot, sonst selbst geholt */
+    fun infoFor(pkg: String): Info? {
+        val bot = data.value[pkg]
+        if (bot != null && bot.text.isNotBlank()) return bot
+        return local[pkg]?.takeIf { it.text.isNotBlank() } ?: bot
+    }
+
+    /** Fehlt der Text, ihn einmal am Tag direkt von der Play-Store-Seite holen. */
+    suspend fun ensure(ctx: Context, pkg: String) = withContext(Dispatchers.IO) {
+        if (!NetGuard.validPackage(pkg)) return@withContext
+        if (data.value[pkg]?.text?.isNotBlank() == true) return@withContext
+        loadLocal(ctx)
+        val now = System.currentTimeMillis()
+        if (now - (localAt[pkg] ?: 0L) < 24 * 60 * 60 * 1000L) return@withContext
+        synchronized(busy) { if (!busy.add(pkg)) return@withContext }
+        try {
+            val page = NetGuard.getText("https://play.google.com/store/apps/details?id=$pkg&hl=de&gl=AT", userAgent = UA)
+            val raw = WHATS_NEW.find(page)?.groupValues?.get(1) ?: ""
+            val text = Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString()
+                .replace(Regex("\\n{3,}"), "\n\n").trim().take(1000)
+            val date = UPDATED.find(page)?.groupValues?.get(1)?.trim() ?: ""
+            local[pkg] = Info("", date, text)
+            localAt[pkg] = now
+            saveLocal(ctx)
+        } catch (_: Exception) {
+            // z. B. nicht im Play Store: nicht ständig neu versuchen
+            localAt[pkg] = now - 20 * 60 * 60 * 1000L
+        } finally {
+            synchronized(busy) { busy.remove(pkg) }
+        }
+    }
+
+    private fun loadLocal(ctx: Context) {
+        if (localLoaded) return
+        localLoaded = true
+        try {
+            val f = localFile(ctx)
+            if (!f.exists()) return
+            val o = JSONObject(f.readText())
+            o.keys().forEach { pkg ->
+                if (!NetGuard.validPackage(pkg)) return@forEach
+                val e = o.optJSONObject(pkg) ?: return@forEach
+                local[pkg] = Info("", e.optString("date").take(20), e.optString("text").take(1000))
+                localAt[pkg] = e.optLong("at")
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun saveLocal(ctx: Context) {
+        try {
+            val o = JSONObject()
+            local.forEach { (pkg, i) ->
+                o.put(pkg, JSONObject().put("date", i.date).put("text", i.text).put("at", localAt[pkg] ?: 0L))
+            }
+            localFile(ctx).writeText(o.toString())
+        } catch (_: Exception) {
+        }
+    }
 
     private fun cacheFile(ctx: Context) = File(ctx.filesDir, "game_updates.json")
 

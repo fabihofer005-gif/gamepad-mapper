@@ -1978,12 +1978,15 @@ private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Co
 /** Rechts neben dem Spieltitel: "Neu im Spiel" aus dem Play Store und passende News */
 @Composable
 private fun GameNewsCard(
+    pkg: String,
     label: String,
-    info: GameUpdates.Info?,
     accent: Color,
     onLink: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val ctx = LocalContext.current
+    LaunchedEffect(pkg) { GameUpdates.ensure(ctx, pkg) }
+    val info = GameUpdates.infoFor(pkg)
     val news = GameUpdates.newsFor(label)
     val hasUpdate = info != null && info.text.isNotBlank()
     if (!hasUpdate && news.isEmpty()) return
@@ -2166,8 +2169,8 @@ private fun GamesTab(
             if (g != null) {
                 Spacer(Modifier.width(24.dp))
                 GameNewsCard(
+                    g.pkg,
                     g.label,
-                    GameUpdates.data.value[g.pkg],
                     accent,
                     onLink,
                     Modifier
