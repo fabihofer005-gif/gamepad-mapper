@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import time
+import urllib.request
 from datetime import datetime, timezone
 
 from google_play_scraper import app as gp_app
@@ -30,6 +31,20 @@ def clean(text):
     if len(t) > MAX_TEXT:
         t = t[:MAX_TEXT].rsplit(" ", 1)[0] + " …"
     return t
+
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+WHATS_NEW = re.compile(r'<div itemprop="description">(.*?)</div>', re.S)
+
+
+def whats_new_html(pkg):
+    """Text unter "Neuerungen" direkt aus der Play-Store-Seite (das Scraper-Feld ist oft leer)."""
+    url = "https://play.google.com/store/apps/details?id=%s&hl=%s&gl=%s" % (pkg, LANG, COUNTRY.upper())
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read(3_000_000).decode("utf-8", "replace")
+    m = WHATS_NEW.search(page)
+    return clean(m.group(1)) if m else ""
 
 
 def packages():
@@ -71,6 +86,11 @@ def main():
         ts = d.get("updated")
         date = datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%d") if ts else ""
         text = clean(d.get("recentChanges"))
+        if not text:
+            try:
+                text = whats_new_html(pkg)
+            except Exception as ex:
+                print("html fail", pkg, ex, file=sys.stderr)
         if text or date:
             games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text}
         time.sleep(0.3)
