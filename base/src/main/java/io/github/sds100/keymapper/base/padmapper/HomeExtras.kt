@@ -549,3 +549,125 @@ fun LaunchOverlay(icon: ImageBitmap, label: String, tint: Color) {
         }
     }
 }
+
+// =====================================================================
+//  Intro "Sunset": Sonnenuntergang am Meer mit Palmen und Neon-Schrift
+//  (eigener Look im Stil eines Sommer-Abends in Florida – keine fremden Logos oder Grafiken)
+// =====================================================================
+
+private val SunsetSky = listOf(
+    Color(0xFF140A2E),
+    Color(0xFF3A1452),
+    Color(0xFF8A2468),
+    Color(0xFFE2487A),
+    Color(0xFFFF8A4C),
+    Color(0xFFFFC56E),
+)
+
+/** t: 0..1 Fortschritt (Einblenden, Sonne steigt), sway: Palmen wiegen (-1..1), shimmer: 0..1 fortlaufend */
+@Composable
+fun SunsetBackdrop(t: Float, sway: Float, shimmer: Float) {
+    val grain = remember { List(260) { Triple(Math.random().toFloat(), Math.random().toFloat(), Math.random().toFloat()) } }
+    Canvas(Modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        val horizon = h * 0.64f
+        // Himmel
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(SunsetSky, startY = 0f, endY = horizon),
+            size = androidx.compose.ui.geometry.Size(w, horizon),
+        )
+        // Sonne mit Glühen, steigt leicht auf
+        val sunR = minOf(w, h) * 0.2f
+        val sunY = horizon + sunR * 0.55f - sunR * 0.5f * t
+        val sun = Offset(w * 0.5f, sunY)
+        drawCircle(
+            androidx.compose.ui.graphics.Brush.radialGradient(
+                listOf(Color(0xFFFFD27A).copy(alpha = 0.55f), Color(0xFFFF6B6B).copy(alpha = 0.25f), Color.Transparent),
+                center = sun,
+                radius = sunR * 3.2f,
+            ),
+            radius = sunR * 3.2f,
+            center = sun,
+        )
+        drawCircle(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                listOf(Color(0xFFFFF1B0), Color(0xFFFFB25C), Color(0xFFFF5F7E)),
+                startY = sunY - sunR,
+                endY = sunY + sunR,
+            ),
+            radius = sunR,
+            center = sun,
+        )
+        // Meer
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                listOf(Color(0xFF5A1E5E), Color(0xFF26103F), Color(0xFF0B0718)),
+                startY = horizon,
+                endY = h,
+            ),
+            topLeft = Offset(0f, horizon),
+            size = androidx.compose.ui.geometry.Size(w, h - horizon),
+        )
+        // Spiegelung der Sonne: flimmernde Streifen
+        for (i in 0 until 14) {
+            val k = i / 14f
+            val y = horizon + (h - horizon) * (0.04f + k * 0.9f)
+            val half = sunR * (1.1f - k * 0.7f) * (0.75f + 0.25f * kotlin.math.sin((shimmer * 6.283f) + i * 1.7f))
+            drawLine(
+                Color(0xFFFFB46B).copy(alpha = (0.55f - k * 0.45f) * t),
+                Offset(w * 0.5f - half, y),
+                Offset(w * 0.5f + half, y),
+                strokeWidth = 4f - k * 2f,
+            )
+        }
+        // Palmen links und rechts
+        palm(Offset(w * 0.08f, h * 1.02f), h * 0.78f, -1f, sway)
+        palm(Offset(w * 0.19f, h * 1.05f), h * 0.58f, -1f, sway * 0.8f)
+        palm(Offset(w * 0.92f, h * 1.02f), h * 0.72f, 1f, -sway)
+        // Filmkorn
+        grain.forEach { (gx, gy, ga) ->
+            val jitter = (shimmer * 997f + gx * 313f) % 1f
+            drawCircle(Color.White.copy(alpha = 0.04f + 0.05f * ga), 1.4f, Offset(((gx + jitter * 0.01f) % 1f) * w, gy * h))
+        }
+        // Abdunkeln am Rand (Vignette)
+        drawRect(
+            androidx.compose.ui.graphics.Brush.radialGradient(
+                listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f)),
+                center = Offset(w / 2f, h * 0.45f),
+                radius = maxOf(w, h) * 0.75f,
+            ),
+        )
+        // Einblenden aus Schwarz
+        drawRect(Color.Black.copy(alpha = (1f - t * 1.6f).coerceIn(0f, 1f)))
+    }
+}
+
+/** Palmen-Silhouette: gebogener Stamm, Wedel an der Krone */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.palm(base: Offset, height: Float, lean: Float, sway: Float) {
+    val dark = Color(0xFF120717)
+    val top = Offset(base.x + lean * height * 0.22f + sway * height * 0.02f, base.y - height)
+    val trunk = androidx.compose.ui.graphics.Path().apply {
+        moveTo(base.x - height * 0.025f, base.y)
+        quadraticBezierTo(base.x + lean * height * 0.02f, base.y - height * 0.55f, top.x - height * 0.01f, top.y)
+        lineTo(top.x + height * 0.012f, top.y)
+        quadraticBezierTo(base.x + lean * height * 0.06f, base.y - height * 0.5f, base.x + height * 0.03f, base.y)
+        close()
+    }
+    drawPath(trunk, dark)
+    // Wedel
+    val fronds = listOf(-160f, -125f, -95f, -60f, -25f, 10f, 35f)
+    fronds.forEachIndexed { i, deg ->
+        val a = Math.toRadians((deg + sway * 6f + lean * 4f).toDouble())
+        val len = height * (0.28f + 0.06f * ((i % 3) / 2f))
+        val tip = Offset(top.x + (kotlin.math.cos(a) * len).toFloat(), top.y + (kotlin.math.sin(a) * len).toFloat() + len * 0.35f)
+        val mid = Offset((top.x + tip.x) / 2f, minOf(top.y, tip.y) - len * 0.12f)
+        val leaf = androidx.compose.ui.graphics.Path().apply {
+            moveTo(top.x, top.y)
+            quadraticBezierTo(mid.x, mid.y - len * 0.06f, tip.x, tip.y)
+            quadraticBezierTo(mid.x, mid.y + len * 0.08f, top.x, top.y + len * 0.03f)
+            close()
+        }
+        drawPath(leaf, dark)
+    }
+}
