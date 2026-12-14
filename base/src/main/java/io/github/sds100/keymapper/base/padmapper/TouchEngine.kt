@@ -160,6 +160,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             }
         }
         if (count == 0) return
+        holdNewUntil = now() + REDOWN_GAP_MS
         send(builder.build(), false)
     }
 
@@ -167,6 +168,7 @@ class TouchEngine(private val svc: AccessibilityService) {
         // Alle Finger beim nächsten Mal als neue Berührung aufsetzen.
         // Eine neue (nicht fortgesetzte) Nachricht beendet bei Android automatisch alle offenen Finger.
         idsUsed = 0
+        holdNewUntil = now() + REDOWN_GAP_MS
         fingers.entries.removeAll { it.value.wantUp }
         fingers.values.forEach { f ->
             f.stroke = null
@@ -180,9 +182,22 @@ class TouchEngine(private val svc: AccessibilityService) {
 
     private val settleRunnable = Runnable { kick() }
 
+    /**
+     * Nach einem Neu-Aufsetzen (alle Finger kurz hoch) erst nach dieser Zeit wieder aufsetzen.
+     * Kommen "Loslassen" und "neu Aufsetzen" im selben Bild an, verliert z. B. Unity (Arena Breakout)
+     * den Finger: Der Joystick reagiert dann nicht mehr, bis man den Stick loslässt.
+     */
+    private var holdNewUntil = 0L
+    private val gapRunnable = Runnable { kick() }
+
     private fun step() {
         if (inFlight != 0) return
         val t = now()
+        if (t < holdNewUntil && fingers.values.none { it.stroke != null }) {
+            handler.removeCallbacks(gapRunnable)
+            handler.postDelayed(gapRunnable, holdNewUntil - t)
+            return
+        }
         val changed = fingers.values.any {
             it.stroke == null || it.wantUp || ((it.x != it.lastX || it.y != it.lastY) && !it.settling(t))
         }
@@ -356,6 +371,9 @@ class TouchEngine(private val svc: AccessibilityService) {
 
         /** So lange bleibt ein neu aufgesetzter Joystick-Finger in der Mitte (gut 3 Bilder bei 60 Hz) */
         const val SETTLE_MS = 50L
+
+        /** Pause zwischen "alle Finger hoch" und neu Aufsetzen (gut 2 Bilder bei 60 Hz) */
+        const val REDOWN_GAP_MS = 40L
 
         /** Android vergibt nur die Finger-Nummern 0–9 */
         const val ID_LIMIT = 10
