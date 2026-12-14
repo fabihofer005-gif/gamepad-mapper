@@ -155,9 +155,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -857,14 +854,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ),
             SRow(
                 RowKind.CHOICE,
-                tr("Intro beim Start", "Startup intro"),
-                Icons.Rounded.Wallpaper,
-                choices = UiPrefs.INTROS.map { tr(it.first, it.second) },
-                choice = ui.intro,
-                onChoose = { updateUi(ui.copy(intro = it)) },
-            ),
-            SRow(
-                RowKind.CHOICE,
                 tr("Bildschirm-Ausrichtung", "Screen orientation"),
                 Icons.Rounded.ScreenRotation,
                 choices = UiPrefs.ORIENTATIONS.map { tr(it.first, it.second) },
@@ -1406,7 +1395,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 checks = checks,
                 padSkipped = padSkipped,
                 accent = accent,
-                sunset = ui.intro == 0,
                 restricted = restricted,
                 onUnlock = {
                     SoundFx.confirm()
@@ -1779,7 +1767,6 @@ private fun BootScreen(
     checks: List<CheckItem>,
     padSkipped: Boolean,
     accent: Color,
-    sunset: Boolean,
     restricted: Boolean,
     onUnlock: () -> Unit,
     onFix: (Int) -> Unit,
@@ -1809,22 +1796,7 @@ private fun BootScreen(
     var logoDone by remember { mutableStateOf(false) }
     var hadMissing by remember { mutableStateOf(false) }
 
-    // Sunset-Intro
-    val sunT = remember { Animatable(0f) }
-    val titleIn = remember { Animatable(0f) }
-
     LaunchedEffect(Unit) {
-        if (sunset) {
-            SoundFx.startup()
-            launch { sunT.animateTo(1f, tween(1900, easing = FastOutSlowInEasing)) }
-            delay(650)
-            launch { titleIn.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 170f)) }
-            delay(700)
-            powered.animateTo(1f, tween(500))
-            delay(500)
-            logoDone = true
-            return@LaunchedEffect
-        }
         SoundFx.startup()
         suck.animateTo(1f, tween(320, easing = LinearEasing))
         hit = true
@@ -1881,18 +1853,6 @@ private fun BootScreen(
         infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "pulse",
     )
-    val sway by inf.animateFloat(
-        -1f,
-        1f,
-        infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "sway",
-    )
-    val shimmer by inf.animateFloat(
-        0f,
-        1f,
-        infiniteRepeatable(tween(3000, easing = LinearEasing)),
-        label = "shimmer",
-    )
     // Das Logo dreht sich danach ganz langsam weiter (wie eine Blende)
     val spin by inf.animateFloat(
         0f,
@@ -1902,8 +1862,8 @@ private fun BootScreen(
     )
 
     Box(Modifier.fillMaxSize()) {
-        // Sunset: Sonnenuntergang mit Palmen; sonst Sog-Ringe, Kern und Schockwelle
-        if (sunset) SunsetBackdrop(sunT.value, sway, shimmer) else Canvas(Modifier.fillMaxSize()) {
+        // Sog-Ringe, Kern und Schockwelle
+        Canvas(Modifier.fillMaxSize()) {
             val c = Offset(size.width / 2f, size.height * 0.36f)
             val maxR = size.maxDimension * 0.75f
             if (!hit) {
@@ -1959,48 +1919,6 @@ private fun BootScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.weight(0.36f))
-            if (sunset) {
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    "PADMAPPER",
-                    style = TextStyle(
-                        brush = Brush.horizontalGradient(
-                            listOf(Color(0xFFFFE89A), Color(0xFFFF8A5B), Color(0xFFFF3F8E)),
-                        ),
-                        fontSize = 76.sp,
-                        fontWeight = FontWeight.Black,
-                        fontStyle = FontStyle.Italic,
-                        letterSpacing = 1.sp,
-                        shadow = Shadow(Color(0xCC1E0630), Offset(7f, 9f), 14f),
-                    ),
-                    modifier = Modifier.graphicsLayer {
-                        val v = titleIn.value
-                        translationX = (1f - v) * -700f
-                        scaleX = 0.9f + 0.1f * v
-                        scaleY = 0.9f + 0.1f * v
-                        alpha = v.coerceIn(0f, 1f)
-                    },
-                )
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.alpha(powered.value),
-                ) {
-                    Image(
-                        painterResource(R.drawable.pm_logo_emblem),
-                        contentDescription = "OsirisLabs",
-                        modifier = Modifier.size(22.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        "powered by OsirisLabs",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 13.sp,
-                        fontStyle = FontStyle.Italic,
-                        letterSpacing = 2.sp,
-                    )
-                }
-            } else {
             Box(Modifier.size(170.dp), contentAlignment = Alignment.Center) {
                 Image(
                     painterResource(R.drawable.pm_logo_emblem),
@@ -2043,7 +1961,6 @@ private fun BootScreen(
                 letterSpacing = 2.sp,
                 modifier = Modifier.alpha(powered.value),
             )
-            }
 
             AnimatedVisibility(
                 visible = logoDone && hadMissing && !ready,

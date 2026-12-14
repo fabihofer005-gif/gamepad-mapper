@@ -16,8 +16,6 @@ data class UiPrefs(
     val lastNews: String = "",
     /** 0 = Querformat (Standard), 1 = Automatisch, 2 = Hochformat */
     val orientation: Int = 0,
-    /** 0 = Sunset (Standard), 1 = Schwarzes Loch */
-    val intro: Int = 0,
 ) {
     fun orientationFlag(): Int = when (orientation) {
         1 -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
@@ -39,11 +37,6 @@ data class UiPrefs(
         )
 
         /** Hintergrund-Stile (de, en) */
-        val INTROS = listOf(
-            "Sunset" to "Sunset",
-            "Schwarzes Loch" to "Black hole",
-        )
-
         val ORIENTATIONS = listOf(
             "Querformat" to "Landscape",
             "Automatisch" to "Auto-rotate",
@@ -72,7 +65,6 @@ data class UiPrefs(
                 avatarVersion = if (f.exists()) f.lastModified() else 0L,
                 lastNews = p.getString("lastNews", "") ?: "",
                 orientation = p.getInt("orientation", 0).coerceIn(0, 2),
-                intro = p.getInt("intro", 0).coerceIn(0, 1),
             )
         }
 
@@ -83,7 +75,6 @@ data class UiPrefs(
                 .putString("name", u.name)
                 .putString("lastNews", u.lastNews)
                 .putInt("orientation", u.orientation)
-                .putInt("intro", u.intro)
                 .apply()
         }
 
