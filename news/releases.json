@@ -1,6 +1,302 @@
 {
  "items": [
   {
+   "pkg": "com.halfbrick.dantheman",
+   "name": "Dan the Man: Retro-Prügelspiel",
+   "icon": "https://play-lh.googleusercontent.com/UZOlyfb43PPDa2u6xY7OKFWUwdC3i9jf94U8JVzmynkCRz_-cfKe1snSOrMSCWptEmZS3ohHlvaSZxwwYDzLbr4=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.Chorrus.SuperOscarRemastered",
+   "name": "Super Oscar: 2D Platformer",
+   "icon": "https://play-lh.googleusercontent.com/Jg-mc7CLLeBPT2efnqjyUoecyAzBMSJcm5Ma8FZZK1nhIB4989pfte8Pvq5ZDPsVsb74lLmx4WcWexwh6Aml8g=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.retrovault.emulator",
+   "name": "RetroVault: Retro-Emulator",
+   "icon": "https://play-lh.googleusercontent.com/oMXtKbisFTZMCaCe1FJjZkaf48l6lsFF1xPGXuE4z2Ur6OnPLcHaIv-xaUret3Qql9xor_geojq_HUCushrmGA=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.arcadenix.arcagames",
+   "name": "Retro Games (Arcade MAME)",
+   "icon": "https://play-lh.googleusercontent.com/2wt26Z81bkpynS0hFUClwSqB66uw37F8iaViJjF7hc_cALZRgHVKQ9lermu5L9KnCrDhse-v08YLg55mxTVk=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.fntlab.arcaderush",
+   "name": "Arcade Rush: Retro Mini Games",
+   "icon": "https://play-lh.googleusercontent.com/Z7Iw1iLLttS2qe74ceq5_tuLnwUEIH_v1KDL3wOH5k-rITXPZg1rsSy6dspHWq2x27ZGIHWmtDWhEskwmq0d4Q=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.tuntech.gbaemulatorretrogame",
+   "name": "Retro Box: ARCADE GBA Emulator",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbdCFw7JalYHFFs7lqlYhQ9YCygyxYCGc9BTpUXl3yn5RGFHtrbP5rO6JEqZBY-knczX_gsVW7gGOikhdJrTuQFXU0dgg=s256",
+   "section_de": "Arcade & Retro",
+   "section_en": "Arcade & retro",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.sparklingsociety.cityisland3",
+   "name": "City Island 3: Building Sim",
+   "icon": "https://play-lh.googleusercontent.com/c0D1bnyKXoUtqQFv6rrMPlVYZ8qCOvqHgaFvRDxmppcPLE5OArTaSywlBgzPihJUcGYwrKS9UJej0qvfEZ0ubHM=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.fluffyfairygames.idleminertycoon",
+   "name": "Idle Miner Tycoon: Gold Spiele",
+   "icon": "https://play-lh.googleusercontent.com/T3QfCDeMm9yK3r1I0f82xTrsZsRv97L5BYpwUTh8_Y8E53uzi3WVUZgVkBnJ7LKP127GXjnvA8DXaQiXxu1s=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.gamecircus.tycoon",
+   "name": "Taps to Riches",
+   "icon": "https://play-lh.googleusercontent.com/T-DgLdJu9mgZ04z_2VzDfD-DktUuWpTwc337THWZkX1Q9ecWGzSH9iz0D3God7rAFLL3MYYaCpiMw_KnP6OJcSw=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.supermarkettycoon.idle",
+   "name": "Supermarket Tycoon Empire",
+   "icon": "https://play-lh.googleusercontent.com/abQOetjJkle2nBF6_F_qmu42mXcEz9iYuUA1KXkW4VPWzTJxKMPTHgIna4YcsKUx7C1KZ8UX1_6GRiKX0wA56Q=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.outerminds.tubular",
+   "name": "PewDiePie's Tuber Simulator",
+   "icon": "https://play-lh.googleusercontent.com/QDyFSqn733ZQUQEKMMm9KnM9t5aXWJHuyULcp47vxoh6Ze4_k40f5va3KKxZw0mKpe1bF23Gsb4abZcaSkOK=s256",
+   "section_de": "Simulation",
+   "section_en": "Simulation",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.simutronics.b17",
+   "name": "SIEGE: World War II",
+   "icon": "https://play-lh.googleusercontent.com/zF4leMz0iBBqQT_S_W2gfJPdpwWX7hibX3Lo-hgyikRAznfp5vutwls79AV9CEpCZozBEpLrMuCInpxRyHjf1w=s256",
+   "section_de": "Strategie",
+   "section_en": "Strategy",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.totalbattle",
+   "name": "Total Battle: Strategiespiele",
+   "icon": "https://play-lh.googleusercontent.com/c-N_3kuTJoaXs9R7lC8wjav43ZFM0fp5nXm4kc8cCIXUWDrqQeNKAp0EQLrey2AlWZpYzkpNeKoZKjeWryqrf10=s256",
+   "section_de": "Strategie",
+   "section_en": "Strategy",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.stoneage.privatesub",
+   "name": "Stone Age Uberleben: Bauen",
+   "icon": "https://play-lh.googleusercontent.com/mxFQH7VX8UcD4z1jKg6cveLvSvVLWMRWYXyYpBPiNI-nQVVIDMog0BP85cka9l2M2tUzZu62wl6yeGgywo3YaQ=s256",
+   "section_de": "Survival",
+   "section_en": "Survival",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.dbSoftware.sievolve",
+   "name": "Survival Island: EVO 2",
+   "icon": "https://play-lh.googleusercontent.com/Lr28nU1IiyC0UqMA_6srMqjGLmlRI1zqLOkxiZN7lU-BD2nIbGaW3mwCVg5XqHA6wH1RjAqHZXbQzqtSGKSHRw=s256",
+   "section_de": "Survival",
+   "section_en": "Survival",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.game.tombbusters",
+   "name": "Tomb Busters",
+   "icon": "https://play-lh.googleusercontent.com/fLZ9Tx97Yrd7_JK-uPrqRCy8sV_6vTa7_69N3aFUEJHjKebGwNXm99A9YVvnIwz9s5TJvsfi03-sHQIMSi7Vkg=s256",
+   "section_de": "Horror",
+   "section_en": "Horror",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.kabam.marvelbattle",
+   "name": "Marvel Sturm der Superhelden",
+   "icon": "https://play-lh.googleusercontent.com/Qu9lyWmuzXotmEhWMckhfk4gUamTPNSjbcZGfrwE0N_qzltBKTyHdDqbcD9-HgRPD9vJCPrTQNOdAjKXZmZxKSY=s256",
+   "section_de": "Kampfspiele",
+   "section_en": "Fighting",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.autumn.skullgirls",
+   "name": "Skullgirls: Kampf + RPG",
+   "icon": "https://play-lh.googleusercontent.com/gkrbGIs23KWQOXi9JidUeuQOQXjiU3kX0Kn-cbiiu3XTmZ70kvFO_iNFPPCi9ZYX5rFhqYs9D-d2qIWhVUaXJr0=s256",
+   "section_de": "Kampfspiele",
+   "section_en": "Fighting",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.Grand.Napal",
+   "name": "RP Grand - Open World Game",
+   "icon": "https://play-lh.googleusercontent.com/wK34BUMdxJxRmQO4E8ZdG9-KwLPY_lpyr1L664gr2SQhbXTu9vVYyvecHL5wx_6e7dRdB0tY1_EnTkGi9MEKE18=s256",
+   "section_de": "Open World",
+   "section_en": "Open world",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.BoBeeToons.JungleRushAdventure",
+   "name": "Adventure Runner: Jungle Games",
+   "icon": "https://play-lh.googleusercontent.com/R3R3xuq-MM7TTapqdhyOHUg_cvqzCiFstyLyPJJyyihryJTOCfUeTMaykXEp4fbtBWlDS4XVglaaraAnfNPQK3k=s256",
+   "section_de": "Abenteuer",
+   "section_en": "Adventure",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.rockstar.gta3",
+   "name": "Grand Theft Auto III",
+   "icon": "https://play-lh.googleusercontent.com/Pn5l06VAjzIu47TlBYpVNubkgkwt6DBivr-0PzIQVnGJ7kkuWzBzzFWiszXHbsB9-Q1PtVmfBodQ_49tgO2Q8AI=s256",
+   "section_de": "Abenteuer",
+   "section_en": "Adventure",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.yoozoogames.fwgame",
+   "name": "Forsaken World: Gods&Demons",
+   "icon": "https://play-lh.googleusercontent.com/tYpfZON_LjEQN3ACSWV4UJikDQ5wvOZoRoSZofIiyAvX5gv-zLBBGNECkUhgLvsuvKuvZ2TrZ3LV-lr_gIfSdA=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.gryphline.endfield.gp",
+   "name": "Arknights: Endfield",
+   "icon": "https://play-lh.googleusercontent.com/l6FVNa293RykBWy88TqEhUakIcGSC8bRygSnKOBgztln48JX-WzMWnrBAETrKZsxDNC4HhwCsvfle_UI7rBE=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.asobimo.toramonline",
+   "name": "RPG Toram Online - MMORPG",
+   "icon": "https://play-lh.googleusercontent.com/DsLFbYlkQeah-R6gWYdstbgmy6PwQjVDCvNFfLnV2d2Ki6vYq0ZET2IwSq9PS-rK7aHlvXpPBcSKlSaoH45LHAc=s256",
+   "section_de": "Rollenspiele",
+   "section_en": "Role-playing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.trophymanager.pro11",
+   "name": "Pro 11 - Fußball Manager",
+   "icon": "https://play-lh.googleusercontent.com/tKo7H0Y56R2szoIios1r5yo9DA6MMUqH4uVNE1mhTyFDYqklGL0H8nge8ZTAPt_hiM3yPl-Lw4Y8eErwChcvyg=s256",
+   "section_de": "Sport",
+   "section_en": "Sports",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "football.legacy",
+   "name": "Football Legacy Fußball",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYcOxPghpqQh-81lM8FeRZqX0B-kdljJK0LwqOHm3ocr01kwdLYT0Q2XEqVnpVu9XbGw8U3FhSMoYT0Q4nspFVql7Ubxb01=s256",
+   "section_de": "Sport",
+   "section_en": "Sports",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.miniclip.autosoccer",
+   "name": "Soccer Duel: Fußball Spiele",
+   "icon": "https://play-lh.googleusercontent.com/wMP86-kEOBmU1pI__rdp1OMtGeSMLJqHfuD3uOuY7_cprsB9gyhMC6zyHdHP8Pfr_dkQ9m5nfVeK1Cq4eiUtQw=s256",
+   "section_de": "Sport",
+   "section_en": "Sports",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.ffgames.racingincar2",
+   "name": "Racing in Car 2",
+   "icon": "https://play-lh.googleusercontent.com/Sl5wSJyMz8ncE7imDOsE6w5203kQWiPxg3xnhZyRm58GgOFOZgLugDQsNfd_jB6H2eKstXwu4aLDHdpnKbybcg=s256",
+   "section_de": "Rennspiele",
+   "section_en": "Racing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.fingersoft.hcr2",
+   "name": "Hill Climb Racing 2",
+   "icon": "https://play-lh.googleusercontent.com/txB7-bJOtbijarGbXMB4hMmwFM3Xp_zyR3esLFMBco2wIGsrodNow8_HZSjKNgHT3GhPdBunMf6Fu_kJmwe57g=s256",
+   "section_de": "Rennspiele",
+   "section_en": "Racing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.MadOut.BIG",
+   "name": "MadOut 2: Autorennspiel Online",
+   "icon": "https://play-lh.googleusercontent.com/2eSb9TG9zaS6IHmc-P8cYoDAGV7rPeOaR6v8OK_t_h3GpsnRgMaQLYPPSldQPJtbcFKC5WjVDvTiVwfwimw4Gw=s256",
+   "section_de": "Rennspiele",
+   "section_en": "Racing",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.funcube.loa",
+   "name": "Legend of Ace",
+   "icon": "https://play-lh.googleusercontent.com/PU8Qm9JxThPLdWeen1w3kkdPiUk3hpWYiYa0dZ3_k0uZahGpD-0jLT0DDNqsWE2w19g8nUAo2cg_o8BxuYkiWRs=s256",
+   "section_de": "MOBA",
+   "section_en": "MOBA",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.netease.g78na.gb",
+   "name": "Onmyoji Arena",
+   "icon": "https://play-lh.googleusercontent.com/9Q_fxr4mZhHoYQyYriRtHJt2-KbWDSD8jdwy25C916x6QKCkOIgvcl87VPMcIQZGnPblhT1rEcWuGCMcJy4uxhI=s256",
+   "section_de": "MOBA",
+   "section_en": "MOBA",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.bandainamcoent.dbgekishinsquadra",
+   "name": "DRAGON BALL GEKISHIN SQUADRA",
+   "icon": "https://play-lh.googleusercontent.com/TqqdRA7lVJfBWaFa1JSipDIudm-4HmQ5xkp53PB5V4iSGASiGFeF19DWXJrwNthCgHanIfDZ3hNeHuQpVKMqVw=s256",
+   "section_de": "MOBA",
+   "section_en": "MOBA",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.tencent.igfit",
+   "name": "PUBG MOBILE FLASH",
+   "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+   "section_de": "Battle Royale",
+   "section_en": "Battle Royale",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.indusgame.play",
+   "name": "Prime Rush:",
+   "icon": "https://play-lh.googleusercontent.com/5GZdAI6Ke7o64k_xjnzIYbCiVUsY-09TcnVc5tgnNab5vjCyuAWscWxxzGK_laJTy4OnZ8Lq4vdKFOW-kRHG1w=s256",
+   "section_de": "Battle Royale",
+   "section_en": "Battle Royale",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.aboutfun.battlelegends",
+   "name": "WarFriends Legends PvP Shooter",
+   "icon": "https://play-lh.googleusercontent.com/PjmcpPAHvLNVAhBnQJcxmdVTuxi2MUEF02w_4S0KvFp6wushaMek0FVRAJQA7J3hmLsg0R5kUYQNG_ykfyg9Jw=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-14"
+  },
+  {
+   "pkg": "com.gameloft.android.ANMP.GloftFWHM",
+   "name": "Sniper Fury: Schießspiel",
+   "icon": "https://play-lh.googleusercontent.com/daQCR6FyEMcDOVC5RMjIYptdWYphj1yNTP6nPnf2axhwlfwyqALNdqcXyxtk1Mm43c8Zn_LIKKHDDM_GM1So0A=s256",
+   "section_de": "Shooter",
+   "section_en": "Shooters",
+   "date": "2026-12-14"
+  },
+  {
    "pkg": "com.abedalkareem.minigames",
    "name": "Mini Games - Retro-Arcade",
    "icon": "https://play-lh.googleusercontent.com/qletEaUQ9N_RiYLw1PZ_8DEQ8b09Rx93yFVOBUWyIKvj3B3qBB4-DjuUPC7eEwve-zMZJClDb3pONY-nnV-yEA=s256",
@@ -22,86 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/CqknSvZU7GfmIbVM3_omawc_-ffVsV527EpMNRjkfK4FJSlT82VXUqhAUHd1D3sUeEFmSONKiXL9PzSVHk4cDA=s256",
    "section_de": "Simulation",
    "section_en": "Simulation",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.candywriter.bitlife",
-   "name": "BitLife – Lebenssimulation",
-   "icon": "https://play-lh.googleusercontent.com/0D-AXMVTIpwN_Oz-OZcmnvYfm4VHK-eBZ3fSrbCFp5e-WcxCxURFGqYWLhCdx4MkxSRK7RlYKBgOsgZTpSFtUw=s256",
-   "section_de": "Simulation",
-   "section_en": "Simulation",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.gameinsight.airport",
-   "name": "Airport City: Tycoon Manager",
-   "icon": "https://play-lh.googleusercontent.com/EXYyu4wbl02PQhvwjfKtjon_pqO0tB3taDXt7BbrnKQNFkQ7lwKxLXvsOIS_Ve3RkRkWSNnERzEK9aRn851o=s256",
-   "section_de": "Simulation",
-   "section_en": "Simulation",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.tzargamestudio.endless",
-   "name": "Total RPG im klassischen Stil",
-   "icon": "https://play-lh.googleusercontent.com/5f6FxbG8kv3PDcUrl22maIQn4J4evaS4FDfv5L2YYf8ZF-12ueHoWWxJi5SnUdS6IlpIpjrpl_F92aMKFWt36w=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.aldagames.polygonfantasy",
-   "name": "Polygon Fantasy: Action-RPG",
-   "icon": "https://play-lh.googleusercontent.com/1DLgTBuq4x7TDecOEjRE7muvBztdLnHfva9byGmL3TLwaM5lMl9jQZTqcULA4HmjiBqSZooOYWjV4OoRjCEUdCY=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.flaregames.nonstop.action.rpg",
-   "name": "Nonstop Knight 2 - Action RPG",
-   "icon": "https://play-lh.googleusercontent.com/DQnghJ3m8JKd0IE0FUECvHT_oeMPhHUUIg5O5HAAV5QftM3dP9D9cw8FTz54ITDCRijSpOGSd_M2bXhfVjVflbk=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "net.hexage.reaper",
-   "name": "Reaper",
-   "icon": "https://play-lh.googleusercontent.com/ZimmNl8ZtwtvzE1w34aZw_40y5fZPZrBgP3erwhr4K_ekLIIkkyILIAsBmh4zJjAqPj5hhKx5N3ctOCaZX4=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.AlfaBravo.CombatMaster",
-   "name": "Combat Master Mobile FPS",
-   "icon": "https://play-lh.googleusercontent.com/en3g1dM5nDUEcoeGkSsCkj7BXOU7afvfuas7xUnu-PkQNg9DoiOX-NJFpBPczYXCKkN9IFSA9stBPnyf-cSs=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.gamedevltd.wwh",
-   "name": "World War Heroes: Ballerspiele",
-   "icon": "https://play-lh.googleusercontent.com/A3vX6NM_pZY-PJ0NE7awYXai8bav5OF7fDlmIF72JCfdaOjW6aL9dI4S64JBY76Ax8UFoehMrdDO9mjoFEjG=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.edkongames.ww2",
-   "name": "World War 2: Online Spiele FPS",
-   "icon": "https://play-lh.googleusercontent.com/xCx5h2Mht_IqWPS52sJCUT9f_RJPjqcyXiOpx-0dpbyljPR6qriwLVkbEQBqBHsZeO8sVq23B3WhsJuvWv7ph00=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.my.warface.online.fps.pvp.action.shooter",
-   "name": "Warface GO: Ballerspiele FPS",
-   "icon": "https://play-lh.googleusercontent.com/kGRImBJg9Tvt74HZUZlipKW9whE9VYBYSfA5JwEZ6wzBtnqfyagJ1-2HHqFdtL8nQdIVHdS2zbco1xCVkCiP=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
    "date": "2026-12-07"
   }
  ]
