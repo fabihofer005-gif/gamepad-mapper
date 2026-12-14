@@ -39,6 +39,16 @@ class TouchEngine(private val svc: AccessibilityService) {
         var lastY = y
         var stroke: GestureDescription.StrokeDescription? = null
         var wantUp = false
+
+        /**
+         * Joystick-Finger (restartAtHome): nach dem Aufsetzen so lange in der Mitte bleiben.
+         * Spiele mit "schwebendem" Joystick (z. B. Arena Breakout) setzen den Mittelpunkt dort, wo der
+         * Finger im ersten Bild liegt. Kommen Aufsetzen und Bewegung im selben Bild an, liegt der
+         * Mittelpunkt schon am Rand -> die Figur bleibt stehen, bis man den Stick loslässt.
+         */
+        var settleUntil = 0L
+
+        fun settling(now: Long) = restartAtHome && now < settleUntil
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -168,12 +178,24 @@ class TouchEngine(private val svc: AccessibilityService) {
         open = true
     }
 
+    private val settleRunnable = Runnable { kick() }
+
     private fun step() {
         if (inFlight != 0) return
+        val t = now()
         val changed = fingers.values.any {
-            it.stroke == null || it.wantUp || it.x != it.lastX || it.y != it.lastY
+            it.stroke == null || it.wantUp || ((it.x != it.lastX || it.y != it.lastY) && !it.settling(t))
         }
-        if (!changed) return
+        if (!changed) {
+            // Nur ein Joystick wartet noch in der Mitte -> danach weitermachen
+            val wait = fingers.values.filter { it.settling(t) && (it.x != it.lastX || it.y != it.lastY) }
+                .minOfOrNull { it.settleUntil }
+            if (wait != null) {
+                handler.removeCallbacks(settleRunnable)
+                handler.postDelayed(settleRunnable, (wait - t).coerceAtLeast(1L))
+            }
+            return
+        }
 
         // Gehen Androids Finger-Nummern aus? Dann erst alle kurz abheben.
         val newStrokes = fingers.values.count { it.stroke == null && !it.wantUp }
@@ -207,7 +229,9 @@ class TouchEngine(private val svc: AccessibilityService) {
             if (count >= maxStrokes) continue
             val isNew = prev == null
             val ending = f.wantUp
-            val moved = f.x != f.lastX || f.y != f.lastY
+            if (isNew && f.restartAtHome) f.settleUntil = t + SETTLE_MS
+            // Ein Joystick-Finger bewegt sich erst, wenn er sich in der Mitte "gesetzt" hat
+            val moved = (f.x != f.lastX || f.y != f.lastY) && !f.settling(t)
             val path = Path()
             path.moveTo(f.lastX, f.lastY)
             if (moved) path.lineTo(f.x, f.y)
@@ -255,6 +279,10 @@ class TouchEngine(private val svc: AccessibilityService) {
         }
         send(builder.build(), anyOpen)
         // Weitere Wechsel stehen noch aus -> gleich nach der Antwort weitermachen (kick in onCompleted)
+        fingers.values.filter { it.settling(t) }.minOfOrNull { it.settleUntil }?.let { until ->
+            handler.removeCallbacks(settleRunnable)
+            handler.postDelayed(settleRunnable, (until - t).coerceAtLeast(1L))
+        }
     }
 
     /** Zusammensetzung der zuletzt gesendeten Nachricht (für die Diagnose). */
@@ -325,6 +353,9 @@ class TouchEngine(private val svc: AccessibilityService) {
 
         /** Neue Finger in einer fortgesetzten Nachricht setzen so viel später auf */
         const val NEW_DELAY_MS = 1L
+
+        /** So lange bleibt ein neu aufgesetzter Joystick-Finger in der Mitte (gut 3 Bilder bei 60 Hz) */
+        const val SETTLE_MS = 50L
 
         /** Android vergibt nur die Finger-Nummern 0–9 */
         const val ID_LIMIT = 10

@@ -241,6 +241,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         setMouse(false)
         removePill()
         handler.removeCallbacks(homeLong)
+        handler.removeCallbacks(recheck)
         handler.removeCallbacks(playFlush)
         handler.removeCallbacks(statusTick)
         closeQuickMenu()
@@ -293,6 +294,18 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     // ================= Welches Spiel ist offen? =================
 
+    /**
+     * Nachprüfen: Beim App-Wechsel kommen die Meldungen oft mitten im Übergang (die alte App ist noch
+     * vorne). Darum nach jeder Meldung kurz später nochmal schauen – sonst bleibt PadMapper beim
+     * Zurückkehren ins Spiel manchmal "aus" (kein 🎮, keine Eingaben).
+     */
+    private val recheck = Runnable { detectForeground() }
+
+    private fun scheduleRecheck(delay: Long) {
+        handler.removeCallbacks(recheck)
+        handler.postDelayed(recheck, delay)
+    }
+
     fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (!started) return
         val type = event.eventType
@@ -300,9 +313,19 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (editor != null) return
         if (type == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
             val t = SystemClock.uptimeMillis()
-            if (t - lastWindowsCheck < 700) return
+            if (t - lastWindowsCheck < 700) {
+                // zu schnell hintereinander: nicht verwerfen, sondern gleich nachprüfen
+                scheduleRecheck(700 - (t - lastWindowsCheck))
+                return
+            }
             lastWindowsCheck = t
         }
+        detectForeground()
+        scheduleRecheck(900)
+    }
+
+    private fun detectForeground() {
+        if (!started || editor != null) return
         val pkg = foregroundPkg() ?: return
         if (pkg == svc.packageName) {
             if (currentPkg != null) switchTo(null)
@@ -420,10 +443,14 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun applyStickSource() {
         if (Build.VERSION.SDK_INT < 34) return
         val want = wantSticks()
-        if (want == sticksClaimed) return
         try {
             val info = svc.serviceInfo ?: return
-            info.motionEventSources = if (want) InputDevice.SOURCE_JOYSTICK else 0
+            val target = if (want) InputDevice.SOURCE_JOYSTICK else 0
+            if (info.motionEventSources == target) {
+                sticksClaimed = want
+                return
+            }
+            info.motionEventSources = target
             svc.serviceInfo = info
             sticksClaimed = want
         } catch (e: Exception) {
