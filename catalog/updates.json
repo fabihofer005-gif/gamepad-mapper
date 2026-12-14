@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14 07:42",
+ "updated": "2026-12-14 19:03",
  "games": {
   "com.activision.callofduty.shooter": {
    "v": "1.0.60",
@@ -43,9 +43,9 @@
    "text": "NEUE SAISON IN BATTLE ROYALE: Die nächste Ära von Battle Royale ist da. Erringe einen epischen Sieg und werde zu einem Unendlichen: Lande in einem laufenden Match mit deiner siegreichen Ausrüstung aus dem letzten Match. Wenn du in einem neuen Match landest, fegt eine Schockwelle über die neue „Barrier Bay“-Karte, die Schauplätze verwandelt, seltene Geister hervor lockt und neue Waffen mit dem Häufigkeitsgrad „Unendlich“ für alle freischaltet. Gewinne erneut und stürze dich ins nächste Match."
   },
   "com.gameloft.android.ANMP.GloftFWHM": {
-   "v": "8.1.0h",
-   "date": "2026-10-02",
-   "text": "Neues zeitlich begrenztes Event!\n – Ein Event mit hohem Einsatz, bei dem Spieler taktische Gadgets einsetzen, um stille Alarme zu umgehen und seltene Informationen zu beschaffen.\n\nNeuer Dämon und neues Element!\n– Ein Kristall-Dämon hat sich weiterentwickelt. Er kann mit dem kommenden Mond-Element leicht verwundet werden und ist weniger anfällig für das Wasser-Element."
+   "v": "8.2.0d",
+   "date": "2026-12-11",
+   "text": "- Der Kristall-Dämon kehrt mit einer neuen Umgebungsgrafik und neuen Elementen für Snipers zurück.\n- Neue Funktion – Veteranenschatz: Bietet langjährigen Spielern durch die Teilnahme an verschiedenen Spielevents spezielle Boosts und Belohnungen.\n- Neue Truppkameraden der Stufe 17 eingeführt + Möglichkeit, Truppkameraden von Stufe 15 auf Stufe 16 zu verbessern.\n- Raub in der geheimen Schatzkammer: Die Preismechanik für Geräte wurde angepasst, um mehr neue Spieler anzulocken."
   },
   "com.edkongames.mobs": {
    "v": "10.19",
@@ -219,7 +219,7 @@
   },
   "com.naturalmotion.customstreetracer2": {
    "v": "6.8.0",
-   "date": "2026-11-25",
+   "date": "2026-12-14",
    "text": "Eine neue Version geht an den Start! Aktualisiere die App, um Fehlerbehebungen, neue Events und das Neueste aus der „Fast & Furious“-Reihe zu erhalten."
   },
   "com.ea.game.nfs14_row": {
@@ -273,14 +273,14 @@
    "text": "Time to get spooky! Play Halloween Season Now!\nGet ready to spook everyone with 2 epic cars and thrilling modifications! Don’t miss Drift Max Pro drift racing experience with these 2 new exclusive cars, 30 decals, 7 rims and 7 spoilers!"
   },
   "com.aim.racing": {
-   "v": "7.26.0",
+   "v": "7.27.0",
    "date": "2026-12-11",
-   "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update."
+   "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Huge performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update."
   },
   "com.fingersoft.hcr2": {
-   "v": "1.76.1",
-   "date": "2026-12-07",
-   "text": "🚀 10 YEARS OF HCR2: ANNIVERSARY UPDATE!\n• SURVIVE \"The Climb\": Roguelike deck-building challenge.\n• EXPLORE \"The Great Below\": Master floating underground tracks.\n• RACE \"The Deep Caverns Cup\": Speed through perilous dark tunnels.\n• FUSE-O-MATIC: Turn 10 Legendary parts into 1 Mythic part.\n• EARN Loyalty Bits: Unlock rewards in the new Loyalty Shop.\n• COLLECT Lore Pages: Reveal secrets in the Canyon Chronicle.\n• Plus 10th-anniversary skins, offers & fixes!"
+   "v": "1.77.0",
+   "date": "2026-12-14",
+   "text": "• New Vehicle: D-Forcer: Fancy some buoyancy or prefer more downforce? Flick the switch to choose your desired driving mode!\n• Havoc Mastery: Get ready to wreak some Havoc mastery, going live on January 4th!\n• The Climb - The Driftmas D-Tour season: New season, new mechanics! This detour is all about racing\n• Daily Task Update: New UI, seasonal tasks, go button and more!\n• Track Editor: The Great Below\n• Minor fixes"
   },
   "com.ffgames.racingincar2": {
    "v": "2.0",
@@ -319,7 +319,7 @@
   },
   "com.miniclip.minifootball": {
    "v": "4.18.1",
-   "date": "2026-11-23",
+   "date": "2026-12-14",
    "text": "Dark Cyber startet am 19. November:\n\n• Neu dabei: Icy Veins (ein mythischer Torwart) und Slim Striker (ein legendärer Angreifer) – verstärke dein Team mit ihnen!\n• Booster-Karten: eine völlig neue Art, deine Charaktere aufzuleveln!\n• Diverse kleinere Gameplay-Verbesserungen und Fehlerbehebungen"
   },
   "com.miniclip.autosoccer": {
@@ -339,7 +339,7 @@
   },
   "com.soccer.score.star": {
    "v": "0.3.94",
-   "date": "2026-12-03",
+   "date": "2026-12-14",
    "text": "Fügen Sie neue Saison hinzu\nWeg zur Meisterschaft: Neue täglich rotierende Kapitel\nTägliche Herausforderung: TRICK ODER ZIEL Saison"
   },
   "com.sega.FootballClubChampions": {
@@ -353,8 +353,8 @@
    "text": "- Facebook login session bug fix"
   },
   "com.xten.ufl": {
-   "v": "17.0.0",
-   "date": "2026-12-08",
+   "v": "17.1.0",
+   "date": "2026-12-12",
    "text": "Kader und Spielerporträts sind jetzt auf dem Stand der Sommertransfers 2026. Im neuen Halbzeitmenü können Sie Spieler auswechseln oder die Taktik ändern. Weniger Unterbrechungen bei Vertragsabschlüssen, beim Laden von Partien auf Android und beim Öffnen von Lobbys. Spielerwerte fallen auf dem Platz stärker ins Gewicht."
   },
   "com.firsttouchgames.story": {
@@ -579,7 +579,7 @@
   },
   "com.madfingergames.deadtrigger": {
    "v": "2.3.4",
-   "date": "2026-09-01",
+   "date": "2026-12-11",
    "text": "Tolle Neuigkeiten! Wir haben Update 2.3.4 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit."
   },
   "com.agaming.reporterii": {
@@ -608,9 +608,9 @@
    "text": "- Updated the Google Play Billing library\n- Updated the target API level"
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.58",
-   "date": "2026-12-10",
-   "text": "- Neue Level hinzugefügt.\n- Weihnachten ist da! Genieße festliche Dekorationen und weihnachtliche Level.\n- Neue Hinweis- und Sanduhr-Pakete im Shop.\n- Stabilität und Leistung verbessert.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!"
+   "v": "1.59",
+   "date": "2026-12-14",
+   "text": "- Zeitlich begrenzte Weihnachts- und Neujahrspakete kommen bald!\n- Flüssigerer Spielstart.\n- Grafikfehler in einigen Leveln behoben.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!"
   },
   "com.game.tombbusters": {
    "v": "1.34.29.003",
@@ -662,11 +662,6 @@
    "date": "2026-07-05",
    "text": "⭐ Bug fix: Rewarded ads sometimes did not give rewards\n⭐ Fast Loading\n⭐ Prestige\n⭐ Tournament\n⭐ Iron Bug Fix\n⭐ Starter Pack Fix\n⭐ Daily Ads Fix\n⭐ Prestige Balancing\n⭐ Field Bug Fix"
   },
-  "com.KG.Craftix": {
-   "v": "Varies with device",
-   "date": "2026-12-03",
-   "text": "Version 1.11.9 is now available!\nWe've added pets and fragments, and fixed a bunch of bugs! Join us!"
-  },
   "com.candyrufusgames.survivalcraft": {
    "v": "1.29.57.1",
    "date": "2026-11-10",
@@ -688,7 +683,7 @@
    "text": "– Fehler behoben und Stabilität der Anwendung verbessert"
   },
   "com.supercell.clashofclans": {
-   "v": "19.32.18",
+   "v": "19.32.21",
    "date": "2026-12-11",
    "text": "Fehlerbeh. und Verbesserungen\n\n· Spielfehler ade: Im letzten Update wurden zahlreiche Bugs ausgemerzt.\n\n· Hochqualitativ: Im letzten Update wurden zahlreiche Quality-of-Life-Verbesserungen eingeführt."
   },
@@ -699,7 +694,7 @@
   },
   "com.geargames.aow": {
    "v": "6.11.26",
-   "date": "2026-12-03",
+   "date": "2026-12-14",
    "text": "Folgende Fehler wurden behoben:\n- Desynchronisation im Kampf bei aktiver Psion-Fähigkeit\n- Fehler bei Beschriftungen und Fraktionszuordnungen von Waren im Shop und auf dem Schwarzmarkt\n- Fehlerhafte Titel, Beschriftungen, Filter und Bannertexte im Shop und im Aktionsfenster\n- \"null\" in übersetzten Chatnachrichten\n- Die Sprachausgabe des Skorpions wurde aktualisiert\n- Im Support-Chat können nun Bilder gesendet und angesehen werden\n- Fehlerhafte Anzeige eroberter Punkte im Kriegsnebel"
   },
   "com.fun.lastwar.gp": {
@@ -739,8 +734,8 @@
   },
   "com.gameloft.android.ANMP.GloftGHHM": {
    "v": "Varies with device",
-   "date": "2026-11-13",
-   "text": "Stahl klirrt im Reich. Ein neuer Ort der Bewährung ist entstanden, und nur die Würdigen bleiben in Erinnerung.\n\n- Kommandanten-Arena. Hier werden Anführer vor dem Reich geprüft. Schicke deine Kommandanten gegen jene rivalisierender Herrscher, steige an die Spitze und hol dir die Belohnungen.\n- Neue Sets. Schwerter, Speere und Kavallerie erhalten je ein neues Set.\n\nWir haben zudem Fehler behoben und die Leistung für ein flüssigeres Reich verbessert.\n\nMöge das Reich deinen Namen nie vergessen!"
+   "date": "2026-12-11",
+   "text": "Das Schwert ist aus dem Stein gezogen. Camelot zieht in den Krieg.\n\n- König Arthur. Der Junge, der die Klinge befreite, tritt als neuer Kommandant deinen Reihen bei, an seiner Seite Merlin und Morgana, alle mit mythischer Macht.\n- Erbstücke. Relikte, gebunden an die Legenden, die sie tragen. Schalte sie frei und verbessere sie, um ihre Träger im Kampf zu stärken.\n- Kommandanten-Klasse. Eine neue Champion-Klasse für deine Heerführer, und die bestehenden erreichen neue Höhen.\n\nLang lebe der König!"
   },
   "azurgames.idle.war": {
    "v": "3.4.1",
@@ -773,8 +768,8 @@
    "text": "Sul Sul! FreePlay-Festlichkeiten bringt unsere Feier zum 15. Geburtstag nach Sim Town!\n\nTauche ein in eine Welt voller Geburtstagspartys, Gratisgeschenke und gemütlicher Winterfeiern.\n- Events zum 15. Geburtstag: Hole dir tägliche Geschenke, schalte die Plumbob-Villa frei und feiere mit deinen Sims!\n- Feiertagsquests: Rette die Feiertage und erringe festliche Belohnungen!\n- NEU! Saisonpässe: Schalte zwei neue Saisonpässen mit Geburtstags- und Feiertagsobjekten frei!\n\nDie Festtage haben begonnen!"
   },
   "com.outerminds.tubular": {
-   "v": "2.92.1",
-   "date": "2026-12-08",
+   "v": "2.93.0",
+   "date": "2026-12-11",
    "text": "Feierliches Festtags-Update\nNeue Masken für die Feier\nNeue Token-Track-Elemente"
   },
   "com.HoYoverse.Planet": {
@@ -888,8 +883,8 @@
    "text": "Stability and performance improvements."
   },
   "com.halfbrick.dantheman": {
-   "v": "1.14.14",
-   "date": "2026-12-10",
+   "v": "1.14.15",
+   "date": "2026-12-14",
    "text": "- Dein Held, dein Hautton: Wähle den Hautton deines individuellen Charakters.\n- Verbesserte Übersetzungen in allen Sprachen.\n- Fehlerbehebungen."
   },
   "com.proxima.dfm": {
