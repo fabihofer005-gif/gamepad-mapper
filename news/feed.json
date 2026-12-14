@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-14T02:32:06Z",
+ "updated": "2026-12-14T09:12:08Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - PURANA KHILADI JAAG RAHA HAIN | CONQUEROR RANK 200",
+   "url": "https://www.youtube.com/watch?v=EJd4p-sshTA",
+   "image": "https://i.ytimg.com/vi/EJd4p-sshTA/hqdefault.jpg",
+   "date": "2026-12-14T04:41:51+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -75,14 +83,6 @@
   },
   {
    "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 1 | PUBG MOBILE Global Championship",
-   "url": "https://www.youtube.com/watch?v=UrbARJFdnVc",
-   "image": "https://i.ytimg.com/vi/UrbARJFdnVc/hqdefault.jpg",
-   "date": "2026-12-11T17:22:12+00:00"
-  },
-  {
-   "kind": "video",
    "source": "Bobby Plays",
    "title": "Top 10 META Guns in COD Mobile Season 11 (after balance changes)",
    "url": "https://www.youtube.com/watch?v=4bchWINmpsQ",
@@ -131,6 +131,30 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Make a Story! Full Walkthrough (Roblox): All Chapters",
+   "url": "https://mobilegaminghub.com/make-a-story-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/make-a-story-00-cover.jpg?w=480",
+   "date": "2026-12-14T05:58:46Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Escape Club Snowman Village Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/escape-club-snowman-village-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/escape-club-snowman-village-00-cover.jpg?w=480",
+   "date": "2026-12-14T05:54:47Z"
+  },
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Monopoly GO Free Dice Rolls Links (Dec 2026)",
+   "url": "https://gamerant.com/monopoly-go-how-to-get-free-dice-roll-links-today/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/11/monopoly-go-free-dice-links.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-14T03:00:24Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -197,22 +221,6 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Zenless Zone Zero Tier List (December 2026): Best Characters Ranked",
-   "url": "https://mobilegaminghub.com/zenless-zone-zero-tier-list/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/zenless-zone-zero-tier-list-cover.jpg?w=480",
-   "date": "2026-12-11T16:19:35Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Upcoming Mobile Games January 2027: Release Dates for iOS and Android",
-   "url": "https://mobilegaminghub.com/upcoming-mobile-games-january-2027/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/upcoming-mobile-games-january-2027-cover.jpg?w=480",
-   "date": "2026-12-11T16:16:55Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Fortnite Complete Guide",
    "url": "https://gamerant.com/fortnite-complete-guide-beginner-tips-tricks-build-quests-battle-pass-skins-weapons-lego/",
@@ -258,14 +266,6 @@
    "url": "https://gamerant.com/petit-planet-photo-neighbor-smiley-expression/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/petit-planet-neighbor-photo-smiley-feature.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-07T21:24:38Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Petit Planet: How to Level Up the Luca Arbor Fast (All Level Rewards)",
-   "url": "https://gamerant.com/petit-planet-level-up-luca-arbor-fast-rewards/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/petit-planet-luca-arbor-level-up-feature.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-07T16:55:50Z"
   },
   {
    "kind": "article",
