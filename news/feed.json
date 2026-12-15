@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-15T02:19:07Z",
+ "updated": "2026-12-15T08:44:31Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - CONQEUROR LOBBY CHICKEN ONLY | GODL Matches WP on !kick",
+   "url": "https://www.youtube.com/watch?v=3X0QsL8M5iI",
+   "image": "https://i.ytimg.com/vi/3X0QsL8M5iI/hqdefault.jpg",
+   "date": "2026-12-15T05:42:14+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -67,14 +75,6 @@
   },
   {
    "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴WATCH PARTY - PMGC Grand Finals | Day 2 w/ DYNAMO GAMING",
-   "url": "https://www.youtube.com/watch?v=GsdXmexmcNo",
-   "image": "https://i.ytimg.com/vi/GsdXmexmcNo/hqdefault.jpg",
-   "date": "2026-12-12T16:43:15+00:00"
-  },
-  {
-   "kind": "video",
    "source": "iFerg",
    "title": "$10,000 BRL DECEMBER DUOS TOURNAMENT in COD Mobile...",
    "url": "https://www.youtube.com/watch?v=iMZT0bPwfmA",
@@ -131,6 +131,30 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Terminal Escape Room Dino Town Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/terminal-escape-room-season-2-part-2-dino-town-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/terminal-s2-dino-town-00-cover.jpg?w=480",
+   "date": "2026-12-15T05:29:56Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Survive the Liminal Train Walkthrough (Roblox): 12 Minigames",
+   "url": "https://mobilegaminghub.com/survive-the-liminal-train-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/survive-the-liminal-train-00-cover.jpg?w=480",
+   "date": "2026-12-15T05:29:04Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "GOOF [HORROR] Chapter 1 Walkthrough (Roblox): All Gun Parts",
+   "url": "https://mobilegaminghub.com/goof-horror-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/goof-horror-00-cover.jpg?w=480",
+   "date": "2026-12-15T05:25:23Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -194,30 +218,6 @@
    "url": "https://www.techradar.com/phones/krillion-has-taken-the-internet-by-storm-i-spoke-to-gamers-and-publishers-about-what-the-browser-based-trivia-phenomenon-could-mean-for-the-future-of-mobile-gaming-i-play-it-every-day-when-i-wake-up",
    "image": "https://cdn.mos.cms.futurecdn.net/fdNNWghrf8jiDuiwBddHL9-480-80.jpg",
    "date": "2026-12-12T18:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "My Dear Obsession Full Walkthrough (Roblox): All 3 Chapters",
-   "url": "https://mobilegaminghub.com/my-dear-obsession-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/my-dear-obsession-00-cover.jpg?w=480",
-   "date": "2026-12-12T05:48:43Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "HITBLOX Banque Halden Walkthrough (Roblox): Ghost Run",
-   "url": "https://mobilegaminghub.com/hitblox-banque-halden-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/hitblox-banque-halden-00-cover.jpg?w=480",
-   "date": "2026-12-12T05:42:57Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Mobile Legends Tier List (December 2026): Best Heroes Ranked",
-   "url": "https://mobilegaminghub.com/mobile-legends-tier-list/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/mobile-legends-tier-list-cover.jpg?w=480",
-   "date": "2026-12-11T16:19:38Z"
   },
   {
    "kind": "article",
