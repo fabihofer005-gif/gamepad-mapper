@@ -310,8 +310,10 @@ class GamepadMode(private val svc: AccessibilityService) {
             return
         }
         if (pkg == "com.android.systemui" || pkg == "android" || pkg == currentImePkg()) return
-        // Dialoge, Popups, Menüs einer anderen App: kein echter App-Wechsel
-        if (!isActivity(pkg, cls)) return
+        // Spiele und Apps mit Belegung: jede Meldung zählt (auch der Startbildschirm/Splash beim Starten).
+        // Bei allen anderen Apps nur ganze Bildschirme – Dialoge und Popups sind kein App-Wechsel.
+        val known = pkg == currentPkg || isGame(pkg) || ProfileStore.forPackage(pkg) != null
+        if (!known && !isActivity(pkg, cls)) return
         if (pkg == currentPkg) {
             applyKeyboard()
             return
