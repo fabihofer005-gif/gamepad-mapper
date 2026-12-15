@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-15 07:23",
+ "updated": "2026-12-15 18:56",
  "games": {
   "com.activision.callofduty.shooter": {
    "v": "1.0.60",
@@ -14,7 +14,7 @@
   },
   "com.criticalforceentertainment.criticalops": {
    "v": "1.90.2.f3471",
-   "date": "2026-12-13",
+   "date": "2026-12-15",
    "text": "Servergesteuerte Bewegung"
   },
   "com.madfingergames.legends": {
@@ -33,9 +33,9 @@
    "text": "Die Saison Nordische Plünderer hat begonnen!🌊🪓\nNeue Waffe: AR-57💥\nNeue Waffen-Prototypen: Drakkar🛶 & Kaltstahl🚂\nNeue Charakter-Prototypen: Thorfinn🐺 & Freya👸🏼\nNeu: Helm, Rüstung, Stiefel & Anhänger🛡️💨\nNeue Handschuhe & Verbrauchsgegenstände🧤💣\nNeuer Kampfpass, Saisonale Ziehung & Lucky Draw⛵️🧊\nNeue Karten: Little Havana🌴 & Winterkarten❄️\nFunktion zum erneuten Verbinden🔄\nFehlerbehebungen🔧\nFB: http://facebook.com/criticalstrikegame\nDC: https://discord.gg/criticalstrike"
   },
   "com.ubisoft.rainbowsixmobile.r6.fps.pvp.shooter": {
-   "v": "2.4.000",
-   "date": "2026-11-02",
-   "text": "• Neuer Operator: Jackal verstärkt die Angreifer mit seinem Eyenox Modell III, einem Augmented-Reality-Visier, mit dem er die Fußspuren von Gegnern verfolgen kann.\n• Neue Karte: Küstenlinie\n• Neues Feature: Im Modus Close Quarters gibt es jetzt 6 mögliche Zielorte, die in jeder Runde zufällig ausgewählt werden. Bleiben Sie aufmerksam und passen Sie sich in jeder Runde neu an!\n\nDie vollständigen Patch-Hinweise und weitere Informationen findet ihr auf der App-Support-Seite."
+   "v": "2.4.100",
+   "date": "2026-12-07",
+   "text": "Operation Crooked Beat markiert die letzte Saison von Rainbow Six Mobile. Vielen Dank, dass Sie Teil dieser Reise waren. Bitte beachten Sie, dass der Spielbetrieb am 15. Januar 2027 eingestellt wird.\n\n• Neuer Operator: Pulse verstärkt die Verteidiger, ausgerüstet mit dem HB‑5 Herzsensor.\n• Fröhliche Fetzerei erreicht Gipfel\n• Der Tresor ist jetzt geöffnet und enthält beliebte Sammlungen aus vergangenen Saisons.\n\nDie vollständigen Patch-Hinweise findet ihr auf der App-Support-Seite."
   },
   "com.epicgames.fortnite": {
    "v": "44.00.0-61384392-Android",
@@ -49,7 +49,7 @@
   },
   "com.edkongames.mobs": {
    "v": "10.19",
-   "date": "2026-12-01",
+   "date": "2026-12-15",
    "text": "Saison 33: „Arctic Edge“ startet am 7. Dezember 2026! Erobere die vereisten Berge mit der MAC-7-Schrotflinte und ihrem exklusiven Skin, dem DSR-1-Scharfschützengewehr und dem Kunai-Messer.\nSaisonale Events:\n- „Icebreaker“: 11. Dez. – 28. Dez.\n- „Winter Assault“: 1. Jan. – 18. Jan.\n- „Last Snow“: 22. Januar – 8. Februar."
   },
   "com.gamedevltd.modernstrike": {
@@ -274,7 +274,7 @@
   },
   "com.aim.racing": {
    "v": "7.27.0",
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Huge performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update."
   },
   "com.fingersoft.hcr2": {
@@ -318,9 +318,9 @@
    "text": "Fehlerbehebungen und Leistungsverbesserungen."
   },
   "com.miniclip.minifootball": {
-   "v": "4.18.1",
+   "v": "4.19.0",
    "date": "2026-12-14",
-   "text": "Dark Cyber startet am 19. November:\n\n• Neu dabei: Icy Veins (ein mythischer Torwart) und Slim Striker (ein legendärer Angreifer) – verstärke dein Team mit ihnen!\n• Booster-Karten: eine völlig neue Art, deine Charaktere aufzuleveln!\n• Diverse kleinere Gameplay-Verbesserungen und Fehlerbehebungen"
+   "text": "Frostbite Brawl startet am 17. Dezember:\n\n• Lerne den Stufe-5-Helden „Bavarian Brain“ (mit seinem „Temp Stamina“-Bonus) sowie die mythische Stufe-5-Verteidigerin „Vida“ kennen.\n• Bereite dich auf den Event-Shop zum Jahreswechsel vor – mit dem exklusiven „Treasure Hunt“-Paket und einem bevorstehenden Spezialturnier.\n• Gameplay-Optimierungen für weniger Abstürze, einen geringeren Arbeitsspeicherverbrauch und einen flüssigeren Spielablauf."
   },
   "com.miniclip.autosoccer": {
    "v": "9.3.0",
@@ -448,9 +448,9 @@
    "text": ""
   },
   "com.mojang.minecraftpe": {
-   "v": "1.26.70.3",
-   "date": "2026-12-02",
-   "text": "Neuigkeiten in 26.70\nVerschiedene Fehlerbehebungen"
+   "v": "1.26.71.1",
+   "date": "2026-12-14",
+   "text": "Neuigkeiten in 26.71\nVerschiedene Fehlerbehebungen"
   },
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -538,9 +538,9 @@
    "text": "- Frischer neuer Look: Freu dich auf ein ausgefeiltes Spielerlebnis mit verbesserter Grafik\n- Tägliche Herausforderungen: Schau jeden Tag vorbei, meistere Herausforderungen und verdiene tolle Belohnungen. (Bald gibt es noch mehr exklusive Beute!)"
   },
   "com.mob.volley": {
-   "v": "0.11.1",
+   "v": "1.1.0",
    "date": "2026-12-10",
-   "text": "• New characters: Shaman, Witch Doctor, QuadRocket and Power Wave\n• Necromancer revives fallen allies; Plague Doctor, Pyro, Cowboy and more got new tricks\n• Collection Bonus: every character you unlock and upgrade makes the whole team stronger\n• Up to 5 saved decks, switch right from the main screen\n• MECHANICS tab with ability videos\n• Daily resource subscriptions in the shop\n• Guarantee progress in gacha info\n• Juicier battles\n• Bug fixes"
+   "text": "• Holiday season: a Seasonal League with rewards for your leaderboard place\n• New characters: Penguin and Snowman\n• Holiday chest for candy canes in the shop\n• Christmas tree with daily gifts\n• Winter maps and Santa on a rocket\n• Player profile with stats\n• Bug fixes and improvements"
   },
   "com.kabam.marvelbattle": {
    "v": "60.0.0",
@@ -569,7 +569,7 @@
   },
   "com.pikpok.dr2.play": {
    "v": "1.89.1",
-   "date": "2026-12-02",
+   "date": "2026-12-14",
    "text": "Fehlerbehebungen und Leistungsverbesserungen."
   },
   "com.madmantragames.kamla": {
@@ -578,9 +578,9 @@
    "text": "Small Tweaks :)"
   },
   "com.madfingergames.deadtrigger": {
-   "v": "2.3.4",
+   "v": "2.3.5",
    "date": "2026-12-11",
-   "text": "Tolle Neuigkeiten! Wir haben Update 2.3.4 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit."
+   "text": "Tolle Neuigkeiten! Wir haben Update 2.3.5 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit."
   },
   "com.agaming.reporterii": {
    "v": "1.52",
@@ -661,6 +661,11 @@
    "v": "1.1.47",
    "date": "2026-07-05",
    "text": "⭐ Bug fix: Rewarded ads sometimes did not give rewards\n⭐ Fast Loading\n⭐ Prestige\n⭐ Tournament\n⭐ Iron Bug Fix\n⭐ Starter Pack Fix\n⭐ Daily Ads Fix\n⭐ Prestige Balancing\n⭐ Field Bug Fix"
+  },
+  "com.KG.Craftix": {
+   "v": "Varies with device",
+   "date": "2026-12-15",
+   "text": "The New Year update is live!\nDiscover the Ice Lord armor set, new skins, quests, and more!"
   },
   "com.candyrufusgames.survivalcraft": {
    "v": "1.29.57.1",
@@ -748,9 +753,9 @@
    "text": "Hallo Pflanz-Genies! Wir haben uns die Hirne zermartert und hinter den Kulissen einige Updates und Verbesserungen vorgenommen, mit denen der Kampf gegen die Zombies noch schöner wird. Wie immer sagen wir vielen Dank fürs Spielen!"
   },
   "com.gameloft.android.ANMP.GloftW2HM": {
-   "v": "8.7.0",
-   "date": "2026-10-30",
-   "text": "General!\n\nZwei der größten Köpfe der Geschichte sind in den Krieg eingetreten. Leonardo da Vinci, der Erfinder, dessen Entwürfe seiner Zeit voraus waren, und Nikola Tesla, der Visionär, der den Blitz bändigte, verstärken die Reihen der Leutnants.\n\nKunst, Wissenschaft und Erfindergeist stehen nun unter deinem Befehl. Einer erneuerte das Erfinden, einer die Kraft. Zwei Genies, ein Schlachtfeld.\n\nDazu kommt neue Ausrüstung für deine Leutnants: herstellen, ausrüsten, verbessern.\n\nDu bist am Zug!"
+   "v": "8.8.0",
+   "date": "2026-12-14",
+   "text": "Neues Update! Genießt neue Funktionen, Fehlerbehebungen und Verbesserungen."
   },
   "com.simutronics.b17": {
    "v": "7.9.0",
@@ -783,7 +788,7 @@
    "text": "Inhaltsreicher und in der Lage, ein paar fehler zu reparieren."
   },
   "com.trophygames.truckmanager": {
-   "v": "1.5.6",
+   "v": "1.5.7",
    "date": "2026-12-10",
    "text": "Bug fixes and performance improvements."
   },
@@ -798,9 +803,9 @@
    "text": "- Neue Links zu Feedback und Hilfecenter"
   },
   "com.fluffyfairygames.idleminertycoon": {
-   "v": "5.70.0",
-   "date": "2026-12-07",
-   "text": "• Aktualisierung von Backendsystemen 💻\n\nHast du eine gute Idee? Sende uns eine E-Mail: community@idleminertycoon.com"
+   "v": "5.71.0",
+   "date": "2026-12-15",
+   "text": "• Auf Idle Earth kommt eine neue Insel an die Oberfläche. Ihre Mysterien werden schon bald aufgedeckt! 🗺️\n• Aktualisierung von Backendsystemen 💻\n\nHast du eine gute Idee? Sende uns eine E-Mail: community@idleminertycoon.com"
   },
   "com.sparklingsociety.cityisland3": {
    "v": "3.9.0",
