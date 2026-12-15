@@ -241,7 +241,6 @@ class GamepadMode(private val svc: AccessibilityService) {
         setMouse(false)
         removePill()
         handler.removeCallbacks(homeLong)
-        handler.removeCallbacks(recheck)
         handler.removeCallbacks(playFlush)
         handler.removeCallbacks(statusTick)
         closeQuickMenu()
@@ -295,43 +294,24 @@ class GamepadMode(private val svc: AccessibilityService) {
     // ================= Welches Spiel ist offen? =================
 
     /**
-     * Nachprüfen: Beim App-Wechsel kommen die Meldungen oft mitten im Übergang (die alte App ist noch
-     * vorne). Darum nach jeder Meldung kurz später nochmal schauen – sonst bleibt PadMapper beim
-     * Zurückkehren ins Spiel manchmal "aus" (kein 🎮, keine Eingaben).
+     * Welche App ist vorne? PadMapper liest dafür KEINE Bildschirminhalte: Android meldet bei jedem
+     * Wechsel nur Paketname und Klasse des neuen Fensters (TYPE_WINDOW_STATE_CHANGED).
+     * Die Bedienungshilfe hat das Recht "Fensterinhalte abrufen" gar nicht mehr.
      */
-    private val recheck = Runnable { detectForeground() }
-
-    private fun scheduleRecheck(delay: Long) {
-        handler.removeCallbacks(recheck)
-        handler.postDelayed(recheck, delay)
-    }
-
     fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (!started) return
-        val type = event.eventType
-        if (type != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && type != AccessibilityEvent.TYPE_WINDOWS_CHANGED) return
+        if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         if (editor != null) return
-        if (type == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
-            val t = SystemClock.uptimeMillis()
-            if (t - lastWindowsCheck < 700) {
-                // zu schnell hintereinander: nicht verwerfen, sondern gleich nachprüfen
-                scheduleRecheck(700 - (t - lastWindowsCheck))
-                return
-            }
-            lastWindowsCheck = t
-        }
-        detectForeground()
-        scheduleRecheck(900)
-    }
-
-    private fun detectForeground() {
-        if (!started || editor != null) return
-        val pkg = foregroundPkg() ?: return
+        val pkg = event.packageName?.toString() ?: return
+        val cls = event.className?.toString() ?: ""
         if (pkg == svc.packageName) {
-            if (currentPkg != null) switchTo(null)
+            // nur echte Bildschirme von PadMapper zählen, nicht unsere eigenen Einblendungen
+            if (isActivity(pkg, cls) && currentPkg != null) switchTo(null)
             return
         }
-        if (pkg == "com.android.systemui" || pkg == currentImePkg()) return
+        if (pkg == "com.android.systemui" || pkg == "android" || pkg == currentImePkg()) return
+        // Dialoge, Popups, Menüs einer anderen App: kein echter App-Wechsel
+        if (!isActivity(pkg, cls)) return
         if (pkg == currentPkg) {
             applyKeyboard()
             return
@@ -339,20 +319,24 @@ class GamepadMode(private val svc: AccessibilityService) {
         switchTo(pkg)
     }
 
-    private fun foregroundPkg(): String? {
-        return try {
-            var fallback: String? = null
-            for (w in svc.windows) {
-                if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
-                val root = w.root ?: continue
-                val p = root.packageName?.toString() ?: continue
-                if (w.isActive || w.isFocused) return p
-                if (fallback == null) fallback = p
-            }
-            fallback
+    private val activityCache = HashMap<String, Boolean>()
+
+    /** Ist das ein ganzer App-Bildschirm (Activity) und nicht nur ein Dialog oder Popup? */
+    private fun isActivity(pkg: String, cls: String): Boolean {
+        if (cls.isEmpty()) return false
+        val key = "$pkg/$cls"
+        activityCache[key]?.let { return it }
+        val r = try {
+            ctx.packageManager.getActivityInfo(ComponentName(pkg, cls), 0)
+            true
         } catch (_: Exception) {
-            null
+            // App für uns nicht sichtbar: am Namen erkennen
+            cls.endsWith("Activity") || cls.contains(".activity.", ignoreCase = true) ||
+                cls.endsWith("Launcher")
         }
+        if (activityCache.size > 300) activityCache.clear()
+        activityCache[key] = r
+        return r
     }
 
     private fun currentImePkg(): String? =

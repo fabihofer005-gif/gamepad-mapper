@@ -160,7 +160,8 @@ abstract class BaseAccessibilityServiceController(
         MutableStateFlow(AccessibilityServiceInfo.FEEDBACK_HAPTIC)
 
     val serviceEventTypes: MutableStateFlow<Int> =
-        MutableStateFlow(AccessibilityEvent.TYPE_WINDOWS_CHANGED)
+        // PadMapper: TYPE_WINDOW_STATE_CHANGED liefert die App im Vordergrund ohne Fensterinhalte
+        MutableStateFlow(AccessibilityEvent.TYPE_WINDOWS_CHANGED or AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
 
     private val serviceNotificationTimeout: MutableStateFlow<Long> =
         MutableStateFlow(DEFAULT_NOTIFICATION_TIMEOUT)
