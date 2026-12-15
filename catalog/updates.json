@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14 19:03",
+ "updated": "2026-12-15 07:23",
  "games": {
   "com.activision.callofduty.shooter": {
    "v": "1.0.60",
@@ -98,9 +98,9 @@
    "text": "[Tokyo Ghoul Official Collab]\nThe ghouls are coming! Scarlet ghoul eyes herald the battle to come—the \"Tokyo Ghoul\" Collab event is launching! Join Kaneki in facing the impending threat!\n\n[New Gameplay - Blood Tide]\nThe all-new 4-player co-op PvE Zombie mode, [Blood Tide], launches on December 8!\nFight alongside your teammates, fend off wave after wave of Zombies, eliminate elite enemies and Bosses together, plant Purification Bombs, and cleanse the entire town!"
   },
   "com.wildlife.games.battle.royale.free.zooba": {
-   "v": "7.9.0",
-   "date": "2026-12-04",
-   "text": "• Weihnachten ist da: verschneite Arena, Geschenkfässer, festliche Wächter, neuer Lobby-Look und Feiertagsmusik\n• Neue Winter-Items\n• Neuer Spielmodus: Zugüberfall\n• Korrekturen an den Wild-Token-Bildschirmen"
+   "v": "7.10.0",
+   "date": "2026-12-14",
+   "text": "• Zoo-Drop-Belohnungen!\n• Neue Option in den Einstellungen, um Item-Anzeigen im Kampf auszublenden\n• Verbesserte Verwaltung der Wild-Token\n• Fehlerbehebungen: Item-Beschreibungen, Item-Rahmen im Loadout, Skin-Karte im Ticket-Shop"
   },
   "com.NeverGames.Gridpunk": {
    "v": "1.3.01",
@@ -128,9 +128,9 @@
    "text": "UPDATE 70: RANGLISTENAUFFRISCHUNG UND BRAWLIDAYS\nNovember bis Dezember 2026\n∙ Eine optimierte Rangliste für Solospieler: NEUE Design-Items sowie verbesserte Gegnersuche und Auswahl-/Sperroptionen.\n∙ 3 NEUE BRAWLER! Das Königspaar Ruby und Rey ist gemeinsam stärker!\n∙ Donnerfrösche, ein Trio magischer Amphibien, die einen SCHOCKIERENDEN Auftritt hinlegen!\n∙ Zusätzliche Pinslots, neue Spielmodi, Hyperladungen, Buffies und mehr!\n∙ Brawlpass-Saison 56: Brawl Vice\n∙ Brawlpass-Saison 57: Brawlidays"
   },
   "com.hunt.royale": {
-   "v": "3.38.0",
+   "v": "3.38.1",
    "date": "2026-11-30",
-   "text": "Update 3.38 ist da! Wir haben wichtige Fehler behoben und das Spiel auf die kommende Saison vorbereitet. Triff Grimace, unser neuestes Haustier, und mach dich bereit für das festliche Feiertags-Event! Genieße außerdem alle neuen Inhalte und Funktionen nahtlos im Querformat. Jetzt mitmachen!"
+   "text": "Der Party-Modus für zwei Spieler ist da! Lade Freunde, Clanmitglieder oder letzte Teamkollegen ein, chatte gemeinsam und spiele Co-op, Dungeons, Duel, Hunt und Boss Hunt ohne neue Einladungen nach jedem Match weiter. Prüfe den Loadout deines Partners (hunter, gear, stones, talisman, pet) oder verstecke deinen eigenen. Dazu bessere Performance, Querformat-Layout und HUD-Zoom."
   },
   "com.indusgame.play": {
    "v": "2.19.0",
@@ -393,9 +393,9 @@
    "text": "Kleine Fehlerbehebungen und Verbesserungen"
   },
   "com.pearlabyss.blackdesertm.gl": {
-   "v": "4.13.44",
-   "date": "2026-12-02",
-   "text": "- Events zum Calpheon-Ball\n- Verbesserungen der Bequemlichkeit"
+   "v": "4.13.61",
+   "date": "2026-12-10",
+   "text": "- Neue Klasse: Agent\n- Neues Boutique-Gewand: Spotlight\n- Verbesserungen der Bequemlichkeit"
   },
   "com.hottagames.nte": {
    "v": "Varies with device",
@@ -453,7 +453,7 @@
    "text": "Neuigkeiten in 26.70\nVerschiedene Fehlerbehebungen"
   },
   "com.roblox.client": {
-   "v": "Varies with device",
+   "v": "2.750.2046",
    "date": "2026-12-12",
    "text": "Damit Roblox für dich besser funktioniert, liefern wir regelmäßig Updates. Diese Updates beinhalten Fehlerbehebungen und Verbesserungen für Geschwindigkeit und Zuverlässigkeit."
   },
@@ -643,9 +643,9 @@
    "text": ""
   },
   "com.candyrufusgames.survivalcraft2": {
-   "v": "2.4.10.9",
-   "date": "2026-10-27",
-   "text": "- Added seasons\n- Added layered fog\n- Manual control of precipitation and fog in Creative mode\n- Added dirt slabs and dirt stairs\n- Added community content search & more filters\n- Updated entire UI style to use rounded shapes\n- Improved and added sound generator sounds\n- New door, chest, dispenser and wooden tools textures\n- Added explosion ground shake\n- Added Android/Chromebook mouse support\n... and many more: see full list of changes on our website"
+   "v": "Varies with device",
+   "date": "2026-12-14",
+   "text": "Added multiplayer, up to 32 players in a world"
   },
   "com.SerhiiHryn.SurvivalIsland": {
    "v": "1.8.2",
@@ -668,9 +668,9 @@
    "text": "Updated for latest Android"
   },
   "com.candyrufusgames.survivalcraft2trial": {
-   "v": "2.4.11.9",
-   "date": "2026-10-21",
-   "text": "- Added seasons\n- Added layered fog\n- Manual control of precipitation and fog in Creative mode\n- Added dirt slabs and dirt stairs\n- Added community content search & more filters\n- Updated entire UI style to use rounded shapes\n- Improved and added sound generator sounds\n- New door, chest, dispenser and wooden tools textures\n- Added explosion ground shake\n- Added Android/Chromebook mouse support\n... and many more: see full list of changes on our website"
+   "v": "Varies with device",
+   "date": "2026-12-15",
+   "text": "Added multiplayer"
   },
   "com.dbSoftware.sievolve": {
    "v": "0.4.0",
@@ -815,7 +815,7 @@
   "com.os.space.force.galaxy.alien": {
    "v": "Varies with device",
    "date": "2026-12-03",
-   "text": "- Black Friday event is here with huge sale packages!\n- Fixed some bugs."
+   "text": "- Hymn Of Winter event is back with a brand-new squad!\n- Fixed some visual effect issues."
   },
   "com.markspace.retro": {
    "v": "Varies with device",
@@ -829,7 +829,7 @@
   },
   "com.os.airforce": {
    "v": "Varies with device",
-   "date": "2026-11-21",
+   "date": "2026-12-15",
    "text": "- Fix some bugs"
   },
   "com.fntlab.arcaderush": {
