@@ -6,6 +6,8 @@ import android.view.MotionEvent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -514,53 +516,97 @@ private fun StatCard(title: String, big: String, small: String, accent: Color) {
 @Composable
 fun LaunchOverlay(icon: ImageBitmap, label: String, tint: Color) {
     val anim = remember { androidx.compose.animation.core.Animatable(0f) }
+    val from = remember { LastTile.rect }
     LaunchedEffect(Unit) {
-        anim.animateTo(1f, androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+        Haptics.launch()
+        anim.animateTo(1f, androidx.compose.animation.core.tween(1150, easing = androidx.compose.animation.core.LinearEasing))
     }
     val t = anim.value
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = (t * 1.4f).coerceAtMost(1f))),
-        contentAlignment = Alignment.Center,
-    ) {
+    // Phase 1: Kachel wächst über den ganzen Bildschirm, Phase 2: Lichtring und Name
+    val e = androidx.compose.animation.core.FastOutSlowInEasing.transform((t / 0.45f).coerceIn(0f, 1f))
+    val t2 = ((t - 0.35f) / 0.65f).coerceIn(0f, 1f)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val W = with(density) { maxWidth.toPx() }
+        val H = with(density) { maxHeight.toPx() }
+        val f = from ?: androidx.compose.ui.geometry.Rect(W / 2 - 60f, H / 2 - 60f, W / 2 + 60f, H / 2 + 60f)
+        fun lerp(a: Float, b: Float, k: Float) = a + (b - a) * k
+        val x = lerp(f.left, 0f, e)
+        val y = lerp(f.top, 0f, e)
+        val w = lerp(f.width, W, e)
+        val h = lerp(f.height, H, e)
+        val r = with(density) { lerp(22f, 0f, e).dp }
+        Box(
+            Modifier
+                .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
+                .size(with(density) { w.toDp() }, with(density) { h.toDp() })
+                .clip(RoundedCornerShape(r))
+                .background(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        listOf(tint.copy(alpha = 1f).compositeOver(Color.Black, 0.55f), Color.Black),
+                        radius = maxOf(w, h) * 0.75f,
+                    ),
+                ),
+        )
         Canvas(Modifier.fillMaxSize()) {
             val c = Offset(size.width / 2f, size.height / 2f)
             val maxR = hypot(size.width, size.height) / 2f
-            // Lichtring, der sich ausbreitet
-            drawCircle(tint.copy(alpha = (0.55f * (1f - t)).coerceAtLeast(0f)), maxR * t, c, style = Stroke(18f * (1f - t) + 2f))
-            drawCircle(tint.copy(alpha = 0.18f * t), maxR * 0.35f * (0.6f + 0.4f * t), c)
+            if (t2 > 0f) {
+                drawCircle(tint.copy(alpha = (0.55f * (1f - t2)).coerceAtLeast(0f)), maxR * t2, c, style = Stroke(18f * (1f - t2) + 2f))
+                drawCircle(tint.copy(alpha = 0.18f * t2), maxR * 0.35f * (0.6f + 0.4f * t2), c)
+            }
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            val s = 0.7f + 0.5f * t
-            Image(
-                icon,
-                contentDescription = null,
-                modifier = Modifier
-                    .size((120 * s).dp)
-                    .clip(RoundedCornerShape((28 * s).dp)),
-            )
-            Spacer(Modifier.height(18.dp))
-            Text(
-                label,
-                color = Color.White.copy(alpha = ((t - 0.3f) * 2f).coerceIn(0f, 1f)),
-                fontSize = 26.sp,
-                fontWeight = FontWeight.Medium,
-            )
-        }
+        // Icon fliegt von der Kachel in die Mitte und wächst
+        val startSize = with(density) { f.width.toDp() }
+        val iconSize = lerp(startSize.value, 150f, e).dp
+        val iconPx = with(density) { iconSize.toPx() }
+        val ix = lerp(f.left, (W - iconPx) / 2f, e)
+        val iy = lerp(f.top, (H - iconPx) / 2f - with(density) { 24.dp.toPx() } * e, e)
+        Image(
+            icon,
+            contentDescription = null,
+            modifier = Modifier
+                .offset { androidx.compose.ui.unit.IntOffset(ix.roundToInt(), iy.roundToInt()) }
+                .size(iconSize)
+                .clip(RoundedCornerShape(28.dp)),
+        )
+        Text(
+            label,
+            color = Color.White.copy(alpha = t2),
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier
+                .align(Alignment.Center)
+                .offset(y = 80.dp + (1f - t2) * 12.dp),
+        )
     }
 }
+
+/** Position der zuletzt ausgewählten Spielkachel (für den Start-Übergang). */
+object LastTile {
+    var rect: androidx.compose.ui.geometry.Rect? = null
+}
+
+private fun Color.compositeOver(bg: Color, amount: Float): Color =
+    Color(
+        red * (1 - amount) + bg.red * amount,
+        green * (1 - amount) + bg.green * amount,
+        blue * (1 - amount) + bg.blue * amount,
+        1f,
+    )
 
 // =====================================================================
 //  Trailer-Vorschau im Store: Kachel wächst fließend zum Video-Fenster,
 //  der Trailer läuft dabei schon. Nichts liegt über dem Video (YouTube-Regeln).
 // =====================================================================
 
-@android.annotation.SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun TrailerPreview(
-    yt: String,
-    title: String,
+fun GameCard(
+    yt: String?,
+    game: CatalogGame,
+    icon: ImageBitmap?,
+    installed: Boolean,
+    info: GameUpdates.Info?,
     from: androidx.compose.ui.geometry.Rect?,
     sound: Boolean,
     volume: Int,
@@ -568,9 +614,9 @@ fun TrailerPreview(
     host: TrailerHost,
     onClose: () -> Unit,
 ) {
-    val p = remember(yt) { androidx.compose.animation.core.Animatable(0f) }
-    LaunchedEffect(yt) {
-        p.animateTo(1f, androidx.compose.animation.core.tween(650, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+    val p = remember(game.pkg) { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(game.pkg) {
+        p.animateTo(1f, androidx.compose.animation.core.tween(600, easing = androidx.compose.animation.core.FastOutSlowInEasing))
     }
     val t = p.value
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -582,40 +628,139 @@ fun TrailerPreview(
     ) {
         val W = with(density) { maxWidth.toPx() }
         val H = with(density) { maxHeight.toPx() }
-        // Ziel: 16:9, mittig, etwas über der Mitte (darunter Titel und Hinweise)
-        val tw = minOf(W * 0.66f, (H * 0.62f) * 16f / 9f)
-        val th = tw * 9f / 16f
-        val tx = (W - tw) / 2f
-        val ty = (H - th) / 2f - H * 0.04f
-        val f = from ?: androidx.compose.ui.geometry.Rect(tx + tw * 0.4f, ty + th * 0.4f, tx + tw * 0.6f, ty + th * 0.6f)
+        val pad = with(density) { 18.dp.toPx() }
+        // Karte so groß wie früher das Trailer-Fenster: links Video (16:9), rechts Infos
+        val cw = minOf(W * 0.66f, (H * 0.62f) * 16f / 9f)
+        val vw = cw * 0.6f
+        val vh = vw * 9f / 16f
+        val ch = vh + pad * 2f
+        val cx = (W - cw) / 2f
+        val cy = (H - ch) / 2f
+        val f = from ?: androidx.compose.ui.geometry.Rect(cx + cw * 0.4f, cy + ch * 0.4f, cx + cw * 0.6f, cy + ch * 0.6f)
         fun lerp(a: Float, b: Float) = a + (b - a) * t
-        val x = lerp(f.left, tx)
-        val y = lerp(f.top, ty)
-        val w = lerp(f.width, tw).coerceAtLeast(1f)
-        val h = lerp(f.height, th).coerceAtLeast(1f)
+        val x = lerp(f.left, cx)
+        val y = lerp(f.top, cy)
+        val w = lerp(f.width, cw).coerceAtLeast(1f)
+        val h = lerp(f.height, ch).coerceAtLeast(1f)
+        // Videofläche wächst mit (aus der Kachel heraus)
+        val vx = lerp(f.left, cx + pad)
+        val vy = lerp(f.top, cy + pad)
+        val vW = lerp(f.width, vw).coerceAtLeast(1f)
+        val vH = lerp(f.height, vh).coerceAtLeast(1f)
+        val radius = with(density) { (26f - 6f * t).dp }
 
-        // Das Video selbst ist ein normales Android-View über der Oberfläche (siehe TrailerHost)
-        androidx.compose.runtime.SideEffect {
-            host.place(yt, x.roundToInt(), y.roundToInt(), w.roundToInt(), h.roundToInt(), sound, volume)
+        // Kartenhintergrund
+        Box(
+            Modifier
+                .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
+                .size(with(density) { w.toDp() }, with(density) { h.toDp() })
+                .clip(RoundedCornerShape(radius))
+                .background(Color(0xF0181B22))
+                .border(2.dp, accent.copy(alpha = 0.7f * t), RoundedCornerShape(radius))
+                .clickable(enabled = false) {},
+        )
+
+        if (yt != null) {
+            // Das Video ist ein normales Android-View über der Oberfläche (siehe TrailerHost); nichts liegt darüber
+            androidx.compose.runtime.SideEffect {
+                host.place(yt, vx.roundToInt(), vy.roundToInt(), vW.roundToInt(), vH.roundToInt(), sound, volume)
+            }
+            androidx.compose.runtime.DisposableEffect(yt) {
+                onDispose { host.hide() }
+            }
+        } else {
+            // Kein Trailer: großes Spielbild statt Video
+            Box(
+                Modifier
+                    .offset { androidx.compose.ui.unit.IntOffset(vx.roundToInt(), vy.roundToInt()) }
+                    .size(with(density) { vW.toDp() }, with(density) { vH.toDp() })
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color.White.copy(alpha = 0.06f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (icon != null) {
+                    Image(
+                        icon,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(with(density) { (minOf(vW, vH) * 0.7f).toDp() })
+                            .clip(RoundedCornerShape(28.dp)),
+                    )
+                }
+            }
         }
-        androidx.compose.runtime.DisposableEffect(yt) {
-            onDispose { host.hide() }
-        }
+
+        // Infos rechts
+        val ia = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
         Column(
             Modifier
-                .offset { androidx.compose.ui.unit.IntOffset(tx.roundToInt(), (ty + th + with(density) { 14.dp.toPx() }).roundToInt()) }
-                .width(with(density) { tw.toDp() }),
+                .offset { androidx.compose.ui.unit.IntOffset((cx + pad * 2 + vw).roundToInt(), (cy + pad).roundToInt()) }
+                .size(with(density) { (cw - vw - pad * 3).toDp() }, with(density) { vh.toDp() })
+                .graphicsLayer {
+                    alpha = ia
+                    translationX = (1f - ia) * 24.dp.toPx()
+                },
         ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (icon != null) {
+                    Image(
+                        icon,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(12.dp)),
+                    )
+                    Spacer(Modifier.width(12.dp))
+                }
+                Text(
+                    game.name,
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    lineHeight = 22.sp,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (game.score > 0) {
+                    Text("★ " + String.format(java.util.Locale.GERMAN, "%.1f", game.score), color = Color.White, fontSize = 14.sp)
+                    Spacer(Modifier.width(10.dp))
+                }
+                if (game.genre.isNotEmpty()) {
+                    Text(game.genre, color = Color.White.copy(alpha = 0.65f), fontSize = 14.sp, maxLines = 1)
+                }
+            }
+            Spacer(Modifier.height(6.dp))
             Text(
-                title,
-                color = Color.White.copy(alpha = t),
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
+                if (installed) tr("● Installiert", "● Installed") else tr("Nicht installiert", "Not installed"),
+                color = if (installed) Color(0xFF6FE3A1) else Color.White.copy(alpha = 0.5f),
+                fontSize = 13.sp,
             )
+            val news = info?.text?.trim().orEmpty()
+            if (news.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    tr("Neu im Spiel", "What's new") + info?.date.orEmpty().let { if (it.isNotBlank()) "  ·  $it" else "" },
+                    color = accent,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    news,
+                    color = Color.White.copy(alpha = 0.8f),
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+            }
+            Spacer(Modifier.weight(1f))
             Text(
-                tr("A  Im Play Store öffnen     B  Schließen", "A  Open in Play Store     B  Close"),
-                color = Color.White.copy(alpha = 0.6f * t),
+                if (installed) tr("A  Spielen     B  Schließen", "A  Play     B  Close") else tr("A  Im Play Store     B  Schließen", "A  Play Store     B  Close"),
+                color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp,
             )
         }

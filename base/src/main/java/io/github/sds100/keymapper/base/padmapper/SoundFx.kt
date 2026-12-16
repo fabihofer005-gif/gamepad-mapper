@@ -122,10 +122,12 @@ object SoundFx {
     }
 
     fun confirm() {
+        Haptics.tick()
         if (clicksOn) play(confirm)
     }
 
     fun back() {
+        Haptics.bump()
         if (clicksOn) play(back)
     }
 

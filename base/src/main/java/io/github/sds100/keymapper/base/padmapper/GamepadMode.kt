@@ -267,6 +267,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.removeCallbacks(statusTick)
         closeQuickMenu()
         removeHud()
+        removeBright()
         PlayTime.onForeground(ctx, null)
         try {
             ctx.unregisterReceiver(screenReceiver)
@@ -786,6 +787,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         setMouse(false)
         releaseAll()
         SoundFx.init(ctx)
+        Haptics.init(ctx)
         val m = QuickMenu(this) { closeQuickMenu() }
         try {
             m.show(w)
@@ -852,7 +854,59 @@ class GamepadMode(private val svc: AccessibilityService) {
         updateHud()
     }
 
+    // ---- Helligkeit im Spiel (unsichtbares 1-Pixel-Fenster mit eigener Bildschirmhelligkeit) ----
+    private var brightView: View? = null
+
+    /** -1 = automatisch (System), sonst 10..100 % */
+    fun brightness(): Int = ctx.getSharedPreferences("library", Context.MODE_PRIVATE).getInt("gameBright", -1)
+
+    fun setBrightness(v: Int) {
+        ctx.getSharedPreferences("library", Context.MODE_PRIVATE).edit().putInt("gameBright", v).apply()
+        updateBright()
+    }
+
+    private fun updateBright() {
+        val v = brightness()
+        val show = started && v >= 0 && playingPkg() != null && screenOn
+        if (!show) {
+            removeBright()
+            return
+        }
+        val w = wm ?: return
+        val cur = brightView
+        if (cur == null) {
+            val nv = View(ctx)
+            val lp = overlayLp(1, 1)
+            lp.gravity = Gravity.TOP or Gravity.START
+            lp.screenBrightness = v / 100f
+            try {
+                w.addView(nv, lp)
+                brightView = nv
+            } catch (_: Exception) {
+            }
+        } else {
+            val lp = cur.layoutParams as? WindowManager.LayoutParams ?: return
+            if (lp.screenBrightness != v / 100f) {
+                lp.screenBrightness = v / 100f
+                try {
+                    w.updateViewLayout(cur, lp)
+                } catch (_: Exception) {
+                }
+            }
+        }
+    }
+
+    private fun removeBright() {
+        val v = brightView ?: return
+        brightView = null
+        try {
+            wm?.removeView(v)
+        } catch (_: Exception) {
+        }
+    }
+
     private fun updateHud() {
+        updateBright()
         val show = started && hudOn() && playingPkg() != null && screenOn
         if (!show) {
             removeHud()

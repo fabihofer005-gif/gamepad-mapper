@@ -33,7 +33,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, HUD, HOME }
+    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, HOME }
 
     private val items = Item.values()
 
@@ -175,6 +175,13 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 } catch (_: Exception) {
                 }
             }
+            Item.BRIGHT -> {
+                // Auto → 10 … 100 %
+                val steps = listOf(-1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+                val i = steps.indexOf(gm.brightness()).let { if (it < 0) 0 else it }
+                gm.setBrightness(steps[(i + d).coerceIn(0, steps.size - 1)])
+                SoundFx.move()
+            }
             Item.HUD -> activate(item)
             else -> {}
         }
@@ -189,6 +196,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
             }
             Item.PROFILE -> change(item, +1)
             Item.VOLUME -> change(item, +1)
+            Item.BRIGHT -> change(item, +1)
             Item.HUD -> gm.setHud(!gm.hudOn())
             Item.HOME -> {
                 onClose()
@@ -219,6 +227,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                         (a.getStreamVolume(AudioManager.STREAM_MUSIC) * 100f / a.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)).roundToInt()
                     }
                     tr("Lautstärke", "Volume") to "◀  $pct %  ▶"
+                }
+                Item.BRIGHT -> {
+                    val b = gm.brightness()
+                    tr("Helligkeit", "Brightness") to "◀  " + (if (b < 0) tr("Auto", "Auto") else "$b %") + "  ▶"
                 }
                 Item.HUD -> tr("Leistungs-Overlay", "Performance overlay") to if (gm.hudOn()) tr("An", "On") else tr("Aus", "Off")
                 Item.HOME -> tr("Zurück zu PadMapper", "Back to PadMapper") to ""

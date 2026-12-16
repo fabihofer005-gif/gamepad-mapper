@@ -92,6 +92,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.SignalWifiOff
+import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.BatteryChargingFull
+import androidx.compose.material.icons.rounded.Battery4Bar
+import androidx.compose.material.icons.rounded.Battery2Bar
+import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.SystemUpdate
@@ -204,6 +213,7 @@ class PadHomeActivity : ComponentActivity() {
         CtrlSettings.init(this)
         Lang.init(this)
         SoundFx.init(this)
+        Haptics.init(this)
         val boot = savedInstanceState == null
         setContent {
             PadHome(
@@ -682,6 +692,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var volume by remember { mutableIntStateOf(SoundFx.volume) }
     var sndStartup by remember { mutableStateOf(SoundFx.startupOn) }
     var sndClicks by remember { mutableStateOf(SoundFx.clicksOn) }
+    var hapticsOn by remember { mutableStateOf(Haptics.on) }
     var trailerOn by remember { mutableStateOf(GameLibrary.trailerOn(ctx)) }
     var trailerSound by remember { mutableStateOf(GameLibrary.trailerSound(ctx)) }
     var trailerVol by remember { mutableIntStateOf(GameLibrary.trailerVolume(ctx)) }
@@ -885,9 +896,20 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ),
             SRow(
                 RowKind.SWITCH,
-                tr("Trailer im Store", "Trailers in store"),
+                tr("Vibration", "Vibration"),
+                Icons.Rounded.Vibration,
+                subtitle = tr("Leichtes Rumpeln bei Auswahl, Zurück und Spielstart", "Light rumble on select, back and game start"),
+                checked = hapticsOn,
+                onA = {
+                    hapticsOn = !hapticsOn
+                    Haptics.set(ctx, hapticsOn)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Spielkarte im Store", "Game card in store"),
                 Icons.Rounded.Movie,
-                subtitle = tr("1 Sekunde auf einem Spiel bleiben – Trailer spielt ab", "Stay on a game for 1 second – trailer plays"),
+                subtitle = tr("2 Sekunden auf einem Spiel bleiben – Karte mit Trailer und Infos", "Stay on a game for 2 seconds – card with trailer and info"),
                 checked = trailerOn,
                 onA = {
                     trailerOn = !trailerOn
@@ -1035,10 +1057,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick) {
         previewPkg = null
         if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
-        delay(1000)
+        delay(2000)
         val g = sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel) ?: return@LaunchedEffect
         if (GameUpdates.trailerFor(g.pkg) == null) GameUpdates.ensure(ctx, g.pkg)
-        if (GameUpdates.trailerFor(g.pkg) != null) previewPkg = g.pkg
+        // Karte kommt immer – mit Trailer, wenn es einen gibt
+        previewPkg = g.pkg
     }
 
     // Einstellungen als Ordner wie bei der PS5: erst die Übersicht, dann die Einträge eines Ordners
@@ -1238,7 +1261,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             TAB_STORE -> if (storeRow == 0) {
                 storeLinks.getOrNull(storeSel)?.let { actions.openStore(it.url) }
             } else {
-                sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel)?.let { actions.openStore(storeUrl(it.pkg)) }
+                sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel)?.let { g ->
+                    val inst = previewPkg == g.pkg && installedIcons.containsKey(g.pkg)
+                    previewPkg = null
+                    if (inst) actions.play(g.pkg) else actions.openStore(storeUrl(g.pkg))
+                }
             }
             TAB_NEWS -> when (newsRow) {
                 0 -> hubVideos.getOrNull(newsSel)?.let { actions.openUrl(it.url) }
@@ -1726,12 +1753,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
 
         previewPkg?.let { pkg ->
-            val yt = GameUpdates.trailerFor(pkg)
-            val name = sections.flatMap { it.games }.firstOrNull { it.pkg == pkg }?.name ?: ""
-            if (yt != null) {
-                TrailerPreview(
-                    yt = yt,
-                    title = name,
+            val g = sections.flatMap { it.games }.firstOrNull { it.pkg == pkg }
+            if (g != null) {
+                GameCard(
+                    yt = GameUpdates.trailerFor(pkg),
+                    game = g,
+                    icon = installedIcons[pkg] ?: StoreCatalog.icons[pkg],
+                    installed = installedIcons.containsKey(pkg),
+                    info = GameUpdates.infoFor(pkg),
                     from = storeTileRect,
                     sound = trailerSound,
                     volume = trailerVol,
@@ -1818,7 +1847,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
 /** style: 0 Wellen, 1 Lichtpunkte, 2 Ruhig, 3 Aus */
 @Composable
 private fun LivingBackground(target: Color, style: Int) {
-    val color by animateColorAsState(target, tween(1100), label = "bg")
+    val color by animateColorAsState(target, tween(1800, easing = FastOutSlowInEasing), label = "bg")
     val t = rememberInfiniteTransition(label = "bgAnim")
     val slow = if (style == 2) 2.2f else 1f
     val phase by t.animateFloat(
@@ -2366,6 +2395,8 @@ private fun HomeScreen(
                     }
                 }
                 Spacer(Modifier.width(12.dp))
+                StatusIcons(clock)
+                Spacer(Modifier.width(12.dp))
                 Text(clock, color = Color.White, fontSize = 15.sp)
                 Spacer(Modifier.width(14.dp))
                 // Profil
@@ -2454,6 +2485,67 @@ private fun HomeScreen(
             }
         }
     }
+}
+
+/** Akku und Netz (WLAN/Mobil) neben der Uhr – aktualisiert sich mit der Uhr. */
+@Composable
+private fun StatusIcons(refreshKey: Any) {
+    val ctx = LocalContext.current
+    var bat by remember { mutableStateOf(DeviceStatus.battery(ctx)) }
+    var net by remember { mutableStateOf(netKind(ctx)) }
+    LaunchedEffect(refreshKey) {
+        bat = DeviceStatus.battery(ctx)
+        net = netKind(ctx)
+    }
+    val dim = Color.White.copy(alpha = 0.85f)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            when (net) {
+                1 -> Icons.Rounded.Wifi
+                2 -> Icons.Rounded.SignalCellularAlt
+                else -> Icons.Rounded.SignalWifiOff
+            },
+            contentDescription = null,
+            tint = if (net == 0) WarnAmber else dim,
+            modifier = Modifier.size(18.dp),
+        )
+        if (net == 2) {
+            Spacer(Modifier.width(3.dp))
+            Text(tr("Mobil", "Mobile"), color = dim, fontSize = 12.sp)
+        }
+        bat?.let { b ->
+            Spacer(Modifier.width(10.dp))
+            Icon(
+                when {
+                    b.charging -> Icons.Rounded.BatteryChargingFull
+                    b.percent <= 15 -> Icons.Rounded.BatteryAlert
+                    b.percent <= 40 -> Icons.Rounded.Battery2Bar
+                    b.percent <= 80 -> Icons.Rounded.Battery4Bar
+                    else -> Icons.Rounded.BatteryFull
+                },
+                contentDescription = null,
+                tint = if (b.percent <= 15 && !b.charging) WarnAmber else if (b.charging) OkGreen else dim,
+                modifier = Modifier
+                    .size(18.dp)
+                    .graphicsLayer { rotationZ = 90f },
+            )
+            Spacer(Modifier.width(2.dp))
+            Text("${b.percent} %", color = dim, fontSize = 13.sp)
+        }
+    }
+}
+
+/** 0 offline, 1 WLAN/LAN, 2 Mobil */
+private fun netKind(ctx: Context): Int = try {
+    val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+    val caps = cm?.getNetworkCapabilities(cm.activeNetwork)
+    when {
+        caps == null -> 0
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) -> 2
+        else -> 1
+    }
+} catch (_: Exception) {
+    0
 }
 
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
@@ -2611,6 +2703,7 @@ private fun GamesTab(
                 Box(
                     Modifier
                         .size(s)
+                        .onGloballyPositioned { if (sel) LastTile.rect = it.boundsInRoot() }
                         .clip(RoundedCornerShape(22.dp))
                         .border(if (sel) 3.dp else 0.dp, accent, RoundedCornerShape(22.dp))
                         .combinedClickable(
