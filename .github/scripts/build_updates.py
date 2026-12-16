@@ -36,7 +36,8 @@ def clean(text):
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 WHATS_NEW = re.compile(r'<div itemprop="description">(.*?)</div>', re.S)
 YT_EMBED = re.compile(r'youtube\.com/embed/([A-Za-z0-9_-]{11})')
-YT_THUMB = re.compile(r'ytimg\.com/vi/([A-Za-z0-9_-]{11})/')
+# Nur der Trailer-Knopf des Spiels selbst (nicht Videos ähnlicher Spiele weiter unten auf der Seite)
+YT_TRAILER = re.compile(r'data-trailer-url="https://www\.youtube\.com/embed/([A-Za-z0-9_-]{11})')
 
 
 def page_info(pkg):
@@ -46,7 +47,7 @@ def page_info(pkg):
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read(3_000_000).decode("utf-8", "replace")
     m = WHATS_NEW.search(page)
-    y = YT_EMBED.search(page) or YT_THUMB.search(page)
+    y = YT_TRAILER.search(page)
     return (clean(m.group(1)) if m else ""), (y.group(1) if y else "")
 
 
