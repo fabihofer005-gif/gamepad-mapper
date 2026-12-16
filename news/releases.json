@@ -1,6 +1,62 @@
 {
  "items": [
   {
+   "pkg": "com.fatebound.game",
+   "name": "Fatebound: 5v5 MOBA",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaeY-1qVBUX6OXr29WOR7Ei-wiA7goRkfzgFs9DVUfJ2eGY9ElG_ltcnpgKg1XyPCpaFiQDfFrPxCPrXkjwfGLauDrJ9eOx=s256",
+   "section_de": "MOBA",
+   "section_en": "MOBA",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.antiherostudios.misfitzgame",
+   "name": "MISFITZ PvP Extraction Shooter",
+   "icon": "https://play-lh.googleusercontent.com/2E7DQTyrsYZPnQK051LaNzV-xstQVyDQAM4U_0EOv43d68FiqVL3Gka2yxk76ZSl4H4tAmV2C-YhqOR0jI3f=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "air.com.taern.BrokenRanks",
+   "name": "Broken Ranks: Düsteres MMORPG",
+   "icon": "https://play-lh.googleusercontent.com/GGGXdNMX2mOuRj3fcPD8QaG9rpPhf5erpu-Y-eZ3AJCWr_e9suNc7Xy2sC4vfIrPJUHiPInsHJ4rxOWJudvL=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.quickmagic.kuroko.eu",
+   "name": "Kurokos Basketball: SR",
+   "icon": "https://play-lh.googleusercontent.com/vLbLnxqwb7kFOifrXztP6yAQ8SCXslEPT3O_mcB_WpI3itJgqmaDNOJnCKtRAGEKgVIL2pnK2vtAEFBvpWWPqCU=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.neopawstudio.warunglife",
+   "name": "Warung Life Simulator",
+   "icon": "https://play-lh.googleusercontent.com/2YUxhKa5CCYf5MSLc9fiC78C62yH8XjnUnUszHCtPZs6J8w-OMhKWkA3dnE3H0KEEitpPoXAGm3gOxQ7u5TE=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.HoYoverse.Planet",
+   "name": "Petit Planet",
+   "icon": "https://play-lh.googleusercontent.com/9FI3Ynto6pCldvXRHps-U_IcrKaVUlUZ6H-OsLANOr7-pshvIeN6DdmgMMXyStbE3wQl5qE57EhVDiii9YseHQ=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.netmarble.thered",
+   "name": "Vampir",
+   "icon": "https://play-lh.googleusercontent.com/O3AtBJqCPmOHow-d2tskDjwXGWpYpgz2bPEJC5s-FQ1BzmtxnFTQ4h6OTTJ74pyih8KBs78UsTk7w6PAHkbt=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
    "pkg": "com.halfbrick.dantheman",
    "name": "Dan the Man: Retro-Prügelspiel",
    "icon": "https://play-lh.googleusercontent.com/UZOlyfb43PPDa2u6xY7OKFWUwdC3i9jf94U8JVzmynkCRz_-cfKe1snSOrMSCWptEmZS3ohHlvaSZxwwYDzLbr4=s256",
@@ -263,62 +319,6 @@
    "section_de": "MOBA",
    "section_en": "MOBA",
    "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.tencent.igfit",
-   "name": "PUBG MOBILE FLASH",
-   "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
-   "section_de": "Battle Royale",
-   "section_en": "Battle Royale",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.indusgame.play",
-   "name": "Prime Rush:",
-   "icon": "https://play-lh.googleusercontent.com/5GZdAI6Ke7o64k_xjnzIYbCiVUsY-09TcnVc5tgnNab5vjCyuAWscWxxzGK_laJTy4OnZ8Lq4vdKFOW-kRHG1w=s256",
-   "section_de": "Battle Royale",
-   "section_en": "Battle Royale",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.aboutfun.battlelegends",
-   "name": "WarFriends Legends PvP Shooter",
-   "icon": "https://play-lh.googleusercontent.com/PjmcpPAHvLNVAhBnQJcxmdVTuxi2MUEF02w_4S0KvFp6wushaMek0FVRAJQA7J3hmLsg0R5kUYQNG_ykfyg9Jw=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.gameloft.android.ANMP.GloftFWHM",
-   "name": "Sniper Fury: Schießspiel",
-   "icon": "https://play-lh.googleusercontent.com/daQCR6FyEMcDOVC5RMjIYptdWYphj1yNTP6nPnf2axhwlfwyqALNdqcXyxtk1Mm43c8Zn_LIKKHDDM_GM1So0A=s256",
-   "section_de": "Shooter",
-   "section_en": "Shooters",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.abedalkareem.minigames",
-   "name": "Mini Games - Retro-Arcade",
-   "icon": "https://play-lh.googleusercontent.com/qletEaUQ9N_RiYLw1PZ_8DEQ8b09Rx93yFVOBUWyIKvj3B3qBB4-DjuUPC7eEwve-zMZJClDb3pONY-nnV-yEA=s256",
-   "section_de": "Arcade & Retro",
-   "section_en": "Arcade & retro",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.heatherglade.idleguy",
-   "name": "Idle Guy: Lebens simulator",
-   "icon": "https://play-lh.googleusercontent.com/iIrVVN1bZOhOhaWuzyPayViBH9E186IHiX0cxt7vRbu_4oqnGNOfqn5-FkGhMPGyRdyVdEvGUe58FBonzEdi=s256",
-   "section_de": "Simulation",
-   "section_en": "Simulation",
-   "date": "2026-12-07"
-  },
-  {
-   "pkg": "com.luckyskeletonstudios.idlebanktycoon",
-   "name": "Idle Bank Tycoon: Money Empire",
-   "icon": "https://play-lh.googleusercontent.com/CqknSvZU7GfmIbVM3_omawc_-ffVsV527EpMNRjkfK4FJSlT82VXUqhAUHd1D3sUeEFmSONKiXL9PzSVHk4cDA=s256",
-   "section_de": "Simulation",
-   "section_en": "Simulation",
-   "date": "2026-12-07"
   }
  ]
 }
