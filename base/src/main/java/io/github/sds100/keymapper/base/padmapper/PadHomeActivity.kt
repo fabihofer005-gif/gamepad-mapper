@@ -71,6 +71,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -3011,8 +3012,11 @@ private fun HomeScreen(
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > 760.dp
-        val tabGap = if (maxWidth > 900.dp) 18.dp else if (maxWidth > 600.dp) 8.dp else 2.dp
-        val side = if (maxWidth > 700.dp) 48.dp else 22.dp
+        // Kopfzeile passt auf jeden Bildschirm: unter 1000 dp kompakter
+        val compactBar = maxWidth < 1000.dp
+        val tabGap = if (maxWidth > 1100.dp) 18.dp else if (maxWidth > 800.dp) 6.dp else 0.dp
+        val side = if (maxWidth > 1000.dp) 48.dp else if (maxWidth > 700.dp) 28.dp else 18.dp
+        val tabFont = if (compactBar) 15.sp else 17.sp
         Column(
             Modifier
                 .fillMaxSize()
@@ -3020,16 +3024,24 @@ private fun HomeScreen(
         ) {
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent) { onTab(TAB_GAMES) }
+                // Reiter bekommen den restlichen Platz (notfalls verschiebbar) – rechts bleibt alles in voller Größe
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent, tabFont) { onTab(TAB_GAMES) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
+                TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent, tabFont) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent) { onTab(TAB_NEWS) }
+                TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent) { onTab(TAB_CONTROLLER) }
+                TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent, tabFont) { onTab(TAB_CONTROLLER) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent) { onTab(TAB_SETTINGS) }
-                Spacer(Modifier.weight(1f))
+                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent, tabFont) { onTab(TAB_SETTINGS) }
+                }
+                Spacer(Modifier.width(8.dp))
                 // News-Glocke
                 Box(
                     Modifier
@@ -3052,10 +3064,10 @@ private fun HomeScreen(
                     }
                 }
                 Spacer(Modifier.width(12.dp))
-                StatusIcons(clock)
-                Spacer(Modifier.width(12.dp))
-                Text(clock, color = Color.White, fontSize = 15.sp)
-                Spacer(Modifier.width(14.dp))
+                StatusIcons(clock, compact = compactBar)
+                Spacer(Modifier.width(if (compactBar) 8.dp else 12.dp))
+                Text(clock, color = Color.White, fontSize = 15.sp, maxLines = 1)
+                Spacer(Modifier.width(if (compactBar) 8.dp else 14.dp))
                 // Profil
                 Row(
                     Modifier
@@ -3156,7 +3168,7 @@ private fun HomeScreen(
 
 /** Akku und Netz (WLAN/Mobil) neben der Uhr – aktualisiert sich mit der Uhr. */
 @Composable
-private fun StatusIcons(refreshKey: Any) {
+private fun StatusIcons(refreshKey: Any, compact: Boolean = false) {
     val ctx = LocalContext.current
     var bat by remember { mutableStateOf(DeviceStatus.battery(ctx)) }
     var net by remember { mutableStateOf(netKind(ctx)) }
@@ -3176,7 +3188,7 @@ private fun StatusIcons(refreshKey: Any) {
             tint = if (net == 0) WarnAmber else dim,
             modifier = Modifier.size(18.dp),
         )
-        if (net == 2) {
+        if (net == 2 && !compact) {
             Spacer(Modifier.width(3.dp))
             Text(tr("Mobil", "Mobile"), color = dim, fontSize = 12.sp)
         }
@@ -3218,7 +3230,7 @@ private fun netKind(ctx: Context): Int = try {
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
 
 @Composable
-private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Color, onClick: () -> Unit) {
+private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Color, fontSize: androidx.compose.ui.unit.TextUnit = 17.sp, onClick: () -> Unit) {
     Column(
         Modifier
             .clip(RoundedCornerShape(14.dp))
@@ -3230,7 +3242,7 @@ private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Co
         Text(
             text,
             color = if (active) Color.White else Color.White.copy(alpha = 0.55f),
-            fontSize = 17.sp,
+            fontSize = fontSize,
             fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
             maxLines = 1,
         )
@@ -3329,6 +3341,11 @@ private fun GamesTab(
     }
     val addIndex = games.size
 
+    // Passt sich jedem Bildschirm an: hoch/quadratisch (Fold offen, Handy hochkant) → Infos direkt unter den Kacheln,
+    // breit → Infos unten, flach (Außendisplay, Handy quer) → kompakter
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val tall = maxHeight > maxWidth * 0.75f
+    val short = maxHeight < 420.dp
     Column(Modifier.fillMaxSize()) {
         if (filters.size > 1) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 10.dp)) {
@@ -3362,11 +3379,11 @@ private fun GamesTab(
             contentPadding = PaddingValues(end = 40.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(132.dp),
+                .height(if (short) 108.dp else 132.dp),
         ) {
             itemsIndexed(games, key = { _, g -> g.pkg }) { i, g ->
                 val sel = i == selected
-                val s by animateDpAsState(if (sel) 112.dp else 80.dp, spring(dampingRatio = 0.55f, stiffness = 500f), label = "tile")
+                val s by animateDpAsState(if (sel) (if (short) 92.dp else 112.dp) else (if (short) 68.dp else 80.dp), spring(dampingRatio = 0.55f, stiffness = 500f), label = "tile")
                 Box(
                     Modifier
                         .size(s)
@@ -3398,7 +3415,7 @@ private fun GamesTab(
             }
             item(key = "add") {
                 val sel = selected == addIndex
-                val s by animateDpAsState(if (sel) 112.dp else 80.dp, tween(250), label = "tileAdd")
+                val s by animateDpAsState(if (sel) (if (short) 92.dp else 112.dp) else (if (short) 68.dp else 80.dp), tween(250), label = "tileAdd")
                 Box(
                     Modifier
                         .size(s)
@@ -3413,7 +3430,7 @@ private fun GamesTab(
             }
         }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(if (tall) Modifier.height(30.dp) else Modifier.weight(1f))
 
         if (checks.take(2).any { !it.ok }) {
             Row(
@@ -3444,12 +3461,12 @@ private fun GamesTab(
             label = "hero",
         ) { key ->
             val g = games.firstOrNull { it.pkg == key }
-            Row(verticalAlignment = Alignment.Bottom) {
-            Column(Modifier.weight(1f)) {
+            val info: @Composable (Modifier) -> Unit = { m ->
+            Column(m) {
                 Text(
                     g?.label ?: tr("Spiel hinzufügen", "Add game"),
                     color = Color.White,
-                    fontSize = 44.sp,
+                    fontSize = if (short) 32.sp else 44.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -3470,7 +3487,7 @@ private fun GamesTab(
                     color = Color.White.copy(alpha = 0.75f),
                     fontSize = 16.sp,
                 )
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(if (short) 12.dp else 22.dp))
                 if (g != null) {
                     val resume = selected == 0 && filter.isEmpty() && PlayTime.lastPlayed(LocalContext.current, g.pkg) > 0
                     PillButton(
@@ -3483,6 +3500,18 @@ private fun GamesTab(
                     PillButton(tr("App auswählen", "Choose app"), Icons.Rounded.Add, primary = true, onClick = onAdd)
                 }
             }
+            }
+            if (tall) {
+                Column {
+                    info(Modifier.fillMaxWidth())
+                    if (g != null) {
+                        Spacer(Modifier.height(22.dp))
+                        GameNewsCard(g.pkg, g.label, accent, onLink, Modifier.fillMaxWidth().widthIn(max = 680.dp))
+                    }
+                }
+            } else {
+            Row(verticalAlignment = Alignment.Bottom) {
+            info(Modifier.weight(1f))
             if (g != null) {
                 Spacer(Modifier.width(24.dp))
                 GameNewsCard(
@@ -3498,6 +3527,8 @@ private fun GamesTab(
             }
         }
     }
+}
+}
 }
 
 @Composable

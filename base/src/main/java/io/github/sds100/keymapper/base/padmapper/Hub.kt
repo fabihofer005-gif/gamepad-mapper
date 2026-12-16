@@ -77,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -113,18 +114,34 @@ fun HeroBackdrop(pkg: String?) {
     val zoom by inf.animateFloat(1f, 1.07f, infiniteRepeatable(tween(24000, easing = LinearEasing), RepeatMode.Reverse), label = "heroZoom")
     Crossfade(targetState = img, animationSpec = tween(900), label = "heroFade") { bmp ->
         if (bmp == null) return@Crossfade
-        Box(Modifier.fillMaxSize()) {
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            // Hoch oder quadratisch (Fold offen, Handy hochkant): Bild nur oben im Seitenverhältnis des Titelbilds,
+            // sonst würde es extrem hineingezoomt
+            val tall = maxHeight > maxWidth * 0.75f
+            val imgH = if (tall) minOf(maxHeight, maxWidth * (bmp.height.toFloat() / bmp.width.coerceAtLeast(1)) * 1.15f) else maxHeight
             Image(
                 bmp,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                alignment = Alignment.TopEnd,
+                alignment = if (tall) Alignment.Center else Alignment.TopEnd,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
+                    .height(imgH)
                     .graphicsLayer {
                         scaleX = zoom
                         scaleY = zoom
                         alpha = 0.62f
+                        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen
+                    }
+                    // unten weich ausblenden, damit es in den Hintergrund übergeht
+                    .drawWithContent {
+                        drawContent()
+                        if (tall) {
+                            drawRect(
+                                Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height * 0.5f, endY = size.height),
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+                            )
+                        }
                     },
             )
             // abdunkeln: links und unten, damit Kacheln und Text gut lesbar bleiben
