@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "pkg": "me.jagar.enginesim",
+   "name": "Motor Simulator: V8 Sound",
+   "icon": "https://play-lh.googleusercontent.com/ELlXqIWSFd1HCrtPok5dQi7kaF375DbLk23YuaNxrobElFGnBHny4xVmoC-H0O4MUmIdFwYZU9tbGUyzXB8ecQ=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.Polyforma.stlk",
+   "name": "STLK: Extraction-Shooter",
+   "icon": "https://play-lh.googleusercontent.com/HbB0eUqSete32Y_cYJVgYE09evB1HtM4Qn3pfHIbiZPzvsPrrpa2dg2-xH2e4e0qcCCE8f74FzHJ8dgR-G5792s=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.tencent.igfit",
+   "name": "PUBG MOBILE FLASH",
+   "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+   "section_de": "Gerade beliebt",
+   "section_en": "Trending now",
+   "date": "2026-12-16"
+  },
+  {
    "pkg": "com.fatebound.game",
    "name": "Fatebound: 5v5 MOBA",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaeY-1qVBUX6OXr29WOR7Ei-wiA7goRkfzgFs9DVUfJ2eGY9ElG_ltcnpgKg1XyPCpaFiQDfFrPxCPrXkjwfGLauDrJ9eOx=s256",
@@ -294,30 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/2eSb9TG9zaS6IHmc-P8cYoDAGV7rPeOaR6v8OK_t_h3GpsnRgMaQLYPPSldQPJtbcFKC5WjVDvTiVwfwimw4Gw=s256",
    "section_de": "Rennspiele",
    "section_en": "Racing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.funcube.loa",
-   "name": "Legend of Ace",
-   "icon": "https://play-lh.googleusercontent.com/PU8Qm9JxThPLdWeen1w3kkdPiUk3hpWYiYa0dZ3_k0uZahGpD-0jLT0DDNqsWE2w19g8nUAo2cg_o8BxuYkiWRs=s256",
-   "section_de": "MOBA",
-   "section_en": "MOBA",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.netease.g78na.gb",
-   "name": "Onmyoji Arena",
-   "icon": "https://play-lh.googleusercontent.com/9Q_fxr4mZhHoYQyYriRtHJt2-KbWDSD8jdwy25C916x6QKCkOIgvcl87VPMcIQZGnPblhT1rEcWuGCMcJy4uxhI=s256",
-   "section_de": "MOBA",
-   "section_en": "MOBA",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.bandainamcoent.dbgekishinsquadra",
-   "name": "DRAGON BALL GEKISHIN SQUADRA",
-   "icon": "https://play-lh.googleusercontent.com/TqqdRA7lVJfBWaFa1JSipDIudm-4HmQ5xkp53PB5V4iSGASiGFeF19DWXJrwNthCgHanIfDZ3hNeHuQpVKMqVw=s256",
-   "section_de": "MOBA",
-   "section_en": "MOBA",
    "date": "2026-12-14"
   }
  ]
