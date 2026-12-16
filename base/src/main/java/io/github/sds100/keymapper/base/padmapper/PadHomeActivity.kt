@@ -622,6 +622,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     /** -1 = Übersicht der Ordner, sonst geöffneter Ordner */
     var settingsCat by remember { mutableIntStateOf(-1) }
 
+    // Reiter gewechselt: Einstellungen beim nächsten Mal wieder in der Übersicht öffnen
+    LaunchedEffect(tab) {
+        if (tab != TAB_SETTINGS && settingsCat >= 0) {
+            settingsCat = -1
+            settingSel = 1
+        }
+    }
+
     /** Ordner schließen und auf ihm in der Übersicht stehen bleiben */
     fun closeSettingsFolder(): Boolean {
         if (settingsCat < 0) return false

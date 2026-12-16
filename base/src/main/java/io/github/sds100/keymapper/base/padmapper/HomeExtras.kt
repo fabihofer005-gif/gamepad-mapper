@@ -593,13 +593,12 @@ fun TrailerPreview(
         val y = lerp(f.top, ty)
         val w = lerp(f.width, tw).coerceAtLeast(1f)
         val h = lerp(f.height, th).coerceAtLeast(1f)
-        val corner = lerp(26f, 18f)
 
+        // Kein Zuschneiden/keine Ebene um die WebView: sonst bleibt das Video schwarz (nur Ton)
         Box(
             Modifier
                 .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
                 .size(with(density) { w.toDp() }, with(density) { h.toDp() })
-                .clip(RoundedCornerShape(corner.dp))
                 .background(Color.Black)
                 .clickable(enabled = false) {},
         ) {
@@ -657,6 +656,7 @@ private fun YouTubePlayer(yt: String, sound: Boolean, volume: Int, onOpenLink: (
         factory = { c ->
             android.webkit.WebView(c).apply {
                 setBackgroundColor(android.graphics.Color.BLACK)
+                setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
                 settings.javaScriptEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
                 settings.domStorageEnabled = true
