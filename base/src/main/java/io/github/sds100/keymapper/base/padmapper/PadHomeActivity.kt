@@ -2475,146 +2475,194 @@ private fun BootScreen(
 }
 
 /**
- * Startbildschirm ohne Controller: zwei Szenen wechseln sich langsam ab –
- * 1) Kabel: Stecker gleitet in den Anschluss, kurzes Aufleuchten
- * 2) Bluetooth: Kopplungsknopf pulsiert, dann gehen Funkwellen raus
+ * Startbildschirm ohne Controller: drei Szenen wechseln sich langsam ab –
+ * 1) Kabel: Stecker gleitet ins Handy, Display leuchtet, Haken
+ * 2) Bluetooth: Home-Knopf pulsiert, Funkwellen gehen raus
+ * 3) Kishi-Stil: Handy wird zwischen die Griffe geschoben, Griffe klemmen zu
  */
 @Composable
 private fun ControllerWait(accent: Color, pulse: Float, onSkip: () -> Unit) {
     val inf = rememberInfiniteTransition(label = "padWait")
-    // ein Durchlauf = beide Szenen (je 4 s)
-    val cycle by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(8000, easing = LinearEasing)), label = "cycle")
-    val scene = if (cycle < 0.5f) 0 else 1
-    val local = (cycle % 0.5f) / 0.5f // 0..1 innerhalb der Szene
-    // weiches Überblenden an den Szenengrenzen
-    val vis = (minOf(local, 1f - local) / 0.12f).coerceIn(0f, 1f)
-    val white = Color.White.copy(alpha = 0.9f)
+    val cycle by inf.animateFloat(0f, 3f, infiniteRepeatable(tween(12600, easing = LinearEasing)), label = "cycle")
+    val scene = cycle.toInt().coerceIn(0, 2)
+    val local = cycle - scene // 0..1 innerhalb der Szene
+    val vis = (minOf(local, 1f - local) / 0.1f).coerceIn(0f, 1f)
+    val white = Color.White.copy(alpha = 0.92f)
     Column(
         Modifier.padding(top = 30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Canvas(
             Modifier
-                .size(320.dp, 150.dp)
+                .size(360.dp, 180.dp)
                 .graphicsLayer { alpha = vis },
         ) {
-            val u = size.height / 150f // 1 Einheit ≈ 1 dp
+            val u = size.height / 180f
             val cy = size.height / 2f
-            fun pad(cx: Float, cyy: Float, scale: Float, btnGlow: Float) {
-                val bw = 150f * u * scale
-                val bh = 82f * u * scale
-                val path = androidx.compose.ui.graphics.Path().apply {
-                    addRoundRect(
-                        androidx.compose.ui.geometry.RoundRect(
-                            cx - bw / 2, cyy - bh / 2, cx + bw / 2, cyy + bh / 2,
-                            androidx.compose.ui.geometry.CornerRadius(38f * u * scale, 38f * u * scale),
-                        ),
+            val stroke = Stroke(3.5f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)
+
+            /** Generischer Controller (Xbox-Form), Mitte (cx, cyy), Maßstab sc, Home-Knopf leuchtet mit glow */
+            fun xpad(cx: Float, cyy: Float, sc: Float, glow: Float) {
+                val k = u * sc
+                fun P(x: Float, y: Float) = Offset(cx + x * k, cyy + y * k)
+                val body = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(P(-50f, -42f).x, P(-50f, -42f).y)
+                    val c = listOf(
+                        listOf(-20f, -48f, 20f, -48f, 50f, -42f),
+                        listOf(70f, -38f, 80f, -10f, 82f, 15f),
+                        listOf(85f, 40f, 78f, 55f, 62f, 55f),
+                        listOf(48f, 55f, 40f, 40f, 30f, 28f),
+                        listOf(18f, 18f, -18f, 18f, -30f, 28f),
+                        listOf(-40f, 40f, -48f, 55f, -62f, 55f),
+                        listOf(-78f, 55f, -85f, 40f, -82f, 15f),
+                        listOf(-80f, -10f, -70f, -38f, -50f, -42f),
                     )
-                }
-                drawPath(path, white, style = Stroke(3.5f * u))
-                // Sticks
-                drawCircle(white, 11f * u * scale, Offset(cx - 38f * u * scale, cyy - 6f * u * scale), style = Stroke(3f * u))
-                drawCircle(white, 11f * u * scale, Offset(cx + 20f * u * scale, cyy + 16f * u * scale), style = Stroke(3f * u))
-                // Steuerkreuz
-                val dx = cx - 46f * u * scale
-                val dy = cyy + 18f * u * scale
-                drawLine(white, Offset(dx - 10f * u * scale, dy), Offset(dx + 10f * u * scale, dy), 4f * u)
-                drawLine(white, Offset(dx, dy - 10f * u * scale), Offset(dx, dy + 10f * u * scale), 4f * u)
-                // ABXY
-                for ((ox, oy) in listOf(0f to -9f, 9f to 0f, 0f to 9f, -9f to 0f)) {
-                    drawCircle(white, 3.6f * u * scale, Offset(cx + (44f + ox) * u * scale, cyy + (-6f + oy) * u * scale))
-                }
-                // Kopplungs-/Home-Knopf in der Mitte
-                val hc = Offset(cx, cyy - 22f * u * scale)
-                if (btnGlow > 0f) {
-                    drawCircle(accent.copy(alpha = 0.35f * btnGlow), (6f + 10f * btnGlow) * u * scale, hc)
-                }
-                drawCircle(if (btnGlow > 0f) accent else white, (4.5f + 1.5f * btnGlow) * u * scale, hc)
-            }
-            if (scene == 0) {
-                // ---------- Kabel ----------
-                val padX = size.width * 0.28f
-                pad(padX, cy, 0.78f, 0f)
-                // Handy rechts (quer)
-                val phL = size.width * 0.64f
-                val phR = size.width * 0.95f
-                val phT = cy - 34f * u
-                val phB = cy + 34f * u
-                drawRoundRect(white, Offset(phL, phT), androidx.compose.ui.geometry.Size(phR - phL, phB - phT), androidx.compose.ui.geometry.CornerRadius(12f * u), style = Stroke(3.5f * u))
-                // Anschluss links am Handy
-                val portX = phL
-                drawRect(white, Offset(portX - 2f * u, cy - 6f * u), androidx.compose.ui.geometry.Size(4f * u, 12f * u))
-                // Stecker gleitet hinein (0.15–0.5), danach steckt er
-                val ins = ((local - 0.15f) / 0.35f).coerceIn(0f, 1f).let { androidx.compose.animation.core.FastOutSlowInEasing.transform(it) }
-                val plugLen = 18f * u
-                val plugTip = portX - 26f * u + 26f * u * ins
-                val plugStart = plugTip - plugLen
-                // Kabel vom Controller zum Stecker
-                val cable = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(padX + 58f * u * 0.78f, cy - 10f * u)
-                    cubicTo(padX + 90f * u, cy - 60f * u, plugStart - 40f * u, cy + 40f * u, plugStart, cy)
-                }
-                drawPath(cable, white, style = Stroke(3f * u))
-                drawRoundRect(white, Offset(plugStart, cy - 7f * u), androidx.compose.ui.geometry.Size(plugLen, 14f * u), androidx.compose.ui.geometry.CornerRadius(3f * u))
-                // Eingesteckt: Display leuchtet kurz auf, Haken erscheint
-                val on = ((local - 0.5f) / 0.12f).coerceIn(0f, 1f)
-                if (on > 0f) {
-                    val glow = on * (1f - ((local - 0.62f) / 0.3f).coerceIn(0f, 1f) * 0.6f)
-                    drawRoundRect(
-                        accent.copy(alpha = 0.35f * glow),
-                        Offset(phL + 5f * u, phT + 5f * u),
-                        androidx.compose.ui.geometry.Size(phR - phL - 10f * u, phB - phT - 10f * u),
-                        androidx.compose.ui.geometry.CornerRadius(8f * u),
-                    )
-                    val mx = (phL + phR) / 2f
-                    val ck = androidx.compose.ui.graphics.Path().apply {
-                        moveTo(mx - 12f * u, cy)
-                        lineTo(mx - 3f * u, cy + 9f * u)
-                        lineTo(mx + 13f * u, cy - 9f * u)
+                    for (q in c) {
+                        val p1 = P(q[0], q[1])
+                        val p2 = P(q[2], q[3])
+                        val p3 = P(q[4], q[5])
+                        cubicTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y)
                     }
-                    drawPath(ck, Color.White.copy(alpha = on), style = Stroke(4f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round))
-                    // kleiner Funke am Anschluss
-                    val sp = (1f - ((local - 0.5f) / 0.15f).coerceIn(0f, 1f))
-                    if (sp > 0f) drawCircle(accent.copy(alpha = sp), (6f + 14f * (1f - sp)) * u, Offset(portX, cy), style = Stroke(2.5f * u))
+                    close()
                 }
-            } else {
-                // ---------- Bluetooth ----------
-                val cx = size.width / 2f
-                val padY = cy + 22f * u
-                // Knopf pulsiert dreimal (0–0.45), dann Funkwellen (0.4–1)
-                val press = if (local < 0.45f) kotlin.math.abs(kotlin.math.sin(local / 0.45f * 3f * Math.PI.toFloat())) else 0.6f
-                pad(cx, padY, 0.95f, press)
-                val hc = Offset(cx, padY - 22f * u * 0.95f)
-                for (k in 0 until 3) {
-                    val start = 0.42f + k * 0.12f
-                    val a = ((local - start) / 0.1f).coerceIn(0f, 1f)
-                    if (a <= 0f) continue
-                    val r = (26f + k * 18f) * u
-                    drawArc(
-                        accent.copy(alpha = a * (0.55f + 0.45f * pulse)),
-                        startAngle = 225f,
-                        sweepAngle = 90f,
-                        useCenter = false,
-                        topLeft = Offset(hc.x - r, hc.y - r - 8f * u),
-                        size = androidx.compose.ui.geometry.Size(r * 2, r * 2),
-                        style = Stroke(4.5f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round),
-                    )
+                drawPath(body, white, style = stroke)
+                // Schultertasten
+                drawLine(white, P(-56f, -50f), P(-30f, -53f), 3.5f * u, androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(white, P(30f, -53f), P(56f, -50f), 3.5f * u, androidx.compose.ui.graphics.StrokeCap.Round)
+                // linker Stick oben, Steuerkreuz unten links, rechter Stick unten rechts (Xbox-Anordnung)
+                drawCircle(white, 10f * k, P(-44f, -14f), style = Stroke(3f * u))
+                drawCircle(white, 10f * k, P(22f, 10f), style = Stroke(3f * u))
+                val d = P(-20f, 10f)
+                drawLine(white, Offset(d.x - 9f * k, d.y), Offset(d.x + 9f * k, d.y), 4f * u)
+                drawLine(white, Offset(d.x, d.y - 9f * k), Offset(d.x, d.y + 9f * k), 4f * u)
+                for ((ox, oy) in listOf(0f to -9f, 9f to 0f, 0f to 9f, -9f to 0f)) drawCircle(white, 3.6f * k, P(46f + ox, -14f + oy))
+                // Home-Knopf
+                val h = P(0f, -26f)
+                if (glow > 0f) drawCircle(accent.copy(alpha = 0.35f * glow), (7f + 11f * glow) * k, h)
+                drawCircle(if (glow > 0f) accent else white, (5f + 1.5f * glow) * k, h)
+            }
+
+            fun phone(l: Float, t: Float, w: Float, h: Float) {
+                drawRoundRect(white, Offset(l, t), androidx.compose.ui.geometry.Size(w, h), androidx.compose.ui.geometry.CornerRadius(12f * u), style = stroke)
+            }
+
+            fun screenOn(l: Float, t: Float, w: Float, h: Float, on: Float) {
+                if (on <= 0f) return
+                drawRoundRect(
+                    accent.copy(alpha = 0.32f * on),
+                    Offset(l + 5f * u, t + 5f * u),
+                    androidx.compose.ui.geometry.Size(w - 10f * u, h - 10f * u),
+                    androidx.compose.ui.geometry.CornerRadius(8f * u),
+                )
+                val mx = l + w / 2f
+                val my = t + h / 2f
+                val ck = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(mx - 12f * u, my)
+                    lineTo(mx - 3f * u, my + 9f * u)
+                    lineTo(mx + 13f * u, my - 9f * u)
+                }
+                drawPath(ck, Color.White.copy(alpha = on), style = Stroke(4f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+
+            val ease = androidx.compose.animation.core.FastOutSlowInEasing
+            when (scene) {
+                0 -> {
+                    // ---------- Kabel ----------
+                    val padX = size.width * 0.27f
+                    xpad(padX, cy + 6f * u, 0.85f, 0f)
+                    val phL = size.width * 0.63f
+                    val phW = size.width * 0.32f
+                    val phT = cy - 34f * u
+                    phone(phL, phT, phW, 68f * u)
+                    drawRect(white, Offset(phL - 2f * u, cy - 6f * u), androidx.compose.ui.geometry.Size(4f * u, 12f * u))
+                    val ins = ease.transform(((local - 0.15f) / 0.35f).coerceIn(0f, 1f))
+                    val plugLen = 18f * u
+                    val plugTip = phL - 28f * u + 28f * u * ins
+                    val plugStart = plugTip - plugLen
+                    val cable = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(padX + 30f * u, cy - 42f * u)
+                        cubicTo(padX + 70f * u, cy - 90f * u, plugStart - 50f * u, cy + 50f * u, plugStart, cy)
+                    }
+                    drawPath(cable, white, style = Stroke(3f * u))
+                    drawRoundRect(white, Offset(plugStart, cy - 7f * u), androidx.compose.ui.geometry.Size(plugLen, 14f * u), androidx.compose.ui.geometry.CornerRadius(3f * u))
+                    val on = ((local - 0.5f) / 0.12f).coerceIn(0f, 1f)
+                    screenOn(phL, phT, phW, 68f * u, on)
+                    val sp = 1f - ((local - 0.5f) / 0.15f).coerceIn(0f, 1f)
+                    if (on > 0f && sp > 0f) drawCircle(accent.copy(alpha = sp), (6f + 14f * (1f - sp)) * u, Offset(phL, cy), style = Stroke(2.5f * u))
+                }
+                1 -> {
+                    // ---------- Bluetooth ----------
+                    val cx = size.width / 2f
+                    val padY = cy + 26f * u
+                    val press = if (local < 0.45f) kotlin.math.abs(kotlin.math.sin(local / 0.45f * 3f * Math.PI.toFloat())) else 0.6f
+                    xpad(cx, padY, 1f, press)
+                    val hc = Offset(cx, padY - 26f * u)
+                    for (k in 0 until 3) {
+                        val a = ((local - (0.42f + k * 0.12f)) / 0.1f).coerceIn(0f, 1f)
+                        if (a <= 0f) continue
+                        val r = (28f + k * 18f) * u
+                        drawArc(
+                            accent.copy(alpha = a * (0.55f + 0.45f * pulse)),
+                            startAngle = 225f,
+                            sweepAngle = 90f,
+                            useCenter = false,
+                            topLeft = Offset(hc.x - r, hc.y - r - 10f * u),
+                            size = androidx.compose.ui.geometry.Size(r * 2, r * 2),
+                            style = Stroke(4.5f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+                        )
+                    }
+                }
+                else -> {
+                    // ---------- Kishi-Stil: Handy wird zwischen die Griffe geschoben ----------
+                    val cx = size.width / 2f
+                    val phW = 150f * u
+                    val phH = 72f * u
+                    // Handy gleitet von oben herein (0.05–0.4)
+                    val slide = ease.transform(((local - 0.05f) / 0.35f).coerceIn(0f, 1f))
+                    val phT = cy - phH / 2f - (1f - slide) * 110f * u
+                    // Griffe klemmen zu (0.4–0.55)
+                    val clamp = ease.transform(((local - 0.4f) / 0.15f).coerceIn(0f, 1f))
+                    val gap = phW / 2f + (1f - clamp) * 22f * u
+                    val gw = 40f * u
+                    val gh = 92f * u
+                    for (side in listOf(-1f, 1f)) {
+                        val inner = cx + side * gap
+                        val outer = inner + side * gw
+                        val l = minOf(inner, outer)
+                        val grip = androidx.compose.ui.graphics.Path().apply {
+                            addRoundRect(
+                                androidx.compose.ui.geometry.RoundRect(
+                                    l, cy - gh / 2f, l + gw, cy + gh / 2f,
+                                    topLeftCornerRadius = androidx.compose.ui.geometry.CornerRadius(if (side < 0) 20f * u else 6f * u),
+                                    topRightCornerRadius = androidx.compose.ui.geometry.CornerRadius(if (side > 0) 20f * u else 6f * u),
+                                    bottomRightCornerRadius = androidx.compose.ui.geometry.CornerRadius(if (side > 0) 26f * u else 6f * u),
+                                    bottomLeftCornerRadius = androidx.compose.ui.geometry.CornerRadius(if (side < 0) 26f * u else 6f * u),
+                                ),
+                            )
+                        }
+                        drawPath(grip, white, style = stroke)
+                        val gx = l + gw / 2f
+                        if (side < 0) {
+                            drawCircle(white, 9f * u, Offset(gx, cy - 18f * u), style = Stroke(3f * u))
+                            drawLine(white, Offset(gx - 8f * u, cy + 18f * u), Offset(gx + 8f * u, cy + 18f * u), 4f * u)
+                            drawLine(white, Offset(gx, cy + 10f * u), Offset(gx, cy + 26f * u), 4f * u)
+                        } else {
+                            for ((ox, oy) in listOf(0f to -8f, 8f to 0f, 0f to 8f, -8f to 0f)) drawCircle(white, 3.3f * u, Offset(gx + ox * u, cy - 18f * u + oy * u))
+                            drawCircle(white, 9f * u, Offset(gx, cy + 18f * u), style = Stroke(3f * u))
+                        }
+                    }
+                    // Brücke hinten (zeigt, dass die Griffe verbunden sind)
+                    drawLine(white.copy(alpha = 0.5f), Offset(cx - gap, cy + gh / 2f - 6f * u), Offset(cx + gap, cy + gh / 2f - 6f * u), 3f * u)
+                    phone(cx - phW / 2f, phT, phW, phH)
+                    val on = ((local - 0.56f) / 0.12f).coerceIn(0f, 1f)
+                    screenOn(cx - phW / 2f, phT, phW, phH, on)
+                    if (clamp in 0.05f..0.95f) {
+                        for (side in listOf(-1f, 1f)) drawCircle(accent.copy(alpha = 0.6f * (1f - clamp)), 10f * u, Offset(cx + side * phW / 2f, cy), style = Stroke(2.5f * u))
+                    }
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
-        Text(tr("Controller verbinden", "Connect your controller"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Medium)
-        Spacer(Modifier.height(6.dp))
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                if (scene == 0) tr("Kishi oder USB-Controller anstecken", "Plug in your Kishi or a USB controller") else tr("Oder Bluetooth-Controller koppeln", "Or pair a Bluetooth controller"),
-                color = Color.White.copy(alpha = 0.7f * vis),
-                fontSize = 15.sp,
-            )
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(tr("Wird automatisch erkannt …", "Detected automatically …"), color = Color.White.copy(alpha = 0.35f + 0.4f * pulse), fontSize = 13.sp)
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(22.dp))
         Text(
             tr("Ohne Controller weiter", "Continue without controller"),
             color = Color.White.copy(alpha = 0.75f),
