@@ -3020,7 +3020,7 @@ private fun HomeScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = side, vertical = 24.dp),
+                .padding(start = side, end = side, top = 24.dp),
         ) {
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -3143,13 +3143,16 @@ private fun HomeScreen(
                 }
             }
 
-            // Tastenhilfe
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp),
-                horizontalArrangement = Arrangement.End,
-            ) {
+        }
+        // Tastenhilfe: halbtransparente Leiste, Inhalte laufen darunter durch
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.7f))))
+                .padding(start = side, end = side, top = 18.dp, bottom = 14.dp),
+            contentAlignment = Alignment.CenterEnd,
+        ) {
                 val hint = when (tab) {
                     TAB_GAMES -> if (SubTabs.games == 1) {
                         tr("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
@@ -3160,8 +3163,7 @@ private fun HomeScreen(
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
-                Text(hint, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
-            }
+                Text(hint, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -3343,7 +3345,7 @@ private fun GamesTab(
 
     // Passt sich jedem Bildschirm an: hoch/quadratisch (Fold offen, Handy hochkant) → Infos direkt unter den Kacheln,
     // breit → Infos unten, flach (Außendisplay, Handy quer) → kompakter
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(bottom = 52.dp)) {
     val tall = maxHeight > maxWidth * 0.75f
     val short = maxHeight < 420.dp
     Column(Modifier.fillMaxSize()) {
