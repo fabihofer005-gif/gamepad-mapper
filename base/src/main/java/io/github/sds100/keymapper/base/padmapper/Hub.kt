@@ -117,7 +117,8 @@ fun HeroBackdrop(pkg: String?) {
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
             // Hoch oder quadratisch (Fold offen, Handy hochkant): Bild nur oben im Seitenverhältnis des Titelbilds,
             // sonst würde es extrem hineingezoomt
-            val tall = maxHeight > maxWidth * 0.75f
+            val screen = androidx.compose.ui.platform.LocalConfiguration.current
+            val tall = screen.screenHeightDp > screen.screenWidthDp * 0.7f
             val imgH = if (tall) maxHeight * 0.6f else maxHeight
             Image(
                 bmp,

@@ -3347,7 +3347,9 @@ private fun GamesTab(
     // Passt sich jedem Bildschirm an: hoch/quadratisch (Fold offen, Handy hochkant) → Infos direkt unter den Kacheln,
     // breit → Infos unten, flach (Außendisplay, Handy quer) → kompakter
     BoxWithConstraints(Modifier.fillMaxSize().padding(bottom = 52.dp)) {
-    val tall = maxHeight > maxWidth * 0.75f
+    // Am ganzen Bildschirm messen (nicht am Bereich unter den Leisten): fast quadratisch (Fold offen) oder hochkant
+    val screen = androidx.compose.ui.platform.LocalConfiguration.current
+    val tall = screen.screenHeightDp > screen.screenWidthDp * 0.7f
     val short = maxHeight < 420.dp
     Column(Modifier.fillMaxSize()) {
         if (filters.size > 1) {
