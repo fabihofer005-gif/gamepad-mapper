@@ -53,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -451,3 +452,262 @@ private fun EmuEmpty(accent: Color, scanned: Boolean, onPickFolder: () -> Unit) 
         }
     }
 }
+
+// =====================================================================
+//  Unterbereiche (Play Store ↔ Emulator) in Spiele und Store, L2/R2
+// =====================================================================
+
+object SubTabs {
+    var games by mutableIntStateOf(0)
+    var store by mutableIntStateOf(0)
+
+    @Composable
+    fun Pane(sub: Int, accent: Color, onSelect: (Int) -> Unit, content: @Composable (Int) -> Unit) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Color.White.copy(alpha = 0.08f))
+                    .padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SubLabel("L2", tr("Play Store", "Play Store"), sub == 0, accent) { onSelect(0) }
+                SubLabel("R2", tr("Emulator", "Emulator"), sub == 1, accent) { onSelect(1) }
+            }
+            Spacer(Modifier.height(14.dp))
+            AnimatedContent(
+                targetState = sub,
+                transitionSpec = {
+                    val dir = if (targetState > initialState) 1 else -1
+                    (fadeIn(tween(280, delayMillis = 40)) + slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { dir * it / 8 }) togetherWith
+                        fadeOut(tween(160))
+                },
+                label = "subTab",
+                modifier = Modifier.fillMaxSize(),
+            ) { s -> content(s) }
+        }
+    }
+
+    @Composable
+    private fun SubLabel(key: String, text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
+        val bg by animateFloatAsState(if (active) 1f else 0f, tween(220), label = "subBg")
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(50))
+                .background(accent.copy(alpha = 0.85f * bg))
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                key,
+                color = Color.White.copy(alpha = if (active) 0.9f else 0.45f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(5.dp))
+                    .background(Color.White.copy(alpha = 0.15f))
+                    .padding(horizontal = 5.dp, vertical = 1.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(text, color = Color.White.copy(alpha = if (active) 1f else 0.6f), fontSize = 15.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+        }
+    }
+}
+
+// =====================================================================
+//  Emulator-Store: Emulatoren holen (Play Store bzw. offizielle Seite)
+// =====================================================================
+
+class StoreEmu(
+    val name: String,
+    val systems: String,
+    val pkgs: List<String>,
+    val play: String?,
+    val url: String? = null,
+    val recommended: String? = null,
+    val note: String? = null,
+)
+
+val STORE_EMUS = listOf(
+    StoreEmu(
+        "RetroArch", "GB · GBC · GBA · NES · SNES · Mega Drive · SMS · GG · Saturn · Arcade",
+        listOf("com.retroarch.aarch64", "com.retroarch", "com.retroarch.ra32"), "com.retroarch.aarch64",
+        recommended = "Retro-Konsolen",
+    ),
+    StoreEmu("DuckStation", "PlayStation", listOf("com.github.stenzek.duckstation"), "com.github.stenzek.duckstation", recommended = "PS1"),
+    StoreEmu(
+        "NetherSX2", "PlayStation 2", listOf("xyz.aethersx2.android"), null,
+        recommended = "PS2", note = "Nicht im Play Store",
+    ),
+    StoreEmu("PPSSPP", "PlayStation Portable", listOf("org.ppsspp.ppsspp", "org.ppsspp.ppssppgold"), "org.ppsspp.ppsspp", recommended = "PSP"),
+    StoreEmu(
+        "Mupen64Plus FZ", "Nintendo 64",
+        listOf("org.mupen64plusae.v3.fzurita", "org.mupen64plusae.v3.fzurita.pro"), "org.mupen64plusae.v3.fzurita",
+        recommended = "N64",
+    ),
+    StoreEmu("melonDS", "Nintendo DS", listOf("me.magnum.melonds"), "me.magnum.melonds", recommended = "DS"),
+    StoreEmu(
+        "Azahar", "Nintendo 3DS",
+        listOf("io.github.lime3ds.android", "org.azahar_emu.azahar", "org.citra.citra_emu"), "io.github.lime3ds.android",
+        recommended = "3DS",
+    ),
+    StoreEmu("Dolphin", "GameCube · Wii", listOf("org.dolphinemu.dolphinemu"), "org.dolphinemu.dolphinemu", recommended = "GC & Wii"),
+    StoreEmu("Redream", "Dreamcast", listOf("io.recompiled.redream"), "io.recompiled.redream", recommended = "Dreamcast"),
+    StoreEmu("Flycast", "Dreamcast", listOf("com.flycast.emulator"), "com.flycast.emulator"),
+    StoreEmu("My Boy!", "Game Boy Advance", listOf("com.fastemulator.gba"), "com.fastemulator.gba", note = "Kostenpflichtig"),
+)
+
+const val STORE_COLS = 4
+
+val EMU_STORE_NAV = EmuStoreNav()
+
+class EmuStoreNav {
+    var sel by mutableIntStateOf(0)
+
+    fun onKey(code: Int, open: (StoreEmu) -> Unit): Boolean {
+        val n = STORE_EMUS.size
+        when (code) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> if (sel % STORE_COLS > 0) move(sel - 1) else Haptics.bump()
+            KeyEvent.KEYCODE_DPAD_RIGHT -> if (sel % STORE_COLS < STORE_COLS - 1 && sel < n - 1) move(sel + 1) else Haptics.bump()
+            KeyEvent.KEYCODE_DPAD_UP -> if (sel >= STORE_COLS) move(sel - STORE_COLS) else Haptics.bump()
+            KeyEvent.KEYCODE_DPAD_DOWN -> when {
+                sel + STORE_COLS < n -> move(sel + STORE_COLS)
+                sel / STORE_COLS < (n - 1) / STORE_COLS -> move(n - 1)
+                else -> Haptics.bump()
+            }
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> STORE_EMUS.getOrNull(sel)?.let(open)
+            KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y -> {}
+            else -> return false
+        }
+        return true
+    }
+
+    private fun move(i: Int) {
+        sel = i
+        SoundFx.move()
+    }
+}
+
+@Composable
+fun EmuStore(nav: EmuStoreNav, accent: Color, onOpenStore: (StoreEmu) -> Unit) {
+    val ctx = LocalContext.current
+    val pm = ctx.packageManager
+    // installierte Emulatoren und ihre echten Icons
+    val icons = androidx.compose.runtime.remember(EmuLibrary.installed) {
+        STORE_EMUS.associate { e ->
+            e.name to e.pkgs.firstNotNullOfOrNull { p ->
+                try {
+                    pm.getApplicationIcon(p).let { d ->
+                        val b = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+                        val c = android.graphics.Canvas(b)
+                        d.setBounds(0, 0, 96, 96)
+                        d.draw(c)
+                        b.asImageBitmap()
+                    }
+                } catch (_: Exception) {
+                    null
+                }
+            }
+        }
+    }
+    LaunchedEffect(Unit) { EmuLibrary.refreshInstalled(ctx) }
+    val grid = rememberLazyGridState()
+    LaunchedEffect(nav.sel) {
+        try {
+            grid.animateScrollToItem(max(0, nav.sel - STORE_COLS))
+        } catch (_: Exception) {
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Text(
+            tr(
+                "Emulatoren für deine Spielesammlung. A öffnet die Seite im Play Store – nach der Installation erkennt PadMapper sie automatisch.",
+                "Emulators for your game collection. A opens the Play Store page – PadMapper detects them automatically after installing.",
+            ),
+            color = Color.White.copy(alpha = 0.6f),
+            fontSize = 14.sp,
+        )
+        Spacer(Modifier.height(14.dp))
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(STORE_COLS),
+            state = grid,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(bottom = 90.dp, top = 4.dp, start = 4.dp, end = 4.dp),
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            itemsIndexed(STORE_EMUS) { i, e ->
+                val sel = i == nav.sel
+                val inst = e.pkgs.any { it in EmuLibrary.installed }
+                val sc by animateFloatAsState(if (sel) 1.05f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "emuStore")
+                Column(
+                    Modifier
+                        .graphicsLayer {
+                            scaleX = sc
+                            scaleY = sc
+                        }
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(Color.White.copy(alpha = if (sel) 0.16f else 0.07f))
+                        .border(if (sel) 2.dp else 0.dp, if (sel) accent else Color.Transparent, RoundedCornerShape(20.dp))
+                        .clickable {
+                            nav.sel = i
+                            onOpenStore(e)
+                        }
+                        .padding(16.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val ic = icons[e.name]
+                        if (ic != null) {
+                            Image(ic, contentDescription = null, modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
+                        } else {
+                            Box(
+                                Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(accent.copy(alpha = 0.3f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(Icons.Rounded.SportsEsports, contentDescription = null, tint = Color.White)
+                            }
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text(e.name, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text(
+                                when {
+                                    inst -> tr("Installiert ✓", "Installed ✓")
+                                    e.play != null -> tr("Im Play Store", "On Play Store")
+                                    else -> e.note ?: ""
+                                },
+                                color = if (inst) Color(0xFF7CE0B0) else Color.White.copy(alpha = 0.55f),
+                                fontSize = 13.sp,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(e.systems, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 17.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Row {
+                        e.recommended?.let {
+                            Text(
+                                tr("Empfohlen: ", "Best for: ") + it,
+                                color = Color.White,
+                                fontSize = 11.sp,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(accent.copy(alpha = 0.45f))
+                                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                            )
+                        }
+                        if (e.note != null && e.play != null) {
+                            Spacer(Modifier.width(6.dp))
+                            Text(e.note, color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp, modifier = Modifier.padding(vertical = 2.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

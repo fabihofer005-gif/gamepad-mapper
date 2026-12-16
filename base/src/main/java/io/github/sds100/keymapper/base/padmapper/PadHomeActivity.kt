@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.StatFs
 import android.provider.Settings
+import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -248,8 +249,48 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    // L2/R2 senden je nach Controller nur Achsen – dann als Tastendruck weitergeben
+    private var trigL = false
+    private var trigR = false
+    private var realTriggerKeyAt = 0L
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 || event.keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
+            if (event.source and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) realTriggerKeyAt = SystemClock.uptimeMillis()
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private fun triggerAxis(ev: MotionEvent, left: Boolean): Float =
+        if (left) maxOf(ev.getAxisValue(MotionEvent.AXIS_LTRIGGER), ev.getAxisValue(MotionEvent.AXIS_BRAKE))
+        else maxOf(ev.getAxisValue(MotionEvent.AXIS_RTRIGGER), ev.getAxisValue(MotionEvent.AXIS_GAS))
+
+    private fun fakeTrigger(code: Int) {
+        // Kam der Druck schon als echte Taste, nichts doppelt senden
+        if (SystemClock.uptimeMillis() - realTriggerKeyAt < 400) return
+        val t = SystemClock.uptimeMillis()
+        super.dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0))
+        super.dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0))
+    }
+
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
         if (PadInput.onMotion(ev)) return true
+        if (ev.source and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK && ev.action == MotionEvent.ACTION_MOVE) {
+            val l = triggerAxis(ev, true)
+            val r = triggerAxis(ev, false)
+            if (!trigL && l > 0.6f) {
+                trigL = true
+                fakeTrigger(KeyEvent.KEYCODE_BUTTON_L2)
+            } else if (trigL && l < 0.3f) {
+                trigL = false
+            }
+            if (!trigR && r > 0.6f) {
+                trigR = true
+                fakeTrigger(KeyEvent.KEYCODE_BUTTON_R2)
+            } else if (trigR && r < 0.3f) {
+                trigR = false
+            }
+        }
         return super.dispatchGenericMotionEvent(ev)
     }
 
@@ -635,13 +676,12 @@ private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
 // ======================= Oberfläche =======================
 
 private const val TAB_GAMES = 0
-private const val TAB_EMU = 1
-private const val TAB_STORE = 2
-private const val TAB_NEWS = 3
-private const val TAB_CONTROLLER = 4
-private const val TAB_SETTINGS = 5
-private const val TOP_BELL = 6
-private const val TOP_PROFILE = 7
+private const val TAB_STORE = 1
+private const val TAB_NEWS = 2
+private const val TAB_CONTROLLER = 3
+private const val TAB_SETTINGS = 4
+private const val TOP_BELL = 5
+private const val TOP_PROFILE = 6
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -830,7 +870,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val current = games.getOrNull(selected)
     val bgColor = when {
         booting -> BootBlue
-        tab == TAB_EMU -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
+        tab == TAB_GAMES && SubTabs.games == 1 -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
         tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
@@ -1072,9 +1112,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         )
     }
 
-    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick) {
+    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick, SubTabs.store) {
         previewPkg = null
-        if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
+        if (booting || !trailerOn || tab != TAB_STORE || SubTabs.store != 0 || storeRow < 1) return@LaunchedEffect
         delay(2000)
         val g = sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel) ?: return@LaunchedEffect
         if (GameUpdates.trailerFor(g.pkg) == null) GameUpdates.ensure(ctx, g.pkg)
@@ -1229,6 +1269,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         if (i != selected) {
             selected = i
             SoundFx.move()
+        }
+    }
+
+    fun emuStoreOpen(e: StoreEmu) {
+        SoundFx.confirm()
+        when {
+            e.play != null -> actions.openStore("https://play.google.com/store/apps/details?id=${e.play}")
+            e.url != null -> actions.openUrl(e.url)
         }
     }
 
@@ -1445,8 +1493,32 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent true
                 }
-                // Emulator-Reiter hat eigene Steuerung (B, L1/R1, Select laufen normal weiter)
-                if (tab == TAB_EMU && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) })) {
+                // L2/R2: Unterbereich wechseln (Play Store ↔ Emulator) in Spiele und Store
+                if (code == KeyEvent.KEYCODE_BUTTON_L2 || code == KeyEvent.KEYCODE_BUTTON_R2) {
+                    val to = if (code == KeyEvent.KEYCODE_BUTTON_L2) 0 else 1
+                    when (tab) {
+                        TAB_GAMES -> if (SubTabs.games != to) {
+                            SubTabs.games = to
+                            SoundFx.move()
+                            Haptics.tab()
+                        } else {
+                            Haptics.bump()
+                        }
+                        TAB_STORE -> if (SubTabs.store != to) {
+                            SubTabs.store = to
+                            SoundFx.move()
+                            Haptics.tab()
+                        } else {
+                            Haptics.bump()
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
+                if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) })) {
+                    return@onPreviewKeyEvent true
+                }
+                if (tab == TAB_STORE && SubTabs.store == 1 && EMU_STORE_NAV.onKey(code) { emuStoreOpen(it) }) {
                     return@onPreviewKeyEvent true
                 }
                 when (code) {
@@ -1663,6 +1735,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     primary()
                 },
                 onStoreTileRect = { storeTileRect = it },
+                onEmuStore = { emuStoreOpen(it) },
                 newsRow = newsRow,
                 newsSel = newsSel,
                 onNewsItem = { row, i ->
@@ -2362,6 +2435,7 @@ private fun HomeScreen(
     onAdd: () -> Unit,
     onStore: (Int, Int) -> Unit,
     onStoreTileRect: (androidx.compose.ui.geometry.Rect) -> Unit,
+    onEmuStore: (StoreEmu) -> Unit,
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
@@ -2392,8 +2466,6 @@ private fun HomeScreen(
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent) { onTab(TAB_GAMES) }
-                Spacer(Modifier.width(tabGap))
-                TabLabel("Emulator", tab == TAB_EMU, topFocus == TAB_EMU, accent) { onTab(TAB_EMU) }
                 Spacer(Modifier.width(tabGap))
                 TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(tabGap))
@@ -2478,11 +2550,22 @@ private fun HomeScreen(
                 modifier = Modifier.weight(1f),
             ) { t ->
                 when (t) {
-                    TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
-                        onTab(TAB_SETTINGS)
+                    TAB_GAMES -> SubTabs.Pane(SubTabs.games, accent, { SubTabs.games = it }) { sub ->
+                        if (sub == 0) {
+                            GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
+                                onTab(TAB_SETTINGS)
+                            }
+                        } else {
+                            EmuTab(EMU_NAV, accent) { EmuLibrary.picker?.invoke() }
+                        }
                     }
-                    TAB_EMU -> EmuTab(EMU_NAV, accent) { EmuLibrary.picker?.invoke() }
-                    TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
+                    TAB_STORE -> SubTabs.Pane(SubTabs.store, accent, { SubTabs.store = it }) { sub ->
+                        if (sub == 0) {
+                            StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
+                        } else {
+                            EmuStore(EMU_STORE_NAV, accent, onOpenStore = onEmuStore)
+                        }
+                    }
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
@@ -2507,9 +2590,12 @@ private fun HomeScreen(
                 horizontalArrangement = Arrangement.End,
             ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> tr("A Spielen   X Optionen   ▲▼ Sammlung   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L1/R1 Tabs")
-                    TAB_EMU -> tr("A Spielen   X Emulator wechseln   Y ROM-Ordner   B Zurück   L1/R1 Reiter", "A Play   X Switch emulator   Y ROM folder   B Back   L1/R1 Tabs")
-                    TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_GAMES -> if (SubTabs.games == 1) {
+                        tr("A Spielen   X Emulator wechseln   Y ROM-Ordner   L2/R2 Bereich   L1/R1 Reiter", "A Play   X Switch emulator   Y ROM folder   L2/R2 Section   L1/R1 Tabs")
+                    } else {
+                        tr("A Spielen   X Optionen   ▲▼ Sammlung   L2/R2 Bereich   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L2/R2 Section   L1/R1 Tabs")
+                    }
+                    TAB_STORE -> if (SubTabs.store == 1) tr("A Holen   B Zurück   L2/R2 Bereich   L1/R1 Reiter", "A Get   B Back   L2/R2 Section   L1/R1 Tabs") else tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }

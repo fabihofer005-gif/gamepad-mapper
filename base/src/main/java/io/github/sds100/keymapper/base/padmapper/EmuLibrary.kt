@@ -131,7 +131,8 @@ private val AZAHAR = Emu(
     ),
     dataSaf = true,
     clear = true,
-    store = "org.azahar_emu.azahar",
+    // Play-Store-Version hat noch die alte Lime3DS-Paket-ID
+    store = "io.github.lime3ds.android",
 )
 private val M64FZ = Emu(
     "Mupen64Plus FZ",
