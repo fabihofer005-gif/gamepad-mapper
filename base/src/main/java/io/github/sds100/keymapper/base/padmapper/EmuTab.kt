@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.max
+import kotlinx.coroutines.launch
 
 const val EMU_COLS = 6
 
@@ -71,6 +72,8 @@ val EMU_NAV = EmuNav()
 
 /** Auswahl im Emulator-Reiter: Reihe 0 = Konsolenleiste, Reihe 1 = Spiele */
 class EmuNav {
+    /** Neu einlesen (von EmuTab gesetzt, braucht einen Coroutine-Scope) */
+    var rescan: (() -> Unit)? = null
     var row by mutableIntStateOf(0)
     var sys by mutableIntStateOf(0)
     var game by mutableIntStateOf(0)
@@ -83,17 +86,40 @@ class EmuNav {
     fun currentGames(): List<Rom> = currentSystem()?.let { EmuLibrary.romsOf(it.id) } ?: emptyList()
 
     /** true = Taste verarbeitet. B, L1/R1 usw. bleiben beim Hauptmenü. */
-    fun onKey(ctx: Context, code: Int, pickFolder: () -> Unit, openStore: (String) -> Unit): Boolean {
+    /** Leerer Bildschirm: false = Ordner-Knopf, true = Emulator-Liste darunter */
+    var listFocus by mutableStateOf(false)
+
+    fun onKey(ctx: Context, code: Int, pickFolder: () -> Unit, openStore: (String) -> Unit, openEmu: (StoreEmu) -> Unit): Boolean {
         val noFolder = EmuLibrary.folder == null
         val sy = systems()
+        if (code == KeyEvent.KEYCODE_BUTTON_START && !noFolder) {
+            SoundFx.confirm()
+            msg = tr("Wird neu eingelesen …", "Rescanning …")
+            rescan?.invoke()
+            return true
+        }
         if (noFolder || sy.isEmpty()) {
+            if (listFocus) {
+                if (code == KeyEvent.KEYCODE_DPAD_UP && EMU_STORE_NAV.sel < STORE_COLS) {
+                    listFocus = false
+                    SoundFx.move()
+                    return true
+                }
+                return EMU_STORE_NAV.onKey(code, openEmu) ||
+                    code in setOf(KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y)
+            }
             return when (code) {
                 KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_BUTTON_Y -> {
                     SoundFx.confirm()
                     pickFolder()
                     true
                 }
-                else -> code in setOf(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_BUTTON_X)
+                KeyEvent.KEYCODE_DPAD_DOWN -> {
+                    listFocus = true
+                    SoundFx.move()
+                    true
+                }
+                else -> code in setOf(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_BUTTON_X)
             }
         }
         sys = sys.coerceIn(0, sy.size - 1)
@@ -188,15 +214,20 @@ class EmuNav {
 }
 
 @Composable
-fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit) {
+fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (StoreEmu) -> Unit) {
     val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        nav.rescan = { scope.launch { EmuLibrary.scan(ctx) } }
+        onDispose { nav.rescan = null }
+    }
     LaunchedEffect(EmuLibrary.folder) {
         EmuLibrary.refreshInstalled(ctx)
         if (EmuLibrary.folder != null) EmuLibrary.scan(ctx)
     }
     val systems = nav.systems()
     if (EmuLibrary.folder == null || (systems.isEmpty() && !EmuLibrary.scanning)) {
-        EmuEmpty(accent, scanned = EmuLibrary.folder != null, onPickFolder = onPickFolder)
+        EmuEmpty(nav, accent, scanned = EmuLibrary.folder != null, onPickFolder = onPickFolder, onOpenStore = onOpenStore)
         return
     }
     if (systems.isEmpty()) {
@@ -268,6 +299,15 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit) {
                 Text(tr("liest ein …", "scanning …"), color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
             }
         }
+        Text(
+            tr(
+                "Neue Spiele einfach in den passenden Unterordner legen (z. B. ROMs/${sys.folders.first()}) – Start liest neu ein.",
+                "Just drop new games into the matching subfolder (e.g. ROMs/${sys.folders.first()}) – Start rescans.",
+            ),
+            color = Color.White.copy(alpha = 0.4f),
+            fontSize = 12.sp,
+            modifier = Modifier.padding(top = 2.dp),
+        )
         nav.msg?.let {
             LaunchedEffect(it) {
                 kotlinx.coroutines.delay(3000)
@@ -379,11 +419,25 @@ private fun EmuGameTile(r: Rom, s: EmuSystem, sel: Boolean, accent: Color, onCli
 }
 
 @Composable
-private fun EmuEmpty(accent: Color, scanned: Boolean, onPickFolder: () -> Unit) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder: () -> Unit, onOpenStore: (StoreEmu) -> Unit) {
+    val ls = rememberLazyListState()
+    LaunchedEffect(nav.listFocus) {
+        try {
+            ls.animateScrollToItem(if (nav.listFocus) 1 else 0)
+        } catch (_: Exception) {
+        }
+    }
+    androidx.compose.foundation.lazy.LazyColumn(
+        Modifier.fillMaxSize(),
+        state = ls,
+        contentPadding = PaddingValues(bottom = 90.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        item {
         Column(
             Modifier
-                .widthIn(max = 720.dp)
+                .widthIn(max = 900.dp)
+                .fillMaxWidth()
                 .clip(RoundedCornerShape(26.dp))
                 .background(Color.White.copy(alpha = 0.07f))
                 .padding(28.dp),
@@ -420,11 +474,12 @@ private fun EmuEmpty(accent: Color, scanned: Boolean, onPickFolder: () -> Unit) 
                 fontSize = 13.sp,
             )
             Spacer(Modifier.height(18.dp))
+            val btnFocus = !nav.listFocus
             Row(
                 Modifier
                     .clip(RoundedCornerShape(16.dp))
-                    .background(accent.copy(alpha = 0.25f))
-                    .border(2.dp, accent, RoundedCornerShape(16.dp))
+                    .background(accent.copy(alpha = if (btnFocus) 0.4f else 0.18f))
+                    .border(2.dp, if (btnFocus) Color.White else accent.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
                     .clickable(onClick = onPickFolder)
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -438,17 +493,21 @@ private fun EmuEmpty(accent: Color, scanned: Boolean, onPickFolder: () -> Unit) 
                     fontWeight = FontWeight.Medium,
                 )
             }
-            val inst = EMU_SYSTEMS.flatMap { it.emus }.distinctBy { it.name }.filter { EmuLibrary.isInstalled(it) }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                if (inst.isEmpty()) {
-                    tr("Noch kein Emulator installiert.", "No emulator installed yet.")
-                } else {
-                    tr("Gefunden: ", "Found: ") + inst.joinToString(", ") { it.name }
-                },
-                color = Color.White.copy(alpha = 0.55f),
-                fontSize = 13.sp,
-            )
+        }
+        }
+        item {
+            Spacer(Modifier.height(22.dp))
+            Column(Modifier.widthIn(max = 900.dp).fillMaxWidth()) {
+                Text(tr("Emulatoren", "Emulators"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    tr("A öffnet den Play Store – nach der Installation erkennt PadMapper den Emulator automatisch.", "A opens the Play Store – PadMapper detects the emulator automatically after installing."),
+                    color = Color.White.copy(alpha = 0.55f),
+                    fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                EmuGrid(EMU_STORE_NAV, accent, focused = nav.listFocus, onOpen = onOpenStore)
+            }
         }
     }
 }
@@ -529,16 +588,16 @@ class StoreEmu(
     val note: String? = null,
 )
 
-val STORE_EMUS = listOf(
+fun storeEmus() = listOf(
     StoreEmu(
         "RetroArch", "GB · GBC · GBA · NES · SNES · Mega Drive · SMS · GG · Saturn · Arcade",
         listOf("com.retroarch.aarch64", "com.retroarch", "com.retroarch.ra32"), "com.retroarch.aarch64",
-        recommended = "Retro-Konsolen",
+        recommended = tr("Retro-Konsolen", "Retro consoles"),
     ),
     StoreEmu("DuckStation", "PlayStation", listOf("com.github.stenzek.duckstation"), "com.github.stenzek.duckstation", recommended = "PS1"),
     StoreEmu(
         "NetherSX2", "PlayStation 2", listOf("xyz.aethersx2.android"), null,
-        recommended = "PS2", note = "Nicht im Play Store",
+        recommended = "PS2",
     ),
     StoreEmu("PPSSPP", "PlayStation Portable", listOf("org.ppsspp.ppsspp", "org.ppsspp.ppssppgold"), "org.ppsspp.ppsspp", recommended = "PSP"),
     StoreEmu(
@@ -555,7 +614,7 @@ val STORE_EMUS = listOf(
     StoreEmu("Dolphin", "GameCube · Wii", listOf("org.dolphinemu.dolphinemu"), "org.dolphinemu.dolphinemu", recommended = "GC & Wii"),
     StoreEmu("Redream", "Dreamcast", listOf("io.recompiled.redream"), "io.recompiled.redream", recommended = "Dreamcast"),
     StoreEmu("Flycast", "Dreamcast", listOf("com.flycast.emulator"), "com.flycast.emulator"),
-    StoreEmu("My Boy!", "Game Boy Advance", listOf("com.fastemulator.gba"), "com.fastemulator.gba", note = "Kostenpflichtig"),
+    StoreEmu("My Boy!", "Game Boy Advance", listOf("com.fastemulator.gba"), "com.fastemulator.gba", note = tr("Kostenpflichtig", "Paid")),
 )
 
 const val STORE_COLS = 4
@@ -566,7 +625,7 @@ class EmuStoreNav {
     var sel by mutableIntStateOf(0)
 
     fun onKey(code: Int, open: (StoreEmu) -> Unit): Boolean {
-        val n = STORE_EMUS.size
+        val n = storeEmus().size
         when (code) {
             KeyEvent.KEYCODE_DPAD_LEFT -> if (sel % STORE_COLS > 0) move(sel - 1) else Haptics.bump()
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (sel % STORE_COLS < STORE_COLS - 1 && sel < n - 1) move(sel + 1) else Haptics.bump()
@@ -576,7 +635,7 @@ class EmuStoreNav {
                 sel / STORE_COLS < (n - 1) / STORE_COLS -> move(n - 1)
                 else -> Haptics.bump()
             }
-            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> STORE_EMUS.getOrNull(sel)?.let(open)
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> storeEmus().getOrNull(sel)?.let(open)
             KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y -> {}
             else -> return false
         }
@@ -590,21 +649,20 @@ class EmuStoreNav {
 }
 
 @Composable
-fun EmuStore(nav: EmuStoreNav, accent: Color, onOpenStore: (StoreEmu) -> Unit) {
+fun EmuGrid(nav: EmuStoreNav, accent: Color, focused: Boolean, onOpen: (StoreEmu) -> Unit) {
     val ctx = LocalContext.current
     val pm = ctx.packageManager
-    // installierte Emulatoren und ihre echten Icons
+    val list = storeEmus()
+    // echte Icons installierter Emulatoren
     val icons = androidx.compose.runtime.remember(EmuLibrary.installed) {
-        STORE_EMUS.associate { e ->
+        list.associate { e ->
             e.name to e.pkgs.firstNotNullOfOrNull { p ->
                 try {
-                    pm.getApplicationIcon(p).let { d ->
-                        val b = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
-                        val c = android.graphics.Canvas(b)
-                        d.setBounds(0, 0, 96, 96)
-                        d.draw(c)
-                        b.asImageBitmap()
-                    }
+                    val d = pm.getApplicationIcon(p)
+                    val b = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+                    d.setBounds(0, 0, 96, 96)
+                    d.draw(android.graphics.Canvas(b))
+                    b.asImageBitmap()
                 } catch (_: Exception) {
                     null
                 }
@@ -612,102 +670,89 @@ fun EmuStore(nav: EmuStoreNav, accent: Color, onOpenStore: (StoreEmu) -> Unit) {
         }
     }
     LaunchedEffect(Unit) { EmuLibrary.refreshInstalled(ctx) }
-    val grid = rememberLazyGridState()
-    LaunchedEffect(nav.sel) {
-        try {
-            grid.animateScrollToItem(max(0, nav.sel - STORE_COLS))
-        } catch (_: Exception) {
-        }
-    }
-    Column(Modifier.fillMaxSize()) {
-        Text(
-            tr(
-                "Emulatoren für deine Spielesammlung. A öffnet die Seite im Play Store – nach der Installation erkennt PadMapper sie automatisch.",
-                "Emulators for your game collection. A opens the Play Store page – PadMapper detects them automatically after installing.",
-            ),
-            color = Color.White.copy(alpha = 0.6f),
-            fontSize = 14.sp,
-        )
-        Spacer(Modifier.height(14.dp))
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(STORE_COLS),
-            state = grid,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(bottom = 90.dp, top = 4.dp, start = 4.dp, end = 4.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            itemsIndexed(STORE_EMUS) { i, e ->
-                val sel = i == nav.sel
-                val inst = e.pkgs.any { it in EmuLibrary.installed }
-                val sc by animateFloatAsState(if (sel) 1.05f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "emuStore")
-                Column(
-                    Modifier
-                        .graphicsLayer {
-                            scaleX = sc
-                            scaleY = sc
-                        }
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Color.White.copy(alpha = if (sel) 0.16f else 0.07f))
-                        .border(if (sel) 2.dp else 0.dp, if (sel) accent else Color.Transparent, RoundedCornerShape(20.dp))
-                        .clickable {
-                            nav.sel = i
-                            onOpenStore(e)
-                        }
-                        .padding(16.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val ic = icons[e.name]
-                        if (ic != null) {
-                            Image(ic, contentDescription = null, modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)))
-                        } else {
-                            Box(
-                                Modifier
-                                    .size(44.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(accent.copy(alpha = 0.3f)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(Icons.Rounded.SportsEsports, contentDescription = null, tint = Color.White)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        list.chunked(STORE_COLS).forEachIndexed { ri, rowItems ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                rowItems.forEachIndexed { ci, e ->
+                    val i = ri * STORE_COLS + ci
+                    val sel = focused && i == nav.sel
+                    val inst = e.pkgs.any { it in EmuLibrary.installed }
+                    val sc by animateFloatAsState(if (sel) 1.05f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "emuCard")
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .graphicsLayer {
+                                scaleX = sc
+                                scaleY = sc
                             }
-                        }
-                        Spacer(Modifier.width(12.dp))
-                        Column {
-                            Text(e.name, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(Color.White.copy(alpha = if (sel) 0.16f else 0.07f))
+                            .border(if (sel) 2.dp else 0.dp, if (sel) accent else Color.Transparent, RoundedCornerShape(18.dp))
+                            .clickable {
+                                nav.sel = i
+                                onOpen(e)
+                            }
+                            .padding(14.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val ic = icons[e.name]
+                            if (ic != null) {
+                                Image(ic, contentDescription = null, modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)))
+                            } else {
+                                Box(
+                                    Modifier
+                                        .size(36.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(accent.copy(alpha = 0.3f)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(Icons.Rounded.SportsEsports, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                                }
+                            }
+                            Spacer(Modifier.width(10.dp))
                             Text(
-                                when {
-                                    inst -> tr("Installiert ✓", "Installed ✓")
-                                    e.play != null -> tr("Im Play Store", "On Play Store")
-                                    else -> e.note ?: ""
-                                },
-                                color = if (inst) Color(0xFF7CE0B0) else Color.White.copy(alpha = 0.55f),
-                                fontSize = 13.sp,
+                                e.name,
+                                color = Color.White,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
                             )
                         }
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(e.systems, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 17.sp)
-                    Spacer(Modifier.height(8.dp))
-                    Row {
-                        e.recommended?.let {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            when {
+                                inst -> tr("Installiert ✓", "Installed ✓")
+                                e.play != null -> tr("Im Play Store", "On Play Store")
+                                else -> tr("Nicht im Play Store", "Not on Play Store")
+                            },
+                            color = if (inst) Color(0xFF7CE0B0) else Color.White.copy(alpha = 0.55f),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(e.systems, color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 16.sp)
+                        if (e.recommended != null || e.note != null) {
+                            Spacer(Modifier.height(8.dp))
                             Text(
-                                tr("Empfohlen: ", "Best for: ") + it,
+                                e.recommended?.let { tr("Empfohlen: ", "Best for: ") + it } ?: e.note.orEmpty(),
                                 color = Color.White,
                                 fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(accent.copy(alpha = 0.45f))
+                                    .background(if (e.recommended != null) accent.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.12f))
                                     .padding(horizontal = 7.dp, vertical = 2.dp),
                             )
                         }
-                        if (e.note != null && e.play != null) {
-                            Spacer(Modifier.width(6.dp))
-                            Text(e.note, color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp, modifier = Modifier.padding(vertical = 2.dp))
-                        }
                     }
                 }
+                // Reihe auffüllen, damit Karten gleich breit bleiben
+                repeat(STORE_COLS - rowItems.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
-

@@ -779,6 +779,7 @@ class TrailerHost(private val act: android.app.Activity, private val onOpenLink:
 
     @android.annotation.SuppressLint("SetJavaScriptEnabled")
     fun place(yt: String, x: Int, y: Int, w: Int, h: Int, sound: Boolean, volume: Int) {
+        Ambient.duck(sound)
         val r = root() ?: return
         var v = web
         if (v == null || cur != yt) {
@@ -839,6 +840,7 @@ class TrailerHost(private val act: android.app.Activity, private val onOpenLink:
     }
 
     fun hide() {
+        Ambient.duck(false)
         val v = web ?: return
         web = null
         cur = null

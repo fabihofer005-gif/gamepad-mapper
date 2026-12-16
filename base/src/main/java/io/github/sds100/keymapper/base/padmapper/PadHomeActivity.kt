@@ -223,6 +223,7 @@ class PadHomeActivity : ComponentActivity() {
         Lang.init(this)
         SoundFx.init(this)
         Haptics.init(this)
+        Ambient.init(this)
         EmuLibrary.init(this)
         EmuLibrary.picker = {
             try {
@@ -313,15 +314,21 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    private var firstStart = true
+
     override fun onStart() {
         super.onStart()
         PadHomeVisible.now = true
+        // Menümusik: beim ersten Start nach dem Startklang, sonst gleich weich einblenden
+        Ambient.start(if (firstStart) 1500L else 250L)
+        firstStart = false
     }
 
     /** Trailer-Video über der Oberfläche (Store) */
     private val trailerHost by lazy { TrailerHost(this) { url -> openUrl(url) } }
 
     override fun onStop() {
+        Ambient.stop()
         trailerHost.hide()
         PadHomeVisible.now = false
         super.onStop()
@@ -689,6 +696,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val scope = rememberCoroutineScope()
 
     var booting by remember { mutableStateOf(startWithBoot) }
+    var bootAwaitA by remember { mutableStateOf(false) }
     var padSkipped by remember { mutableStateOf(false) }
     var checks by remember { mutableStateOf(systemChecks(ctx)) }
     var games by remember { mutableStateOf<List<GameEntry>>(emptyList()) }
@@ -753,6 +761,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var trailerOn by remember { mutableStateOf(GameLibrary.trailerOn(ctx)) }
     var trailerSound by remember { mutableStateOf(GameLibrary.trailerSound(ctx)) }
     var trailerVol by remember { mutableIntStateOf(GameLibrary.trailerVolume(ctx)) }
+    var ambientOn by remember { mutableStateOf(Ambient.on) }
+    var ambientVol by remember { mutableIntStateOf(Ambient.volume) }
     var previewPkg by remember { mutableStateOf<String?>(null) }
     var storeTileRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     var ctrlVer by remember { mutableIntStateOf(0) }
@@ -999,6 +1009,32 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     GameLibrary.setTrailer(ctx, trailerOn, trailerSound, trailerVol)
                 },
             ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Menümusik", "Menu music"),
+                Icons.Rounded.MusicNote,
+                subtitle = tr("Nach dem Startklang spielt leise Musik weiter – wie bei der PS5", "After the startup sound, quiet music keeps playing – like on PS5"),
+                checked = ambientOn,
+                onA = {
+                    ambientOn = !ambientOn
+                    Ambient.set(ctx, ambientOn, ambientVol)
+                },
+            ),
+            SRow(
+                RowKind.SLIDER,
+                tr("Musik-Lautstärke", "Music volume"),
+                Icons.Rounded.MusicNote,
+                value = ambientVol / 100f,
+                valueText = "$ambientVol %",
+                onStep = { d ->
+                    ambientVol = (ambientVol + d * 5).coerceIn(0, 100)
+                    Ambient.set(ctx, ambientOn, ambientVol)
+                },
+                onSlide = { f ->
+                    ambientVol = (f * 100).roundToInt().coerceIn(0, 100)
+                    Ambient.set(ctx, ambientOn, ambientVol)
+                },
+            ),
             SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
             SRow(
                 RowKind.CHOICE,
@@ -1112,9 +1148,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         )
     }
 
-    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick, SubTabs.store) {
+    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick) {
         previewPkg = null
-        if (booting || !trailerOn || tab != TAB_STORE || SubTabs.store != 0 || storeRow < 1) return@LaunchedEffect
+        if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
         delay(2000)
         val g = sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel) ?: return@LaunchedEffect
         if (GameUpdates.trailerFor(g.pkg) == null) GameUpdates.ensure(ctx, g.pkg)
@@ -1426,7 +1462,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 val code = ev.nativeKeyEvent.keyCode
                 if (booting) {
                     if (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
-                        fixFirstMissing()
+                        if (bootAwaitA) {
+                            SoundFx.unlock()
+                            Haptics.launch()
+                            bootAwaitA = false
+                            booting = false
+                        } else {
+                            fixFirstMissing()
+                        }
                         return@onPreviewKeyEvent true
                     }
                     return@onPreviewKeyEvent false
@@ -1504,21 +1547,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         } else {
                             Haptics.bump()
                         }
-                        TAB_STORE -> if (SubTabs.store != to) {
-                            SubTabs.store = to
-                            SoundFx.move()
-                            Haptics.tab()
-                        } else {
-                            Haptics.bump()
-                        }
                     }
                     return@onPreviewKeyEvent true
                 }
                 // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
-                if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) })) {
-                    return@onPreviewKeyEvent true
-                }
-                if (tab == TAB_STORE && SubTabs.store == 1 && EMU_STORE_NAV.onKey(code) { emuStoreOpen(it) }) {
+                if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) }) { emuStoreOpen(it) }) {
                     return@onPreviewKeyEvent true
                 }
                 when (code) {
@@ -1678,6 +1711,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     padSkipped = true
                 },
                 onDone = { booting = false },
+                awaitA = bootAwaitA,
+                onAwaitA = { bootAwaitA = it },
+                onPressA = {
+                    SoundFx.unlock()
+                    Haptics.launch()
+                    bootAwaitA = false
+                    booting = false
+                },
             )
         }
 
@@ -2085,6 +2126,9 @@ private fun BootScreen(
     onFix: (Int) -> Unit,
     onSkipPad: () -> Unit,
     onDone: () -> Unit,
+    awaitA: Boolean,
+    onAwaitA: (Boolean) -> Unit,
+    onPressA: () -> Unit,
 ) {
     val setupHints = listOf(
         tr("Überträgt deine Eingaben als Berührungen ins Spiel", "Turns your inputs into touches in the game"),
@@ -2143,19 +2187,25 @@ private fun BootScreen(
 
     val missing = listOf(!checks[0].ok, !checks[1].ok, !checks[2].ok && !padSkipped)
     val ready = missing.none { it }
+    val setupMissing = missing[0] || missing[1]
+    val padConnected = checks[2].ok
 
-    LaunchedEffect(logoDone, ready) {
+    LaunchedEffect(logoDone, ready, padConnected) {
         if (!logoDone) return@LaunchedEffect
         if (ready) {
-            if (hadMissing) {
-                SoundFx.unlock()
-                delay(800)
+            if (padConnected) {
+                // Controller da: pulsierendes A – Drücken öffnet das Hauptmenü
+                delay(200)
+                onAwaitA(true)
             } else {
+                // ohne Controller weiter (übersprungen)
+                if (hadMissing) SoundFx.unlock()
                 delay(350)
+                onDone()
             }
-            onDone()
         } else {
             hadMissing = true
+            onAwaitA(false)
         }
     }
 
@@ -2275,8 +2325,24 @@ private fun BootScreen(
                 modifier = Modifier.alpha(powered.value),
             )
 
+            // Kein Controller: übersichtliche eigene Ansicht
             AnimatedVisibility(
-                visible = logoDone && hadMissing && !ready,
+                visible = logoDone && !setupMissing && missing[2],
+                enter = fadeIn(tween(500)) + expandVertically(tween(500)),
+                exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+            ) {
+                ControllerWait(accent, pulse, onSkipPad)
+            }
+            // Controller verbunden: A pulsiert
+            AnimatedVisibility(
+                visible = logoDone && awaitA,
+                enter = fadeIn(tween(500)) + scaleIn(tween(500), initialScale = 0.7f),
+                exit = fadeOut(tween(250)),
+            ) {
+                PressA(accent, onPressA)
+            }
+            AnimatedVisibility(
+                visible = logoDone && hadMissing && setupMissing,
                 enter = fadeIn(tween(500)) + expandVertically(tween(500)),
                 exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
             ) {
@@ -2289,8 +2355,8 @@ private fun BootScreen(
                         .padding(horizontal = 22.dp, vertical = 18.dp),
                 ) {
                     // Einrichtungs-Assistent: immer nur ein Schritt, automatisch weiter
-                    val required = listOf(0, 1, 2).filter { it != 1 || keyboardNeeded }
-                    val cur = required.firstOrNull { missing[it] } ?: 2
+                    val required = listOf(0, 1).filter { it != 1 || keyboardNeeded }
+                    val cur = required.firstOrNull { missing[it] } ?: 0
                     val stepNo = required.indexOf(cur) + 1
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
@@ -2403,6 +2469,119 @@ private fun BootScreen(
                 .fillMaxSize()
                 .background(Color.White.copy(alpha = flash.value)),
         )
+    }
+}
+
+/** Startbildschirm ohne Controller: Controller-Grafik mit Funkwellen, kurzer Text, Weiter ohne Controller */
+@Composable
+private fun ControllerWait(accent: Color, pulse: Float, onSkip: () -> Unit) {
+    val inf = rememberInfiniteTransition(label = "padWait")
+    val wave by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing)), label = "wave")
+    Column(
+        Modifier.padding(top = 34.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Canvas(Modifier.size(240.dp, 130.dp)) {
+            val w = size.width
+            val h = size.height
+            val cx = w / 2f
+            val cy = h / 2f
+            // Funkwellen links und rechts
+            for (k in 0 until 3) {
+                val p = (wave + k / 3f) % 1f
+                val a = (1f - p) * 0.6f
+                val r = 40f + p * 70f
+                drawArc(accent.copy(alpha = a), 140f, 80f, false, Offset(cx - 150f - r, cy - r), androidx.compose.ui.geometry.Size(r * 2, r * 2), style = Stroke(4f))
+                drawArc(accent.copy(alpha = a), -40f, 80f, false, Offset(cx + 150f - r, cy - r), androidx.compose.ui.geometry.Size(r * 2, r * 2), style = Stroke(4f))
+            }
+            // Controller-Umriss
+            val bw = 220f
+            val bh = 120f
+            val body = androidx.compose.ui.graphics.Path().apply {
+                addRoundRect(
+                    androidx.compose.ui.geometry.RoundRect(
+                        cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2,
+                        androidx.compose.ui.geometry.CornerRadius(56f, 56f),
+                    ),
+                )
+            }
+            drawPath(body, Color.White.copy(alpha = 0.9f), style = Stroke(5f))
+            drawCircle(Color.White.copy(alpha = 0.9f), 17f, Offset(cx - 55f, cy - 8f), style = Stroke(4f))
+            drawCircle(Color.White.copy(alpha = 0.9f), 17f, Offset(cx + 30f, cy + 22f), style = Stroke(4f))
+            // Steuerkreuz
+            drawLine(Color.White.copy(alpha = 0.9f), Offset(cx - 70f, cy + 22f), Offset(cx - 40f, cy + 22f), 6f)
+            drawLine(Color.White.copy(alpha = 0.9f), Offset(cx - 55f, cy + 7f), Offset(cx - 55f, cy + 37f), 6f)
+            // Tasten
+            for ((dx, dy) in listOf(0f to -14f, 14f to 0f, 0f to 14f, -14f to 0f)) {
+                drawCircle(accent.copy(alpha = 0.5f + 0.5f * pulse), 6f, Offset(cx + 62f + dx, cy - 8f + dy))
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text(tr("Controller verbinden", "Connect your controller"), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            tr("Steck deinen Kishi an oder verbinde einen Bluetooth-Controller.", "Plug in your Kishi or connect a Bluetooth controller."),
+            color = Color.White.copy(alpha = 0.65f),
+            fontSize = 15.sp,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(tr("Wird automatisch erkannt …", "Detected automatically …"), color = Color.White.copy(alpha = 0.35f + 0.4f * pulse), fontSize = 13.sp)
+        Spacer(Modifier.height(18.dp))
+        Text(
+            tr("Ohne Controller weiter", "Continue without controller"),
+            color = Color.White.copy(alpha = 0.75f),
+            fontSize = 14.sp,
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .border(1.dp, Color.White.copy(alpha = 0.3f), RoundedCornerShape(50))
+                .clickable(onClick = onSkip)
+                .padding(horizontal = 18.dp, vertical = 9.dp),
+        )
+    }
+}
+
+/** Controller verbunden: pulsierende A-Taste – drücken (oder tippen) öffnet das Hauptmenü */
+@Composable
+private fun PressA(accent: Color, onPress: () -> Unit) {
+    val inf = rememberInfiniteTransition(label = "pressA")
+    val beat by inf.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "beat")
+    val name = remember {
+        InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
+            .firstOrNull { it.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD && !it.isVirtual }?.name
+    }
+    // Herzschlag: kurz größer, dann ruhig
+    val s = 1f + 0.12f * kotlin.math.max(0f, kotlin.math.sin(beat * 2f * Math.PI.toFloat())).let { it * it }
+    Column(Modifier.padding(top = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val c = Offset(size.width / 2f, size.height / 2f)
+                for (k in 0 until 2) {
+                    val p = (beat + k * 0.5f) % 1f
+                    drawCircle(accent.copy(alpha = 0.5f * (1f - p)), 36.dp.toPx() + p * 34.dp.toPx(), c, style = Stroke(3.dp.toPx() * (1f - p) + 0.5f))
+                }
+            }
+            Box(
+                Modifier
+                    .size(72.dp)
+                    .graphicsLayer {
+                        scaleX = s
+                        scaleY = s
+                    }
+                    .clip(CircleShape)
+                    .background(Brush.radialGradient(listOf(accent, accent.copy(alpha = 0.75f))))
+                    .border(2.dp, Color.White.copy(alpha = 0.85f), CircleShape)
+                    .clickable(onClick = onPress),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("A", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(tr("Drücke A", "Press A"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+        if (name != null) {
+            Spacer(Modifier.height(4.dp))
+            Text(name, color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
+        }
     }
 }
 
@@ -2556,16 +2735,10 @@ private fun HomeScreen(
                                 onTab(TAB_SETTINGS)
                             }
                         } else {
-                            EmuTab(EMU_NAV, accent) { EmuLibrary.picker?.invoke() }
+                            EmuTab(EMU_NAV, accent, onPickFolder = { EmuLibrary.picker?.invoke() }, onOpenStore = onEmuStore)
                         }
                     }
-                    TAB_STORE -> SubTabs.Pane(SubTabs.store, accent, { SubTabs.store = it }) { sub ->
-                        if (sub == 0) {
-                            StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
-                        } else {
-                            EmuStore(EMU_STORE_NAV, accent, onOpenStore = onEmuStore)
-                        }
-                    }
+                    TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
@@ -2591,11 +2764,11 @@ private fun HomeScreen(
             ) {
                 val hint = when (tab) {
                     TAB_GAMES -> if (SubTabs.games == 1) {
-                        tr("A Spielen   X Emulator wechseln   Y ROM-Ordner   L2/R2 Bereich   L1/R1 Reiter", "A Play   X Switch emulator   Y ROM folder   L2/R2 Section   L1/R1 Tabs")
+                        tr("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
                         tr("A Spielen   X Optionen   ▲▼ Sammlung   L2/R2 Bereich   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L2/R2 Section   L1/R1 Tabs")
                     }
-                    TAB_STORE -> if (SubTabs.store == 1) tr("A Holen   B Zurück   L2/R2 Bereich   L1/R1 Reiter", "A Get   B Back   L2/R2 Section   L1/R1 Tabs") else tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
