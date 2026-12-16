@@ -775,8 +775,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         launch { NewsFeed.refresh(ctx) }
         launch { NewsHub.refresh(ctx) }
         launch { GameUpdates.refresh(ctx) }
-        StoreCatalog.refresh(ctx)
     }
+    // Katalog bei jedem Öffnen prüfen (höchstens alle 30 Min. neu laden)
+    LaunchedEffect(tick) { StoreCatalog.refresh(ctx) }
     LaunchedEffect(sections, tick) {
         val all = sections.flatMap { it.games }
         installedIcons = withContext(Dispatchers.Default) { loadInstalledIcons(ctx, all.map { it.pkg }.toSet()) }

@@ -98,7 +98,7 @@ object StoreCatalog {
     /** Bilder der Spiele (Paketname -> Bild); die Oberfläche aktualisiert sich automatisch. */
     val icons = mutableStateMapOf<String, ImageBitmap>()
     private val failed = HashSet<String>()
-    private var refreshed = false
+    private var lastFetch = 0L
 
     private fun cacheFile(ctx: Context) = File(ctx.filesDir, "catalog.json")
     private fun iconDir(ctx: Context) = File(ctx.cacheDir, "store_icons").apply { mkdirs() }
@@ -140,14 +140,14 @@ object StoreCatalog {
             }
         } catch (_: Exception) {
         }
-        if (refreshed) return@withContext
+        if (System.currentTimeMillis() - lastFetch < 30 * 60_000L) return@withContext
         try {
             val raw = NetGuard.getText(REMOTE)
             val p = parse(raw)
             if (p.isNotEmpty()) {
                 sections.value = p
                 cacheFile(ctx).writeText(raw)
-                refreshed = true
+                lastFetch = System.currentTimeMillis()
             }
         } catch (_: Exception) {
         }
