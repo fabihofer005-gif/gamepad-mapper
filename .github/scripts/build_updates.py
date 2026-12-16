@@ -108,8 +108,20 @@ def main():
         hero = d.get("headerImage") or d.get("videoImage") or ""
         if not (isinstance(hero, str) and hero.startswith("https://") and ("googleusercontent.com" in hero or "ytimg.com" in hero)):
             hero = ""
+        # Mehr Infos für die Spielkarte im Store
+        def img_ok(u):
+            return isinstance(u, str) and u.startswith("https://") and "googleusercontent.com" in u
+        shots = [u for u in (d.get("screenshots") or []) if img_ok(u)][:4]
+        extra = {
+            "sum": clean(d.get("summary"))[:240],
+            "dev": str(d.get("developer") or "")[:60],
+            "inst": str(d.get("installs") or "")[:20],
+            "age": str(d.get("contentRating") or "")[:30],
+            "rel": str(d.get("released") or "")[:20],
+            "shots": shots,
+        }
         if text or date or yt or hero:
-            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text, "yt": yt, "hero": hero}
+            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text, "yt": yt, "hero": hero, **extra}
         time.sleep(0.3)
     if ok < 10:
         print("Zu wenige Antworten – alte Datei bleibt.", file=sys.stderr)

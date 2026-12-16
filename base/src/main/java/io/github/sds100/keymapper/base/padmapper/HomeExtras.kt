@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -614,10 +615,18 @@ fun GameCard(
     host: TrailerHost,
     onClose: () -> Unit,
 ) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val p = remember(game.pkg) { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(game.pkg) {
         p.animateTo(1f, androidx.compose.animation.core.tween(600, easing = androidx.compose.animation.core.FastOutSlowInEasing))
     }
+    val bot = GameUpdates.botInfo(game.pkg)
+    val shots = bot?.shots.orEmpty().map { if (it.contains('=')) it else "$it=w480" }
+    LaunchedEffect(game.pkg) {
+        HeroArt.load(ctx, game.pkg)
+        if (shots.isNotEmpty()) NewsHub.loadImages(ctx, shots)
+    }
+    val hero = HeroArt.images[game.pkg]
     val t = p.value
     val density = androidx.compose.ui.platform.LocalDensity.current
     androidx.compose.foundation.layout.BoxWithConstraints(
@@ -629,11 +638,22 @@ fun GameCard(
         val W = with(density) { maxWidth.toPx() }
         val H = with(density) { maxHeight.toPx() }
         val pad = with(density) { 18.dp.toPx() }
-        // Karte so groß wie früher das Trailer-Fenster: links Video (16:9), rechts Infos
-        val cw = minOf(W * 0.66f, (H * 0.62f) * 16f / 9f)
-        val vw = cw * 0.6f
-        val vh = vw * 9f / 16f
-        val ch = vh + pad * 2f
+        val gap = with(density) { 10.dp.toPx() }
+        val tall = H > W * 0.75f
+        // Karte: links Trailer (16:9) mit Screenshot-Leiste darunter, rechts Infos
+        val cw = minOf(W * (if (tall) 0.94f else 0.8f), with(density) { 1200.dp.toPx() })
+        val vw = cw * 0.58f
+        var vh = vw * 9f / 16f
+        var sh = if (shots.isEmpty()) 0f else ((vw - gap * 3) / 4f) * 9f / 16f
+        var ch = pad * 2 + vh + (if (sh > 0) gap + sh else 0f)
+        // zu hoch für den Bildschirm → etwas kleiner
+        if (ch > H * 0.9f) {
+            val k = (H * 0.9f - pad * 2) / (ch - pad * 2)
+            vh *= k
+            sh *= k
+            ch = H * 0.9f
+        }
+        val vwFit = vh * 16f / 9f
         val cx = (W - cw) / 2f
         val cy = (H - ch) / 2f
         val f = from ?: androidx.compose.ui.geometry.Rect(cx + cw * 0.4f, cy + ch * 0.4f, cx + cw * 0.6f, cy + ch * 0.6f)
@@ -642,10 +662,9 @@ fun GameCard(
         val y = lerp(f.top, cy)
         val w = lerp(f.width, cw).coerceAtLeast(1f)
         val h = lerp(f.height, ch).coerceAtLeast(1f)
-        // Videofläche wächst mit (aus der Kachel heraus)
         val vx = lerp(f.left, cx + pad)
         val vy = lerp(f.top, cy + pad)
-        val vW = lerp(f.width, vw).coerceAtLeast(1f)
+        val vW = lerp(f.width, vwFit).coerceAtLeast(1f)
         val vH = lerp(f.height, vh).coerceAtLeast(1f)
         val radius = with(density) { (26f - 6f * t).dp }
 
@@ -655,7 +674,7 @@ fun GameCard(
                 .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
                 .size(with(density) { w.toDp() }, with(density) { h.toDp() })
                 .clip(RoundedCornerShape(radius))
-                .background(Color(0xF0181B22))
+                .background(Color(0xF2161920))
                 .border(2.dp, accent.copy(alpha = 0.7f * t), RoundedCornerShape(radius))
                 .clickable(enabled = false) {},
         )
@@ -669,7 +688,7 @@ fun GameCard(
                 onDispose { host.hide() }
             }
         } else {
-            // Kein Trailer: großes Spielbild statt Video
+            // Kein Trailer im Play Store: großes Titelbild des Spiels, sonst Icon
             Box(
                 Modifier
                     .offset { androidx.compose.ui.unit.IntOffset(vx.roundToInt(), vy.roundToInt()) }
@@ -678,8 +697,9 @@ fun GameCard(
                     .background(Color.White.copy(alpha = 0.06f)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (icon != null) {
-                    Image(
+                when {
+                    hero != null -> Image(hero, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    icon != null -> Image(
                         icon,
                         contentDescription = null,
                         modifier = Modifier
@@ -687,15 +707,51 @@ fun GameCard(
                             .clip(RoundedCornerShape(28.dp)),
                     )
                 }
+                if (hero != null) {
+                    Text(
+                        tr("Kein Trailer verfügbar", "No trailer available"),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 11.sp,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(8.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(Color.Black.copy(alpha = 0.55f))
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
+            }
+        }
+
+        val ia = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
+        // Screenshots unter dem Trailer
+        if (sh > 0f) {
+            Row(
+                Modifier
+                    .offset { androidx.compose.ui.unit.IntOffset((cx + pad).roundToInt(), (cy + pad + vh + gap).roundToInt()) }
+                    .size(with(density) { vwFit.toDp() }, with(density) { sh.toDp() })
+                    .graphicsLayer { alpha = ia },
+                horizontalArrangement = Arrangement.spacedBy(with(density) { gap.toDp() }),
+            ) {
+                shots.take(4).forEach { u ->
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxSize()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color.White.copy(alpha = 0.06f)),
+                    ) {
+                        NewsHub.images[u]?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                    }
+                }
             }
         }
 
         // Infos rechts
-        val ia = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
         Column(
             Modifier
-                .offset { androidx.compose.ui.unit.IntOffset((cx + pad * 2 + vw).roundToInt(), (cy + pad).roundToInt()) }
-                .size(with(density) { (cw - vw - pad * 3).toDp() }, with(density) { vh.toDp() })
+                .offset { androidx.compose.ui.unit.IntOffset((cx + pad * 2 + vwFit).roundToInt(), (cy + pad).roundToInt()) }
+                .size(with(density) { (cw - vwFit - pad * 3).toDp() }, with(density) { (ch - pad * 2).toDp() })
                 .graphicsLayer {
                     alpha = ia
                     translationX = (1f - ia) * 24.dp.toPx()
@@ -703,41 +759,46 @@ fun GameCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {
-                    Image(
-                        icon,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(RoundedCornerShape(12.dp)),
-                    )
+                    Image(icon, contentDescription = null, modifier = Modifier.size(52.dp).clip(RoundedCornerShape(13.dp)))
                     Spacer(Modifier.width(12.dp))
                 }
-                Text(
-                    game.name,
-                    color = Color.White,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 2,
-                    lineHeight = 22.sp,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                )
+                Column {
+                    Text(
+                        game.name,
+                        color = Color.White,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 2,
+                        lineHeight = 22.sp,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
+                    if (bot?.developer?.isNotBlank() == true) {
+                        Text(bot.developer, color = accent, fontSize = 13.sp, maxLines = 1)
+                    }
+                }
             }
             Spacer(Modifier.height(10.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (game.score > 0) {
-                    Text("★ " + String.format(java.util.Locale.GERMAN, "%.1f", game.score), color = Color.White, fontSize = 14.sp)
-                    Spacer(Modifier.width(10.dp))
-                }
-                if (game.genre.isNotEmpty()) {
-                    Text(game.genre, color = Color.White.copy(alpha = 0.65f), fontSize = 14.sp, maxLines = 1)
-                }
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                if (installed) tr("● Installiert", "● Installed") else tr("Nicht installiert", "Not installed"),
-                color = if (installed) Color(0xFF6FE3A1) else Color.White.copy(alpha = 0.5f),
-                fontSize = 13.sp,
+            // Kennzahlen in einer Zeile
+            val facts = listOfNotNull(
+                if (game.score > 0) "★ " + String.format(java.util.Locale.GERMAN, "%.1f", game.score) else null,
+                game.genre.takeIf { it.isNotEmpty() },
+                bot?.installs?.takeIf { it.isNotBlank() }?.let { it + tr(" Downloads", " downloads") },
+                bot?.age?.takeIf { it.isNotBlank() },
             )
+            Text(facts.joinToString("   ·   "), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp, maxLines = 2)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                (if (installed) tr("● Installiert", "● Installed") else tr("Nicht installiert", "Not installed")) +
+                    (bot?.released?.takeIf { it.isNotBlank() }?.let { "   ·   " + tr("seit ", "since ") + it } ?: ""),
+                color = if (installed) Color(0xFF6FE3A1) else Color.White.copy(alpha = 0.5f),
+                fontSize = 12.sp,
+                maxLines = 1,
+            )
+            val sum = bot?.summary.orEmpty()
+            if (sum.isNotBlank()) {
+                Spacer(Modifier.height(10.dp))
+                Text(sum, color = Color.White.copy(alpha = 0.9f), fontSize = 14.sp, lineHeight = 19.sp, maxLines = 4, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
             val news = info?.text?.trim().orEmpty()
             if (news.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
@@ -750,7 +811,7 @@ fun GameCard(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     news,
-                    color = Color.White.copy(alpha = 0.8f),
+                    color = Color.White.copy(alpha = 0.75f),
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -762,6 +823,7 @@ fun GameCard(
                 if (installed) tr("A  Spielen     B  Schließen", "A  Play     B  Close") else tr("A  Im Play Store     B  Schließen", "A  Play Store     B  Close"),
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp,
+                maxLines = 1,
             )
         }
     }

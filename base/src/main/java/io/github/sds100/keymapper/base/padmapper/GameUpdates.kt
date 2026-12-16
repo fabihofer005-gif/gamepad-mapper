@@ -17,7 +17,20 @@ object GameUpdates {
     private const val REMOTE =
         "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/main/catalog/updates.json"
 
-    class Info(val version: String, val date: String, val text: String, val yt: String = "", val hero: String = "")
+    class Info(
+        val version: String,
+        val date: String,
+        val text: String,
+        val yt: String = "",
+        val hero: String = "",
+        /** Kurzbeschreibung, Entwickler, Downloads, Altersfreigabe, Erscheinungsdatum, Screenshots */
+        val summary: String = "",
+        val developer: String = "",
+        val installs: String = "",
+        val age: String = "",
+        val released: String = "",
+        val shots: List<String> = emptyList(),
+    )
 
     private val YT_ID = Regex("^[A-Za-z0-9_-]{11}$")
     /** nur der eigene Trailer-Knopf des Spiels, nicht Videos ähnlicher Spiele */
@@ -25,6 +38,8 @@ object GameUpdates {
 
     /** YouTube-ID des Trailers (Play Store), falls bekannt */
     /** Großes Titelbild (Play-Store-Grafik) eines Spiels */
+    fun botInfo(pkg: String): Info? = data.value[pkg]
+
     fun heroFor(pkg: String): String? = data.value[pkg]?.hero?.takeIf { it.isNotEmpty() }
 
     fun trailerFor(pkg: String): String? {
@@ -142,6 +157,12 @@ object GameUpdates {
                 o.optString("text").take(1000),
                 o.optString("yt").takeIf { YT_ID.matches(it) } ?: "",
                 o.optString("hero").takeIf { it.isNotEmpty() && NetGuard.isImageOk(it) } ?: "",
+                o.optString("sum").take(300),
+                o.optString("dev").take(60),
+                o.optString("inst").take(20),
+                o.optString("age").take(30),
+                o.optString("rel").take(20),
+                o.optJSONArray("shots")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotEmpty() && NetGuard.isImageOk(it) }.take(4) } ?: emptyList(),
             )
         }
         out
