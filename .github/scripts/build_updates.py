@@ -35,16 +35,25 @@ def clean(text):
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 WHATS_NEW = re.compile(r'<div itemprop="description">(.*?)</div>', re.S)
+YT_EMBED = re.compile(r'youtube\.com/embed/([A-Za-z0-9_-]{11})')
+YT_THUMB = re.compile(r'ytimg\.com/vi/([A-Za-z0-9_-]{11})/')
 
 
-def whats_new_html(pkg):
-    """Text unter "Neuerungen" direkt aus der Play-Store-Seite (das Scraper-Feld ist oft leer)."""
+def page_info(pkg):
+    """Aus der Play-Store-Seite: Text unter "Neuerungen" und die YouTube-ID des Trailers."""
     url = "https://play.google.com/store/apps/details?id=%s&hl=%s&gl=%s" % (pkg, LANG, COUNTRY.upper())
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9"})
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read(3_000_000).decode("utf-8", "replace")
     m = WHATS_NEW.search(page)
-    return clean(m.group(1)) if m else ""
+    y = YT_EMBED.search(page) or YT_THUMB.search(page)
+    return (clean(m.group(1)) if m else ""), (y.group(1) if y else "")
+
+
+def yt_from_scraper(d):
+    v = d.get("video") or ""
+    m = YT_EMBED.search(v)
+    return m.group(1) if m else ""
 
 
 def packages():
@@ -86,13 +95,16 @@ def main():
         ts = d.get("updated")
         date = datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%d") if ts else ""
         text = clean(d.get("recentChanges"))
-        if not text:
+        yt = yt_from_scraper(d)
+        if not text or not yt:
             try:
-                text = whats_new_html(pkg)
+                t2, y2 = page_info(pkg)
+                text = text or t2
+                yt = yt or y2
             except Exception as ex:
                 print("html fail", pkg, ex, file=sys.stderr)
-        if text or date:
-            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text}
+        if text or date or yt:
+            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text, "yt": yt}
         time.sleep(0.3)
     if ok < 10:
         print("Zu wenige Antworten – alte Datei bleibt.", file=sys.stderr)
