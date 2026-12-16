@@ -65,7 +65,8 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.max
 import kotlinx.coroutines.launch
 
-const val EMU_COLS = 6
+/** Spalten passen sich der Bildschirmbreite an (wird beim Zeichnen gesetzt) */
+var EMU_COLS = 6
 
 /** Auswahl bleibt erhalten, solange PadMapper läuft */
 val EMU_NAV = EmuNav()
@@ -336,6 +337,8 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (S
                     }
                 }
             }
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            EMU_COLS = (maxWidth / 140.dp).toInt().coerceIn(3, 8)
             LazyVerticalGrid(
                 columns = GridCells.Fixed(EMU_COLS),
                 state = grid,
@@ -351,6 +354,7 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (S
                         nav.game = i
                     }
                 }
+            }
             }
         }
     }
@@ -617,7 +621,7 @@ fun storeEmus() = listOf(
     StoreEmu("My Boy!", "Game Boy Advance", listOf("com.fastemulator.gba"), "com.fastemulator.gba", note = tr("Kostenpflichtig", "Paid")),
 )
 
-const val STORE_COLS = 4
+var STORE_COLS = 4
 
 val EMU_STORE_NAV = EmuStoreNav()
 
@@ -670,6 +674,8 @@ fun EmuGrid(nav: EmuStoreNav, accent: Color, focused: Boolean, onOpen: (StoreEmu
         }
     }
     LaunchedEffect(Unit) { EmuLibrary.refreshInstalled(ctx) }
+    androidx.compose.foundation.layout.BoxWithConstraints {
+    STORE_COLS = (maxWidth / 210.dp).toInt().coerceIn(2, 5)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         list.chunked(STORE_COLS).forEachIndexed { ri, rowItems ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -755,4 +761,5 @@ fun EmuGrid(nav: EmuStoreNav, accent: Color, focused: Boolean, onOpen: (StoreEmu
             }
         }
     }
+}
 }

@@ -238,6 +238,7 @@ class PadHomeActivity : ComponentActivity() {
         val boot = savedInstanceState == null
         bootAnim = boot
         setContent {
+            AdaptiveSize {
             PadHome(
                 tick = resumeTick,
                 startWithBoot = boot,
@@ -252,6 +253,7 @@ class PadHomeActivity : ComponentActivity() {
                     openUrl = { url -> openUrl(url) },
                 ),
             )
+            }
         }
     }
 
@@ -682,6 +684,27 @@ private class SRow(
     val preview: (@Composable () -> Unit)? = null,
 ) {
     val selectable get() = kind != RowKind.HEADER
+}
+
+/**
+ * Passt die ganze Oberfläche an jeden Bildschirm an (jede Marke, jede Größe):
+ * Gebaut ist sie für große Bildschirme (Fold aufgeklappt, Tablet). Auf kleineren oder
+ * flachen Bildschirmen (normales Handy, Außendisplay) wird alles gleichmäßig verkleinert,
+ * damit nichts abgeschnitten wird – Raster passen ihre Spaltenzahl zusätzlich selbst an.
+ */
+@Composable
+fun AdaptiveSize(content: @Composable () -> Unit) {
+    val conf = androidx.compose.ui.platform.LocalConfiguration.current
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    val w = conf.screenWidthDp.toFloat()
+    val h = conf.screenHeightDp.toFloat()
+    val landscape = w >= h
+    val refW = if (landscape) 840f else 560f
+    val refH = if (landscape) 600f else 860f
+    val f = minOf(1f, w / refW, h / refH).coerceIn(0.72f, 1f)
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * f, d.fontScale),
+    ) { content() }
 }
 
 private fun pct(v: Float) = "${(v * 100).roundToInt()} %"

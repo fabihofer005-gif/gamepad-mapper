@@ -510,7 +510,7 @@ class MediaNav {
     var viewing by mutableStateOf(false)
 }
 
-const val MEDIA_COLS = 4
+var MEDIA_COLS = 4
 
 @Composable
 fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose: () -> Unit) {
@@ -565,13 +565,15 @@ fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose:
                     } catch (_: Exception) {
                     }
                 }
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                MEDIA_COLS = (maxWidth / 230.dp).toInt().coerceIn(2, 5)
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(MEDIA_COLS),
                     state = gs,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(6.dp),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     itemsIndexed(shots, key = { _, s -> s.uri.toString() }) { i, s ->
                         val sel = i == nav.sel
@@ -596,6 +598,7 @@ fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose:
                         }
                     }
                 }
+            }
             }
             Hint(
                 if (nav.viewing) tr("◀▶ blättern   X teilen   B zurück", "◀▶ browse   X share   B back")
