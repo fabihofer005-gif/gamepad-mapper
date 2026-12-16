@@ -565,7 +565,7 @@ fun TrailerPreview(
     sound: Boolean,
     volume: Int,
     accent: Color,
-    onOpenLink: (String) -> Unit,
+    host: TrailerHost,
     onClose: () -> Unit,
 ) {
     val p = remember(yt) { androidx.compose.animation.core.Animatable(0f) }
@@ -594,15 +594,12 @@ fun TrailerPreview(
         val w = lerp(f.width, tw).coerceAtLeast(1f)
         val h = lerp(f.height, th).coerceAtLeast(1f)
 
-        // Kein Zuschneiden/keine Ebene um die WebView: sonst bleibt das Video schwarz (nur Ton)
-        Box(
-            Modifier
-                .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
-                .size(with(density) { w.toDp() }, with(density) { h.toDp() })
-                .background(Color.Black)
-                .clickable(enabled = false) {},
-        ) {
-            YouTubePlayer(yt, sound, volume, onOpenLink)
+        // Das Video selbst ist ein normales Android-View über der Oberfläche (siehe TrailerHost)
+        androidx.compose.runtime.SideEffect {
+            host.place(yt, x.roundToInt(), y.roundToInt(), w.roundToInt(), h.roundToInt(), sound, volume)
+        }
+        androidx.compose.runtime.DisposableEffect(yt) {
+            onDispose { host.hide() }
         }
         Column(
             Modifier
@@ -625,43 +622,48 @@ fun TrailerPreview(
     }
 }
 
-/** Offizieller YouTube-Player (IFrame-API) in einer WebView, mit Ton/Lautstärke aus den Einstellungen */
-@android.annotation.SuppressLint("SetJavaScriptEnabled")
-@Composable
-private fun YouTubePlayer(yt: String, sound: Boolean, volume: Int, onOpenLink: (String) -> Unit) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    // Herkunft für YouTube: die App-ID (Vorgabe von YouTube für eingebettete Player in Apps)
-    val origin = "https://" + ctx.packageName
-    val html = remember(yt, sound, volume) {
-        """
-        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-        <style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head>
-        <body><div id="p"></div>
-        <script src="https://www.youtube.com/iframe_api"></script>
-        <script>
-        var player;
-        function onYouTubeIframeAPIReady(){
-          player=new YT.Player('p',{width:'100%',height:'100%',videoId:'$yt',
-            playerVars:{autoplay:1,playsinline:1,rel:0,mute:${if (sound) 0 else 1},origin:'$origin'},
-            events:{onReady:function(e){
-              ${if (sound) "e.target.unMute();e.target.setVolume($volume);" else "e.target.mute();"}
-              e.target.playVideo();
-            }}});
-        }
-        </script></body></html>
-        """.trimIndent()
-    }
-    androidx.compose.ui.viewinterop.AndroidView(
-        modifier = Modifier.fillMaxSize(),
-        factory = { c ->
-            android.webkit.WebView(c).apply {
+/**
+ * Offizieller YouTube-Player (IFrame-API) in einer WebView – als normales Android-View direkt über der
+ * Compose-Oberfläche. In Compose eingebettet bleibt das Videobild schwarz (nur Ton).
+ */
+class TrailerHost(private val act: android.app.Activity, private val onOpenLink: (String) -> Unit) {
+    private var web: android.webkit.WebView? = null
+    private var cur: String? = null
+
+    private fun root(): android.widget.FrameLayout? = act.findViewById(android.R.id.content)
+
+    @android.annotation.SuppressLint("SetJavaScriptEnabled")
+    fun place(yt: String, x: Int, y: Int, w: Int, h: Int, sound: Boolean, volume: Int) {
+        val r = root() ?: return
+        var v = web
+        if (v == null || cur != yt) {
+            hide()
+            val origin = "https://" + act.packageName
+            val html = """
+                <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+                <style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head>
+                <body><div id="p"></div>
+                <script src="https://www.youtube.com/iframe_api"></script>
+                <script>
+                var player;
+                function onYouTubeIframeAPIReady(){
+                  player=new YT.Player('p',{width:'100%',height:'100%',videoId:'$yt',
+                    playerVars:{autoplay:1,playsinline:1,rel:0,mute:${if (sound) 0 else 1},origin:'$origin'},
+                    events:{onReady:function(e){
+                      ${if (sound) "e.target.unMute();e.target.setVolume($volume);" else "e.target.mute();"}
+                      e.target.playVideo();
+                    }}});
+                }
+                </script></body></html>
+            """.trimIndent()
+            v = android.webkit.WebView(act).apply {
                 setBackgroundColor(android.graphics.Color.BLACK)
-                setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
                 settings.javaScriptEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = false
                 settings.domStorageEnabled = true
                 settings.allowFileAccess = false
                 settings.allowContentAccess = false
+                webChromeClient = android.webkit.WebChromeClient()
                 // Links aus dem Player (z. B. YouTube-Logo) im Browser/YouTube öffnen, nicht hier drin
                 webViewClient = object : android.webkit.WebViewClient() {
                     override fun shouldOverrideUrlLoading(view: android.webkit.WebView, request: android.webkit.WebResourceRequest): Boolean {
@@ -673,13 +675,33 @@ private fun YouTubePlayer(yt: String, sound: Boolean, volume: Int, onOpenLink: (
                 }
                 loadDataWithBaseURL("$origin/", html, "text/html", "utf-8", null)
             }
-        },
-        onRelease = { w ->
-            try {
-                w.loadUrl("about:blank")
-                w.destroy()
-            } catch (_: Exception) {
-            }
-        },
-    )
+            r.addView(v, android.widget.FrameLayout.LayoutParams(w, h).apply {
+                leftMargin = x
+                topMargin = y
+            })
+            web = v
+            cur = yt
+            return
+        }
+        val lp = v.layoutParams as android.widget.FrameLayout.LayoutParams
+        if (lp.width != w || lp.height != h || lp.leftMargin != x || lp.topMargin != y) {
+            lp.width = w
+            lp.height = h
+            lp.leftMargin = x
+            lp.topMargin = y
+            v.layoutParams = lp
+        }
+    }
+
+    fun hide() {
+        val v = web ?: return
+        web = null
+        cur = null
+        try {
+            root()?.removeView(v)
+            v.loadUrl("about:blank")
+            v.destroy()
+        } catch (_: Exception) {
+        }
+    }
 }

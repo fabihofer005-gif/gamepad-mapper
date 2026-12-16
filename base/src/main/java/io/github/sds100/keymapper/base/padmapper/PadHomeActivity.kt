@@ -206,6 +206,7 @@ class PadHomeActivity : ComponentActivity() {
                 tick = resumeTick,
                 startWithBoot = boot,
                 actions = HomeActions(
+                    trailer = trailerHost,
                     play = { pkg -> launchGame(pkg) },
                     openAccessibility = { openAccessibilityDirect() },
                     openAppInfo = { openAppInfo() },
@@ -246,7 +247,11 @@ class PadHomeActivity : ComponentActivity() {
         PadHomeVisible.now = true
     }
 
+    /** Trailer-Video über der Oberfläche (Store) */
+    private val trailerHost by lazy { TrailerHost(this) { url -> openUrl(url) } }
+
     override fun onStop() {
+        trailerHost.hide()
         PadHomeVisible.now = false
         super.onStop()
     }
@@ -318,6 +323,7 @@ class PadHomeActivity : ComponentActivity() {
 }
 
 class HomeActions(
+    val trailer: TrailerHost,
     val play: (String) -> Unit,
     val openAccessibility: () -> Unit,
     val openAppInfo: () -> Unit,
@@ -1021,7 +1027,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         )
     }
 
-    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting) {
+    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick) {
         previewPkg = null
         if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
         delay(1000)
@@ -1716,7 +1722,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     sound = trailerSound,
                     volume = trailerVol,
                     accent = accent,
-                    onOpenLink = { url -> actions.openUrl(url) },
+                    host = actions.trailer,
                     onClose = {
                         SoundFx.back()
                         previewPkg = null
