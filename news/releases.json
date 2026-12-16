@@ -1,6 +1,38 @@
 {
  "items": [
   {
+   "pkg": "com.lanternfall.dark.platformer",
+   "name": "Lanternfall: Dark Platformer",
+   "icon": "https://play-lh.googleusercontent.com/FMgspGKigx5CIYTrUMrhc5PXVP00StYxaFI4lAcqfMmBHHFwlyyawAagHMcAuU2Lk2Fp5Jen6-jh86VMfaRL1bs=s256",
+   "section_de": "Jump'n'Run & Plattformer",
+   "section_en": "Platformers",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "dev.savassi.hoopscareer",
+   "name": "BallSZN: Basketball-Karriere",
+   "icon": "https://play-lh.googleusercontent.com/kjSwPNbuBx_MR6mXdfQvX5BmeF4Hlpi1z6ni_GmzDQNJRa5nBUYF9QpPSQjYDXr5n8rfepxQhqMEjcQ6IgqTrZg=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.ccmstudio.survivor",
+   "name": "The Last Walk: Survival-Story",
+   "icon": "https://play-lh.googleusercontent.com/1TLBeQ4FA1asY3hGoU8Kqvq2h2ACurPBcTedyfDcZiO2YH8p54KYITsHmiDo1AR_y5uOt8KyBdcG6Gx0c3A03YI=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
+   "pkg": "com.fetaone.hirtsimulator",
+   "name": "Hırt Simulator",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZh5tV0JXvTX8za59xGf_MqtwjOuGpiRF2KaKrre8feoQdUcij3Jft_UpSVxreiTq6_szQDWpb75b9H2W3P1ugJpmQ179Hf=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-16"
+  },
+  {
    "pkg": "me.jagar.enginesim",
    "name": "Motor Simulator: V8 Sound",
    "icon": "https://play-lh.googleusercontent.com/ELlXqIWSFd1HCrtPok5dQi7kaF375DbLk23YuaNxrobElFGnBHny4xVmoC-H0O4MUmIdFwYZU9tbGUyzXB8ecQ=s256",
@@ -286,38 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYcOxPghpqQh-81lM8FeRZqX0B-kdljJK0LwqOHm3ocr01kwdLYT0Q2XEqVnpVu9XbGw8U3FhSMoYT0Q4nspFVql7Ubxb01=s256",
    "section_de": "Sport",
    "section_en": "Sports",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.miniclip.autosoccer",
-   "name": "Soccer Duel: Fußball Spiele",
-   "icon": "https://play-lh.googleusercontent.com/wMP86-kEOBmU1pI__rdp1OMtGeSMLJqHfuD3uOuY7_cprsB9gyhMC6zyHdHP8Pfr_dkQ9m5nfVeK1Cq4eiUtQw=s256",
-   "section_de": "Sport",
-   "section_en": "Sports",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.ffgames.racingincar2",
-   "name": "Racing in Car 2",
-   "icon": "https://play-lh.googleusercontent.com/Sl5wSJyMz8ncE7imDOsE6w5203kQWiPxg3xnhZyRm58GgOFOZgLugDQsNfd_jB6H2eKstXwu4aLDHdpnKbybcg=s256",
-   "section_de": "Rennspiele",
-   "section_en": "Racing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.fingersoft.hcr2",
-   "name": "Hill Climb Racing 2",
-   "icon": "https://play-lh.googleusercontent.com/txB7-bJOtbijarGbXMB4hMmwFM3Xp_zyR3esLFMBco2wIGsrodNow8_HZSjKNgHT3GhPdBunMf6Fu_kJmwe57g=s256",
-   "section_de": "Rennspiele",
-   "section_en": "Racing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.MadOut.BIG",
-   "name": "MadOut 2: Autorennspiel Online",
-   "icon": "https://play-lh.googleusercontent.com/2eSb9TG9zaS6IHmc-P8cYoDAGV7rPeOaR6v8OK_t_h3GpsnRgMaQLYPPSldQPJtbcFKC5WjVDvTiVwfwimw4Gw=s256",
-   "section_de": "Rennspiele",
-   "section_en": "Racing",
    "date": "2026-12-14"
   }
  ]
