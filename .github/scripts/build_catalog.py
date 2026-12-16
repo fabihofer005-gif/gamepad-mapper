@@ -54,6 +54,30 @@ SECTIONS = [
     ("Simulation", "Simulation", ["simulator game", "driving simulator"], {SIM}, [SIM]),
 ]
 
+# Themen-Filter: Bei diesen Kategorien muss das Spiel (Titel, Kurzbeschreibung oder Beschreibung)
+# auch wirklich zum Thema passen – sonst stehen überall nur die meistgeladenen Shooter oben.
+KEYWORDS = {
+    "Battle Royale": ["battle royale", "battle-royale", "last one standing", "letzter überlebender"],
+    "Extraction & Taktik": ["extraction", "extrahier", "evakuier", "evac", "tarkov", "taktisch", "tactical", "loot and extract"],
+    "Kampfspiele": ["fighting game", "fighter", "kampfspiel", "prügel", "beat 'em", "beat em", "martial art", "kampfkunst",
+                    "boxing", "boxen", "mma", "street fighter", "tekken", "mortal kombat", "shadow fight", "1v1", "1 gegen 1"],
+    "Horror": ["horror", "grusel", "zombie", "scary", "unheimlich"],
+    "Survival & Crafting": ["survival", "überleben", "crafting", "craft", "sandbox", "bauen"],
+    "Jump'n'Run & Plattformer": ["platformer", "plattform", "jump", "springe", "runner", "lauf"],
+    "Anime & Gacha": ["anime", "gacha", "manga", "waifu"],
+    "Action-RPG & Souls-like": ["action rpg", "action-rpg", "actionrpg", "hack and slash", "hack & slash", "souls", "dungeon", "kampfsystem", "combat"],
+    "Open World": ["open world", "open-world", "offene welt", "offenen welt"],
+}
+
+
+def matches(sec, d):
+    kws = KEYWORDS.get(sec)
+    if not kws:
+        return True
+    text = " ".join(str(d.get(k) or "") for k in ("title", "summary", "description")).lower()
+    return any(k in text for k in kws)
+
+
 ID_RE = re.compile(r"/store/apps/details\?id=([A-Za-z0-9._]+)")
 
 
@@ -160,7 +184,8 @@ def main():
     pool = {}  # pkg -> details (nur Spiele, die in mindestens einer Kategorie passen)
     per_section = []
     for de, en, queries, genres, cats in SECTIONS:
-        ids = list(seed_map.get(de, []))
+        fixed = set(seed_map.get(de, []))
+        ids = list(fixed)
         for q in queries:
             try:
                 ids += search_ids(q)
@@ -180,6 +205,8 @@ def main():
             if not d or not d.get("icon"):
                 continue
             if str(d.get("genreId") or "").upper() not in genres:
+                continue
+            if pkg not in fixed and not matches(de, d):
                 continue
             cand.append(pkg)
             pool[pkg] = d
