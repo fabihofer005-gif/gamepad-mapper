@@ -61,6 +61,7 @@ object SoundFx {
                     if (id == startup && pendingStartup) {
                         pendingStartup = false
                         play(startup)
+                        Ambient.afterStartup()
                     }
                 }
             }
@@ -109,8 +110,16 @@ object SoundFx {
     private var pendingStartup = false
 
     fun startup() {
-        if (!startupOn) return
-        if (synchronized(loaded) { startup in loaded }) play(startup) else pendingStartup = true
+        if (!startupOn || volume <= 0) {
+            Ambient.start(300L)
+            return
+        }
+        if (synchronized(loaded) { startup in loaded }) {
+            play(startup)
+            Ambient.afterStartup()
+        } else {
+            pendingStartup = true
+        }
     }
 
     fun unlock() {

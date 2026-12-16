@@ -60,8 +60,19 @@ object Ambient {
         return (v * v * master * 0.6f).coerceIn(0f, 1f)
     }
 
+    /**
+     * Direkt am Startklang andocken: Die Fläche beginnt beim Einschlag mit genau dem Akkord
+     * des Startklangs und wächst, während der Startklang abklingt – kein hörbarer Übergang.
+     */
+    fun afterStartup() {
+        startupLinked = true
+        start(300L, 2200L)
+    }
+
+    private var startupLinked = false
+
     /** Menü sichtbar – Musik (nach [delayMs]) weich einblenden */
-    fun start(delayMs: Long) {
+    fun start(delayMs: Long, fadeMs: Long = 2600L) {
         wanted = true
         if (!on) return
         main.removeCallbacksAndMessages(null)
@@ -79,7 +90,7 @@ object Ambient {
                         }
                     } catch (_: Exception) {
                     }
-                    fadeTo(level(), 2600)
+                    fadeTo(level(), fadeMs, ease = true)
                 }
             }.start()
         }, delayMs)
@@ -106,7 +117,7 @@ object Ambient {
         }
     }
 
-    private fun fadeTo(to: Float, ms: Long, done: (() -> Unit)? = null) {
+    private fun fadeTo(to: Float, ms: Long, ease: Boolean = false, done: (() -> Unit)? = null) {
         target = to
         val from = cur
         val start = System.currentTimeMillis()
@@ -114,7 +125,9 @@ object Ambient {
             override fun run() {
                 if (target != to) return // neuer Übergang hat übernommen
                 val k = ((System.currentTimeMillis() - start).toFloat() / ms).coerceIn(0f, 1f)
-                cur = from + (to - from) * k
+                // Einblenden gegenläufig zum Abklingen: erst langsam, dann voll
+                val e = if (ease) k * k * (3f - 2f * k) else k
+                cur = from + (to - from) * e
                 try {
                     track?.setVolume(cur)
                 } catch (_: Exception) {
@@ -154,53 +167,62 @@ object Ambient {
         val n = (RATE * LOOP_SEC).toInt()
         val l = DoubleArray(n)
         val r = DoubleArray(n)
+        // Erster Akkord = exakt der Akkord des Startklangs (A-Moll add9), damit er nahtlos weiterklingt
         val chords = listOf(
-            listOf(110.0, 164.81, 246.94, 261.63, 392.0), // Am9
+            listOf(110.0, 164.81, 220.0, 246.94, 329.63), // Am add9 (wie Startklang)
             listOf(87.31, 130.81, 164.81, 220.0, 329.63), // Fmaj7
             listOf(130.81, 196.0, 246.94, 329.63, 392.0), // Cmaj7
             listOf(98.0, 146.83, 246.94, 329.63, 293.66), // G6
         )
-        val seg = LOOP_SEC / chords.size
+        val segN = n / chords.size
+        // Fenster cos² über ±1 Segment (gemeinsame Tabelle) – Summe der Akkorde bleibt gleich laut
+        val win = DoubleArray(2 * segN) { j -> cos(PI * (j - segN).toDouble() / (2 * segN)).let { it * it } }
         for ((ci, ch) in chords.withIndex()) {
-            val center = ci * seg + seg / 2
+            // Akkord ci hat seine Mitte bei ci * Segment → bei t = 0 klingt nur der Startakkord
+            val center = ci * segN
             for ((vi, f0) in ch.withIndex()) {
-                val fl = fit(f0 - 0.25)
-                val fr = fit(f0 + 0.25)
                 val amp = if (vi == 0) 0.9 else 0.55 / (1 + vi * 0.15)
-                val wl = 2 * PI * fl / RATE
-                val wr = 2 * PI * fr / RATE
-                val w2 = 2 * PI * fit(f0 * 2) / RATE
-                for (i in 0 until n) {
-                    // Fenster cos² über 2 Segmente, periodisch → Summe aller Akkorde bleibt gleich laut
-                    var d = i.toDouble() / RATE - center
-                    if (d > LOOP_SEC / 2) d -= LOOP_SEC
-                    if (d < -LOOP_SEC / 2) d += LOOP_SEC
-                    if (kotlin.math.abs(d) >= seg) continue
-                    val win = cos(PI * d / (2 * seg)).let { it * it }
-                    val s2 = 0.18 * sin(w2 * i)
-                    l[i] += amp * win * (sin(wl * i) + s2)
-                    r[i] += amp * win * (sin(wr * i) + s2)
+                val voices = listOf(fit(f0 - 0.25) to 1.0, fit(f0 + 0.25) to 1.0, fit(f0 * 2) to 0.18)
+                for ((vf, va) in voices) {
+                    val w = 2 * PI * vf / RATE
+                    val isL = vf < f0 && va == 1.0
+                    val isR = vf > f0 && va == 1.0 && vf < f0 * 1.5
+                    for (j in 0 until 2 * segN) {
+                        var i = center - segN + j
+                        if (i < 0) i += n
+                        if (i >= n) i -= n
+                        val v = amp * va * win[j] * sin(w * i)
+                        if (isL) {
+                            l[i] += v
+                        } else if (isR) {
+                            r[i] += v
+                        } else {
+                            l[i] += v
+                            r[i] += v
+                        }
+                    }
                 }
             }
         }
-        // Glöckchen (wiederholen sich in der Schleife – Nachklang läuft über den Rand weiter)
-        val bells = listOf(1.2 to 659.25, 5.9 to 880.0, 10.4 to 783.99, 14.6 to 987.77)
+        // Glöckchen (Nachklang läuft über den Schleifenrand weiter)
+        val bells = listOf(3.4 to 659.25, 7.9 to 880.0, 12.4 to 783.99, 16.6 to 987.77)
+        val bellN = (RATE * 6.0).toInt()
         for ((at, f0) in bells) {
             val w = 2 * PI * fit(f0) / RATE
             val pan = if (f0 > 800) 0.35 else 0.65
-            for (i in 0 until n) {
-                var d = i.toDouble() / RATE - at
-                if (d < 0) d += LOOP_SEC
-                if (d > 6) continue
+            val s0 = (at * RATE).toInt()
+            for (j in 0 until bellN) {
+                val i = (s0 + j) % n
+                val d = j.toDouble() / RATE
                 val env = (d / 0.02).coerceAtMost(1.0) * exp(-d / 1.6)
                 val v = 0.22 * env * (sin(w * i) + 0.25 * sin(2.0 * w * i))
                 l[i] += v * (1 - pan) * 2
                 r[i] += v * pan * 2
             }
         }
-        // langsames Atmen der Lautstärke
+        // langsames Atmen der Lautstärke (beginnt beim Maximum → passt zum Startklang)
         for (i in 0 until n) {
-            val g = 0.85 + 0.15 * sin(2 * PI * i / n * 2)
+            val g = 0.85 + 0.15 * cos(2 * PI * i / n * 2)
             l[i] *= g
             r[i] *= g
         }
