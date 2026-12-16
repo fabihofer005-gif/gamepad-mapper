@@ -33,6 +33,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -1573,6 +1577,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 storeSel = storeSel,
                 settingsRows = settingsRows,
                 settingSel = settingSel,
+                settingsPage = settingsCat,
                 ctrlRows = ctrlRows,
                 ctrlSel = ctrlSel,
                 onSelect = { i ->
@@ -1638,77 +1643,85 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
 
         if (picker) {
-            AppPicker(
-                exclude = games.map { it.pkg }.toSet(),
-                onPick = { pkg ->
-                    SoundFx.confirm()
-                    GameLibrary.add(ctx, pkg)
-                    picker = false
-                    scope.launch {
-                        val loaded = withContext(Dispatchers.Default) { loadGames(ctx) }
-                        games = loaded
-                        selected = loaded.indexOfFirst { it.pkg == pkg }.coerceAtLeast(0)
-                    }
-                },
-                onClose = {
-                    SoundFx.back()
-                    picker = false
-                },
-            )
+            PopIn {
+                AppPicker(
+                    exclude = games.map { it.pkg }.toSet(),
+                    onPick = { pkg ->
+                        SoundFx.confirm()
+                        GameLibrary.add(ctx, pkg)
+                        picker = false
+                        scope.launch {
+                            val loaded = withContext(Dispatchers.Default) { loadGames(ctx) }
+                            games = loaded
+                            selected = loaded.indexOfFirst { it.pkg == pkg }.coerceAtLeast(0)
+                        }
+                    },
+                    onClose = {
+                        SoundFx.back()
+                        picker = false
+                    },
+                )
+            }
         }
 
         optFor?.let { g ->
-            GameOptions(
-                pkg = g.pkg,
-                label = g.label,
-                icon = g.icon,
-                accent = accent,
-                onNewCollection = {
-                    optFor = null
-                    newCollectionFor = g
-                },
-                onRemove = {
-                    optFor = null
-                    removeAsk = g
-                },
-                onChanged = { refresh++ },
-                onClose = { optFor = null },
-            )
+            PopIn {
+                GameOptions(
+                    pkg = g.pkg,
+                    label = g.label,
+                    icon = g.icon,
+                    accent = accent,
+                    onNewCollection = {
+                        optFor = null
+                        newCollectionFor = g
+                    },
+                    onRemove = {
+                        optFor = null
+                        removeAsk = g
+                    },
+                    onChanged = { refresh++ },
+                    onClose = { optFor = null },
+                )
+            }
         }
 
         newCollectionFor?.let { g ->
-            NameDialog(
-                initial = "",
-                accent = accent,
-                title = tr("Neue Sammlung für ${g.label}", "New collection for ${g.label}"),
-                onSave = { n ->
-                    SoundFx.confirm()
-                    if (n.isNotBlank()) GameLibrary.setCollection(ctx, g.pkg, n)
-                    newCollectionFor = null
-                    refresh++
-                },
-                onCancel = {
-                    SoundFx.back()
-                    newCollectionFor = null
-                },
-            )
+            PopIn {
+                NameDialog(
+                    initial = "",
+                    accent = accent,
+                    title = tr("Neue Sammlung für ${g.label}", "New collection for ${g.label}"),
+                    onSave = { n ->
+                        SoundFx.confirm()
+                        if (n.isNotBlank()) GameLibrary.setCollection(ctx, g.pkg, n)
+                        newCollectionFor = null
+                        refresh++
+                    },
+                    onCancel = {
+                        SoundFx.back()
+                        newCollectionFor = null
+                    },
+                )
+            }
         }
 
         if (statsOpen) {
-            WeekReview(
-                accent = accent,
-                name = ui.name,
-                onEditProfile = {
-                    SoundFx.confirm()
+            PopIn {
+                WeekReview(
+                    accent = accent,
+                    name = ui.name,
+                    onEditProfile = {
+                        SoundFx.confirm()
+                        statsOpen = false
+                        topFocus = -1
+                        tab = TAB_SETTINGS
+                        settingsCat = 0
+                        settingSel = 1
+                    },
+                ) {
+                    SoundFx.back()
                     statsOpen = false
-                    topFocus = -1
-                    tab = TAB_SETTINGS
-                    settingsCat = 0
-                    settingSel = 1
-                },
-            ) {
-                SoundFx.back()
-                statsOpen = false
+                }
             }
         }
 
@@ -1737,57 +1750,65 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
 
         if (testerOpen) {
-            ControllerTester(accent) {
-                PadInput.close()
-                testerOpen = false
+            PopIn {
+                ControllerTester(accent) {
+                    PadInput.close()
+                    testerOpen = false
+                }
             }
         }
 
         removeAsk?.let { g ->
-            ConfirmRemove(
-                game = g,
-                onYes = {
-                    SoundFx.confirm()
-                    GameLibrary.remove(ctx, g.pkg)
-                    removeAsk = null
-                    refresh++
-                },
-                onNo = {
-                    SoundFx.back()
-                    removeAsk = null
-                },
-            )
+            PopIn {
+                ConfirmRemove(
+                    game = g,
+                    onYes = {
+                        SoundFx.confirm()
+                        GameLibrary.remove(ctx, g.pkg)
+                        removeAsk = null
+                        refresh++
+                    },
+                    onNo = {
+                        SoundFx.back()
+                        removeAsk = null
+                    },
+                )
+            }
         }
 
         if (newsOpen) {
-            NewsPanel(
-                news,
-                accent,
-                onLink = { url ->
-                    SoundFx.confirm()
+            PopIn {
+                NewsPanel(
+                    news,
+                    accent,
+                    onLink = { url ->
+                        SoundFx.confirm()
+                        newsOpen = false
+                        actions.openUrl(url)
+                    },
+                ) {
+                    SoundFx.back()
                     newsOpen = false
-                    actions.openUrl(url)
-                },
-            ) {
-                SoundFx.back()
-                newsOpen = false
+                }
             }
         }
 
         if (nameEdit) {
-            NameDialog(
-                initial = ui.name,
-                accent = accent,
-                onSave = { n ->
-                    SoundFx.confirm()
-                    updateUi(ui.copy(name = n.trim().take(24)))
-                    nameEdit = false
-                },
-                onCancel = {
-                    SoundFx.back()
-                    nameEdit = false
-                },
-            )
+            PopIn {
+                NameDialog(
+                    initial = ui.name,
+                    accent = accent,
+                    onSave = { n ->
+                        SoundFx.confirm()
+                        updateUi(ui.copy(name = n.trim().take(24)))
+                        nameEdit = false
+                    },
+                    onCancel = {
+                        SoundFx.back()
+                        nameEdit = false
+                    },
+                )
+            }
         }
     }
 }
@@ -2274,6 +2295,7 @@ private fun HomeScreen(
     storeSel: Int,
     settingsRows: List<SRow>,
     settingSel: Int,
+    settingsPage: Int,
     ctrlRows: List<SRow>,
     ctrlSel: Int,
     onSelect: (Int) -> Unit,
@@ -2381,7 +2403,16 @@ private fun HomeScreen(
 
             AnimatedContent(
                 targetState = tab,
-                transitionSpec = { fadeIn(tween(350)) togetherWith fadeOut(tween(250)) },
+                transitionSpec = {
+                    val dir = if (targetState > initialState) 1 else -1
+                    (
+                        fadeIn(tween(320, delayMillis = 60)) +
+                            slideInHorizontally(tween(380, easing = FastOutSlowInEasing)) { dir * it / 6 }
+                        ) togetherWith (
+                        fadeOut(tween(200)) +
+                            slideOutHorizontally(tween(320, easing = FastOutSlowInEasing)) { -dir * it / 8 }
+                        )
+                },
                 label = "tab",
                 modifier = Modifier.weight(1f),
             ) { t ->
@@ -2392,7 +2423,7 @@ private fun HomeScreen(
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
-                    else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }) {
+                    else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp)) {
                             Icon(Icons.Rounded.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(8.dp))
@@ -2576,7 +2607,7 @@ private fun GamesTab(
         ) {
             itemsIndexed(games, key = { _, g -> g.pkg }) { i, g ->
                 val sel = i == selected
-                val s by animateDpAsState(if (sel) 112.dp else 80.dp, tween(250), label = "tile")
+                val s by animateDpAsState(if (sel) 112.dp else 80.dp, spring(dampingRatio = 0.55f, stiffness = 500f), label = "tile")
                 Box(
                     Modifier
                         .size(s)
@@ -2809,7 +2840,7 @@ private fun StoreTab(
                     LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
                         itemsIndexed(sec.games, key = { _, g -> g.pkg }) { i, g ->
                             val s = row == r && i == sel
-                            val size by animateDpAsState(if (s) 140.dp else 120.dp, tween(250), label = "storeTile")
+                            val size by animateDpAsState(if (s) 140.dp else 120.dp, spring(dampingRatio = 0.55f, stiffness = 500f), label = "storeTile")
                             val installed = installedIcons[g.pkg]
                             val icon = installed ?: remoteIcons[g.pkg]
                             Column(
@@ -2833,7 +2864,16 @@ private fun StoreTab(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         if (icon != null) {
-                                            Image(icon, contentDescription = g.name, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                                            val ia = remember(g.pkg) { Animatable(if (installed != null) 1f else 0f) }
+                                            LaunchedEffect(g.pkg) { ia.animateTo(1f, tween(400)) }
+                                            Image(
+                                                icon,
+                                                contentDescription = g.name,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .graphicsLayer { alpha = ia.value },
+                                            )
                                         } else {
                                             Text(g.name.take(1), color = Color.White, fontSize = 48.sp, fontWeight = FontWeight.Light)
                                         }
@@ -3007,6 +3047,11 @@ private fun MediaCard(
     isVideo: Boolean,
     onClick: () -> Unit,
 ) {
+    val sc by animateFloatAsState(
+        if (selected) 1.05f else 1f,
+        spring(dampingRatio = 0.55f, stiffness = 500f),
+        label = "mediaScale",
+    )
     Column(
         Modifier
             .width(width)
@@ -3016,6 +3061,10 @@ private fun MediaCard(
             Modifier
                 .width(width)
                 .height(height)
+                .graphicsLayer {
+                    scaleX = sc
+                    scaleY = sc
+                }
                 .clip(RoundedCornerShape(20.dp))
                 .background(Color.White.copy(alpha = 0.1f))
                 .border(if (selected) 3.dp else 0.dp, if (selected) accent else Color.Transparent, RoundedCornerShape(20.dp)),
@@ -3051,9 +3100,43 @@ private fun RowsTab(
     accent: Color,
     onClick: (Int) -> Unit,
     onFocus: (Int) -> Unit,
+    page: Int = 0,
     footer: (@Composable () -> Unit)? = null,
 ) {
+    // Ordner öffnen/schließen: neue Seite gleitet von rechts herein, zurück von links
+    AnimatedContent(
+        targetState = Triple(page, rows, sel),
+        contentKey = { it.first },
+        transitionSpec = {
+            val open = targetState.first > initialState.first
+            val dir = if (open) 1 else -1
+            (
+                fadeIn(tween(300, delayMillis = 40)) +
+                    slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { dir * it / 4 } +
+                    scaleIn(tween(360), initialScale = if (open) 0.97f else 1.03f)
+                ) togetherWith (
+                fadeOut(tween(180)) +
+                    slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { -dir * it / 6 }
+                ) using SizeTransform(clip = false)
+        },
+        label = "rowsPage",
+        modifier = Modifier.fillMaxSize(),
+    ) { (_, pRows, pSel) ->
+        RowsPage(pRows, pSel, accent, onClick, onFocus, footer)
+    }
+}
+
+@Composable
+private fun RowsPage(
+    rows: List<SRow>,
+    sel: Int,
+    accent: Color,
+    onClick: (Int) -> Unit,
+    onFocus: (Int) -> Unit,
+    footer: (@Composable () -> Unit)?,
+) {
     val st = rememberLazyListState()
+    val opened = remember { System.currentTimeMillis() }
     LaunchedEffect(sel) {
         try {
             st.animateScrollToItem(max(0, sel - 2))
@@ -3069,30 +3152,78 @@ private fun RowsTab(
             .widthIn(max = 760.dp),
     ) {
         itemsIndexed(rows) { i, r ->
-            if (r.kind == RowKind.HEADER) {
-                Text(
-                    r.title,
-                    color = Color.White.copy(alpha = 0.6f),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.padding(top = if (i == 0) 0.dp else 14.dp, bottom = 2.dp, start = 4.dp),
-                )
-            } else {
-                SettingRowView(r, i == sel, accent, onClick = { onClick(i) }, onFocus = { onFocus(i) })
+            StaggerIn(i, opened) {
+                if (r.kind == RowKind.HEADER) {
+                    Text(
+                        r.title,
+                        color = Color.White.copy(alpha = 0.6f),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(top = if (i == 0) 0.dp else 14.dp, bottom = 2.dp, start = 4.dp),
+                    )
+                } else {
+                    SettingRowView(r, i == sel, accent, onClick = { onClick(i) }, onFocus = { onFocus(i) })
+                }
             }
         }
         if (footer != null) item { footer() }
     }
 }
 
+/** Zeilen erscheinen kurz nacheinander – nur direkt nach dem Öffnen, nicht beim Scrollen. */
+@Composable
+private fun StaggerIn(index: Int, openedAt: Long, content: @Composable () -> Unit) {
+    val delayMs = (index.coerceAtMost(10) * 35L)
+    val fresh = remember { System.currentTimeMillis() - openedAt < delayMs + 250 }
+    val a = remember { Animatable(if (fresh) 0f else 1f) }
+    if (fresh) {
+        LaunchedEffect(Unit) {
+            delay(max(0L, openedAt + delayMs - System.currentTimeMillis()))
+            a.animateTo(1f, tween(280, easing = FastOutSlowInEasing))
+        }
+    }
+    Box(
+        Modifier.graphicsLayer {
+            alpha = a.value
+            translationY = (1f - a.value) * 18.dp.toPx()
+        },
+    ) { content() }
+}
+
+/** Overlays und Dialoge: sanft einblenden und leicht aufzoomen. */
+@Composable
+fun PopIn(content: @Composable () -> Unit) {
+    val a = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { a.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 420f)) }
+    Box(
+        Modifier.graphicsLayer {
+            alpha = a.value.coerceIn(0f, 1f)
+            val sc = 0.94f + 0.06f * a.value
+            scaleX = sc
+            scaleY = sc
+        },
+    ) { content() }
+}
+
 @Composable
 private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: () -> Unit, onFocus: () -> Unit) {
+    val bgA by animateFloatAsState(if (selected) 0.2f else 0.08f, tween(220), label = "rowBg")
+    val bw by animateDpAsState(if (selected) 2.dp else 0.dp, tween(220), label = "rowBorder")
+    val sc by animateFloatAsState(
+        if (selected) 1.015f else 1f,
+        spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
+        label = "rowScale",
+    )
     Column(
         Modifier
             .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = sc
+                scaleY = sc
+            }
             .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = if (selected) 0.2f else 0.08f))
-            .border(if (selected) 2.dp else 0.dp, accent.copy(alpha = 0.9f), RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = bgA))
+            .border(bw, accent.copy(alpha = if (bw > 0.dp) 0.9f else 0f), RoundedCornerShape(18.dp))
             .clickable(enabled = r.kind == RowKind.ACTION || r.kind == RowKind.SWITCH || r.kind == RowKind.SLIDER_INFO, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {

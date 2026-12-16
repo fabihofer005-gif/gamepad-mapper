@@ -115,6 +115,14 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         wm.addView(dim, lp)
         root = dim
         refresh()
+        // Einblenden: Hintergrund faden, Karte von links hereingleiten
+        dim.alpha = 0f
+        dim.animate().alpha(1f).setDuration(200).start()
+        card.translationX = -ctx.dp(60).toFloat()
+        card.scaleX = 0.96f
+        card.scaleY = 0.96f
+        card.animate().translationX(0f).scaleX(1f).scaleY(1f).setDuration(260)
+            .setInterpolator(android.view.animation.DecelerateInterpolator(2f)).start()
     }
 
     fun dismiss(wm: WindowManager) {
