@@ -76,6 +76,9 @@ object Haptics {
     /** ganz leicht: A gedrückt */
     fun tick() = buzz(18, 90)
 
+    /** Reiter oben gewechselt (L1/R1) */
+    fun tab() = buzz(22, 110)
+
     /** etwas deutlicher: Rand erreicht / B */
     fun bump() = buzz(28, 140)
 

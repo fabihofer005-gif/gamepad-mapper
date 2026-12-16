@@ -1408,8 +1408,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         KeyEvent.KEYCODE_BUTTON_R1 -> if (topFocus == TOP_BELL) {
                             topFocus = TOP_PROFILE
                             SoundFx.move()
+                            Haptics.tab()
+                        } else {
+                            Haptics.bump()
                         }
-                        KeyEvent.KEYCODE_BUTTON_L1 -> when (topFocus) {
+                        KeyEvent.KEYCODE_BUTTON_L1 -> when (topFocus.also { Haptics.tab() }) {
                             TOP_PROFILE -> {
                                 topFocus = TOP_BELL
                                 SoundFx.move()
@@ -1525,10 +1528,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_L1 -> {
+                        // am linken Rand etwas deutlicher rumpeln
+                        if (tab == TAB_GAMES) Haptics.bump() else Haptics.tab()
                         switchTab(max(TAB_GAMES, tab - 1))
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_R1 -> {
+                        Haptics.tab()
                         if (tab == TAB_SETTINGS) {
                             topFocus = TOP_BELL
                             SoundFx.move()
