@@ -104,8 +104,12 @@ def main():
                 yt = yt or y2
             except Exception as ex:
                 print("html fail", pkg, ex, file=sys.stderr)
-        if text or date or yt:
-            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text, "yt": yt}
+        # Großes Titelbild (Feature-Grafik) für den PS5-artigen Hintergrund in PadMapper
+        hero = d.get("headerImage") or d.get("videoImage") or ""
+        if not (isinstance(hero, str) and hero.startswith("https://") and ("googleusercontent.com" in hero or "ytimg.com" in hero)):
+            hero = ""
+        if text or date or yt or hero:
+            games[pkg] = {"v": str(d.get("version") or "")[:40], "date": date, "text": text, "yt": yt, "hero": hero}
         time.sleep(0.3)
     if ok < 10:
         print("Zu wenige Antworten – alte Datei bleibt.", file=sys.stderr)

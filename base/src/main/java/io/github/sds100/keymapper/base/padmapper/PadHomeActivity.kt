@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.WindowManager
 import android.view.MotionEvent
 import android.widget.Toast
 import android.view.inputmethod.InputMethodManager
@@ -699,6 +700,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
 
     var booting by remember { mutableStateOf(startWithBoot) }
     var bootAwaitA by remember { mutableStateOf(false) }
+    // PS5-Extras: Kontrollzentrum, Medien, Trophäen, Spiel-Hub
+    var ccOpen by remember { mutableStateOf(false) }
+    val ccNav = remember { CcNav() }
+    var mediaOpen by remember { mutableStateOf(false) }
+    val mediaNav = remember { MediaNav() }
+    var shots by remember { mutableStateOf<List<Media.Shot>>(emptyList()) }
+    var trophiesOpen by remember { mutableStateOf(false) }
+    val trophyNav = remember { ScrollNav() }
+    var hubFor by remember { mutableStateOf<GameEntry?>(null) }
+    val hubNav = remember { ScrollNav() }
     var padSkipped by remember { mutableStateOf(false) }
     var checks by remember { mutableStateOf(systemChecks(ctx)) }
     var games by remember { mutableStateOf<List<GameEntry>>(emptyList()) }
@@ -870,6 +881,42 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     LaunchedEffect(hubVideos, hubArticles, hubReleases) {
         NewsHub.loadImages(ctx, hubVideos.map { it.image } + hubReleases.map { it.icon } + hubArticles.map { it.image })
     }
+    // Home-Taste (über die Bedienungshilfe) im Menü → Kontrollzentrum
+    val homeBus = PadHomeBus.home.intValue
+    val lastHome = remember { mutableIntStateOf(homeBus) }
+    LaunchedEffect(homeBus) {
+        if (homeBus != lastHome.intValue) {
+            lastHome.intValue = homeBus
+            if (!booting) {
+                ccOpen = !ccOpen
+                if (ccOpen) SoundFx.confirm() else SoundFx.back()
+            }
+        }
+    }
+    // Helligkeit aus dem Kontrollzentrum auch im Menü anwenden
+    LaunchedEffect(Unit) {
+        ControlCenter.bright = ctx.getSharedPreferences("library", Context.MODE_PRIVATE).getInt("gameBright", -1)
+    }
+    LaunchedEffect(ControlCenter.bright) {
+        (ctx as? android.app.Activity)?.window?.let { w ->
+            val lp = w.attributes
+            lp.screenBrightness = if (ControlCenter.bright < 0) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE else ControlCenter.bright / 100f
+            w.attributes = lp
+        }
+    }
+    // Trophäen prüfen (z. B. nach dem Spielen)
+    LaunchedEffect(tick, booting) {
+        if (!booting) {
+            delay(1500)
+            withContext(Dispatchers.IO) {
+                try {
+                    Trophies.check(ctx)
+                } catch (_: Exception) {
+                }
+            }
+        }
+    }
+
     // Einrichtung / Controller laufend prüfen (beim Start öfter)
     LaunchedEffect(booting) {
         while (true) {
@@ -1400,9 +1447,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
     }
 
-    BackHandler(enabled = !booting && (picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            ccOpen -> ccOpen = false
+            mediaOpen -> if (mediaNav.viewing) mediaNav.viewing = false else mediaOpen = false
+            trophiesOpen -> trophiesOpen = false
+            hubFor != null -> hubFor = null
             statsOpen -> statsOpen = false
             testerOpen -> {
                 PadInput.close()
@@ -1475,6 +1526,84 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         return@onPreviewKeyEvent true
                     }
                     return@onPreviewKeyEvent false
+                }
+                // Home-Taste direkt (wenn die Bedienungshilfe aus ist): Kontrollzentrum
+                if (code == KeyEvent.KEYCODE_BUTTON_MODE && !ccOpen) {
+                    SoundFx.confirm()
+                    ccOpen = true
+                    return@onPreviewKeyEvent true
+                }
+                if (ccOpen) {
+                    when (ControlCenter.onKey(ctx, ccNav, code)) {
+                        ControlCenter.CLOSE -> ccOpen = false
+                        ControlCenter.OPEN_MEDIA -> {
+                            ccOpen = false
+                            shots = Media.list(ctx)
+                            mediaNav.sel = 0
+                            mediaNav.viewing = false
+                            mediaOpen = true
+                        }
+                        ControlCenter.OPEN_TROPHIES -> {
+                            ccOpen = false
+                            trophyNav.sel = 0
+                            trophiesOpen = true
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                if (mediaOpen) {
+                    if (MediaKeys.onKey(ctx, mediaNav, shots, code)) mediaOpen = false
+                    return@onPreviewKeyEvent true
+                }
+                if (trophiesOpen) {
+                    when (code) {
+                        KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_A -> {
+                            SoundFx.back()
+                            trophiesOpen = false
+                        }
+                        KeyEvent.KEYCODE_DPAD_UP -> if (trophyNav.sel > 0) {
+                            trophyNav.sel--
+                            SoundFx.move()
+                        }
+                        KeyEvent.KEYCODE_DPAD_DOWN -> if (trophyNav.sel < Trophies.all().size - 1) {
+                            trophyNav.sel++
+                            SoundFx.move()
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                hubFor?.let { g ->
+                    when (code) {
+                        KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_START -> {
+                            SoundFx.back()
+                            hubFor = null
+                        }
+                        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                            SoundFx.confirm()
+                            hubFor = null
+                            startGame(g)
+                        }
+                        KeyEvent.KEYCODE_BUTTON_X -> {
+                            SoundFx.confirm()
+                            actions.openStore(storeUrl(g.pkg))
+                        }
+                        KeyEvent.KEYCODE_DPAD_UP -> if (hubNav.sel > 0) {
+                            hubNav.sel--
+                            SoundFx.move()
+                        }
+                        KeyEvent.KEYCODE_DPAD_DOWN -> if (hubNav.sel < 3) {
+                            hubNav.sel++
+                            SoundFx.move()
+                        }
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                // ☰ (Start) auf einem Spiel: Spiel-Hub
+                if (code == KeyEvent.KEYCODE_BUTTON_START && tab == TAB_GAMES && SubTabs.games == 0 && current != null && topFocus < 0) {
+                    SoundFx.confirm()
+                    hubNav.sel = 0
+                    hubFor = current
+                    return@onPreviewKeyEvent true
                 }
                 if (newsOpen) {
                     val link = news.firstOrNull()?.link
@@ -1689,6 +1818,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             },
     ) {
         LivingBackground(bgColor, ui.bgStyle)
+        // PS5: großes Spielbild des ausgewählten Spiels
+        AnimatedVisibility(
+            visible = !booting && tab == TAB_GAMES && SubTabs.games == 0 && current != null,
+            enter = fadeIn(tween(600)),
+            exit = fadeOut(tween(400)),
+        ) {
+            HeroBackdrop(current?.pkg)
+        }
 
         AnimatedVisibility(
             visible = booting,
@@ -1948,6 +2085,52 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 )
             }
         }
+
+        hubFor?.let { g ->
+            PopIn {
+                GameHub(g.pkg, g.label, g.icon, accent, hubNav) {
+                    SoundFx.back()
+                    hubFor = null
+                }
+            }
+        }
+        if (trophiesOpen) {
+            PopIn {
+                TrophyList(trophyNav, accent) {
+                    SoundFx.back()
+                    trophiesOpen = false
+                }
+            }
+        }
+        if (mediaOpen) {
+            PopIn {
+                MediaGallery(mediaNav, accent, shots) {
+                    SoundFx.back()
+                    mediaOpen = false
+                }
+            }
+        }
+        ControlCenterBar(ccNav, accent, ccOpen) { i ->
+            if (i < 0) {
+                ccOpen = false
+            } else {
+                when (ControlCenter.activate(ctx, i)) {
+                    ControlCenter.CLOSE -> ccOpen = false
+                    ControlCenter.OPEN_MEDIA -> {
+                        ccOpen = false
+                        shots = Media.list(ctx)
+                        mediaNav.sel = 0
+                        mediaNav.viewing = false
+                        mediaOpen = true
+                    }
+                    ControlCenter.OPEN_TROPHIES -> {
+                        ccOpen = false
+                        trophiesOpen = true
+                    }
+                }
+            }
+        }
+        TrophyToast()
 
         if (newsOpen) {
             PopIn {
@@ -2902,7 +3085,7 @@ private fun HomeScreen(
                     TAB_GAMES -> if (SubTabs.games == 1) {
                         tr("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
-                        tr("A Spielen   X Optionen   ▲▼ Sammlung   L2/R2 Bereich   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L2/R2 Section   L1/R1 Tabs")
+                        tr("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
                     }
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")

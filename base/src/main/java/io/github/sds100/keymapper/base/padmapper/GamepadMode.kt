@@ -163,6 +163,10 @@ class GamepadMode(private val svc: AccessibilityService) {
         override fun run() {
             if (!started) return
             PlayTime.flush(ctx)
+            try {
+                Trophies.check(ctx)
+            } catch (_: Exception) {
+            }
             handler.postDelayed(this, 60_000L)
         }
     }
@@ -233,6 +237,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (started) return
         started = true
         instance = this
+        Trophies.overlay = { d -> handler.post { showTrophy(d) } }
         ProfileStore.init(ctx)
         CtrlSettings.init(ctx)
         ProfileStore.onChange = { handler.post { reloadProfile() } }
@@ -268,6 +273,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         closeQuickMenu()
         removeHud()
         removeBright()
+        Trophies.overlay = null
         PlayTime.onForeground(ctx, null)
         try {
             ctx.unregisterReceiver(screenReceiver)
@@ -774,6 +780,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         when {
             qam != null -> closeQuickMenu()
             editor != null -> closeEditor()
+            // In PadMapper selbst: Kontrollzentrum (wie die PS-Taste auf der PS5)
+            PadHomeVisible.now -> PadHomeBus.home.intValue++
             currentPkg != null && (currentIsGame || profile != null) -> openQuickMenu()
             else -> openHome()
         }
@@ -1640,6 +1648,128 @@ class GamepadMode(private val svc: AccessibilityService) {
         cursor = null
         cursorLp = null
     }
+
+    /** Standby (Bildschirm sperren) – true wenn möglich */
+    fun lockScreen(): Boolean {
+        if (Build.VERSION.SDK_INT < 28) return false
+        return try {
+            svc.performGlobalAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    // ================= Screenshot =================
+
+    fun screenshot() {
+        // Menü erst verschwinden lassen
+        handler.postDelayed({
+            Media.capture(svc, currentPkg) { ok ->
+                if (ok) {
+                    flash()
+                    SoundFx.confirm()
+                    Haptics.tick()
+                    showPill(tr("📷 Screenshot gespeichert", "📷 Screenshot saved"))
+                } else {
+                    showPill(
+                        if (Media.supported()) {
+                            tr("Screenshot nicht möglich – Bedienungshilfe einmal aus/ein schalten", "Screenshot failed – turn the accessibility service off and on once")
+                        } else {
+                            tr("Screenshots ab Android 11", "Screenshots need Android 11+")
+                        },
+                    )
+                }
+            }
+        }, 450)
+    }
+
+    private fun flash() {
+        val w = wm ?: return
+        val v = View(ctx).apply { setBackgroundColor(Color.WHITE) }
+        val lp = overlayLp(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+        try {
+            w.addView(v, lp)
+            v.alpha = 0.7f
+            v.animate().alpha(0f).setDuration(350).withEndAction {
+                try {
+                    w.removeView(v)
+                } catch (_: Exception) {
+                }
+            }.start()
+        } catch (_: Exception) {
+        }
+    }
+
+    // ================= Trophäe freigeschaltet (Popup im Spiel) =================
+
+    private fun showTrophy(d: Trophies.Def) {
+        val w = wm ?: return
+        val box = android.widget.LinearLayout(ctx).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(10), dp(20), dp(10))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(18).toFloat()
+                setColor(0xF01C1F26.toInt())
+                setStroke(dp(1), 0x55FFFFFF)
+            }
+        }
+        val dot = TextView(ctx).apply {
+            text = "🏆"
+            textSize = 20f
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(d.tier.color.toArgbCompat())
+            }
+        }
+        box.addView(dot, android.widget.LinearLayout.LayoutParams(dp(40), dp(40)))
+        val col = android.widget.LinearLayout(ctx).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(12), 0, 0, 0)
+        }
+        col.addView(
+            TextView(ctx).apply {
+                text = tr("Trophäe freigeschaltet · ", "Trophy unlocked · ") + tr(d.tier.de, d.tier.en)
+                textSize = 11f
+                setTextColor(0xFFB8BEC9.toInt())
+            },
+        )
+        col.addView(
+            TextView(ctx).apply {
+                text = d.title
+                textSize = 15f
+                setTextColor(Color.WHITE)
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+            },
+        )
+        box.addView(col)
+        val lp = overlayLp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+        lp.gravity = Gravity.TOP or Gravity.END
+        lp.x = dp(24)
+        lp.y = dp(20)
+        try {
+            w.addView(box, lp)
+        } catch (_: Exception) {
+            return
+        }
+        SoundFx.unlock()
+        Haptics.bump()
+        box.translationY = -dp(80).toFloat()
+        box.alpha = 0f
+        box.animate().translationY(0f).alpha(1f).setDuration(350).start()
+        handler.postDelayed({
+            box.animate().translationY(-dp(80).toFloat()).alpha(0f).setDuration(300).withEndAction {
+                try {
+                    w.removeView(box)
+                } catch (_: Exception) {
+                }
+            }.start()
+        }, 4500)
+    }
+
+    private fun androidx.compose.ui.graphics.Color.toArgbCompat(): Int =
+        android.graphics.Color.argb((alpha * 255).toInt(), (red * 255).toInt(), (green * 255).toInt(), (blue * 255).toInt())
 
     // ================= Kurzer Hinweis oben (Profil, Maus) =================
 

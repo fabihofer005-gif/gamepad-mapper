@@ -17,13 +17,16 @@ object GameUpdates {
     private const val REMOTE =
         "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/main/catalog/updates.json"
 
-    class Info(val version: String, val date: String, val text: String, val yt: String = "")
+    class Info(val version: String, val date: String, val text: String, val yt: String = "", val hero: String = "")
 
     private val YT_ID = Regex("^[A-Za-z0-9_-]{11}$")
     /** nur der eigene Trailer-Knopf des Spiels, nicht Videos ähnlicher Spiele */
     private val YT_IN_PAGE = Regex("data-trailer-url=\"https://www\\.youtube\\.com/embed/([A-Za-z0-9_-]{11})")
 
     /** YouTube-ID des Trailers (Play Store), falls bekannt */
+    /** Großes Titelbild (Play-Store-Grafik) eines Spiels */
+    fun heroFor(pkg: String): String? = data.value[pkg]?.hero?.takeIf { it.isNotEmpty() }
+
     fun trailerFor(pkg: String): String? {
         val a = data.value[pkg]?.yt
         if (!a.isNullOrEmpty()) return a
@@ -138,6 +141,7 @@ object GameUpdates {
                 o.optString("date").take(10),
                 o.optString("text").take(1000),
                 o.optString("yt").takeIf { YT_ID.matches(it) } ?: "",
+                o.optString("hero").takeIf { it.isNotEmpty() && NetGuard.isImageOk(it) } ?: "",
             )
         }
         out

@@ -187,6 +187,57 @@ object PlayTime {
 
     fun totalMs(ctx: Context, game: String): Long = prefs(ctx).getLong("t_$game", 0L)
 
+    /** Gesamte Spielzeit pro Spiel (alle Spiele, die je gezählt wurden) */
+    fun totals(ctx: Context): Map<String, Long> =
+        prefs(ctx).all.filter { it.key.startsWith("t_") && it.value is Long }.mapKeys { it.key.removePrefix("t_") }.mapValues { it.value as Long }
+
+    /** Sitzungen (älteste zuerst): Spiel, Start (Wanduhr), Dauer */
+    class Session(val pkg: String, val start: Long, val ms: Long)
+
+    fun sessions(ctx: Context, game: String? = null): List<Session> = try {
+        val arr = JSONArray(prefs(ctx).getString("sessions", "[]"))
+        (0 until arr.length()).mapNotNull { i ->
+            val o = arr.optJSONObject(i) ?: return@mapNotNull null
+            val p = o.optString("p")
+            if (game != null && p != game) null else Session(p, o.optLong("t"), o.optLong("ms"))
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    /** Tage (yyyyMMdd), an denen gespielt wurde – die letzten 60 Tage */
+    fun daysPlayed(ctx: Context, game: String? = null): Set<String> =
+        prefs(ctx).all.keys.filter { it.startsWith("d_") && (game == null || it.endsWith("|$game")) }.map { it.substring(2, 10) }.toSet()
+
+    /** Spielzeit pro Tag der letzten [n] Tage für ein Spiel (ältester zuerst) */
+    fun lastDays(ctx: Context, game: String, n: Int): List<Long> {
+        val pr = prefs(ctx)
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.DAY_OF_YEAR, -(n - 1))
+        return (0 until n).map {
+            val v = pr.getLong("d_" + dayFmt.format(cal.time) + "|" + game, 0L)
+            cal.add(Calendar.DAY_OF_YEAR, 1)
+            v
+        }
+    }
+
+    /** Längste Serie aufeinanderfolgender Spieltage (bis heute) */
+    fun streak(ctx: Context): Int {
+        val days = daysPlayed(ctx)
+        val cal = Calendar.getInstance()
+        var n = 0
+        // heute zählt mit, wenn schon gespielt; sonst ab gestern
+        if (dayFmt.format(cal.time) !in days) cal.add(Calendar.DAY_OF_YEAR, -1)
+        while (dayFmt.format(cal.time) in days) {
+            n++
+            cal.add(Calendar.DAY_OF_YEAR, -1)
+        }
+        return n
+    }
+
+    /** Läuft gerade eine Sitzung: Spiel und bisherige Dauer */
+    fun running(): Pair<String, Long>? = pkg?.let { it to sessionMs }
+
     fun lastPlayed(ctx: Context, game: String): Long = prefs(ctx).getLong("l_$game", 0L)
 
     /** "3 Std 12 Min gespielt · zuletzt gestern" */
@@ -229,6 +280,11 @@ object PlayTime {
 
 
 /** Ist der PadMapper-Startbildschirm gerade sichtbar? (gesetzt von PadHomeActivity) */
+/** Ereignisse vom Dienst an die Oberfläche (Home-Taste im Menü → Kontrollzentrum) */
+object PadHomeBus {
+    val home = androidx.compose.runtime.mutableIntStateOf(0)
+}
+
 object PadHomeVisible {
     @Volatile
     var now = false

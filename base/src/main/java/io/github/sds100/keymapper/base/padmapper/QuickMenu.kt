@@ -33,7 +33,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, HOME }
+    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, HOME }
 
     private val items = Item.values()
 
@@ -198,6 +198,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
             Item.VOLUME -> change(item, +1)
             Item.BRIGHT -> change(item, +1)
             Item.HUD -> gm.setHud(!gm.hudOn())
+            Item.SHOT -> {
+                onClose()
+                gm.screenshot()
+            }
             Item.HOME -> {
                 onClose()
                 gm.goHome()
@@ -233,6 +237,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                     tr("Helligkeit", "Brightness") to "◀  " + (if (b < 0) tr("Auto", "Auto") else "$b %") + "  ▶"
                 }
                 Item.HUD -> tr("Leistungs-Overlay", "Performance overlay") to if (gm.hudOn()) tr("An", "On") else tr("Aus", "Off")
+                Item.SHOT -> tr("Screenshot", "Screenshot") to "📷"
                 Item.HOME -> tr("Zurück zu PadMapper", "Back to PadMapper") to ""
             }
             val row = LinearLayout(ctx).apply {

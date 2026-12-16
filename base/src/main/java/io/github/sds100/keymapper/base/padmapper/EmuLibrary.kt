@@ -500,6 +500,7 @@ object EmuLibrary {
         if (e.clear) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         return try {
             ctx.startActivity(i)
+            Trophies.bump(ctx, "emu", r.system)
             true
         } catch (_: Exception) {
             // Ersatzweg: Emulator mit "Öffnen mit" ansprechen, sonst einfach öffnen
