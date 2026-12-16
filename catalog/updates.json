@@ -1,12 +1,300 @@
 {
  "version": 1,
- "updated": "2026-12-16 02:45",
+ "updated": "2026-12-16 06:28",
  "games": {
+  "net.bat.store": {
+   "v": "V6.6.55.2",
+   "date": "2026-12-14",
+   "text": "1.Better with friends——Improved invite system and real-time gameplay\n2.Enhanced gaming experience——Faster, smoother, and more stable\n3.Refreshed UI——Cleaner look, easier navigation\n4.New games added——Fresh challenges to play together\nUpdate now and enjoy a better social gaming experience!",
+   "yt": "-4Sn1c2z5I4"
+  },
+  "com.dts.freefireth": {
+   "v": "1.135.1",
+   "date": "2026-11-28",
+   "text": "[Winterlands] New capture and collapse mechanics in BR, Snowy Owl flights, a themed CS map, and themed weapons.\n[Characters] Frey arrives. Skills reworked for A124 and Steffie.\n[BR Supplies] Ultra Airdrops add cover, teammate revivals at the drop, and better revival loadouts. War Chests feature randomized items and prices.\n[BR Updates] Safe Zone countdown and event timeline added. Map icons and announcements improved. Horses now carry two players.",
+   "yt": "WRPH_uzE9gw"
+  },
+  "com.kiloo.subwaysurf": {
+   "v": "3.73.0",
+   "date": "2026-12-10",
+   "text": "- Weihnachten ist in Subway Surfers angekommen und die Crew erobert den Nordpol! Surfe durch ein verschneites Winterwunderland mit dem neuen Mega-Charakter Aura Borealis und den neuen Charakteren Flurf und Trino.\n- Erklimme die Saisonjagd für Kedis Snow Glimpse Outfit und schalte Trino im Showdown frei.\n- Schwebe in der Herausforderung Geringe Schwerkraft und sammle Gingerbread Man Marken in Cookie Rush.\n- Hol das Knit for Speed Board kostenlos ab und feiere das neue Jahr mit festlichen Packs!",
+   "yt": "2r_RsOVh1oc"
+  },
+  "com.tencent.igfit": {
+   "v": "4.7.0",
+   "date": "2026-11-06",
+   "text": "",
+   "yt": ""
+  },
+  "com.dts.freefiremax": {
+   "v": "2.135.1",
+   "date": "2026-11-30",
+   "text": "[Winterlands] New capture and collapse mechanics in BR, Snowy Owl flights, a themed CS map, and themed weapons.\n[Characters] Frey arrives. Skills reworked for A124 and Steffie.\n[BR Supplies] Ultra Airdrops add cover, teammate revivals at the drop, and better revival loadouts. War Chests feature randomized items and prices.\n[BR Updates] Safe Zone countdown and event timeline added. Map icons and announcements improved. Horses now carry two players.",
+   "yt": "TrgEmHTerrw"
+  },
+  "com.roblox.client": {
+   "v": "2.750.2046",
+   "date": "2026-12-12",
+   "text": "Damit Roblox für dich besser funktioniert, liefern wir regelmäßig Updates. Diese Updates beinhalten Fehlerbehebungen und Verbesserungen für Geschwindigkeit und Zuverlässigkeit.",
+   "yt": "wJ8B0t2QJMQ"
+  },
+  "com.tencent.ig": {
+   "v": "4.7.0",
+   "date": "2026-11-03",
+   "text": "V4.7 ist da! Erkunde unter anderem den Motiv-Modus „Arktische Chroniken“ und „Erangel Subzero“ sowie einen brandneuen PvE-Modus und winterliches WOW-Brainrot-Gameplay! Außerdem gibt es viele Verbesserungen am grundlegenden Spielerlebnis und sogar eine Zusammenarbeit mit Bentley-Supersportwagen – fordere das Unbekannte heraus!",
+   "yt": "jfUUMX80dKc"
+  },
+  "com.football.soccer.league": {
+   "v": "0.2.22",
+   "date": "2026-12-13",
+   "text": "Einige Fehler wurden behoben.\nOptimierte Schwierigkeit der Matches",
+   "yt": "5uv1zNbOhHg"
+  },
+  "com.mobile.legends": {
+   "v": "Varies with device",
+   "date": "2026-11-19",
+   "text": "1. Überarbeiteter Held: Icefield Companions – Popol und Kupa, ein Marksman, der an Kupas Seite kämpft und Fallen verwendet, um das Schlachtfeld zu kontrollieren.\n2. Karten-Brawl wird am 20.11. (Serverzeit) verfügbar sein.",
+   "yt": "gSSWa2XwBIw"
+  },
+  "com.easygames.race": {
+   "v": "3.21.0.3579",
+   "date": "2026-12-12",
+   "text": "",
+   "yt": "QNpUpuvh_SE"
+  },
+  "com.fingersoft.hillclimb": {
+   "v": "1.75.0",
+   "date": "2026-12-14",
+   "text": "- Feature:\nHow about xmas in your face?\n- Translation updates\n- Various bug fixes",
+   "yt": "d7GDbVbksa8"
+  },
+  "com.imangi.templerun2": {
+   "v": "1.138.0",
+   "date": "2026-11-10",
+   "text": "Ferienspaß trifft Nonstop-Abenteuer! Rase durch die neue Karte „Midnight Run“ und entdecke festlichen Nervenkitzel!\n\n- Triff Finn Frostwick, unseren neuesten Ferien-Läufer!\n\n- Große Angebote! Hol dir exklusive Pakete, bevor sie weg sind!\n\n- Meistere neue Globale Herausforderungen für tolle Belohnungen!\n\n- Fan-Lieblinge wie Winky & Pip, Yeti Yeti Yeti und mehr kehren zurück!\n\nDie Ferien sind da. Lass den Midnight Run beginnen!",
+   "yt": ""
+  },
+  "com.rioo.runnersubway": {
+   "v": "8.7.0",
+   "date": "2026-11-19",
+   "text": "Grateful for the harvest, keep running!\n- Thanksgiving Pass: Harvest Goddess & Wheat Ears\n- Pass Instructions: Collect Corn → Level up your Pass → Claim Pass Rewards\n- Crazy Runner: Chicken Buff Guy & Chick\n- Crazy Runner Instructions: Complete Milestone Challenges → Earn Limited Rewards\n- Special Offer Shop: Native American / Firefighter / Sailor",
+   "yt": "jInK2bDKOgU"
+  },
+  "com.ea.gp.fifamobile": {
+   "v": "28.1.01",
+   "date": "2026-11-25",
+   "text": "Führe jetzt ein Spiel-Update durch, um dir die optimale Version zu sichern. Wir sehen uns auf dem Rasen!",
+   "yt": "t64YEAjIze4"
+  },
+  "com.soccer.score.star": {
+   "v": "0.3.94",
+   "date": "2026-12-14",
+   "text": "Fügen Sie neue Saison hinzu\nWeg zur Meisterschaft: Neue täglich rotierende Kapitel\nTägliche Herausforderung: TRICK ODER ZIEL Saison",
+   "yt": "6UQBsn0KguI"
+  },
+  "com.kitkagames.fallbuddies": {
+   "v": "0.105.5",
+   "date": "2026-12-14",
+   "text": "Neu in Version 0.105.5\nHo Ho Havoc bringt festliches Chaos und Belohnungen!\nNeue Fähigkeit Love Bomb: Gib die tickende Bombe weiter, bevor sie explodiert!\nAdventskalender: Tägliche Geschenke und eine besondere Belohnung vom Weihnachtsmann am 25. Dez.!\nWöchentliche Rennen, Eliminierungen und Brav-oder-Schlimm-Showdowns!\nJurassic World kehrt mit Dino-Events und Angeboten zurück!\nFeiere 2027 mit Community-Events und einem kostenlosen Geschenk!",
+   "yt": ""
+  },
+  "com.skgames.trafficrider": {
+   "v": "Varies with device",
+   "date": "2026-11-16",
+   "text": "RENNMODUS\n- Liga: Wochenrennen, Punkte, Rangaufstieg und neue Ligen.\n- Schnellrennen: Jederzeit gegen Rivalen fahren.\n- Nitro: Sofort-Boost nur im Rennmodus.\n- Tune+: Bike mit Liga-Renn-Credits tunen.\n\nWEITERE NEUERUNGEN\n- Spiegel funktionieren endlich!\n- Kamerabewegungen und Crash-Effekte verbessert.\n- Chopper beschleunigen bei hohem Tempo jetzt schneller.\n- Missionen neu balanciert.\n- Ruckeln auf langen Strecken im Endlosmodus behoben.\n- Weitere Fixes.",
+   "yt": "0FimuzxUiQY"
+  },
+  "com.outfit7.talkingtomgoldrun": {
+   "v": "Varies with device",
+   "date": "2026-12-11",
+   "text": "Problembehebungen und kleinere Spielverbesserungen.",
+   "yt": ""
+  },
+  "com.outfit7.herodash": {
+   "v": "Varies with device",
+   "date": "2026-12-14",
+   "text": "HALLOWEEN-ÜBERRASCHUNG!\nBuh! Es ist wieder Schreckenszeit und das Punktewahnsinn-Event für Halloween steht an. Entsperre Mitternacht-Ginger und Mondschein-Angela.",
+   "yt": ""
+  },
+  "com.supercell.brawlstars": {
+   "v": "70.888",
+   "date": "2026-11-20",
+   "text": "UPDATE 70: RANGLISTENAUFFRISCHUNG UND BRAWLIDAYS\nNovember bis Dezember 2026\n∙ Eine optimierte Rangliste für Solospieler: NEUE Design-Items sowie verbesserte Gegnersuche und Auswahl-/Sperroptionen.\n∙ 3 NEUE BRAWLER! Das Königspaar Ruby und Rey ist gemeinsam stärker!\n∙ Donnerfrösche, ein Trio magischer Amphibien, die einen SCHOCKIERENDEN Auftritt hinlegen!\n∙ Zusätzliche Pinslots, neue Spielmodi, Hyperladungen, Buffies und mehr!\n∙ Brawlpass-Saison 56: Brawl Vice\n∙ Brawlpass-Saison 57: Brawlidays",
+   "yt": "vuAhNH2UL1Y"
+  },
+  "com.solace.fifaheroes": {
+   "v": "1.8.1",
+   "date": "2026-12-11",
+   "text": "Bug fixes",
+   "yt": "dbuYmAyYLlM"
+  },
+  "com.netmarble.thered": {
+   "v": "1.15.10",
+   "date": "2026-12-11",
+   "text": "",
+   "yt": "afeqxKMwTJ4"
+  },
+  "com.supermarkettycoon.idle": {
+   "v": "1.0.76",
+   "date": "2026-12-10",
+   "text": "Inhaltsreicher und in der Lage, ein paar fehler zu reparieren.",
+   "yt": ""
+  },
+  "com.HoYoverse.Planet": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Das galaktische Cozy-Life-Sim-Spiel von HoYoverse",
+   "yt": ""
+  },
+  "com.tensquaregames.medalhunter": {
+   "v": "1.23.1",
+   "date": "2026-12-02",
+   "text": "Glaubst du, du hast das Zeug dazu, die Schieß-Arena zu dominieren? Medal Hunter ist ein Action-PvP-Shooter, bei dem Treffsicherheit darüber entscheidet, wer zum Champion wird. Scharfschützen-Duelle, Seeschlachten und Luftangriffe erfordern echtes Können beim Schießen – kein Glück, sondern pure Präzision. Tritt einem Club bei oder gründe einen, bekämpfe Bosse, steige in den Kriegsligen auf und sammle Medaillen, die deinen Rang belegen. Das Schlachtfeld wartet.",
+   "yt": "2VfdiMHpc3I"
+  },
+  "hitzone.anima.spirit.guardians": {
+   "v": "0.63.2169",
+   "date": "2026-12-11",
+   "text": "Neu in 0.63\n\n- Prämientafel. Schicke Invoker und Titanen allein oder mit dem Clan auf spezielle Prämienmissionen.\n- Sedula-Update. Kämpfe auf leichter Stufe gegen Sedula. Abgrundschlüssel wurden überarbeitet.\n- Fortschritt-Quests. 23 weitere Seiten mit Missionen und Belohnungen!\n- In-Game-Support. Hilfe direkt in Invokers.\n- Neuigkeiten. Bleib auf dem Laufenden.\n- HOTFIX: Wandle beim Händler doppelte Invoker in Sternen- und Sonnenstaub um\n- HOTFIX: Arena-Schaden-Modifikatoren hinzugefügt",
+   "yt": "JKZ4JppObag"
+  },
+  "com.efun.eulqs": {
+   "v": "1.0.4.0",
+   "date": "2026-10-15",
+   "text": "",
+   "yt": ""
+  },
+  "com.quickmagic.kuroko.eu": {
+   "v": "101.109.0",
+   "date": "2026-10-29",
+   "text": "Offiziell lizenziertes Streetball-Spiel",
+   "yt": ""
+  },
+  "football.legacy": {
+   "v": "1.43",
+   "date": "2026-12-11",
+   "text": "BEHOBEN\n- Das Spiel schließt sich nicht mehr wegen Speichermangel beim Laden deiner Karriere, deines Hauses oder eines Spiels, und diese Bildschirme laden schneller.\n- Lange Karrieren öffnen und starten jedes Spiel schneller.\n\nNEU\n- Eine Rennstrecke in deiner Stadt: Zeitfahren und Rennen mit deinen Autos.\n- Probiere Trikots, Sneaker, Brillen und Schmuck vor dem Kauf an.\n- Verkaufe Gekauftes zum halben Preis.\n- Ein Optiker mit 30 Brillen und drei neue Marken mit eigenem Werbespot.",
+   "yt": ""
+  },
+  "air.com.taern.BrokenRanks": {
+   "v": "13_66_1_21_PROD AIR_51_3_3_1",
+   "date": "2026-12-14",
+   "text": "",
+   "yt": "hRJ3dSw4xLo"
+  },
+  "app.hometownfc": {
+   "v": "1.4.1",
+   "date": "2026-12-08",
+   "text": "Neu in 1.4.1\n\n- Arabisch: Das ganze Spiel ist jetzt auf Arabisch spielbar\n- Scouting: Filtere und sortiere deine Berichte. Dein Direktor setzt passende Spieler zur Genehmigung auf deine Liste\n- Die Stärke deiner besten Elf steht jetzt neben dem Kaderdurchschnitt\n- Belohnungen für Erfolge steigen mit deiner Liga und deinem Land\n- Neue Familienporträts für Karrieren in Ägypten\n\nUnd viele Fehlerbehebungen!",
+   "yt": ""
+  },
+  "com.TDF.MGPManager": {
+   "v": "1.0.10",
+   "date": "2026-12-05",
+   "text": "- Improved riders boosts\n- Improved crashes and start benefits balancing\n- UI/UX fixes and improvements",
+   "yt": "8_Ncs-xRiLQ"
+  },
+  "com.jiwa.kelam.idle.rpg": {
+   "v": "1.0.10",
+   "date": "2026-08-21",
+   "text": "",
+   "yt": "JvdcCwATewk"
+  },
+  "com.pchk.ht": {
+   "v": "1.0.2",
+   "date": "2026-08-03",
+   "text": "1. Adjusted Pet Ranking entry requirements.\n2. Newbie Haste: Unlocks after clearing Stage 3. \n3. Optimized Server Raid UI and art assets.\n4. Optimized Ranked UI and art assets.\n5. Optimized Chrono Corridor UI and art assets.",
+   "yt": ""
+  },
+  "com.antiherostudios.misfitzgame": {
+   "v": "0.0.7",
+   "date": "2026-12-08",
+   "text": "",
+   "yt": "IlUCmGtKaI0"
+  },
+  "com.elraverse.black.seven.myth.gacha.isekai": {
+   "v": "1.2.1",
+   "date": "2026-12-07",
+   "text": "",
+   "yt": ""
+  },
+  "com.Polyforma.stlk": {
+   "v": "0.1.25",
+   "date": "2026-12-14",
+   "text": "• Balance-Anpassungen\n• Zombie-Anpassungen\n• Scav-Anpassungen",
+   "yt": "6PUd6TA-vHo"
+  },
+  "com.renderedideas.adventurestory2.tv": {
+   "v": "8.0",
+   "date": "2026-10-07",
+   "text": "",
+   "yt": ""
+  },
+  "me.jagar.enginesim": {
+   "v": "1.2.0",
+   "date": "2026-11-23",
+   "text": "32 neue Motoren, 56 insgesamt. Tuner-Turbos mit Blow-off, Flattern und Anti-Lag. Kleine schnelle Motorräder und Zweitakter. Diesel-Lkw mit Motorbremse, ein Traktor. Grand-Prix-V8, -V10 und -V12. V16, W12, Big-Block- und Nitro-V8. Ein Strahltriebwerk, eine Rakete, ein Sternmotor und ein Schiffsdiesel. Besserer Wankel-, Zweitakt- und Dieselklang.",
+   "yt": "E6jpNYFlsPQ"
+  },
+  "com.imangi.templerun": {
+   "v": "1.44.0",
+   "date": "2026-12-08",
+   "text": "Ein schauriges Thanksgiving-Abenteuer!\n\nDieses Thanksgiving rennt mehr als nur der Truthahn! Der Ghost of Roanoke kehrt in den Tempel zurück.\n\nWas ist neu?\n- Schalte Ghost of Roanoke GRATIS frei! Kein Kauf nötig.\n- Meistere zeitlich begrenzte Globale Herausforderungen für Belohnungen.\n- Weiche Gefahren aus, sammle Münzen und entkomme den Demon Monkeys!\n\nAuf ins nächste Abenteuer! Jetzt herunterladen und loslaufen!",
+   "yt": ""
+  },
+  "com.supercell.clashofclans": {
+   "v": "19.32.21",
+   "date": "2026-12-11",
+   "text": "Fehlerbeh. und Verbesserungen\n\n· Spielfehler ade: Im letzten Update wurden zahlreiche Bugs ausgemerzt.\n\n· Hochqualitativ: Im letzten Update wurden zahlreiche Quality-of-Life-Verbesserungen eingeführt.",
+   "yt": "T1OlFF2OJmA"
+  },
+  "com.fungames.sniper3d": {
+   "v": "7.21.0",
+   "date": "2026-12-14",
+   "text": "- Fehlerbehebungen\n- Stabilitätsverbesserungen",
+   "yt": "cwuinkJSdE8"
+  },
+  "com.aim.racing": {
+   "v": "7.27.0",
+   "date": "2026-12-15",
+   "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Huge performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update.",
+   "yt": "R0-ZxmQc974"
+  },
+  "com.ea.game.pvzfree_row": {
+   "v": "3.19.0",
+   "date": "2026-11-10",
+   "text": "Hallo Pflanz-Genies! Wir haben uns die Hirne zermartert und hinter den Kulissen einige Updates und Verbesserungen vorgenommen, mit denen der Kampf gegen die Zombies noch schöner wird. Wie immer sagen wir vielen Dank fürs Spielen!",
+   "yt": "ZTU3oDHveM8"
+  },
+  "com.halfbrick.fruitninjafree": {
+   "v": "3.98.6",
+   "date": "2026-12-11",
+   "text": "Ein neues PAC-MAN-Spielthema ist angekommen!\n\nEr ist zurück und frisst mehr Früchte als je zuvor!\n\nDieses neue Spielthema kommt mit vier neuen PAC-MAN-Klingen mit einzigartigen Kräften, einschließlich vier neuen Dojos und einem neuen Sammlungssystem. Schließe Herausforderungen ab und schalte einzigartige PAC-MAN-Avatare frei!\n\nVier neue Events warten auf dich, spiele sie durch, um Duplikate zu verdienen, um deine Klingen aufzuleveln und diese neuen Kräfte freizuschalten und zu erhöhen!",
+   "yt": "K1yxIY0kgXg"
+  },
+  "com.supercell.clashroyale": {
+   "v": "17.456.261206",
+   "date": "2026-11-27",
+   "text": "Neues Update: KAMPF DEM FESTTAGSGEIST!\nCHAMPION: Der Barbarenkönig wird wütend, wenn Gegner gespielt werden.\nENTWICKLUNG: Bogenschützen-Königin, der erste Evo-Champion! Ihre zwei Schleichschützen teilen ihre Fähigkeit.\nC.H.A.O.S.: Mit dem vierten Modifikator bekommt dein erster ein legendäres Upgrade.\nKOMBOTAKTIKEN: Barbarenkönig-Herrscher, das 2-Eigenschaften-System ist zurück, Herrscherquests 2.0 und mehr\nNEUER SAISON-REITER: Entdecke Neues und Anstehendes.\nFehlerbehebungen und Verbesserungen",
+   "yt": "O5yNG1XkL2A"
+  },
   "com.activision.callofduty.shooter": {
    "v": "1.0.60",
    "date": "2026-11-09",
    "text": "Neue thematische Saison mit 50 Stufen voller Belohnungen im Battle Pass. Neue Inhalte: Neue Karten, Charaktere, thematische Events und Modi. Fehlerkorrekturen und technische Verbesserungen.",
    "yt": "mS1CabEQu3I"
+  },
+  "com.gnarlygamestudio.agenthunt": {
+   "v": "33.4.23",
+   "date": "2026-12-08",
+   "text": "",
+   "yt": ""
+  },
+  "com.miniclip.realsniper": {
+   "v": "500371",
+   "date": "2026-10-23",
+   "text": "Neue Kampagnenzone - Icehove, New York\n● 40 neue Kampagnenmissionen\n● 7x neue Waffen\n● Neue Verbrecherjagd- und Vertragsmissionen\n\nNeue monatliche Events mit tollen Belohnungen!",
+   "yt": "VtExN87jElY"
   },
   "com.axlebolt.standoff2": {
    "v": "1.1.0",
@@ -14,29 +302,17 @@
    "text": "Das Halloween-Update Paranoia ist da! Das erwartet dich:\n- Isolation-Modus: 6 spielbare Charaktere mit einzigartigen Fähigkeiten auf der neuen Karte Asylum\n- Turniermodus und Lobby-Vorlagen sind zurück\n- Spin mit neuen Agenten, Aufträgen und exklusiven Belohnungen\n- Klassischer Battle Pass mit Messern\n- Unterstützung für Usbekisch\n- Fehlerbehebungen",
    "yt": ""
   },
-  "com.criticalforceentertainment.criticalops": {
-   "v": "1.90.2.f3471",
-   "date": "2026-12-15",
-   "text": "Servergesteuerte Bewegung",
-   "yt": "w0HUWdCGpxk"
+  "com.wildlife.games.battle.royale.free.zooba": {
+   "v": "7.10.0",
+   "date": "2026-12-14",
+   "text": "• Zoo-Drop-Belohnungen!\n• Neue Option in den Einstellungen, um Item-Anzeigen im Kampf auszublenden\n• Verbesserte Verwaltung der Wild-Token\n• Fehlerbehebungen: Item-Beschreibungen, Item-Rahmen im Loadout, Skin-Karte im Ticket-Shop",
+   "yt": "JnUb2qyG_GQ"
   },
-  "com.madfingergames.legends": {
-   "v": "1.8.9",
-   "date": "2026-12-02",
-   "text": "Tolle Neuigkeiten! Wir haben Update 1.8.9 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit.",
-   "yt": "ZVWOD0AzO8E"
-  },
-  "com.gameloft.android.ANMP.GloftM5HM": {
-   "v": "6.0.12a",
-   "date": "2026-10-09",
-   "text": "Hotfix: Wir haben einige bekannte Fehler und Probleme behoben und die allgemeine Stabilität und Leistung verbessert. Lasst uns spielen!",
-   "yt": "Bmuzjul8wS4"
-  },
-  "com.critical.strike2": {
-   "v": "Varies with device",
-   "date": "2026-12-08",
-   "text": "Die Saison Nordische Plünderer hat begonnen!🌊🪓\nNeue Waffe: AR-57💥\nNeue Waffen-Prototypen: Drakkar🛶 & Kaltstahl🚂\nNeue Charakter-Prototypen: Thorfinn🐺 & Freya👸🏼\nNeu: Helm, Rüstung, Stiefel & Anhänger🛡️💨\nNeue Handschuhe & Verbrauchsgegenstände🧤💣\nNeuer Kampfpass, Saisonale Ziehung & Lucky Draw⛵️🧊\nNeue Karten: Little Havana🌴 & Winterkarten❄️\nFunktion zum erneuten Verbinden🔄\nFehlerbehebungen🔧\nFB: http://facebook.com/criticalstrikegame\nDC: https://discord.gg/criticalstrike",
-   "yt": ""
+  "com.generagames.resistance": {
+   "v": "1.33.21",
+   "date": "2026-09-03",
+   "text": "- Bug fixes",
+   "yt": "Ok4kaHX_EQE"
   },
   "com.ubisoft.rainbowsixmobile.r6.fps.pvp.shooter": {
    "v": "2.4.100",
@@ -44,17 +320,35 @@
    "text": "Operation Crooked Beat markiert die letzte Saison von Rainbow Six Mobile. Vielen Dank, dass Sie Teil dieser Reise waren. Bitte beachten Sie, dass der Spielbetrieb am 15. Januar 2027 eingestellt wird.\n\n• Neuer Operator: Pulse verstärkt die Verteidiger, ausgerüstet mit dem HB‑5 Herzsensor.\n• Fröhliche Fetzerei erreicht Gipfel\n• Der Tresor ist jetzt geöffnet und enthält beliebte Sammlungen aus vergangenen Saisons.\n\nDie vollständigen Patch-Hinweise findet ihr auf der App-Support-Seite.",
    "yt": "_xAGcem2yaE"
   },
-  "com.epicgames.fortnite": {
-   "v": "44.00.0-61384392-Android",
-   "date": "2026-12-07",
-   "text": "NEUE SAISON IN BATTLE ROYALE: Die nächste Ära von Battle Royale ist da. Erringe einen epischen Sieg und werde zu einem Unendlichen: Lande in einem laufenden Match mit deiner siegreichen Ausrüstung aus dem letzten Match. Wenn du in einem neuen Match landest, fegt eine Schockwelle über die neue „Barrier Bay“-Karte, die Schauplätze verwandelt, seltene Geister hervor lockt und neue Waffen mit dem Häufigkeitsgrad „Unendlich“ für alle freischaltet. Gewinne erneut und stürze dich ins nächste Match.",
-   "yt": "kRQDTlYrVJk"
+  "com.gamedevltd.wwh": {
+   "v": "1.58.0",
+   "date": "2026-11-23",
+   "text": "– Neue Waffe: Maschinengewehr \"SIG KE-7\"\n– Neue Kampfpass-Saison: \"Die Schlacht von El Alamein\"\n– Neue Lotterien: Nimm an der neuen Lotterie mit garantierten Belohnungen teil\n– Depot: Vorrätedepot, das regelmäßig mit Truhen aufgefüllt wird\n– Empfehlungsereignisse: neue zeitlich begrenzte Aktivität – lade Freunde ein, mit dir zu spielen und verdiene Belohnungen\n– Verschiedene Fehlerbehebungen und Verbesserungen",
+   "yt": "RCiicNVUInA"
   },
-  "com.gameloft.android.ANMP.GloftFWHM": {
-   "v": "8.2.0d",
-   "date": "2026-12-11",
-   "text": "- Der Kristall-Dämon kehrt mit einer neuen Umgebungsgrafik und neuen Elementen für Snipers zurück.\n- Neue Funktion – Veteranenschatz: Bietet langjährigen Spielern durch die Teilnahme an verschiedenen Spielevents spezielle Boosts und Belohnungen.\n- Neue Truppkameraden der Stufe 17 eingeführt + Möglichkeit, Truppkameraden von Stufe 15 auf Stufe 16 zu verbessern.\n- Raub in der geheimen Schatzkammer: Die Preismechanik für Geräte wurde angepasst, um mehr neue Spieler anzulocken.",
-   "yt": "R6Ar0bByOos"
+  "com.proximabeta.mf.uamo": {
+   "v": "1.0.516.516",
+   "date": "2026-10-19",
+   "text": "[Neue Karte: Flughafen]\nDer Internationale Flughafen Guoyapos liegt im Süden von Guoyapos. Anfangs wurde er vor allem von ausländischen Touristen genutzt, die die Gegend besuchten. Zu Beginn des Nord-Süd-Konflikts übernahm der Flughafen die wichtige Aufgabe, ausländische Staatsangehörige zu evakuieren. Im Verlauf des Krieges wurde er von beiden Seiten vorübergehend als Kommandozentrale an der Frontlinie genutzt und entsprechend militärisch umgebaut.",
+   "yt": "4T4VJ2aP5kg"
+  },
+  "com.pixonic.wwr": {
+   "v": "12.6.0",
+   "date": "2026-12-09",
+   "text": "WINTERSONNENWENDE: Kämpft um den Titel unter dem Glanz des Leitsterns!\nASTRA: Die Klingen des Lichts!\nOPHAN: Zerbrechliches Äußeres, beispiellose Feuerkraft!\nULTIMATE FAFNIR: Der fliegende Titan-Kämpfer kehrt zurück!\nBEHOBENE FEHLER: Fehler behoben und Optimierung verbessert.",
+   "yt": "sQ24Ov2rNlw"
+  },
+  "com.gameloft.android.ANMP.GloftM5HM": {
+   "v": "6.0.12a",
+   "date": "2026-10-09",
+   "text": "Hotfix: Wir haben einige bekannte Fehler und Probleme behoben und die allgemeine Stabilität und Leistung verbessert. Lasst uns spielen!",
+   "yt": "Bmuzjul8wS4"
+  },
+  "sniper.war.target.soldier.shooter.aldagames.com": {
+   "v": "1.4.1",
+   "date": "2026-12-08",
+   "text": "Version 1.4.0 ist jetzt da!\n• NEU: Weihnachts-Event - erschieße den Geschenkedieb in Kampagnenmissionen und sammle Geschenke für Belohnungen im Weihnachts-Pass\n• NEU: Winter Ops - 36 festliche Missionen mit neuen Gegnern: Yeti und Nussknacker\n• Zu den Event-Belohnungen gehören Winterhandschuhe und die Arctic Wolf mit Schneeexplosion\n• Neue Umgebungs- und Einschlaggeräusche\n• Leistungsverbesserungen und Fehlerbehebungen",
+   "yt": ""
   },
   "com.edkongames.mobs": {
    "v": "10.19",
@@ -68,95 +362,11 @@
    "text": "Neue Saison 64: Absolut Null\n- Neue Waffe: Sturmgewehr Schneesturm\n- Neues Wettkampfsystem!\n- Verbesserungen der UI/UX der Ausrüstungsbildschirme\n- Leistungsoptimierung",
    "yt": "ncHWXc7Mogk"
   },
-  "com.dts.freefireth": {
-   "v": "1.132.1",
-   "date": "2026-09-10",
-   "text": "[BR Storm Makeover] Storm Arena brings new visuals and team banners in the sky.\n[Storm Weapons & MVP Squads] Storm Weapon eliminations grant highlight effects and buffs. Top squads earn special airdrops.\n[CS Updates] The spawn area, CS Store, and Cyber Airdrops get a new look. The MVP panel highlights standout players.\n[Storm Δrena] Play matches to upgrade and customize your Player Card. Display stats, medals, and achievements.",
-   "yt": ""
-  },
-  "com.edkongames.ww2": {
-   "v": "5.24",
-   "date": "2026-12-03",
-   "text": "Das Weihnachts-Update erscheint am 10. Dezember:\n- Neue Saison 28: Wintersturm.\n- Neue Karte: Halle 7.\n- Neuer Charakter-Skin der Saison: Genosse Blizzard.\n- Neue Waffe: Winchester Drum-Fed.\n- Neues Rüstungsset: Stahl-Ghillie-Helm, Stahl-Ghillie-Weste und Stahl-Ghillie-Beinschienen.\n- Neuer Charakter-Skin: Merry Ghillie.\n- Neue Weihnachts-Waffenskin-Kollektion: „Blizzard“.\n- Neue Weihnachts-Gacha mit den Skins „Snowfront Soldier“ und „Holiday Courier“, erhältlich ab dem 9. Dezember.",
-   "yt": "FvA2S3Q7Yc0"
-  },
-  "com.tencent.ig": {
-   "v": "4.7.0",
-   "date": "2026-11-03",
-   "text": "V4.7 ist da! Erkunde unter anderem den Motiv-Modus „Arktische Chroniken“ und „Erangel Subzero“ sowie einen brandneuen PvE-Modus und winterliches WOW-Brainrot-Gameplay! Außerdem gibt es viele Verbesserungen am grundlegenden Spielerlebnis und sogar eine Zusammenarbeit mit Bentley-Supersportwagen – fordere das Unbekannte heraus!",
-   "yt": "jfUUMX80dKc"
-  },
-  "com.proximabeta.mf.uamo": {
-   "v": "1.0.516.516",
-   "date": "2026-10-19",
-   "text": "[Neue Karte: Flughafen]\nDer Internationale Flughafen Guoyapos liegt im Süden von Guoyapos. Anfangs wurde er vor allem von ausländischen Touristen genutzt, die die Gegend besuchten. Zu Beginn des Nord-Süd-Konflikts übernahm der Flughafen die wichtige Aufgabe, ausländische Staatsangehörige zu evakuieren. Im Verlauf des Krieges wurde er von beiden Seiten vorübergehend als Kommandozentrale an der Frontlinie genutzt und entsprechend militärisch umgebaut.",
-   "yt": "4T4VJ2aP5kg"
-  },
-  "com.aboutfun.battlelegends": {
-   "v": "1.12.2",
-   "date": "2026-11-16",
-   "text": "Saison 28: Samurai-Aufstand ist da! ⚔️\n\n🌸 SAISON 28: SAMURAI-AUFSTAND\n- Hol dir Shogun-Ares & Krieger Fitz im Saisonpass\n- Sammle Sakura in der Schnitzeljagd für Samurai Riko & den Abwurf-Pod Rōnin-Helm\n- Kämpfe im Tauziehen um Samurai-Goro & Yokai Riko\n- Brandneuer Samurai-Ladebildschirm\n\n❄️ Feiertagsüberraschungen sind unterwegs!\n\nJetzt updaten und mitkämpfen! 🚀",
-   "yt": "W-nP65UMed4"
-  },
-  "com.dts.freefiremax": {
-   "v": "2.133.1",
-   "date": "2026-09-10",
-   "text": "Fixed bugs and improved performance.\n[BR Storm Makeover] Storm Arena brings new visuals and team banners in the sky.\n[Storm Weapons & MVP Squads] Storm Weapon eliminations grant highlight effects and buffs. Top squads earn special airdrops.\n[CS Updates] The spawn area, CS Store, and Cyber Airdrops get a new look. The MVP panel highlights standout players.\n[Storm Δrena] Play matches to upgrade and customize your Player Card. Display stats, medals, and achievements.",
-   "yt": ""
-  },
-  "com.miraclegames.farlight84": {
-   "v": "2.11.0.0.1639369",
-   "date": "2026-04-09",
-   "text": "The new season, \"Shadow Academy\", is now available! See the Event Center for details on the latest content.",
-   "yt": "4dRgumOJfn0"
-  },
   "com.netease.newspike": {
    "v": "Varies with device",
    "date": "2026-12-15",
    "text": "[BR - Winter Festival Version]\nOn December 25, BR Mode will receive the Winter Festival update, featuring two new tactical items.\nUse the [Hoverdeck] to move at high speed and quickly rotate to a new location.\nUse [Ice Barrier] to summon an Ice Wall in front of you and create cover anytime.\n\n[Blood Tide - Endless Mode]\nThe four-player co-op PvE Gameplay [Blood Tide] will officially launch its endless Mode on December 15!\nAfter each round, Zombies will randomly gain buffs.",
    "yt": "WlDZ7gQtQlw"
-  },
-  "com.wildlife.games.battle.royale.free.zooba": {
-   "v": "7.10.0",
-   "date": "2026-12-14",
-   "text": "• Zoo-Drop-Belohnungen!\n• Neue Option in den Einstellungen, um Item-Anzeigen im Kampf auszublenden\n• Verbesserte Verwaltung der Wild-Token\n• Fehlerbehebungen: Item-Beschreibungen, Item-Rahmen im Loadout, Skin-Karte im Ticket-Shop",
-   "yt": "JnUb2qyG_GQ"
-  },
-  "com.NeverGames.Gridpunk": {
-   "v": "1.3.01",
-   "date": "2026-11-18",
-   "text": "Fehlerbehebungen",
-   "yt": "_p5Iz9onr80"
-  },
-  "com.appon.epicbrawl": {
-   "v": "3.8",
-   "date": "2026-08-07",
-   "text": "Sdk updated.",
-   "yt": "HDrivPe987w"
-  },
-  "com.yangcliu.zombsroyale": {
-   "v": "6.0.7",
-   "date": "2026-10-29",
-   "text": "Added support for Halloween 2026 chest",
-   "yt": ""
-  },
-  "com.wolffun.herostrike": {
-   "v": "626",
-   "date": "2026-09-25",
-   "text": "",
-   "yt": "L3Pz5HFMQSU"
-  },
-  "com.supercell.brawlstars": {
-   "v": "70.888",
-   "date": "2026-11-20",
-   "text": "UPDATE 70: RANGLISTENAUFFRISCHUNG UND BRAWLIDAYS\nNovember bis Dezember 2026\n∙ Eine optimierte Rangliste für Solospieler: NEUE Design-Items sowie verbesserte Gegnersuche und Auswahl-/Sperroptionen.\n∙ 3 NEUE BRAWLER! Das Königspaar Ruby und Rey ist gemeinsam stärker!\n∙ Donnerfrösche, ein Trio magischer Amphibien, die einen SCHOCKIERENDEN Auftritt hinlegen!\n∙ Zusätzliche Pinslots, neue Spielmodi, Hyperladungen, Buffies und mehr!\n∙ Brawlpass-Saison 56: Brawl Vice\n∙ Brawlpass-Saison 57: Brawlidays",
-   "yt": "vuAhNH2UL1Y"
-  },
-  "com.hunt.royale": {
-   "v": "3.38.1",
-   "date": "2026-11-30",
-   "text": "Der Party-Modus für zwei Spieler ist da! Lade Freunde, Clanmitglieder oder letzte Teamkollegen ein, chatte gemeinsam und spiele Co-op, Dungeons, Duel, Hunt und Boss Hunt ohne neue Einladungen nach jedem Match weiter. Prüfe den Loadout deines Partners (hunter, gear, stones, talisman, pet) oder verstecke deinen eigenen. Dazu bessere Performance, Querformat-Layout und HUD-Zoom.",
-   "yt": "iNXvd8TdbkE"
   },
   "com.indusgame.play": {
    "v": "2.19.0",
@@ -164,29 +374,143 @@
    "text": "🎄 Prime Rush – New Season is here!\n\nCelebrate the festive season with exciting new content!\n\nWhat's New:\n- 🎅 A brand-new Christmas-themed Home Screen.\n- ❄️ Introducing the new Battle Pass: Frostlands.\n- ⚔️ Get ready for battle with exciting new melee weapons.\n- 🎁 Explore new characters and weapons in Gachas:\n - Klaus\n - Inferno Requiem\n - Agni Spear\n - Chieftain’s Pride\n - Snowglobe Scepter\nGear up, explore the new content, and make this festive season",
    "yt": "DoogbbYS7v0"
   },
-  "com.tencent.igfit": {
-   "v": "4.7.0",
-   "date": "2026-11-06",
+  "com.pubg.newstate": {
+   "v": "0.9.99.808",
+   "date": "2026-11-25",
+   "text": "New Season\nNew SurvivorPass\nNew Costume\nBug Fix\nTwo audio-related issues fixed\n1. An issue where sound quality deteriorated because the microphone did not shut down properly when muted\n2. Improved sound quality on the latest Bluetooth devices equipped with LE Audio",
+   "yt": "I2ZjnOFovgc"
+  },
+  "com.miraclegames.farlight84": {
+   "v": "2.11.0.0.1639369",
+   "date": "2026-04-09",
+   "text": "The new season, \"Shadow Academy\", is now available! See the Event Center for details on the latest content.",
+   "yt": "4dRgumOJfn0"
+  },
+  "com.GlobalSoFunny.Sausage": {
+   "v": "25.79",
+   "date": "2026-12-04",
+   "text": "SS26-Saison: Erzittert, Zombies! Der Horror rückt näher. Die stärkste Feuerkraft der Saison verbirgt sich im Nebel!",
+   "yt": "Z_LuEl6scKo"
+  },
+  "com.epicgames.fortnite": {
+   "v": "44.00.0-61384392-Android",
+   "date": "2026-12-07",
+   "text": "NEUE SAISON IN BATTLE ROYALE: Die nächste Ära von Battle Royale ist da. Erringe einen epischen Sieg und werde zu einem Unendlichen: Lande in einem laufenden Match mit deiner siegreichen Ausrüstung aus dem letzten Match. Wenn du in einem neuen Match landest, fegt eine Schockwelle über die neue „Barrier Bay“-Karte, die Schauplätze verwandelt, seltene Geister hervor lockt und neue Waffen mit dem Häufigkeitsgrad „Unendlich“ für alle freischaltet. Gewinne erneut und stürze dich ins nächste Match.",
+   "yt": "kRQDTlYrVJk"
+  },
+  "com.linegames.sl": {
+   "v": "2.94.2",
+   "date": "2026-08-20",
+   "text": "Ein regelmäßiges Update ist jetzt verfügbar.\nBitte überprüfen Sie nach dem Update im Spiel weitere Details!\nEs warten verschiedenste Belohnungen auf euch.\nLogge dich jetzt ein und spiele!",
+   "yt": "iFAGuOmSEjs"
+  },
+  "com.hunt.royale": {
+   "v": "3.38.1",
+   "date": "2026-11-30",
+   "text": "Der Party-Modus für zwei Spieler ist da! Lade Freunde, Clanmitglieder oder letzte Teamkollegen ein, chatte gemeinsam und spiele Co-op, Dungeons, Duel, Hunt und Boss Hunt ohne neue Einladungen nach jedem Match weiter. Prüfe den Loadout deines Partners (hunter, gear, stones, talisman, pet) oder verstecke deinen eigenen. Dazu bessere Performance, Querformat-Layout und HUD-Zoom.",
+   "yt": "iNXvd8TdbkE"
+  },
+  "com.wolffun.herostrike": {
+   "v": "626",
+   "date": "2026-09-25",
    "text": "",
+   "yt": "L3Pz5HFMQSU"
+  },
+  "com.yangcliu.zombsroyale": {
+   "v": "6.0.7",
+   "date": "2026-10-29",
+   "text": "Added support for Halloween 2026 chest",
    "yt": ""
   },
-  "com.mobile.legends": {
+  "com.NeverGames.Gridpunk": {
+   "v": "1.3.01",
+   "date": "2026-11-18",
+   "text": "Fehlerbehebungen",
+   "yt": "_p5Iz9onr80"
+  },
+  "com.birdletter.villains.android": {
+   "v": "1.24.0",
+   "date": "2026-10-21",
+   "text": "Spieloptimierungen und Protokollaktualisierungen",
+   "yt": ""
+  },
+  "com.tapanywhere.magicarena": {
+   "v": "0.8.13",
+   "date": "2026-07-08",
+   "text": "Critical loading fix",
+   "yt": "PIQWVxuSjJg"
+  },
+  "com.proxima.dfm": {
    "v": "Varies with device",
-   "date": "2026-11-19",
-   "text": "1. Überarbeiteter Held: Icefield Companions – Popol und Kupa, ein Marksman, der an Kupas Seite kämpft und Fallen verwendet, um das Schlachtfeld zu kontrollieren.\n2. Karten-Brawl wird am 20.11. (Serverzeit) verfügbar sein.",
-   "yt": "gSSWa2XwBIw"
+   "date": "",
+   "text": "Delta Force – Neue Saison AURORA!\n\n[NEUE KOLLABORATION] DELTA FORCE × PHANTOM BLADE ZERO\nEntdecke Kungfupunk – eine Neuinterpretation chinesischer Kampfkunst. Befristete Crossover-Waffen- und Nahkampf-Erscheinungen.\n\n[NEUER KÄMPFER] MARTELO: RACHE KOMMT.\n\n[BRAKKESH-KARTEN-UPGRADE] Wähle deine Seite.\nHochwertig – Kopfgeld: Jagd ist da.\n\n[KRIEG] Neue KARTE: ZENIT-HAFEN\nErklimme die Spitze, fühl dich mitten im Geschehen.\n\n[SCHIESSSTAND-UPDATE]\nVerbessere deine Zielsicherheit, teste Ausrüstung.",
+   "yt": ""
   },
-  "com.riotgames.league.wildrift": {
-   "v": "7.3.0.2813",
-   "date": "2026-09-13",
-   "text": "Die Scheinwerfer sind eingeschaltet und Patch 7.3: „Im Scheinwerferlicht“ ist bereit, für Furore zu sorgen! Ab September:\n\n• NEUE CHAMPIONS: Stiehl anderen die Show mit Hwei, Sylas und Rek’Sai! \n• SMASH: Sieh dir an, wie die Besten der „Wild Rift“-Community „Im Scheinwerferlicht“ erstrahlen.\n• NEUE MODI: Schnapp dir deine Freunde und stürz dich in unserem neuen 3vs3vs3vs3-Modus in die Rauferei!",
-   "yt": "tiJzaNEv5Y0"
+  "com.criticalforceentertainment.criticalops": {
+   "v": "1.90.2.f3471",
+   "date": "2026-12-15",
+   "text": "Servergesteuerte Bewegung",
+   "yt": "w0HUWdCGpxk"
   },
-  "jp.pokemon.pokemonunite": {
-   "v": "1.26.1.1",
-   "date": "2026-11-27",
+  "com.polygon.arena": {
+   "v": "1.8000",
+   "date": "2026-12-01",
+   "text": "v1.800 | Saison 22: Frostgebunden❄️\n- Neue Arena-Pass Saison🎟️\n- Neuer Charakter: Baron🔨\n- Neue Waffe: Eisbrecher🔫\n- Neues Gadget: Thermos☕\n- Neue Maske: Eisenatem🎭\n- Neue Glücksverlosung: Arktische Belagerung🧊\n- Neues Minispiel: Verrückter Karneval🎪\n- Clan-Kartenspenden hinzugefügt🤝\n- Clan-Verbesserungen🛡️\n- Fehlerbehebungen🔧\n💯 Wir sind bereit, dein Spielerlebnis noch besser zu machen! Viel Spaß!⭐️\n📢 Facebook: https://fb.com/polygunarenagame\n💬 Discord: https://discord.gg/zaCQtDCaz2",
+   "yt": ""
+  },
+  "com.zeptolab.bulletecho.google": {
+   "v": "8.3.1",
+   "date": "2026-12-07",
+   "text": "FROHE FEIERTAGE!\nFestdeko auf Karten und im Hauptmenü. Der Weihnachtszug fährt wieder! Zieht euch warm an.\n\nNEUE SKINS\nKryonischer Dragoner: neuer einzigartiger Skin zum Frösteln. Stubenhockerin-Bonnie ist für alle, die lieber unter der Decke feiern.\n\nWINTERPROFIL\nNeue Avatare, Rahmen, Deko, Hintergründe und Eis-Set für Dragoner.\n\nHELDENAUSWAHL\nMehr Helden auf dem Bildschirm, in euren Skins. Auch vor Runden.\n\nBUGFIXES\nDer Weihnachtsmann checkt die Liste zweimal. Bugs gehen dieses Jahr leer aus.",
+   "yt": ""
+  },
+  "com.starform.metalstorm": {
+   "v": "1.0.105.596790038",
+   "date": "2026-12-12",
+   "text": "NEU:\n- Der Ranglisten-Modus ist da!\n- Neue Karte: Colossus\n- Das Schwarzmarkt-Event kehrt am 23. Dezember zurück\n\nSYSTEM:\n- Verbesserungen bei der Flugzeug-Meisterschaft\n- Neu gestalteter Flugpass\n- Fortschritt bei Flugzeug-Verbesserungen neu ausbalanciert",
+   "yt": "PqUGCWcTNwA"
+  },
+  "com.blitzteam.battleprime": {
+   "v": "14.2.1",
+   "date": "2026-11-13",
+   "text": "- WALLTER — Neuer Held schließt sich dem Kampf an.\n- Neue Karte.\n- Balance- und Gameplay-Verbesserungen.\n- Neue epische und legendäre Skins für Helden und Waffen.\n- Verschiedene Fehlerbehebungen und Optimierungen.",
+   "yt": "VGKGQOrUJz0"
+  },
+  "com.AlfaBravo.CombatMaster": {
+   "v": "0.30.4",
+   "date": "2026-07-25",
+   "text": "Dear Players! The First Belt-fed Machine Gun is here!\n\n- New Machine Gun Sig MG338: unstoppable fire power!\n- New map -- Drain! Control the flow!\n- Meet Dozer -- new operator with iconic Altyn helmet!\n- New attachment: GM6 Lynx 15-Round Silver Drum Magazine\n- Unlock the new Dozer Operator bundle featuring Arctic Blue Tracer!\n- More performance optimizations\n\nEnjoy the New Belt-fed Machine Gun! More to come!\n\nThank you for your love and greatest support,\nLets go!\nAlfa Bravo Team",
+   "yt": "tIG2fOV-3SE"
+  },
+  "net.wargaming.wows.blitz": {
+   "v": "9.5.0",
+   "date": "2026-12-09",
+   "text": "Update 9.5 ist da!\n\nTreten Sie mit Ihrem Lieblingsschiff in den überarbeiteten Gewerteten Gefechten an. Wie weit steigen Sie auf? Dank verbesserter Spielersuche und eigener Wertung pro Schiffsklasse lohnt es sich, andere Schiffe auszuprobieren.\n\nZeigen Sie im Hafen die Statistik Ihres Lieblingsschiffs oder eine hart erkämpfte Medaille in Ihrem Profil. Im neuen Menü „Ausrüstung“ finden Sie leichter, was Sie fürs nächste Gefecht brauchen.\n\nWir sehen uns auf hoher See, Kapitän!",
+   "yt": "tZIpKCSbqCM"
+  },
+  "com.panzerdog.tacticool": {
+   "v": "2.20.1",
+   "date": "2026-12-09",
+   "text": "FESTLICHE PRÜGELEI\n\nDer letzte Kampf des Jahres startet am 12. Dezember! Spiele SNOWDOWN, nutze einzigartige Spezialwaffen und beschere deinen Gegnern einen Albtraum im Schnee. Verbessere deine saisonale Spezialwaffe in der Werkstatt für einen Vorteil! Hauptpreis im Event-Pass: Operator LAZARUS!\n\nTACTIUP\n\nVerbessere Operatoren und entfalte ihr taktisches Potenzial neu! Erhöhe kostenlos ihre Seltenheit für einen neuen Look, Fähigkeiten und mehr Gesundheit. TactiUp findest du unter AUSRÜSTUNG.",
+   "yt": "MyH3a8AUAa4"
+  },
+  "com.netease.h75na": {
+   "v": "Varies with device",
+   "date": "2026-11-16",
+   "text": "1.[Brand New Ranked Mode: Radiumond Arena] Fully Unlocked\nTo test the Fireflies' training results, the Third Organization has launched a brand new arena. Victorious players in the arena can earn the exclusive Third Organization currency - Radiumonds, which can be used to obtain Spray Cans and other cosmetic rewards.\n\n2.[HeLa Source] Incoming\nIntroducing the new HeLa Source gameplay! HeLa Source spawns at specific locations on all maps.",
+   "yt": ""
+  },
+  "com.game.missioncrit": {
+   "v": "1.7.46",
+   "date": "2026-12-11",
+   "text": "Bug fixes and perormance improvements",
+   "yt": "s7gNi7HI5lg"
+  },
+  "com.godot.hazarddays": {
+   "v": "14",
+   "date": "2026-11-24",
    "text": "",
-   "yt": "EUbBD3w9rSc"
+   "yt": "AWXBT5M5cRs"
   },
   "com.levelinfinite.sgameGlobal": {
    "v": "12.1.1.10",
@@ -194,23 +518,17 @@
    "text": "Update-Inhalte\n1. Arkes allererster legendärer Skin, Wiedergeborenes Phantom, ist bald verfügbar!\n2. Heldenbalance-Anpassungen\na) Mechanik verbessert: Wukong, Mi Yue und Erin\nb) Verbesserte Werte: Guiguzi, Pei und Haya\nc) Werte angepasst: Ata und Li Bai",
    "yt": "_3FTO2jXfDE"
   },
-  "com.rsg.heroesevolved": {
-   "v": "Varies with device",
-   "date": "2026-11-26",
-   "text": "Saison S41 beginnt!\nNeuer Held: Necromancer. Tausche beim Event den Helden und Scarlets limitierten epischen Skin Silent Blade ein.\nGewinne 10 Partien ab Gold für Necromancers epischen Skin Abyssal Curse.\nWiederbelebungsstein und neue Ausrüstung kommen hinzu.\nHighlights sind zurück: Zeichne Kills und Assists auf, speichere und teile sie.",
-   "yt": "eip9QEWQPSg"
-  },
-  "com.wolffun.thetanarena": {
-   "v": "436",
-   "date": "2026-06-16",
+  "jp.pokemon.pokemonunite": {
+   "v": "1.26.1.1",
+   "date": "2026-11-27",
    "text": "",
-   "yt": "dQZ9qLQB2tw"
+   "yt": "EUbBD3w9rSc"
   },
-  "com.welove.slg": {
-   "v": "3.1.2",
-   "date": "2026-12-01",
-   "text": "",
-   "yt": "Ny5_lYtIrCw"
+  "com.riotgames.league.wildrift": {
+   "v": "7.3.0.2813",
+   "date": "2026-09-13",
+   "text": "Die Scheinwerfer sind eingeschaltet und Patch 7.3: „Im Scheinwerferlicht“ ist bereit, für Furore zu sorgen! Ab September:\n\n• NEUE CHAMPIONS: Stiehl anderen die Show mit Hwei, Sylas und Rek’Sai! \n• SMASH: Sieh dir an, wie die Besten der „Wild Rift“-Community „Im Scheinwerferlicht“ erstrahlen.\n• NEUE MODI: Schnapp dir deine Freunde und stürz dich in unserem neuen 3vs3vs3vs3-Modus in die Rauferei!",
+   "yt": "tiJzaNEv5Y0"
   },
   "com.ngame.allstar.eu": {
    "v": "1.64.1.7",
@@ -218,65 +536,59 @@
    "text": "1. Battlefield mechanics and new Challenger skills\n2. Enchantments and equipment adjustments\n3. Map and in-match experience optimizations\n4. New hero coming soon\n5. System optimizations\n6. Hero adjustments\n7. Bug fixes",
    "yt": "PZCQ8fg-Tuk"
   },
-  "com.wolffun.herostrike.offline": {
-   "v": "92",
-   "date": "2026-10-06",
+  "com.ucool.heroesarena": {
+   "v": "2.2.47",
+   "date": "2021-01-26",
+   "text": "New Content:\n1 Improved game performance and user experience by upgrading the game engine. \n2 Bug fixes.",
+   "yt": "bDpqugVeQBk"
+  },
+  "com.wolffun.thetanarena": {
+   "v": "436",
+   "date": "2026-06-16",
    "text": "",
-   "yt": ""
+   "yt": "dQZ9qLQB2tw"
   },
-  "com.je.supersus": {
-   "v": "1.84.9.032",
-   "date": "2026-12-10",
-   "text": "Neue Inhalte:\n- Tierbändiger\nYeehaw, Crew! Begrüßt unser neuestes Crew-Mitglied – den Tierbändiger! Erfüllt Aufgaben, um sie freizuschalten, oder kauft sie im Shop mit Goldsternen oder Keksen. Schaut euch auch das Video zu ihren Fähigkeiten auf unseren Social-Media-Kanälen an!\n- Erwachte Rollen\nLord und Kopfgeldjäger sind jetzt erwacht! Entdeckt ihre neuen Fähigkeiten nach dem Update!\n- Weihnachts- und Neujahrsdekoration\nSuper Sus stimmt sich auf die festliche Jahreszeit ein!",
-   "yt": ""
-  },
-  "com.bandainamcoent.dbgekishinsquadra": {
-   "v": "1.7.20",
-   "date": "2026-10-27",
-   "text": "Korrekturen für mehrere Probleme",
-   "yt": "rm03tg86sq0"
-  },
-  "com.netease.g78na.gb": {
-   "v": "3.351.0",
-   "date": "2026-12-10",
-   "text": "",
-   "yt": ""
-  },
-  "com.funcube.loa": {
+  "com.rsg.heroesevolved": {
    "v": "Varies with device",
-   "date": "2026-11-20",
-   "text": "1.79.0\n\n1. Neuer Kampfpass\n2. Essenz-Shop, Werbetruhe\n3. Event zum 8. Jubiläum\n4. Buntes Weihnachtsevent\n5. Heldenanpassungen\n6. Fehlerbehebungen und Systemoptimierung",
-   "yt": "1E9VL5JgcvE"
+   "date": "2026-11-26",
+   "text": "Saison S41 beginnt!\nNeuer Held: Necromancer. Tausche beim Event den Helden und Scarlets limitierten epischen Skin Silent Blade ein.\nGewinne 10 Partien ab Gold für Necromancers epischen Skin Abyssal Curse.\nWiederbelebungsstein und neue Ausrüstung kommen hinzu.\nHighlights sind zurück: Zeichne Kills und Assists auf, speichere und teile sie.",
+   "yt": "eip9QEWQPSg"
   },
-  "com.gameloft.android.ANMP.GloftA9HM": {
-   "v": "54.0.5a",
-   "date": "2026-12-03",
-   "text": "Unser festlichstes Update enthält zwei neue Saisons: \"\"Shell and Snow\"\" und \"\"First Lap\"\"!\n\nNeue Wagen\nAcht neue Wagen kommen hinzu, darunter der neue Koenigsegg Sadair’s Spear und der Ford GT MK IV TMNT ED.\n\nTeenage Mutant Ninja Turtles Spotlight\nCowabunga, Leute! Diese Helden mögen zwar einen Panzer haben, aber sie geben Vollgas!\n\nIMSA Spotlight\nIMSA kehrt für eine weitere Runde zurück, diesmal mit dem Porsche 963 und neuen Unterstützungswagen!",
-   "yt": "AKUZutYy6pA"
-  },
-  "com.carxtech.carxdr2": {
-   "v": "1.43.0",
-   "date": "2026-09-16",
-   "text": "In diesem Update enthalten:\n- Neue Fahrzeuge: Shinobi und Boat Race 7 Sayaka Special;\n- Werkstatt aktualisiert;\n- Neigungswinkelmesser in der Renn-Benutzeroberfläche aktualisiert;\n- Reifentexturen aktualisiert;\n- Neue Sonderangebote;",
-   "yt": "aYywoC-EEAI"
-  },
-  "com.naturalmotion.customstreetracer2": {
-   "v": "6.8.0",
+  "com.indiecode.aos": {
+   "v": "1.6.021",
    "date": "2026-12-14",
-   "text": "Eine neue Version geht an den Start! Aktualisiere die App, um Fehlerbehebungen, neue Events und das Neueste aus der „Fast & Furious“-Reihe zu erhalten.",
-   "yt": "O_fI4BKtGhU"
+   "text": "Spieloptimierung",
+   "yt": "orwor7yyfD4"
   },
-  "com.ea.game.nfs14_row": {
-   "v": "9.7.0",
+  "com.welove.slg": {
+   "v": "3.1.2",
    "date": "2026-12-01",
-   "text": "Wo ist Bob? Verfolge Hinweise und finde es im Winter-Event heraus: Frosted und Furious.\n- Fahre den Bugatti Tourbillon und lüfte die weihnachtlichen Geheimnisse von Blackridge.\n- Gib auf dem Testgelände alles, um den neuen Ford Mustang GTD zu erhalten!\n- Neuer Crew-Wagen: 1987er Porsche 959 S.\n- Axe-Schredder-Folie ist jetzt verfügbar!\n- 4 Flashbacks!\n- Endlich ist es so weit! Eine neue Wagen-Serie, die Procar Championship, ist da! Hol dir jetzt den BMW M1!\nWir hoffen, das Update gefällt dir!",
-   "yt": "ueKe5DXOcBM"
+   "text": "",
+   "yt": "Ny5_lYtIrCw"
   },
-  "com.gt.rivals.car.racing.game": {
-   "v": "1.1.0",
-   "date": "2026-10-20",
-   "text": "NEW\n- Time Attack Mode with leaderboards and personal ghost.\n- Cars: Porsche 918 Spyder, Audi RS5.\n- Redesigned penalty system.\n- Dynamic Ghost mode - protection against attacks from other racers during races.\n- Added Tokyo traffic.\nDRIVING & CONTROLS\n- Improved grip, handling, high-speed steering, wheel rotation, shifting animations.\n- Added rear view button.\nFIXES & OPTIMIZATION\n- Fixed timing, tutorials, UI, and vehicle visuals.\n- Improved performance, memory use, and stability.",
-   "yt": "WX1I3hIMPVc"
+  "com.fatebound.game": {
+   "v": "0.51.60-unity",
+   "date": "2026-12-15",
+   "text": "Fatebound 0.51.60: Fixed the Necromancer getting stuck outside the map. Ranged heroes no longer hop or roll backward on their own while auto-attacking. Removed the white circle on the third shot and all screen shake. New short, easy-to-read hero and ability descriptions.",
+   "yt": "9NuCig-8tts"
+  },
+  "com.hantro.blockblastmaster": {
+   "v": "2.1.4",
+   "date": "2026-12-11",
+   "text": "• Spieler folgen deinen Taktik-Karten und zeigen, was sie tun; Karten lassen sich zurücknehmen.\n• Bewirb dich ohne Angebot bei einem Verein. Der Winter-Meister der Rising League spielt im Continental Cup.\n• Benenne Verein (PRO) und Spieler um; schick Talente zurück in die Akademie.\n• Karriereverlauf der Spieler, Ehrenliste und Vereinsgeschichte.\n• Powerkurven im Draft; halte einen Champion gedrückt für Details.\n• Weniger Abstürze am Matchende und beim Laden.",
+   "yt": ""
+  },
+  "com.amazingapps.godrise": {
+   "v": "1.7.1",
+   "date": "2026-10-19",
+   "text": "The training now starts right away instead of waiting on the loading screen. Faster match loading on Android.",
+   "yt": ""
+  },
+  "com.fingersoft.hcr2": {
+   "v": "1.77.0",
+   "date": "2026-12-14",
+   "text": "• New Vehicle: D-Forcer: Fancy some buoyancy or prefer more downforce? Flick the switch to choose your desired driving mode!\n• Havoc Mastery: Get ready to wreak some Havoc mastery, going live on January 4th!\n• The Climb - The Driftmas D-Tour season: New season, new mechanics! This detour is all about racing\n• Daily Task Update: New UI, seasonal tasks, go button and more!\n• Track Editor: The Great Below\n• Minor fixes",
+   "yt": "Ewwf9DK-siI"
   },
   "com.gameloft.android.ANMP.GloftA8HM": {
    "v": "9.3.0i",
@@ -284,22 +596,46 @@
    "text": "Startet die Motoren!\n\nFeiert Weihnachten mit dem „Fluchtlauf“ und sichert euch Belohnungen im „Münzrausch“!\nGeht mit Superwagen der S-Klasse an den Start: Formula E GEN3 Evo, RAESR Tartarus & Toyota GR Supra Racing Concept.\nDie Sportline-Ikonen Trion Nemesis und Arash AF10 sind da und ihr könnt die „Sportline Aura“ aktivieren!\nJagt den Aston Martin Valkyrie, den McLaren Senna und weitere in „Wagenjagden“, „Rennpässen“ und „Schatzräuschen“!\n\nJetzt aktualisieren und die Rennstrecke dominieren!",
    "yt": "TEuZZB_zSOw"
   },
+  "com.ea.game.nfs14_row": {
+   "v": "9.7.0",
+   "date": "2026-12-01",
+   "text": "Wo ist Bob? Verfolge Hinweise und finde es im Winter-Event heraus: Frosted und Furious.\n- Fahre den Bugatti Tourbillon und lüfte die weihnachtlichen Geheimnisse von Blackridge.\n- Gib auf dem Testgelände alles, um den neuen Ford Mustang GTD zu erhalten!\n- Neuer Crew-Wagen: 1987er Porsche 959 S.\n- Axe-Schredder-Folie ist jetzt verfügbar!\n- 4 Flashbacks!\n- Endlich ist es so weit! Eine neue Wagen-Serie, die Procar Championship, ist da! Hol dir jetzt den BMW M1!\nWir hoffen, das Update gefällt dir!",
+   "yt": "ueKe5DXOcBM"
+  },
+  "com.vectorunit.purple.googleplay": {
+   "v": "2026.11.02",
+   "date": "2026-11-03",
+   "text": "In diesem Update:\n- SDK-Updates und Stabilitätsverbesserungen",
+   "yt": "9WMUUiTvzzk"
+  },
+  "com.rush.xtreme.sports": {
+   "v": "1.6.5",
+   "date": "2026-12-14",
+   "text": "-Bug fixes",
+   "yt": "u_50YPtQK0Q"
+  },
+  "com.WalkTalk.FlightMaster": {
+   "v": "1.17.1",
+   "date": "2026-12-09",
+   "text": "- Fehlerbehebungen: Einige Fehler wurden behoben, damit deine Flüge noch reibungsloser laufen! 🐛✈️",
+   "yt": "ZyEb3My3GyI"
+  },
+  "com.topfreegames.bikeracefreeworld": {
+   "v": "8.33.0",
+   "date": "2026-12-12",
+   "text": "+ Bugfixes and optimizations",
+   "yt": "TJmt9cBjDLc"
+  },
+  "com.gameloft.android.ANMP.GloftA9HM": {
+   "v": "54.0.5a",
+   "date": "2026-12-03",
+   "text": "Unser festlichstes Update enthält zwei neue Saisons: \"\"Shell and Snow\"\" und \"\"First Lap\"\"!\n\nNeue Wagen\nAcht neue Wagen kommen hinzu, darunter der neue Koenigsegg Sadair’s Spear und der Ford GT MK IV TMNT ED.\n\nTeenage Mutant Ninja Turtles Spotlight\nCowabunga, Leute! Diese Helden mögen zwar einen Panzer haben, aber sie geben Vollgas!\n\nIMSA Spotlight\nIMSA kehrt für eine weitere Runde zurück, diesmal mit dem Porsche 963 und neuen Unterstützungswagen!",
+   "yt": "AKUZutYy6pA"
+  },
   "game.revani.racemaxpro": {
    "v": "2.18.3",
    "date": "2026-11-19",
    "text": "Die Nightmare Rush-Saison sucht die Straßen heim! 🎃🏁\nHalloween übernimmt Race Max Pro mit der schaurigen neuen Nightmare Rush-Saison! 👻🔥\nSetz dich ans Steuer des furchteinflößenden Zenvo TSR-S und falle mit seiner exklusiven Nightmare Rush-Lackierung auf. 🏎️💀\nVerdiene düstere Aufkleber, Symbole, Rahmen und weitere schaurige Belohnungen während der Saison!\nStell dich dem Albtraum und beherrsche die Spukstraßen! 🌙🎃",
-   "yt": ""
-  },
-  "com.feralinteractive.gridautosport_edition_android": {
-   "v": "1.10.7RC4",
-   "date": "2026-11-18",
-   "text": "• Behebt eine Anzahl kleinerer Probleme",
-   "yt": "5A62gOfoO98"
-  },
-  "com.SpektraGames.HighwayRacerPro.traffic.car.racing.game": {
-   "v": "1.3.2",
-   "date": "2026-12-08",
-   "text": "Bug fixes.",
    "yt": ""
   },
   "com.MadOut.BIG": {
@@ -308,17 +644,11 @@
    "text": "💰 Raub-Event: Brich ein, schnapp dir die Beute und entkomme der Polizei!\n⚔️ Gebietseroberung: Kämpfe um Territorien und verbessere den Clanrang.\n⭐ Profilfortschritt: Level, Belohnungen und Fortschritt.\n💥 Überarbeitetes Zerstörungssystem.\n📽️ Einzelspieler-Boni für kurze Videos.\n🔫 Munition über das Waffenrad nachladen.\n📻 Clan-Funk für Clanmitglieder auf demselben Server.\n🍂 Jahreszeitenwechsel.\n🎯 Verkaufsautomat mit täglichen Belohnungen.",
    "yt": ""
   },
-  "com.supergears.racingkingdom": {
-   "v": "1.24.14",
-   "date": "2026-12-07",
-   "text": "NEUE FEATURES\n- Fehlerbehebungen und Stabilitätsverbesserungen",
-   "yt": "-NuvLtK9gkU"
-  },
-  "com.Cerberus.StreetDrag2": {
-   "v": "1.34",
-   "date": "2025-12-02",
-   "text": "🎨 5 neue Autolackierungen hinzugefügt, um dein Fahrzeug anzupassen\n🚗📦 Große Garage um +20 Plätze erweitert\n🔄 Google Play Services aktualisiert\n❌🖼️ Unterstützung für benutzerdefinierte Decal-Bilder entfernt\n🛠️✨ Sanfte Bugfixes für noch sauberere Rennen\n\nSteig ein und gib Gas! 🏎️💨💥",
-   "yt": "JkpVoRO7gA0"
+  "air.com.aceviral.motox3m": {
+   "v": "1.22.01",
+   "date": "2026-09-01",
+   "text": "15 FREE New levels in the UNDER WORLD level pack.\nGet to level 25 in the main map to unlock for Free!",
+   "yt": "pdWHRO_HO0o"
   },
   "com.tiramisu.driftmax2": {
    "v": "Varies with device",
@@ -326,35 +656,29 @@
    "text": "Time to get spooky! Play Halloween Season Now!\nGet ready to spook everyone with 2 epic cars and thrilling modifications! Don’t miss Drift Max Pro drift racing experience with these 2 new exclusive cars, 30 decals, 7 rims and 7 spoilers!",
    "yt": "aEOPtw3YWws"
   },
-  "com.aim.racing": {
-   "v": "7.27.0",
-   "date": "2026-12-15",
-   "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Huge performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update.",
-   "yt": "R0-ZxmQc974"
-  },
-  "com.fingersoft.hcr2": {
-   "v": "1.77.0",
-   "date": "2026-12-14",
-   "text": "• New Vehicle: D-Forcer: Fancy some buoyancy or prefer more downforce? Flick the switch to choose your desired driving mode!\n• Havoc Mastery: Get ready to wreak some Havoc mastery, going live on January 4th!\n• The Climb - The Driftmas D-Tour season: New season, new mechanics! This detour is all about racing\n• Daily Task Update: New UI, seasonal tasks, go button and more!\n• Track Editor: The Great Below\n• Minor fixes",
-   "yt": "Ewwf9DK-siI"
-  },
-  "com.ffgames.racingincar2": {
-   "v": "2.0",
-   "date": "2026-12-10",
-   "text": "Bug fixes and improvements",
+  "com.olzhas.carparking.multyplayer2": {
+   "v": "1.3.6.2",
+   "date": "2026-12-11",
+   "text": "Winter Environment \nWinter Events \nNew Cars \nMore Car Features \nBug Fixes and Optimization",
    "yt": ""
   },
-  "com.ea.gp.fifamobile": {
-   "v": "28.1.01",
-   "date": "2026-11-25",
-   "text": "Führe jetzt ein Spiel-Update durch, um dir die optimale Version zu sichern. Wir sehen uns auf dem Rasen!",
-   "yt": "t64YEAjIze4"
+  "com.vectorunit.cobalt.googleplay": {
+   "v": "2026.12.11",
+   "date": "2026-12-15",
+   "text": "Frohe Feiertage! In diesem Update:\n• Candy Coupe ist zurück, dazu festliche Extras und Hupen in der Werkstatt\n• Sammle Geschenke im neuen Spiel Holiday Haul und gewinne Preise\n• Bessere Unterstützung für faltbare Smartphones\n• Jede Menge Bugfixes und mehr Bedienkomfort (danke, Discord!)\nWICHTIG! Die E-Mail-Anmeldung wird mit dem nächsten Update abgeschaltet. Nutzt du sie noch? Geh zu Einstellungen / Nutzerkonto verwalten und migriere dein Konto zu Google Play Games.",
+   "yt": "at3RgV56FIo"
   },
-  "jp.konami.pesam": {
-   "v": "11.2.0",
-   "date": "2026-11-16",
-   "text": "■ Neues Feature und Änderungen\n・ Das neue Community-Feature wurde eingeführt, mit dem Benutzer auf unterschiedliche Arten miteinander interagieren können.\n\n■ Aktualisierungen und neue Inhalte\n・ Aktualisierte Lizenzen.\n・ Verschiedene Daten im Spiel aktualisiert.\n\nAuch verschiedene weitere Probleme wurden in dieser Aktualisierung behoben.\nWeitere Details erfahren Sie im „News“-Bereich des Spiels.",
-   "yt": "clpG1t4gL68"
+  "com.CarXTech.highWay": {
+   "v": "1.76.0",
+   "date": "2026-12-02",
+   "text": "Update 1.76.0:\n[Neu] Ladebildschirm mit Fortschrittsanzeige, schnelleres Laden\n[Neu] Treibstoff füllt sich schneller auf\n[Fix] Statusleiste verdeckt unter Android 15/16 nicht mehr das Spiel\n[Fix] Videobelohnungen kommen immer an, kein Einfrieren beim frühen Schließen eines Videos\n[Fix] Käufe warten nicht mehr auf die Anmeldung bei Google Play Spiele\n[Fix] Wer das erste Rennen im Tutorial verlässt, kehrt direkt dorthin zurück\n[Fix] Weniger Abstürze: Shop, Sound, Controller",
+   "yt": ""
+  },
+  "com.budgestudios.googleplay.HotWheelsUnlimited": {
+   "v": "2026.6.0",
+   "date": "2026-12-01",
+   "text": "Neuer Auto-Tuner ist da! Bau dein Hot Wheels-Traumauto!\nVerpasse 16 Klassikern frische Farben und Aufkleber! Speichere deine Autos und fahre damit auf jeder Strecke Rennen!",
+   "yt": "jsp1xsNthWw"
   },
   "com.firsttouchgames.dls7": {
    "v": "27.020",
@@ -362,77 +686,11 @@
    "text": "DLS 2027 ist hier!\n• Aktualisierte Spielerdaten – Mehr klassische und Spezialspieler.\n• Neue Spielersammlungen – Vervollständige sie für Belohnungen!\n• Überarbeiteter Trikot- & Logo-Editor – Ein Hoch auf die Kreativität!\n• Neue Karriereherausforderungen – Mehr Belohnungen!\n• Neue Clanevents – Gewinne Preise!\n• Verbesserte Grafik – Einschließlich Spielerköpfen und mehr.\n• Neue Kommentarsprache – Französisch ist hier!\n• Gameplay-Verbesserungen – Das bisher beste DSL-Erlebnis.\nUnd vieles mehr …",
    "yt": "-SB2dpaHB3o"
   },
-  "com.football.soccer.league": {
-   "v": "0.2.22",
-   "date": "2026-12-13",
-   "text": "Einige Fehler wurden behoben.\nOptimierte Schwierigkeit der Matches",
-   "yt": "5uv1zNbOhHg"
-  },
-  "eu.nordeus.topeleven.android": {
-   "v": "27.16",
-   "date": "2026-12-10",
-   "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
-   "yt": "e5PDKXQRKI4"
-  },
-  "com.masomo.headball2": {
-   "v": "1.650",
-   "date": "2026-11-30",
-   "text": "Fehlerbehebungen und Leistungsverbesserungen.",
-   "yt": "VMB3bdU0b4c"
-  },
-  "com.miniclip.minifootball": {
-   "v": "4.19.0",
-   "date": "2026-12-14",
-   "text": "Frostbite Brawl startet am 17. Dezember:\n\n• Lerne den Stufe-5-Helden „Bavarian Brain“ (mit seinem „Temp Stamina“-Bonus) sowie die mythische Stufe-5-Verteidigerin „Vida“ kennen.\n• Bereite dich auf den Event-Shop zum Jahreswechsel vor – mit dem exklusiven „Treasure Hunt“-Paket und einem bevorstehenden Spezialturnier.\n• Gameplay-Optimierungen für weniger Abstürze, einen geringeren Arbeitsspeicherverbrauch und einen flüssigeren Spielablauf.",
-   "yt": "Cfc8zbstO3M"
-  },
-  "com.miniclip.autosoccer": {
-   "v": "9.3.0",
-   "date": "2025-10-21",
-   "text": "Willkommen, Trainer!\n\n⚙️ Allgemeine Verbesserungen\nDieses Update enthält einige Verbesserungen und Fehlerbehebungen zur Verbesserung der Lebensqualität. Halte Ausschau nach zukünftigen Features.\n\nDanke fürs Spielen – deine Rückmeldungen helfen uns, das Spiel zu verbessern! Wir sehen uns auf dem Feld! 👟",
-   "yt": ""
-  },
-  "football.legacy": {
-   "v": "1.43",
-   "date": "2026-12-11",
-   "text": "BEHOBEN\n- Das Spiel schließt sich nicht mehr wegen Speichermangel beim Laden deiner Karriere, deines Hauses oder eines Spiels, und diese Bildschirme laden schneller.\n- Lange Karrieren öffnen und starten jedes Spiel schneller.\n\nNEU\n- Eine Rennstrecke in deiner Stadt: Zeitfahren und Rennen mit deinen Autos.\n- Probiere Trikots, Sneaker, Brillen und Schmuck vor dem Kauf an.\n- Verkaufe Gekauftes zum halben Preis.\n- Ein Optiker mit 30 Brillen und drei neue Marken mit eigenem Werbespot.",
-   "yt": ""
-  },
-  "app.hometownfc": {
-   "v": "1.4.1",
-   "date": "2026-12-08",
-   "text": "Neu in 1.4.1\n\n- Arabisch: Das ganze Spiel ist jetzt auf Arabisch spielbar\n- Scouting: Filtere und sortiere deine Berichte. Dein Direktor setzt passende Spieler zur Genehmigung auf deine Liste\n- Die Stärke deiner besten Elf steht jetzt neben dem Kaderdurchschnitt\n- Belohnungen für Erfolge steigen mit deiner Liga und deinem Land\n- Neue Familienporträts für Karrieren in Ägypten\n\nUnd viele Fehlerbehebungen!",
-   "yt": ""
-  },
-  "com.soccer.score.star": {
-   "v": "0.3.94",
-   "date": "2026-12-14",
-   "text": "Fügen Sie neue Saison hinzu\nWeg zur Meisterschaft: Neue täglich rotierende Kapitel\nTägliche Herausforderung: TRICK ODER ZIEL Saison",
-   "yt": "6UQBsn0KguI"
-  },
-  "com.sega.FootballClubChampions": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "[Ver2.5.0 Update]\n•Game statistics are now supported. Players can view their own statistics from their gamer profile.\n•Other minor improvements and bug fixes",
-   "yt": "r7ZzjAwQNf0"
-  },
-  "com.trophymanager.pro11": {
-   "v": "1.0.152",
-   "date": "2026-03-31",
-   "text": "- Facebook login session bug fix",
-   "yt": "UCzOubXT3Mg"
-  },
-  "com.xten.ufl": {
-   "v": "17.1.0",
-   "date": "2026-12-12",
-   "text": "Kader und Spielerporträts sind jetzt auf dem Stand der Sommertransfers 2026. Im neuen Halbzeitmenü können Sie Spieler auswechseln oder die Taktik ändern. Weniger Unterbrechungen bei Vertragsabschlüssen, beim Laden von Partien auf Android und beim Öffnen von Lobbys. Spielerwerte fallen auf dem Platz stärker ins Gewicht.",
-   "yt": "0d5k4PhMBp0"
-  },
-  "com.firsttouchgames.story": {
-   "v": "4.740",
-   "date": "2026-11-03",
-   "text": "Version 4.73\nBei diesem Update von Score! Hero gibt es jede Menge spannende Inhalte.\n• NEUE LEVEL: Die Saison 63 wurde veröffentlicht!\n• Einzigartige saisonale Inhalte: freischaltbare thematische Events und mehr!\n• Fehlerbehebungen: für das geschmeidigste Spielerlebnis, das Score! Hero je hatte.\nDu hast Spaß am Spiel? Dann hinterlass uns einen Kommentar.",
-   "yt": "iOlKJJPCaqI"
+  "jp.konami.pesam": {
+   "v": "11.2.0",
+   "date": "2026-11-16",
+   "text": "■ Neues Feature und Änderungen\n・ Das neue Community-Feature wurde eingeführt, mit dem Benutzer auf unterschiedliche Arten miteinander interagieren können.\n\n■ Aktualisierungen und neue Inhalte\n・ Aktualisierte Lizenzen.\n・ Verschiedene Daten im Spiel aktualisiert.\n\nAuch verschiedene weitere Probleme wurden in dieser Aktualisierung behoben.\nWeitere Details erfahren Sie im „News“-Bereich des Spiels.",
+   "yt": "clpG1t4gL68"
   },
   "com.miniclip.footballstrike": {
    "v": "1.64.0",
@@ -440,17 +698,233 @@
    "text": "\"Ein neues Update ist da! ⚽\n\n🃏 Wild Cards: Nutze diese Items, um beliebige Bälle derselben Qualität zu verbessern! Jetzt im Shop erhältlich, weitere Möglichkeiten zum Erhalten folgen in Kürze. (Diese Funktion wird schrittweise eingeführt und ist möglicherweise noch nicht für alle Spieler verfügbar.)\n\n🛠️ Bugfixes & Performance-Optimierungen: Wir haben Fehler behoben und die Performance optimiert, damit das Spielgeschehen flüssig bleibt.\"",
    "yt": "wwFdsyNEvSw"
   },
-  "com.miHoYo.GenshinImpact": {
+  "com.firsttouchgames.story": {
+   "v": "4.740",
+   "date": "2026-11-03",
+   "text": "Version 4.73\nBei diesem Update von Score! Hero gibt es jede Menge spannende Inhalte.\n• NEUE LEVEL: Die Saison 63 wurde veröffentlicht!\n• Einzigartige saisonale Inhalte: freischaltbare thematische Events und mehr!\n• Fehlerbehebungen: für das geschmeidigste Spielerlebnis, das Score! Hero je hatte.\nDu hast Spaß am Spiel? Dann hinterlass uns einen Kommentar.",
+   "yt": "iOlKJJPCaqI"
+  },
+  "com.masomo.headball2": {
+   "v": "1.650",
+   "date": "2026-11-30",
+   "text": "Fehlerbehebungen und Leistungsverbesserungen.",
+   "yt": "VMB3bdU0b4c"
+  },
+  "com.xten.ufl": {
+   "v": "17.1.0",
+   "date": "2026-12-12",
+   "text": "Kader und Spielerporträts sind jetzt auf dem Stand der Sommertransfers 2026. Im neuen Halbzeitmenü können Sie Spieler auswechseln oder die Taktik ändern. Weniger Unterbrechungen bei Vertragsabschlüssen, beim Laden von Partien auf Android und beim Öffnen von Lobbys. Spielerwerte fallen auf dem Platz stärker ins Gewicht.",
+   "yt": "0d5k4PhMBp0"
+  },
+  "com.firsttouchgames.smp": {
+   "v": "2.620",
+   "date": "2026-05-19",
+   "text": "Spiele unser neuestes „Score! Match“-Update.\n• Neue Spieler-Animationen\n• Aktualisierte Spielerporträts\n• Erfolge auf Google Play Games\n• Verschiedene technische Updates\nEuch allen vielen Dank für die Unterstützung, bitte schickt uns weiter eure Kritiken!",
+   "yt": "OKD-7uq-PBg"
+  },
+  "com.miniclip.minifootball": {
+   "v": "4.19.0",
+   "date": "2026-12-14",
+   "text": "Frostbite Brawl startet am 17. Dezember:\n\n• Lerne den Stufe-5-Helden „Bavarian Brain“ (mit seinem „Temp Stamina“-Bonus) sowie die mythische Stufe-5-Verteidigerin „Vida“ kennen.\n• Bereite dich auf den Event-Shop zum Jahreswechsel vor – mit dem exklusiven „Treasure Hunt“-Paket und einem bevorstehenden Spezialturnier.\n• Gameplay-Optimierungen für weniger Abstürze, einen geringeren Arbeitsspeicherverbrauch und einen flüssigeren Spielablauf.",
+   "yt": "Cfc8zbstO3M"
+  },
+  "eu.nordeus.topeleven.android": {
+   "v": "27.16",
+   "date": "2026-12-10",
+   "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
+   "yt": "e5PDKXQRKI4"
+  },
+  "com.touch2goal.soccer": {
+   "v": "2.11",
+   "date": "2026-12-11",
+   "text": "- Spielverbesserungen\n- Neue exklusive Inhalte",
+   "yt": "-ec5zPcEKGw"
+  },
+  "com.miniclip.soccerstars": {
+   "v": "37.4.0",
+   "date": "2026-11-20",
+   "text": "* Einführung der Flashback Season: Vikings, ab dem 23. November 2026\n - Sammle Season-Punkte, indem du in jeder Liga spielst, um jede Menge Belohnungen freizuschalten\n - Kaufe den Galaxy Pass, um die Season auf das nächste Level zu bringen und super exklusive Teams und Belohnungen zu erhalten",
+   "yt": "JDqCI2cqgD4"
+  },
+  "com.invinciblesstudioltd.soccermanager2025": {
+   "v": "4.2.2",
+   "date": "2026-12-02",
+   "text": "- Neue Vereinsschwerpunkte: Ziele rund um die Vereinsgeschichte mit einzigartigen Belohnungen.\n- Neue Effektive Bewertungen zeigen die Spielerleistung anhand mehrerer Faktoren.\n- Unter anderem wurden Gegnerübersicht, Rückennummernauswahl, „Im Rampenlicht“ und die Anzeigen bei Cloud-Speicherkonflikten überarbeitet.\n- Ein Fehler wurde behoben, der das Ändern bestimmter Anweisungen im Spiel verhinderte.\n- Das Tutorial wurde für einen leichteren Einstieg überarbeitet.",
+   "yt": "IXDo_FUSNaQ"
+  },
+  "com.firsttouchgames.mpx": {
+   "v": "1.810",
+   "date": "2026-07-02",
+   "text": "Spiele unser UCS-Sommer-Update!\n• Welt-Saisons – Spiele Saisons im Nordamerika-Thema und genieße die Atmosphäre eines großen Turniers.\n• Querbildmodus – Eine neue Art zu spielen! Dreh einfach dein Gerät um.\n• Fehlerbehebungen – Das beste „Ultimate Clash Soccer“-Spielerlebnis aller Zeiten.",
+   "yt": "gM0tZloShsA"
+  },
+  "com.gamebasics.osm": {
+   "v": "4.5.0.0",
+   "date": "2026-12-09",
+   "text": "Ein schönes neues Update, in dem wir ein paar Fehler behoben haben, die unsere Manager aufgespürt haben. Vielen Dank an alle!\n\nManage wie ein Champion und genieße es!",
+   "yt": "CfLUwAnsTsM"
+  },
+  "com.mage.goalbattle": {
+   "v": "4.805.4",
+   "date": "2026-12-04",
+   "text": "",
+   "yt": "Fk9Ds4fG7V4"
+  },
+  "com.ea.gp.fifaultimate": {
+   "v": "27.2.0.11502",
+   "date": "2026-11-19",
+   "text": "Wir führen weiter Verbesserungen durch. Dieses Update enthält:\n \n - Stabilitäts-Problembehebungen\n - Möglichkeit, laufende EVOs abzubrechen\n - Suchfilter für holografische Items\n - Korrektur der Vorschau-Pack-Anzeige\n - Korrektur der Saisonfortschritt-Anzeige\n \n - Das Begleit-App-Team",
+   "yt": ""
+  },
+  "com.tfgco.games.sports.free.tennis.clash": {
+   "v": "6.52.0",
+   "date": "2026-12-10",
+   "text": "Hey, Herausforderer! Dieses Update enthält einige umfassende Verbesserungen und Fehlerbehebungen.\n\nBleib dran für kommende Events und Features.",
+   "yt": "H43S_MitpF8"
+  },
+  "com.miniclip.basketballstars": {
+   "v": "3.3.0",
+   "date": "2026-12-01",
+   "text": "Fehlerbehebungen und Leistungsverbesserungen",
+   "yt": "wc_LGbrvV9k"
+  },
+  "com.cg.tennis": {
+   "v": "1.8.12",
+   "date": "2026-11-13",
+   "text": "Fixed some crash bugs of the game. Thanks.",
+   "yt": ""
+  },
+  "com.masomo.basketballarena": {
+   "v": "1.135.1",
+   "date": "2026-09-15",
+   "text": "Fehlerbehebungen und Leistungsoptimierungen.",
+   "yt": "mK9ZpiGN1C0"
+  },
+  "com.miniclip.minibasketball": {
+   "v": "1.6.18",
+   "date": "2026-02-09",
+   "text": "Fehlerbehebungen und technische Verbesserungen!",
+   "yt": "WvfGjmeN5qs"
+  },
+  "com.catdaddy.nba2km": {
+   "v": "10.20.0.12938929",
+   "date": "2026-12-11",
+   "text": "Winter-Update: Feiertage auf dem Court!\n\n12 Tage voller Geschenke: Täglich einloggen und 12 Überraschungen sichern! Sammle die ersten 11 für eine besondere Golden-Locker-Belohnung.\n\nStufe 49: Steigere die PWR deines Kaders mit neuen Karten. Hältst du mit der Konkurrenz mit?\n\nNeue Ballhandling-Animationen: Überarbeitete Dribblings und Signature-Crossovers sorgen für noch mehr Dynamik auf dem Court!",
+   "yt": "ON2bIxoLrQ4"
+  },
+  "uk.co.yakuto.TableTennisTouch": {
+   "v": "3.7.0",
+   "date": "2025-10-22",
+   "text": "- Fehlerbehebungen und Verbesserungen. Danke fürs Spielen!",
+   "yt": "JdUpPF1PjGQ"
+  },
+  "eu.inlogic.tennis.open.tournament2019": {
+   "v": "1.3.6",
+   "date": "2025-12-15",
+   "text": "- General optimizations\n- Game stability improvements",
+   "yt": ""
+  },
+  "com.Helium9Games.TennisArena2021": {
+   "v": "16.4.10",
+   "date": "2026-11-17",
+   "text": "1. Neue Erfolge hinzugefügt und alle Erfolgssymbole aktualisiert\n2. Neue Rückhandanimationen hinzugefügt\n3. Neue Turniere werden jetzt durch rote Punkte hervorgehoben\n4. Fehlerbehebungen und Leistungsverbesserungen",
+   "yt": "DyAIdqZc6_8"
+  },
+  "com.ninemgames.tennis.google": {
+   "v": "Varies with device",
+   "date": "2026-11-15",
+   "text": "Abstürze behoben",
+   "yt": "Etgmxludxxo"
+  },
+  "com.miniclip.minitennis": {
+   "v": "1.9.0",
+   "date": "2026-09-09",
+   "text": "Fehlerbehebungen und Verbesserungen der Stabilität",
+   "yt": "45Rg4g2JKUk"
+  },
+  "com.t2ksports.myteam2k26v2": {
+   "v": "408.00.539288250",
+   "date": "2026-09-09",
+   "text": "Verschiedene Fehlerbehebungen und Verbesserungen.",
+   "yt": ""
+  },
+  "com.koalitygame.hoopland": {
+   "v": "1.20.2",
+   "date": "2026-12-13",
+   "text": "- Added back orange window for the Timing shot style\n- Arcade game style now plays more like the old version of Hoop Land\n- Improved gameplay for Simulation mode\n- Fixed broadcast camera height position on closer zooms\n- Fixed inadvertent shooting when using icon passing\n- Fixed roll man failing to roll after the pick\n- Fixed stuck inbounder when retrieving the ball behind the hoop\n- Fixed stuck inbounder after an instant replay\n- Fixed incorrect uniforms in replay mode",
+   "yt": "MJ-lHiZYcoE"
+  },
+  "com.Three.Point.Contest.Basketball": {
+   "v": "5.5.0",
+   "date": "2025-11-06",
+   "text": "- Fehlerbehebungen und Performanceverbesserungen",
+   "yt": "ik53d0DZcOc"
+  },
+  "com.gaminho.idlefivebasketball": {
+   "v": "1.52.1",
+   "date": "2026-12-11",
+   "text": "🔧 Eine Vielzahl von Fehlerbehebungen & Optimierungen\n\nDanke für euer Feedback und eure Vorschläge, ihr seid die Besten!",
+   "yt": "9LUmQhFUE5M"
+  },
+  "com.pikpok.bbl.play": {
+   "v": "2.10.6",
+   "date": "2026-12-02",
+   "text": "Fehlerbehebungen und Verbesserungen.",
+   "yt": "5mGdqtjRNl8"
+  },
+  "com.greenhorsegames.basketballrivals": {
+   "v": "1.113.1211",
+   "date": "2026-12-11",
+   "text": "Das neue Update enthält Fehlerkorrekturen und kleine Verbesserungen des Spielerlebnisses.",
+   "yt": "U2FXoXfGK54"
+  },
+  "games.meteorik.pingpong": {
+   "v": "1.1.53.14",
+   "date": "2026-12-11",
+   "text": "General improvements in this one - thanks for playing!",
+   "yt": "l-aizjRPg4s"
+  },
+  "com.aerilys.basketball.twentyone": {
+   "v": "7.1.23",
+   "date": "2026-12-13",
+   "text": "-Du kannst jetzt direkt mit deinem Trainer des Nachwuchsteams oder deinem Co-Trainer chatten, um sie um Hilfe und Rat zu bitten! Die perfekte Möglichkeit, deine jungen Talente im Blick zu behalten oder das Team mit einer fundierten Spielanalyse feinabzustimmen!\n-Franchise-Spieler am College haben jetzt einen garantierten Platz in der Starting Rotation!\n-Verbessertes Tutorial",
+   "yt": "cdv_UuQ2kKs"
+  },
+  "com.pazugames.avatarworld": {
+   "v": "1.233",
+   "date": "2026-12-07",
+   "text": "Take a stroll down Farm Road! Follow a quiet country lane where everyday farm life meets open nature. Say hello to the cows grazing in the pasture, spot butterflies near the stable, and watch a chicken roam freely outside the barn. Pass produce crates by the fields, check the Farm House postbox, and take a breather on the wooden bench. Come create your countryside story!",
+   "yt": "n7-L9NGlQfk"
+  },
+  "com.nexters.herowars": {
+   "v": "1.297.500",
+   "date": "2026-12-15",
+   "text": "Die Saison der Gaben des Winterfestbaums ist hier!\n\nHeiße Agama willkommen! Diese neue Heldin hat ihr eigenes Abenteuer und gleich drei Skins im Schlepptau.\n\nFolio, Miu und Martha erhalten Verzauberbruch-Skins und einen Skin+.\n\nMartha schaltet ein Relikt und rote Handschuhe frei. Außerdem wurde sie optisch überarbeitet.\n\nLumira und Umbra bekommen ihre ersten Ur-Skins.\n\nPallant kriegt einen Skin+.\n\nHeldenartefakte können jetzt auf Rot verbessert werden.",
+   "yt": ""
+  },
+  "com.plarium.raidlegends": {
+   "v": "12.00.0",
+   "date": "2026-12-02",
+   "text": "Neu in 12.00.0:\n\nFUNKTIONEN:\n\n- Kluftverschlinger: Schließe dich in Echtzeit mit Freunden zusammen und bezwinge diesen neuen Boss-Alptraum.\n- Talentbaum: Ein neues Fortschrittssystem, um ganze Fraktionen zu stärken.\n- Entmutigung: Hol dir die Champion-Kopien zurück, mit denen du Legendäre Champions ermutigt hast. Achtung: Zeitlich limitierte Champions lassen sich nicht entmutigen.\n- Anpassungen: Sturmruf-Buff und Unstet-Set\n- Champion-Anpassungen\n- Andere Spielverbesserungen und Korrekturen",
+   "yt": "FViWfrJXqy4"
+  },
+  "com.ea.game.starwarscapital_row": {
+   "v": "0.41.2125546",
+   "date": "2026-11-17",
+   "text": "Überladen & Epochen-Arena sind da!\n\nÜBERLADEN: Individualisiere die Werte für die Epoche und geborgte Einheiten mit kostenlosen Resets.\nEPOCHEN-ARENA: Tritt in einem neuen PvP-Modus mit dynamischer Spielersuche und geteilten Gruppierungstags an.\nTRAININGSMODUS: Übe Strategien in einem neuen Trainingsbereich.\nGESTRAFFTE WÄHRUNGEN: Einheitliche Arena-Währung. \nLEBENSQUALITÄT: Raid-Neustart-Button, Stapelausrüstung/Fähigkeiten-Upgrades und mehr.",
+   "yt": "injuNDrq1qo"
+  },
+  "com.tgc.sky.android": {
+   "v": "0.35.6 (433304)",
+   "date": "2026-11-26",
+   "text": "Die Saison der Perlen segelt weiter bis zum 31. Dezember, während die Geschichte des alten Anglers auf seiner Suche nach seiner verlorenen Perle eine dramatische Wendung nimmt. Werdet ihr ihm helfen, das zurückzuholen, was ihm das Meer genommen hat?\n\nFeiert die Tage des Gebens mit doppeltem Saisonlicht, doppelten Schatzkerzen und doppelten Herzen zum Verschenken.\n\nDie Tage des Stils sind zurück! Betretet den Laufsteg und zeigt eure besten Looks.",
+   "yt": "BNoXRsoAPMw"
+  },
+  "com.com2us.smon.normal.freefull.google.kr.android.common": {
    "v": "Varies with device",
    "date": "",
-   "text": "Die neue Version 7.3 „Die Welt, die sie liebt“ ist jetzt verfügbar!\nNeue Figuren: Anastasya, Danica\nNeue Handlung: Neue Archontenaufträge\nNeue Aktionen: Hauptaktion der Version „Das Lied des Windes und der Name der Blume“ usw.\nNeue Artefakt-Sets: Vermächtnis des Ursprungs, Ferner Himmelsglanz\nNeue Waffen: Silberlicht, Frühlingsflut\nNeues Monster: Chimärische Seesternbestie\nMiliastra Wonderland: Neue Mannekin-Looks und Hallen\nGeniale Beschwörung: Neue Figurenkarten und Aktionskarten",
-   "yt": "B4b0w3xgqAI"
-  },
-  "com.HoYoverse.hkrpgoversea": {
-   "v": "4.7.0",
-   "date": "2026-10-29",
-   "text": "Version 4.7 „Nun lass die Sterne lachen“ ist jetzt verfügbar!\nNeue Figur: Äonin • Aha (Das Hochgefühl: Quanten)\nNeue Handlung: Trailblaze-Mission „Planarcadia“ – „Nun lass die Sterne lachen“\nNeue Aktionen: „Das Flauschi – Der Film: Überhitzt“, „Interastrales Friedensfest: Weg zum Ruhm“ usw.\nAktualisierter Spielmodus: Neue Saison von Währungskrieg – „Währungskrieg: Reise in die Leinwand“\nAnderes: Zahlreiche Belohnungen, neue Szenen, Outfits uvm.",
-   "yt": "uePWMyUWJxk"
+   "text": "Ein globales Rollenspiel, das User weltweit in seinen Bann zieht!\nGewinne Schlachten mit einzigartigen Formationen!\n\n- Neue Monster: Sternkreuzer-Commander, Sternkreuzer-Monteurin\n- Neu: [Minigame-Platz]\n- Verbesserungen an Weltenboss, Arena-Rivale, Rivalen-Gildenkampf und Monster-Unterwerfung\n- Weitere Verbesserungen der Benutzerfreundlichkeit und Fehlerbehebungen\n\nFragen oder Anmerkungen? Hinterlasse uns deine Rezension oder schreib uns eine Nachricht unter https://customer.withhive.com/com2us",
+   "yt": ""
   },
   "com.HoYoverse.Nap": {
    "v": "3.4.0",
@@ -458,53 +932,29 @@
    "text": "Version 3.4 „Was vom Tage endgültig blieb“ verfügbar!\n– Möge der Himmel klar sein und der Leuchtturm ewig hell erstrahlen.\n\nNeue Figuren\nRang-S-Agentin Morgenrot (Schöpfungsflamme – Schmiedung)\nRang-S-Agentin Robin (Äther – Defensive)\nRang-S-Agentin Kafka (Elektro – Anomalie)\n\nWiederkehrende Figur\nRang-S-Agentin Alice (Physisch – Anomalie)\n\nNeue Outfits\nRobin: Kosmischer Rhythmus\nMorgenrot: Wandeln im Mondlicht",
    "yt": "NEw14fvgylQ"
   },
-  "com.kurogame.wutheringwaves.global": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "Wuthering Waves: Neue Inhalte in der Version 3.8 „Lilien im sterbenden Traum“\n\n[Neue Resonatorin]\n5-Sterne-Resonatorin: Lily (Spectro, Pistole)\n※ Erhältlich durch Hervorgehobenes Resonator-Zusammenrufen [Blüte aus dem Traumfeld von gestern]",
-   "yt": "ixKaHlUXdxU"
-  },
   "com.blizzard.diablo.immortal": {
    "v": "5.1.3",
    "date": "2026-11-24",
    "text": "Kleine Fehlerbehebungen und Verbesserungen",
    "yt": "3WQdcdbZXvs"
   },
-  "com.pearlabyss.blackdesertm.gl": {
-   "v": "4.13.61",
-   "date": "2026-12-10",
-   "text": "- Neue Klasse: Agent\n- Neues Boutique-Gewand: Spotlight\n- Verbesserungen der Bequemlichkeit",
-   "yt": "LsX-IZqLRTc"
-  },
-  "com.hottagames.nte": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "Version 1.5 „Ein Anruf ins Ungewisse“ ist jetzt live!\n\n1. Neuer limitierter S-Rang-Charakter: Elyms\n2. Neuer limitierter S-Rang-Arkus: Echos in der Warteschleife\n3. Neue Episode der Hauptgeschichte: „Triff mich im Datenstrom“\n4. Neues Anomaliereich: „System ‚Ungültige Nummer‘?“\n5. Zwei neue Zubehörgegenstände: „Winziger Freund“ und „Adlerauge“\n6. Zwei neue Fahrzeuge: „Eisenoger“ und „Prototyp ‚Land Overlord 001‘“\n7. Neuer Interaktionsgegenstand für die offene Welt: „Wahrsagungsstand“",
-   "yt": "4mdb_aRMVF4"
-  },
-  "com.asobimo.toramonline": {
-   "v": "4.2.14",
-   "date": "2026-12-09",
-   "text": "・Xmas Event New Scenarios Added!\n\nThanks for playing and good luck on your adventure!",
-   "yt": "zLY_PIze90I"
-  },
-  "com.jagex.runescape.android": {
-   "v": "RuneScape_952_5_5_8",
-   "date": "2026-12-08",
-   "text": "ALLGEMEINES\n– Diese App ist auf Englisch, Französisch, Deutsch und brasilianischem Portugiesisch verfügbar\n– Setzt Internetverbindung voraus, am besten über WLAN\n\nNEUE VERSION\n– Verbesserte Gesamtleistung\n\nRATSCHLÄGE FÜR SCHLECHTERE GERÄTE\n– Lass den Cache vorm Spielen komplett herunterladen\n– Schalte den Energiesparmodus ein\n– Reduziere die Einstellungen unter 'Grafikoptionen' -> 'Erweitert. Optionen', um die Bildrate zu verbessern",
-   "yt": "nHzd2FDbSQE"
-  },
-  "com.pwrd.pwm": {
-   "v": "1.799.0",
-   "date": "2026-11-09",
-   "text": "1. Neues Verlies: Phantasmenspiegel\n2. Taktische Kombos: Dreifache Bedrohung\n3. Nahtlose Welt: Freier Flug",
+  "com.multicastgames.butcher": {
+   "v": "2.1.3",
+   "date": "2026-11-20",
+   "text": "Fehlerbehebungen, Optimierungen und Verbesserungen der Benutzeroberfläche.",
    "yt": ""
   },
-  "com.aigrind.skylore": {
-   "v": "2.10.2",
-   "date": "2026-12-01",
-   "text": "Helden, das Update 2.10 von Skylore ist da!\n\nEndlich ist Angelzeit! Werft eure Angel aus, zieht euren Fang an Land und tauscht eure Fische gegen tolle Belohnungen wie ein Reittier, ein Artefakt, ein exklusives Outfit und viele andere ein.\n\nMondleopard: Fangt seltene Fische, um dieses exklusive Reittier zu erhalten!",
-   "yt": "vzjUjGXLrw4"
+  "com.nexon.ma": {
+   "v": "1.19.1",
+   "date": "2026-11-30",
+   "text": "▶ 3 new Artifacts added\n▶ New town 'Forest of Endurance' added\n▶ New events added\n▶ Quality-of-life improvements",
+   "yt": "8jsFS9rrpC0"
+  },
+  "com.arkgames.ggplay.tlonglobal": {
+   "v": "1.27.26112604",
+   "date": "2026-11-26",
+   "text": "",
+   "yt": "rnD64AK12FM"
   },
   "com.albiononline": {
    "v": "1.32.050.348616",
@@ -512,119 +962,131 @@
    "text": "- Wert der finalen Drachenheiligtum-Truhe verdoppelt und Steigerung für höhere Stufen erhöht\n- Waffenlager-Kategorien für Uralte Lande und Drachenheiligtum, verbesserte Fährtensuche und zusätzliche Werte hinzugefügt\n- Schreine bei Trainingspuppen auf Inseln hinzugefügt, um Leben, Energie und Abklingzeiten zurückzusetzen \n- Verschiedene Verbesserungen, Fixes, und Änderungen im Kampf-Balancing\n Die vollständige Liste der Änderungen findest du auf der Website: https://albiononline.com/changelog",
    "yt": "YM3c90leQFU"
   },
-  "com.netmarble.raven2": {
-   "v": "3.07.02",
-   "date": "2026-12-11",
-   "text": "- New 'Arena' Content Update\n- Arena Launch Celebration Events Now Live\n- System & Quality-of-Life Improvements",
-   "yt": ""
+  "com.droidhang.ad": {
+   "v": "Varies with device",
+   "date": "2026-12-14",
+   "text": "1.Neue Funktionen: \nNeu in der Sternspielhalle! Ziehe Materialien, um sie in Floras Handwerk-Werkstatt zu synthetisieren – und baue deine eigene magische Werkstatt!\n2.Neue Helden: \n[Licht] Yorhm Tum, [Transzendenz] Herr des Glitzers – Yorhm Tum, [Dunkelheit] Patricia, [Transzendenz] Interstellare Jägerin – Patricia\n3.Neue Skins: \nHerr des Glitzers – Yorhm Tum - Der Wächter von Heiligabend, Interstellare Jägerin – Patricia: Betörende HerzdiebinAndere\n4.Optimierungen und Fehlerbehebungen.",
+   "yt": "DSdnIQs-_o8"
   },
-  "com.gryphline.endfield.gp": {
+  "com.farlightgames.igame.gp": {
    "v": "Varies with device",
    "date": "",
-   "text": "Neue Version [Willkommen in der Welt der Pilze] jetzt live\n\n[Neue Operatoren] 6-Stern-Operatorin [Kay], 5-Stern-Operatorin [Mimino] \n[Neue Waffen] 6-Stern-Waffe [Süßer Deal (Stangenwaffe)], 6-Stern-Waffe [Überfall-Komet (Stangenwaffe)], 5-Stern-Waffe [Stern von morgen (Handfeuerwaffe)]\n\n※ Weitere Details zu den Fehlerbehebungen und Optimierungen dieses Updates sind in den offiziellen Ankündigungen zu finden.",
-   "yt": "1si-cz6cR2M"
+   "text": "Wichtige Updates\n1. Neue Unterweltler-Heldin: Aneva, die Abgrund-Schlächterin.\n2. Neuer Dimensional-Held: Sherlock Holmes, der Meister der Deduktion.\n3. Neue Grabessprossen-Heldin: Tephesia, Lady Trägheit.\n4. Hinzufügen eines neuen Nebenauftrags, Rabengeflüster, der nach Abschluss des Hauptauftrags: Ode an das Schicksal freigeschaltet wird.",
+   "yt": "UZhjcf64lWE"
   },
-  "com.hunters.legacy": {
-   "v": "2.0.13",
-   "date": "2026-11-27",
-   "text": "",
-   "yt": ""
-  },
-  "com.yoozoogames.fwgame": {
-   "v": "7.0.3",
-   "date": "2026-07-17",
-   "text": "",
-   "yt": "xUj-WZ4v7jc"
-  },
-  "com.mojang.minecraftpe": {
-   "v": "1.26.71.1",
-   "date": "2026-12-14",
-   "text": "Neuigkeiten in 26.71\nVerschiedene Fehlerbehebungen",
-   "yt": "ULYx_2c386o"
-  },
-  "com.roblox.client": {
-   "v": "2.750.2046",
-   "date": "2026-12-12",
-   "text": "Damit Roblox für dich besser funktioniert, liefern wir regelmäßig Updates. Diese Updates beinhalten Fehlerbehebungen und Verbesserungen für Geschwindigkeit und Zuverlässigkeit.",
-   "yt": "wJ8B0t2QJMQ"
-  },
-  "com.rockstargames.gtasa": {
-   "v": "2.11.311",
-   "date": "2026-01-21",
-   "text": "Behebung eines Problems, durch das bei manchen Nutzern das Herunterladen von Spiel-Assets zum Absturz führte.",
-   "yt": ""
-  },
-  "com.playdigious.deadcells.mobile": {
-   "v": "3.5.15",
-   "date": "2026-10-12",
-   "text": "Geringfügige technische Verbesserung",
-   "yt": "0Tg0aONpRG4"
-  },
-  "com.chucklefish.stardewvalley": {
-   "v": "1.6.15.3",
-   "date": "2026-06-26",
-   "text": "-Behebt einige Probleme mit dem Update 1.6",
-   "yt": "pHUqhYslji4"
-  },
-  "com.mobge.Oddmar": {
-   "v": "0.111",
-   "date": "2026-06-10",
-   "text": "",
-   "yt": "t2mnD3RD-34"
-  },
-  "com.rockstar.gta3": {
-   "v": "1.10.106",
-   "date": "2026-03-09",
-   "text": "Allgemeine Fehlerbehebungen und Verbesserungen",
-   "yt": "PtbUORusNvo"
-  },
-  "com.netease.yysls": {
-   "v": "3.9",
-   "date": "2026-12-08",
-   "text": "Entdeckt Hutuo: Hutuo-Fluss-Kampagne, Doppelspeere & Auto Chess sind da! Plus massive Jubiläumsbelohnungen!",
-   "yt": "wbUzc53e0Ew"
-  },
-  "com.gameloft.android.ANMP.GloftGGHM": {
-   "v": "9.8.0f",
-   "date": "2026-06-30",
-   "text": "Eine Stadt im Lockdown. Ein Pakt mit dem Teufel, der nur darauf wartet, unterzeichnet zu werden. Stürz dich in Update 98 und jage den Gangland-Ruhm durch einen mehrstufigen Battle Pass voller Belohnungen bei jedem Schritt. Schlag aus Luxus-Karossen zu, entfessle das Chaos aus neuen Hubschraubern und dominiere im Nahkampf mit brandneuen Sturmgewehren und Nahkampfwaffen. Verfolge jeden Meilenstein mit den neuen Google Play Achievements. Die Straßen gehören dir — rüste auf und nimm den Thron.",
-   "yt": ""
-  },
-  "com.movile.playkids.pkxd": {
-   "v": "1.95.3",
-   "date": "2026-12-11",
-   "text": "Es ist Weihnachten in PK XD!\nJede Menge Schnee und Spaß erwarten dich dieses Weihnachten – eine Zeit des Feierns, des Friedens und voller Abenteuer!\n\nJede Menge Abenteuer im Schnee!\nEine neue Subway? Eine Reise in die Vergangenheit? Dieses Weihnachten bringt viele Neuigkeiten! Verfolge jede Woche alles mit, um sie alle zu entdecken!",
-   "yt": "57TJgXX6_uI"
-  },
-  "com.Grand.Napal": {
-   "v": "110",
-   "date": "2026-11-11",
-   "text": "",
-   "yt": "Y9Zr8ROJFKU"
-  },
-  "com.wb.goog.mkx": {
-   "v": "7.4.1",
-   "date": "2026-10-27",
-   "text": "Update 7.4.1 behebt die folgenden Probleme:\n- Die Herausforderung „Alle täglichen Aufgaben abschließen“ wurde nicht als abgeschlossen markiert, obwohl alle täglichen Aufgaben erledigt waren\n- Bei Runenpaketen wurde „Kostenlos“ anstelle der Anzahl der verfügbaren Pakete angezeigt\n- „Fusion X“-Effekte funktionierten nicht ordnungsgemäß bei den Ausrüstungsgegenständen „Ausrüstung des Hordenhäuptlings“ (Horde Chief's Paraphernalia) und „Edenianische Armbänder“ (Edenian Bracelets)",
-   "yt": "BPtBbi_o8-k"
-  },
-  "air.com.ubisoft.brawl.halla.platform.fighting.action.pvp": {
-   "v": "11.02.2",
+  "com.pearlabyss.blackdesertm.gl": {
+   "v": "4.13.61",
    "date": "2026-12-10",
-   "text": "Brawlhalla x My Hero Academia\nMidoriya, Bakugo und Todoroki mischen sich als mythische Crossover in den Kampf ein – mit animierten Waffenskins, neuen Bild- und Klangeffekten und vielem mehr.\nVerdiene dir My-Hero-Academia-Emojiskins\nBrawhallidays 2026\nKostenlose Eventgegenstände\nKampfpass Klassisch 9\nWeitere Informationen unter brawlhalla.com/news",
-   "yt": "iiBAHyx8NBk"
+   "text": "- Neue Klasse: Agent\n- Neues Boutique-Gewand: Spotlight\n- Verbesserungen der Bequemlichkeit",
+   "yt": "LsX-IZqLRTc"
   },
-  "jp.co.capcom.sf4ce": {
-   "v": "1.08.03",
-   "date": "2026-09-04",
-   "text": "Einige systembezogene Fehler wurden beseitigt.",
-   "yt": "g8HF5h9Yz0I"
+  "com.gameloft.android.ANMP.Gloft5DHM": {
+   "v": "7.1.5a",
+   "date": "2026-05-12",
+   "text": "Hotfix: Wir haben einige bekannte Fehler und Probleme behoben und die allgemeine Stabilität und Leistung verbessert. Lasst uns spielen!",
+   "yt": "8b0ZYCNLgxc"
   },
-  "com.mortal.battle.legend.fighter": {
-   "v": "1.99.1",
-   "date": "2026-12-12",
-   "text": "- Fixed minor bugs\n- Added multilingual support\n- Improved performance and stability",
+  "com.namcobandaigames.spmoja010E": {
+   "v": "16.2.3",
+   "date": "2026-11-19",
+   "text": "・Error fixes",
+   "yt": "qU7g-cjyXvk"
+  },
+  "com.zigzagame.evertale": {
+   "v": "2.0.105",
+   "date": "2026-04-17",
+   "text": "Miscellaneous Bug Fixes",
    "yt": ""
+  },
+  "com.netmarble.mherosgb": {
+   "v": "12.4.1",
+   "date": "2026-11-20",
+   "text": "Ein neuer Krieg erschüttert die Galaxie: War of Kings! Wer wird den Thron für sich beanspruchen?\n\n1. Neue Charaktere hinzugefügt!\n\n* Lilandra, Deathbird und Vulcan\n\n2. Neue Ebene-4 hinzugefügt!\n\n* Lilandra, Deathbird und Vulcan\n\n3. Neue Epische Quest „War Of Kings“ hinzugefügt!\n\n4. Eine neue Premium-Comic-Karte hinzugefügt!\n\n© 2026 MARVEL",
+   "yt": "FvTK7jbI1-Q"
+  },
+  "com.ChillyRoom.DungeonShooter": {
+   "v": "8.8.1",
+   "date": "2026-12-10",
+   "text": "*Stärkung: Arcade-Aktion und Mysteriöses Eierlei sind da!\n*3. Fähigkeit des Astromanten: Sternenserie\n*Trainingsvorrat Vol. 10\n*6 neue Skins und 8 Waffenskins, mit Entwicklungseffekten für 3 Waffen\n*Neue Funktionen: Massenverkauf in Flucht aus Affia, Materialtausch und alle Pflanzen gießen.\n*3. und Passivfähigkeiten des Werwolfs angepasst und verbessert\n*Andere Optimierungen",
+   "yt": "I-X-uZcfoXo"
+  },
+  "com.asanteegames.magicrampage": {
+   "v": "8.2.7",
+   "date": "2026-11-30",
+   "text": "- Großer Leistungsschub im ganzen Spiel, und ein noch größerer in der Taverne.\n- PS4-, PS5- und Nintendo-Switch-Controller funktionieren jetzt richtig: Sticks, Steuerkreuz, L2 und R2.\n- Duelle: Dunkler Zwilling neu ausbalanciert. Der Zwilling eines Tanks hält länger durch, und der eines Zauberwirkers verdoppelt die Angriffsboni seiner Rüstung nicht mehr.\n- Die Magic-ID wird jetzt nur noch bei angenommenen Freunden angezeigt.",
+   "yt": "FIdTfBjeLqg"
+  },
+  "game.rpg.action.cyber": {
+   "v": "2.7.0-rc908",
+   "date": "2026-10-29",
+   "text": "— Ein paar Spielmechaniken verbessert, verschiedene Fehler und Probleme behoben.",
+   "yt": "537K0ii6oLY"
+  },
+  "fantasy.survival.game.rpg": {
+   "v": "8.7.1",
+   "date": "2026-11-27",
+   "text": "– Das Pilgerfest ist in Lubenia angekommen! Ein neues Rezept für die Festtafel sowie die Rückkehr der Truthähne und von Pilger Elton.\n– Truthahnfarm: Stelle dich dem Truthahnboss!\n– Neue schwarze Gegenstände sind jetzt im Spiel verfügbar.\n– Ein neues System zum Wechseln zwischen Ebenen im Verlies der Verlassenen und im Verlies der Folterer.\n– Du kannst jetzt mehrere Gegenstände gleichzeitig herstellen.",
+   "yt": "k8T4x6pNyUk"
+  },
+  "com.proximabeta.nikke": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "GODDESS OF VICTORY: NIKKE „A.C.P.U. HO HO HOLD IT!“-Update jetzt verfügbar!\n\nNeue Nikke\nSSR – Knusprig: Weihnachtsmann-Stollen\nSSR – Quiry: Blinder Rudolf\n\nNeue Events\nNeues Story-Event: A.C.P.U. HO HO HOLD IT!\nMinispiel\n21-Tage-Login-Event\n\nNeue Kostüme\nRosanna – Verschleierte Päonie\nPoli – Verborgenes Abzeichen\nAnchors: Unschuldige Maid – Flauschiger Schal\n\nAndere\nAuswahl von Schnellkämpfen\nNeue Profilkarten-Objekte\nNeue Titel\n\nVerbesserungen\n* Mehr Infos im Spiel.",
+   "yt": "7mgSwVAVi_E"
+  },
+  "com.chillyroom.zhmr.gp": {
+   "v": "3.9.0",
+   "date": "2026-12-07",
+   "text": "*Weihnachtsevent: Sammle Weihnachtsgeschenke in Schneeballschlacht oder Weihnachtsgeheimräumen und tausche sie gegen festliche Belohnungen ein, darunter Karamellchen.\n*Befristetes Gacha: Ginzos Premiumware-Skin „Stille Nacht, wilde Jagd“ und 6 Farbvarianten. Vervollständige eine Bingo-Reihe für das exklusive Haustier Schneepüppchen!\n*Der Illusionspass startet am 12. Dezember: Sichere dir Jadekralles Premiumpass-Skin „Prismatica“.\n*3 Haustiere: Karamellchen, Schneeflöckchen und Schneepüppchen.",
+   "yt": "YO-5GkflmXI"
+  },
+  "com.eapublishing.dhsw.free": {
+   "v": "60.142.3.0",
+   "date": "2026-11-09",
+   "text": "- Exklusive antike Waffe im Dezember: Rugni & Adra\n\nExklusiver Bannergeist im Dezember: Monarch\n\nExklusive Bannerausrüstung im Dezember: Zwielichtklingenschwert\n\nEvents im Dezember: Winter Aurora, Malice Dungeon, Explodierende Karte, Geisterprüfung, Prüfung antiker Waffen, Ausrüstungsprüfung",
+   "yt": "dv_SdRHaPRc"
+  },
+  "com.chillyroom.soulknightprequel": {
+   "v": "1.14.0",
+   "date": "2026-11-19",
+   "text": "[Neu]\n1. Rekrutiere Generäle, führe Armeen + regiere Shenzhou.\n2. Zitherspieler neu; Sturmklinge-Spezialisierungen + Ausrüstung überarb.\n3. Kern-Eidolons + Saison-Fertigk.; Level jetzt f. Felder.\n4. Vorreiter-, Apex- & Abgrund-Bestenlisten.\n5. Bla-ndende Bravour, individuelle Fertigkeitenskins\n6. Luoshen- & Reifgipfel-Eidolons, Axialsets\n[Events]\n1. 3. Jubil.: Fantast. Zilong-Eidolon & 110 Ziehgn. Preise: Cao-Cao-Skin & Begleiter. Questbel.: Thema-Rücken-Zubehör. Gachapon-Wdh. & Aufladen-Bel.!",
+   "yt": "lqa58KDXgso"
+  },
+  "com.habby.souls": {
+   "v": "4.7.0",
+   "date": "2026-12-10",
+   "text": "[Neuer Inhalt]\n1. Neues PVP-Event: Welt-Taktik-Arena\n2. Neuer Held: Ulgor\n3. Neuer Begleiter: Baw\n4. Neue Exklusive Ausrüstung\n5. Urzeitliches Artefakt hinzugefügt\n6. 4 neue Artefakte hinzugefügt\n7. Ur-Bestienboss hinzugefügt\n8. 2 Artefakte zur Artefakt-Umwandlungsliste hinzugefügt\n9. 2 legendäre Artefakte zu Dimensionsriss-Ebenen 24, 25 hinzugefügt\n10. 2 legendäre Artefakte zur Artefakttruhe hinzugefügt\n11. 1 Skin zum Skin-Shop hinzugefügt\n12. Neuer Gegenstand im Bestien-Shop hinzugefügt",
+   "yt": "4YZFhEfBb5M"
+  },
+  "com.goatgames.dhs.gb.gp": {
+   "v": "1.3.2",
+   "date": "2026-12-11",
+   "text": "1. New Guild Showdown\n2. Other Optimizations and Fixes",
+   "yt": ""
+  },
+  "com.global.sea.slmmo": {
+   "v": "2.7.1",
+   "date": "2026-08-26",
+   "text": "fixed some bugs",
+   "yt": ""
+  },
+  "com.eapublishing.dhsw.paid": {
+   "v": "61.142.3.0",
+   "date": "2026-11-09",
+   "text": "- Exklusive antike Waffe im Dezember: Rugni & Adra\n\nExklusiver Bannergeist im Dezember: Monarch\n\nExklusive Bannerausrüstung im Dezember: Zwielichtklingenschwert\n\nEvents im Dezember: Winter Aurora, Malice Dungeon, Explodierende Karte, Geisterprüfung, Prüfung antiker Waffen, Ausrüstungsprüfung",
+   "yt": "dv_SdRHaPRc"
+  },
+  "com.direlight.grimvalor": {
+   "v": "1.2.13",
+   "date": "2026-08-18",
+   "text": "• Konfiguration der Gamepad-Steuerung im Spiel hinzugefügt. Sie können jetzt die Tasten auf Ihrem Controller nach Belieben belegen!\n• Optimiert für neue Geräte und Android-Versionen.",
+   "yt": "s9jZtfAAXYw"
+  },
+  "com.Redeev.Oniro": {
+   "v": "1.6.4",
+   "date": "2026-10-15",
+   "text": "Season 1 ist endlich da. Erklimme die Bestenlisten!\n• 35+ saisonale Ausrüstungssets mit über 180 neuen saisonalen Gegenständen und über 80 neuen legendären Gegenständen mit einzigartigen Kräften\n• Neue arkane und ewige Gegenstände\n• Legendäres Upgrade bis zu +25\n• Neue Progression mit 7 Schwierigkeitsstufen\n• Neues Waffenmeisterschaftssystem\n• Neue Quests, Gegner, Gebiete und tägliche Belohnungen\n• Große Verbesserungen bei Kampfdynamik, Fertigkeiten, Beute und Benutzeroberfläche",
+   "yt": "9xaMNz5D25w"
   },
   "com.bandainamcoent.dblegends_ww": {
    "v": "6.34.0",
@@ -632,23 +1094,317 @@
    "text": "【Details】\n- Fehlerbehebungen verschiedener Art",
    "yt": "4cDHO_kPLhU"
   },
-  "com.autumn.skullgirls": {
-   "v": "9.0.1",
+  "com.bandainamcogames.dbzdokkanww": {
+   "v": "6.7.5",
    "date": "2026-12-09",
-   "text": "- Behoben: Kämpfer mit sehr viel Gesundheit starben zu Kampfbeginn sofort oder fielen unter die Obergrenze von 999.999.\n- Behoben: Das Tutorial zu „Gunst des Glücks\" erschien bei manchen Spielern bei jedem Besuch.\n- Behoben: Die erste Aktualisierung im Kuriositätenkabinett kostete 25 statt 15 Theonit.\n- Behoben: Die Energie wurde nicht aktualisiert, wenn ein Kämpfer starb, aber eine Stufe aufstieg.\n- Behoben: Fehler beim Betreten von Kämpfen bei wenigen älteren Konten.",
-   "yt": "MS_H2ZPBjlc"
+   "text": "v6.7.5\n- Ein Problem bei der BANDAI-NAMCO-ID-Verknüpfung wurde behoben.\n- Ein Problem bei der Anzeige des DOKKAN-Pass-Bildschirms wurde behoben.\n- Altersverifizierungssystem wurde eingeführt.\n- Einige Probleme wurden behoben.",
+   "yt": "vON8mVw-qcU"
   },
-  "vh.one": {
-   "v": "3.82.04",
-   "date": "2026-12-08",
-   "text": "- Frischer neuer Look: Freu dich auf ein ausgefeiltes Spielerlebnis mit verbesserter Grafik\n- Tägliche Herausforderungen: Schau jeden Tag vorbei, meistere Herausforderungen und verdiene tolle Belohnungen. (Bald gibt es noch mehr exklusive Beute!)",
-   "yt": "6gEapgVQ1ew"
-  },
-  "com.mob.volley": {
-   "v": "1.1.0",
-   "date": "2026-12-10",
-   "text": "• Holiday season: a Seasonal League with rewards for your leaderboard place\n• New characters: Penguin and Snowman\n• Holiday chest for candy canes in the shop\n• Christmas tree with daily gifts\n• Winter maps and Santa on a rocket\n• Player profile with stats\n• Bug fixes and improvements",
+  "com.bilibilihk.jujutsuphanparagp": {
+   "v": "3.10.0",
+   "date": "2026-11-10",
+   "text": "・Versionsbezogenes Event-Update\n・Neue Funktion verfügbar",
    "yt": ""
+  },
+  "com.moonton.mobilehero": {
+   "v": "1.1.718",
+   "date": "2026-12-09",
+   "text": "1. \"Beschreite den Pfad des Gesetzes, und ich führe dich an den Dornen vorbei.\" Die neue epische Heldin Ophina feiert ihr Debüt!\n2. Das brandneue Adventskalender-Event kommt bald! Melde dich an den im Event angegebenen Tagen an, um die jeweiligen Belohnungen zu erhalten. Sammle deine exklusiven Weihnachtsgeschenke ein!",
+   "yt": "zLxZnxPaSho"
+  },
+  "com.netmarble.nanaori": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "[Neu]\n- Neuer SSSEL-Held: [Seranox]\n- Exklusiver Skin: [Abendgewand des Apostels], [Flügel der Träume], [Festmahl der Träume], [Halbstarker Geschenkbote]\n- Ranglistenboss: [「Befallene」 Wache Orgot]\n- Event-Story: [Das Geheimnis von Schneestadt]\n- Jagd-Event: [Riesenschneemann Pom Pom]\n- Neues System: [Schneeballschlacht-Wettbewerb in Schneestadt]\n\n[Verbesserungen und Fehlerbehebungen]\n- Bugfixes und andere Funktionsverbesserungen",
+   "yt": "Ssx1N284yGw"
+  },
+  "com.klab.bleach": {
+   "v": "18.3.0",
+   "date": "2026-12-07",
+   "text": "This update includes:\n- new features\n- improvements to existing features\n- minor bug fixes\n\nSee in-game notices for details.",
+   "yt": "lGCDK2iEYVk"
+  },
+  "com.stove.epic7.google": {
+   "v": "1.0.1055",
+   "date": "2026-12-11",
+   "text": "",
+   "yt": "lCdlDlpKoNw"
+  },
+  "com.nexon.bluearchive": {
+   "v": "1.96.484093",
+   "date": "2026-12-02",
+   "text": "1. Kokoro and Kotone Pick-Ups Begin (12/8 – 12/21)\n2. Main Story Act 2 Vol. 2: Odyssey (12/8)\n3. Dive into OCEAN! Event Story Begins (12/8 – 12/21)\n4. Total Assault: Perorodzilla (Indoor Warfare) Begins (12/15 – 12/21)\n5. Kasumi (Swimsuit) Pick-Up Begins (12/22 – 1/4)",
+   "yt": "URR7yQayl1Q"
+  },
+  "com.zloong.eu.dr.gp": {
+   "v": "1.0.440",
+   "date": "2026-09-22",
+   "text": "",
+   "yt": ""
+  },
+  "com.smilegate.outerplane.stove.google": {
+   "v": "1.4.23",
+   "date": "2026-11-25",
+   "text": "1. New Limited Hero [Santa Sweetheart Luna] Arrives\n2. Very Hard Difficulty Added to Origin Story Season 1\n3. New Content [Chaos Rift] Season 1 Added\n4. New Event Dungeon [Critical Christmas Special!] Added\n5. Christmas Special Login Event\n6. 33rd Joint Challenge - Shichifuja\n7. Daily Missions & Win! Rock-Paper-Scissors Match\n8. New Battle Pass - New Costume [Chainsaw Archdemon Mero]\n9. New Packages Added\n10. Other Improvements and Bug Fixes",
+   "yt": "jkSWopSZCes"
+  },
+  "com.lunime.gachastoryvncreator": {
+   "v": "1.0.5",
+   "date": "2025-04-24",
+   "text": "- Bug fixes",
+   "yt": ""
+  },
+  "com.bpsr.apj": {
+   "v": "1.0.45330",
+   "date": "2026-09-16",
+   "text": "Feiere das 1. Jubiläum von BPSR & S4 „Lichtspur-Gelübde“! Erkunde das Montegnor-Tal, enthülle eine neue Geschichte, führe Ewiger Glanz-Waffen & hole dir 1.111 Rosa Orbs!\n\n1.Neue Saison\n2.Neue Karte & Dungeons\n3.Neue Hauptgeschichte\n4.Neue Waffen & Fortschritt\n5.Feier zum 1. Jubiläum\n6.Weitere neue Systeme & Verbesserungen",
+   "yt": "WDWHZeWa9kE"
+  },
+  "com.bandainamcoent.tensuramrkww": {
+   "v": "5.0.35",
+   "date": "2026-12-02",
+   "text": "ver5.0.35\nFixed a few bugs.",
+   "yt": "p3qi1t_EvDw"
+  },
+  "jp.goodsmile.grandsummonersglobal_android": {
+   "v": "4.1.2",
+   "date": "2026-10-29",
+   "text": "Changes in Ver. 4.1.2\n- Re: ZERO Crossover Event",
+   "yt": "hPYf-T99HMg"
+  },
+  "air.com.lunime.gachaworld": {
+   "v": "1.3.6",
+   "date": "2018-11-06",
+   "text": "",
+   "yt": ""
+  },
+  "com.rayark.sdorica": {
+   "v": "4.7.0",
+   "date": "2025-12-30",
+   "text": "[Fix] Issues with the in-game system",
+   "yt": "IHj01zuMXLc"
+  },
+  "com.movile.playkids.pkxd": {
+   "v": "1.95.3",
+   "date": "2026-12-11",
+   "text": "Es ist Weihnachten in PK XD!\nJede Menge Schnee und Spaß erwarten dich dieses Weihnachten – eine Zeit des Feierns, des Friedens und voller Abenteuer!\n\nJede Menge Abenteuer im Schnee!\nEine neue Subway? Eine Reise in die Vergangenheit? Dieses Weihnachten bringt viele Neuigkeiten! Verfolge jede Woche alles mit, um sie alle zu entdecken!",
+   "yt": "57TJgXX6_uI"
+  },
+  "com.miHoYo.GenshinImpact": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Die neue Version 7.3 „Die Welt, die sie liebt“ ist jetzt verfügbar!\nNeue Figuren: Anastasya, Danica\nNeue Handlung: Neue Archontenaufträge\nNeue Aktionen: Hauptaktion der Version „Das Lied des Windes und der Name der Blume“ usw.\nNeue Artefakt-Sets: Vermächtnis des Ursprungs, Ferner Himmelsglanz\nNeue Waffen: Silberlicht, Frühlingsflut\nNeues Monster: Chimärische Seesternbestie\nMiliastra Wonderland: Neue Mannekin-Looks und Hallen\nGeniale Beschwörung: Neue Figurenkarten und Aktionskarten",
+   "yt": "B4b0w3xgqAI"
+  },
+  "com.gameloft.android.ANMP.GloftGGHM": {
+   "v": "9.8.0f",
+   "date": "2026-06-30",
+   "text": "Eine Stadt im Lockdown. Ein Pakt mit dem Teufel, der nur darauf wartet, unterzeichnet zu werden. Stürz dich in Update 98 und jage den Gangland-Ruhm durch einen mehrstufigen Battle Pass voller Belohnungen bei jedem Schritt. Schlag aus Luxus-Karossen zu, entfessle das Chaos aus neuen Hubschraubern und dominiere im Nahkampf mit brandneuen Sturmgewehren und Nahkampfwaffen. Verfolge jeden Meilenstein mit den neuen Google Play Achievements. Die Straßen gehören dir — rüste auf und nimm den Thron.",
+   "yt": ""
+  },
+  "com.hottagames.nte": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Version 1.5 „Ein Anruf ins Ungewisse“ ist jetzt live!\n\n1. Neuer limitierter S-Rang-Charakter: Elyms\n2. Neuer limitierter S-Rang-Arkus: Echos in der Warteschleife\n3. Neue Episode der Hauptgeschichte: „Triff mich im Datenstrom“\n4. Neues Anomaliereich: „System ‚Ungültige Nummer‘?“\n5. Zwei neue Zubehörgegenstände: „Winziger Freund“ und „Adlerauge“\n6. Zwei neue Fahrzeuge: „Eisenoger“ und „Prototyp ‚Land Overlord 001‘“\n7. Neuer Interaktionsgegenstand für die offene Welt: „Wahrsagungsstand“",
+   "yt": "4mdb_aRMVF4"
+  },
+  "com.netease.yysls": {
+   "v": "3.9",
+   "date": "2026-12-08",
+   "text": "Entdeckt Hutuo: Hutuo-Fluss-Kampagne, Doppelspeere & Auto Chess sind da! Plus massive Jubiläumsbelohnungen!",
+   "yt": "wbUzc53e0Ew"
+  },
+  "com.kurogame.wutheringwaves.global": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Wuthering Waves: Neue Inhalte in der Version 3.8 „Lilien im sterbenden Traum“\n\n[Neue Resonatorin]\n5-Sterne-Resonatorin: Lily (Spectro, Pistole)\n※ Erhältlich durch Hervorgehobenes Resonator-Zusammenrufen [Blüte aus dem Traumfeld von gestern]",
+   "yt": "ixKaHlUXdxU"
+  },
+  "com.gameloft.android.ANMP.GloftOLHM": {
+   "v": "2.3.3a",
+   "date": "2026-10-20",
+   "text": "Diverse Fehlerbehebungen und Verbesserungen.",
+   "yt": "Rmc2JTCCOas"
+  },
+  "com.Grand.Napal": {
+   "v": "110",
+   "date": "2026-11-11",
+   "text": "",
+   "yt": "Y9Zr8ROJFKU"
+  },
+  "com.netmarble.raven2": {
+   "v": "3.07.02",
+   "date": "2026-12-11",
+   "text": "- New 'Arena' Content Update\n- Arena Launch Celebration Events Now Live\n- System & Quality-of-Life Improvements",
+   "yt": ""
+  },
+  "com.kakaogames.gbod": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Bug fix and service stabilization",
+   "yt": ""
+  },
+  "com.featherweightgames.fx": {
+   "v": "1.36.2",
+   "date": "2026-07-22",
+   "text": "Die neue Season bringt neue Belohnungen! Schließe Verträge ab und besiege Bosse für Marken, um deine Season-Belohnungen freizuschalten. \n• Neuer Season Pass: Eine neue Season bietet neue kosmetische Inhalte und jede Menge Altmetall \n• Neue Ranglisten: Verdiene dir deinen Platz in der Arena und in den Plünderungsruhmeshallen, denn die Ranglisten wurden mit der neuen Season zurückgesetzt \n• Neue All-Star-Liga: 100 neue Gegner stehen bereit, um sich dir im Endspiel in der All-Star-Liga zu stellen",
+   "yt": "Jet0zVFbXBE"
+  },
+  "com.tencent.cosg": {
+   "v": "1.3.28",
+   "date": "2026-09-18",
+   "text": "Neues Update „Traumhaftes Wunderland“ ist jetzt verfügbar!",
+   "yt": ""
+  },
+  "com.earlymorningstudio.trident": {
+   "v": "1.4.153",
+   "date": "2026-12-11",
+   "text": "Bug fixes and polish",
+   "yt": "ZrPG-BYC2W8"
+  },
+  "com.jagex.oldscape.android": {
+   "v": "243.3",
+   "date": "2026-12-10",
+   "text": "Greetings Adventurers! Our latest Client update includes:\n• Fixed a bug that could result in ‘Click here to continue’ dialog option becoming unresponsive",
+   "yt": "ZvMR9HcOZQU"
+  },
+  "com.yoozoogames.fwgame": {
+   "v": "7.0.3",
+   "date": "2026-07-17",
+   "text": "",
+   "yt": "xUj-WZ4v7jc"
+  },
+  "com.rockstargames.gtasa": {
+   "v": "2.11.311",
+   "date": "2026-01-21",
+   "text": "Behebung eines Problems, durch das bei manchen Nutzern das Herunterladen von Spiel-Assets zum Absturz führte.",
+   "yt": ""
+  },
+  "com.xxx.rpg.en.an": {
+   "v": "1.0.43",
+   "date": "2026-10-23",
+   "text": "",
+   "yt": ""
+  },
+  "com.pwrd.pwm": {
+   "v": "1.799.0",
+   "date": "2026-11-09",
+   "text": "1. Neues Verlies: Phantasmenspiegel\n2. Taktische Kombos: Dreifache Bedrohung\n3. Nahtlose Welt: Freier Flug",
+   "yt": ""
+  },
+  "com.lnaz.jlsyen": {
+   "v": "14.4",
+   "date": "2026-09-30",
+   "text": "Known bug fixed",
+   "yt": "qv1xen7ZFgI"
+  },
+  "com.nianticlabs.pokemongo": {
+   "v": "0.441.2",
+   "date": "2026-12-11",
+   "text": "Trainer,\n\nes gibt Neuigkeiten zu Pokémon GO:\n\nKleinere Fehlerbehebungen und Leistungsverbesserungen",
+   "yt": "8zVa2fTM2nk"
+  },
+  "com.Earthkwak.Platformer": {
+   "v": "13.0.12",
+   "date": "2026-12-03",
+   "text": "UPDATE 13.0.12\n- Fixed cloud save issues\n- Added save backup menu to restore previous versions of the save file\n\nSee full changelog on https://superbearadventure.com/news",
+   "yt": ""
+  },
+  "com.loltap.farmland": {
+   "v": "3.28.15",
+   "date": "2026-12-02",
+   "text": "",
+   "yt": "Y3PktTVL9nE"
+  },
+  "com.sega.sprint": {
+   "v": "7.9.0",
+   "date": "2026-12-01",
+   "text": "Dieses Update bringt einen neuen Runner!\n\n• Deadshot Metal Sonic - Neuer Herausforderer!",
+   "yt": "-97WgkT6gu0"
+  },
+  "com.kgs.housedesigner": {
+   "v": "2.04",
+   "date": "2026-12-14",
+   "text": "Liebe Spieler!\nIn diesem Update haben wir viele neue Aufgaben hinzugefügt, um das Spiel noch spannender und abwechslungsreicher zu gestalten. Außerdem haben wir die Steuerungseinstellungen optimiert – ihr könnt sie jetzt ganz nach euren Wünschen anpassen und so maximalen Spielkomfort genießen.\nVielen Dank, dass ihr uns treu bleibt! Viel Spaß beim Spielen!",
+   "yt": ""
+  },
+  "com.playmini.miniworld": {
+   "v": "1.7.11",
+   "date": "2025-01-07",
+   "text": "Die Version Die Nacht der Leere ist da! Schauen wir, was neu ist:\n\n- Die Leere kommt in besonderen Nächten und bringt mutierte Kreaturen und Belagerungsereignisse mit sich.\n- Erforsche das Unbekannte mit Void Treasury-Missionen für dauerhafte Avatar-Outfits.\n- Genieße ein neues Action-Kampfsystem mit über 500 Waffenfähigkeiten-Kombinationen.\n- Exklusive Skins wie Void Shadow Serina warten im Star Giftbox.\n- Das neue Reittier, Celestial Trail, feiert sein beeindruckendes Debüt.",
+   "yt": "pJXdNmawHw8"
+  },
+  "com.tinybuildgames.helloneighbor": {
+   "v": "2.3.55",
+   "date": "2026-11-05",
+   "text": "Fehlerbehebungen und Verbesserungen zur Einhaltung der Google Play-Richtlinien.",
+   "yt": "qGUUPM2rwr4"
+  },
+  "com.tinyco.potter": {
+   "v": "7.4.2",
+   "date": "2026-12-08",
+   "text": "- Der Winter kommt–und den ganzen Monat über warten besondere Aktivitäten!\n- NEUE SPEZIALABENTEUER! Hast du je mit deinen Freunden eine Erinnerung geschaffen, die so wertvoll ist, dass du sie für immer festhalten möchtest? Bald ist das möglich!\n- DEMNÄCHST! Das Tagebuch hat eine neue Mission für dich! Ein hochansteckender Drachenpocken-Stamm breitet sich in Hogwarts aus, macht vor niemandem Halt und droht, die Winterfestlichkeiten zu ruinieren.\n- Neue Erntepflanze in Hogwarts: Saisonale Dahlie!",
+   "yt": "3pqp-8slS1M"
+  },
+  "com.eyesthegame.eyes": {
+   "v": "8.4.14",
+   "date": "2026-12-11",
+   "text": "In der Villa kannst du Türen einen Spalt aufdrücken und hindurchspähen. Manchmal bewegt sich eine Türklinke von selbst.\nDie Uhr in der Villa zeigt jetzt deine Ortszeit an und schlägt zu jeder vollen Stunde.\nDie Grammophone in der Villa und im Krankenhaus spielen ihre Aufnahmen wieder vollständig ab.\nWenn ein Blitz den Flur oben in der Villa erhellt, passiert etwas\nEinige der alten Klappergeräusche in der Villa sind zurück, darunter das des alten Computers auf dem Schreibtisch im Büro.",
+   "yt": "-ltP5gATpY8"
+  },
+  "com.innplaylabs.animalkingdomraid": {
+   "v": "17.6.0",
+   "date": "2026-12-04",
+   "text": "Neu\n\n- Wir halten alles in Topform! Dieses Update bringt Fehlerbehebungen und Leistungsverbesserungen für ein stabileres Spiel. Viel Spaß bei deinem nächsten Insel-Abenteuer!\n\nFolge uns:\nhttps://www.facebook.com/AnimalsandCoins\nhttps://www.instagram.com/animalsandcoins",
+   "yt": ""
+  },
+  "com.playrix.manormatters": {
+   "v": "7.1.1",
+   "date": "2026-11-16",
+   "text": "Bereit für Winterabenteuer? \n \nWEIHNACHTSKRISE \n– Ein Riesen-Nussknacker erwacht zum Leben und entführt Bills Familie! Nur du kannst sie retten! \n– Meistere das Event für einen neuen Titel und tolle Preise! \nSMARAGDROSEN-RÄTSEL \n– Amelie soll ein wertvolles Meisterwerk gestohlen haben! \n– Hilf Karl und Mako, den wahren Dieb zu finden! \n– Meistere das Event für eine einzigartige Deko und einen neuen Titel! \n \nDein Manor Matters-Team \nwünscht viel Spaß im Spiel und frohe Feiertage!",
+   "yt": "noOdOoH1TU0"
+  },
+  "ugo.com.play.free.farmington": {
+   "v": "1.97.1",
+   "date": "2026-12-11",
+   "text": "Etwas Neues und Interessantes erwartet Sie\n\nDer Winter ist auf der Farm angekommen!\n\nIn Farmington erwarten Sie noch mehr thematische Neuheiten! Freuen Sie sich auf:\n\n- ein Update für die Level 80–83.",
+   "yt": "BwS9NAuyEgk"
+  },
+  "com.RetrostyleGames.LastPirate.deadthieves": {
+   "v": "1.14.335",
+   "date": "2026-12-05",
+   "text": "Fixed duplicate reporting of in-app purchases.",
+   "yt": ""
+  },
+  "com.budgestudios.googleplay.ThomasAndFriendsMagicalTracks": {
+   "v": "2025.1.0",
+   "date": "2025-12-04",
+   "text": "Willkommen zurück! Fehlerkorrekturen und Leistungsverbesserungen.",
+   "yt": "5JoOHqbTsAc"
+  },
+  "com.cscmobi.cookingmarina": {
+   "v": "2.3.33",
+   "date": "2026-02-08",
+   "text": "Fast-paced cooking fun with fresh content, new cities and tasty challenges—come back to Cooking Marina!",
+   "yt": "fmT_XgdZvuw"
+  },
+  "com.h73.jhqyna": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "1. Visional Wheel S5 „Dissonant Resonance\" bricht auf – The Echo und Dissonant Husk erscheinen;\n2. Resonant Movements: läute die Echoglecke, besiege die Dissonant Army, triff Noten zum Stimmen;\n3. 4-Spieler-Dungeon The Echo War, zwei Schwierigkeiten;\n4. Dissonant Dust, Resonance Box und weitere Belohnungen, dazu Silent Statue und Rhythm-Affixe;\n5. Festungsset überarbeitet, Balance besser; 11 Outfits färbbar;\n6. Shop: Lightforge-Kiste, Zeitkisten-Tausch, Rückkehrer;\n7. Feinschliff und Bugfixes.",
+   "yt": "YHtEri8vJmI"
+  },
+  "com.FoxieGames.DinoProject": {
+   "v": "2.31",
+   "date": "2025-11-18",
+   "text": "Version 2.31\n- CLOUD SAVE! Login using a Google Play Games account and your save data will be linked to the account.\n- PVP CHESTS! Earn PvP chests by winning Team PvP matches.\n- Name your dinos! Give each dino a unique name in the dino menu\n- Tamed dinos with no habitat now remain in the pen without escaping!\n- Habitat research tasks have been removed, building and upgrading are now all unlocked at Rank 4.\n- Updated for Android 15",
+   "yt": "sZUL-01zI_U"
+  },
+  "com.nekki.shadowfight": {
+   "v": "2.45.0",
+   "date": "2026-07-06",
+   "text": "* Fehlerkorrekturen\n* Optimierung\n\nFür eine vollständigere Version der Patch-Notizen treten Sie bitte unseren sozialen Medien bei\nDiscord: https://discord.gg/shadowfight \nFacebook: https://www.facebook.com/shadowfight2shades/",
+   "yt": "hVy58hG30zM"
   },
   "com.kabam.marvelbattle": {
    "v": "60.0.0",
@@ -656,10 +1412,94 @@
    "text": "Ein neuer DOOM, ein Bankett, ein 12-jähriges Jubiläum und vieles mehr erwarten dich in diesem spannenden Update. Wehre die Doombots ab, erobere das Schlachtfeld von einer Doom-Variante zurück und trainiere dabei unter der Anleitung eines anderen Victors.\n\nSchau dir alle spannenden Updates auf playcontestofchampions.com an.",
    "yt": "rifQQXpTqV0"
   },
-  "com.jds.batim": {
-   "v": "2.1.0",
-   "date": "2026-06-25",
-   "text": "Achievements and Traditional Chinese support have been added, with localisation updates and improvements for all existing languages. Introduced several quality of life improvements, including increased Syringe and Plunger weapon range and Xbox controller support. This also includes a wide range of bug fixes and stability improvements.",
+  "com.halfbrick.dantheman": {
+   "v": "1.14.15",
+   "date": "2026-12-14",
+   "text": "- Dein Held, dein Hautton: Wähle den Hautton deines individuellen Charakters.\n- Verbesserte Übersetzungen in allen Sprachen.\n- Fehlerbehebungen.",
+   "yt": "qVzoSgb3rPE"
+  },
+  "com.wb.goog.mkx": {
+   "v": "7.4.1",
+   "date": "2026-10-27",
+   "text": "Update 7.4.1 behebt die folgenden Probleme:\n- Die Herausforderung „Alle täglichen Aufgaben abschließen“ wurde nicht als abgeschlossen markiert, obwohl alle täglichen Aufgaben erledigt waren\n- Bei Runenpaketen wurde „Kostenlos“ anstelle der Anzahl der verfügbaren Pakete angezeigt\n- „Fusion X“-Effekte funktionierten nicht ordnungsgemäß bei den Ausrüstungsgegenständen „Ausrüstung des Hordenhäuptlings“ (Horde Chief's Paraphernalia) und „Edenianische Armbänder“ (Edenian Bracelets)",
+   "yt": "BPtBbi_o8-k"
+  },
+  "com.mortal.battle.legend.fighter": {
+   "v": "1.99.1",
+   "date": "2026-12-12",
+   "text": "- Fixed minor bugs\n- Added multilingual support\n- Improved performance and stability",
+   "yt": ""
+  },
+  "air.com.ubisoft.brawl.halla.platform.fighting.action.pvp": {
+   "v": "11.02.2",
+   "date": "2026-12-10",
+   "text": "Brawlhalla x My Hero Academia\nMidoriya, Bakugo und Todoroki mischen sich als mythische Crossover in den Kampf ein – mit animierten Waffenskins, neuen Bild- und Klangeffekten und vielem mehr.\nVerdiene dir My-Hero-Academia-Emojiskins\nBrawhallidays 2026\nKostenlose Eventgegenstände\nKampfpass Klassisch 9\nWeitere Informationen unter brawlhalla.com/news",
+   "yt": "iiBAHyx8NBk"
+  },
+  "com.bandainamcoent.dbgekishinsquadra": {
+   "v": "1.7.20",
+   "date": "2026-10-27",
+   "text": "Korrekturen für mehrere Probleme",
+   "yt": "rm03tg86sq0"
+  },
+  "com.wb.goog.injustice.brawler2017": {
+   "v": "6.9.0",
+   "date": "2026-12-07",
+   "text": "Dieses Update enthält ZWEI neue legendäre Helden! Nutzt die Macht von Green Lanterns Ring und bereitet euch auf unsterbliche Monster von DC vor! Direkt aus der „Lanterns“-Serie von DC Studios erscheint der legendären Green Lantern Guy Gardner, inspiriert von seinen Auftritten im DC-Universum. Er verstärkt John Stewart und Hal Jordan und startet Spezialevents, inklusive einer neuen Atrocitus-Invasion! Aus dem Todessumpf erhebt sich Solomon Grundy, während DC-Superschurken Halloween übernehmen.",
+   "yt": "zR9bX3BQaPo"
+  },
+  "com.darkcurry.darksteel": {
+   "v": "1.26",
+   "date": "2026-08-08",
+   "text": "Neu in 1.26\n- Bots zur Arena hinzugefügt\n- NPC-Kämpfe verbessert\n- Separate Vibrationseinstellungen\n- Inaktive Charaktere entfernt\n- Fehlerbehebungen und Verbesserungen",
+   "yt": "v3JES250VNM"
+  },
+  "com.madmantragames.kamla": {
+   "v": "1.94",
+   "date": "2026-08-22",
+   "text": "Small Tweaks :)",
+   "yt": "2pjU7T_O8zM"
+  },
+  "com.madfingergames.deadtrigger2": {
+   "v": "3.1.8",
+   "date": "2026-11-23",
+   "text": "Tolle Neuigkeiten! Wir haben Update 3.1.8 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit.",
+   "yt": ""
+  },
+  "com.madfingergames.deadtrigger": {
+   "v": "2.3.5",
+   "date": "2026-12-11",
+   "text": "Tolle Neuigkeiten! Wir haben Update 2.3.5 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit.",
+   "yt": "tuqEk0CtFyM"
+  },
+  "com.pikpok.dr2.play": {
+   "v": "1.89.2",
+   "date": "2026-12-14",
+   "text": "Fehlerbehebungen und Leistungsverbesserungen.",
+   "yt": "W85nPRMRcUo"
+  },
+  "com.devolverdigital.carrion": {
+   "v": "1.0.44",
+   "date": "2026-08-10",
+   "text": "",
+   "yt": "M6NOM2-UZdw"
+  },
+  "com.haiku.adventure.escape.game.mystery.stories": {
+   "v": "42.00",
+   "date": "2026-11-16",
+   "text": "Eine neue Krankenschwester, ein tödliches Fieber und ein Arzt mit Biss. Enthülle die Geheimnisse des Clemency-Hospitals in Dr. Acula – jetzt im Vorabzugang!\n\nKauf das VIP-Paket und spiel sofort und schalte außerdem Nachttransfusion frei, ein exklusives Bonuskapitel als Vorgeschichte. Dr. Acula lässt sich ab dem 17. Dez. mit Schlüsseln freischalten.",
+   "yt": "TjjjSGdIe4w"
+  },
+  "com.MegaJoy.HorrorPuzzle68": {
+   "v": "1.59",
+   "date": "2026-12-14",
+   "text": "- Zeitlich begrenzte Weihnachts- und Neujahrspakete kommen bald!\n- Flüssigerer Spielstart.\n- Grafikfehler in einigen Leveln behoben.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
+   "yt": ""
+  },
+  "com.murder.hill": {
+   "v": "1.0.5",
+   "date": "2026-12-11",
+   "text": "BIG UPDATE: \"Searching for Olivia - Part 1\"\n\nThe mystery of the mysterious town continues! Explore 3 brand-new locations and uncover what happened to Olivia:\n- Amusement Park\n- Mountain Campsite\n- Farm\n- +120 new quests\n- 10+ new weapons and tools\n- More raids, more action!\n\nUpdate the game now and start uncovering the mysteries!",
    "yt": ""
   },
   "com.Goblinz.TrueFear": {
@@ -668,11 +1508,29 @@
    "text": "Android SDK was updated to version 26",
    "yt": "-oCnb5v5VAI"
   },
-  "com.eyesthegame.eyes": {
-   "v": "8.4.14",
-   "date": "2026-12-11",
-   "text": "In der Villa kannst du Türen einen Spalt aufdrücken und hindurchspähen. Manchmal bewegt sich eine Türklinke von selbst.\nDie Uhr in der Villa zeigt jetzt deine Ortszeit an und schlägt zu jeder vollen Stunde.\nDie Grammophone in der Villa und im Krankenhaus spielen ihre Aufnahmen wieder vollständig ab.\nWenn ein Blitz den Flur oben in der Villa erhellt, passiert etwas\nEinige der alten Klappergeräusche in der Villa sind zurück, darunter das des alten Computers auf dem Schreibtisch im Büro.",
-   "yt": "-ltP5gATpY8"
+  "com.game.tombbusters": {
+   "v": "1.34.29.003",
+   "date": "2026-11-25",
+   "text": "New Employee, New Outfits & More!\nMeet White Night, the newest employee at Tomb Busters! Discover his unique abilities and uncover the secrets behind his mysterious past.\nMia's Legendary Outfit, Unrusted Innocence, and Ms.7's limited Prankster outfit are also here, bringing fresh new looks to the Company!\nPlus, try different characters during the limited-time trials and explore their unique abilities. Don't miss the Double Golden Treasure Drops event for more loot on your adventures!",
+   "yt": "SozbL_ez72Y"
+  },
+  "com.playdead.limbo.full": {
+   "v": "1.38",
+   "date": "2026-11-19",
+   "text": "- minor improvements",
+   "yt": "Y4HSyVXKYz8"
+  },
+  "com.feralinteractive.alienisolation_android": {
+   "v": "1.4.3RC1",
+   "date": "2026-09-10",
+   "text": "• Behebt eine Anzahl kleinerer Probleme",
+   "yt": "fEb5PP1c-uk"
+  },
+  "com.Goblinz.TrueFear3": {
+   "v": "1.1.129",
+   "date": "2026-12-07",
+   "text": "Android SDK was updated to version 26",
+   "yt": "1oRXOQYAfOo"
   },
   "air.com.hfg.scarysneak": {
    "v": "15.2",
@@ -680,34 +1538,16 @@
    "text": "Täglicher Gratis-Dreh hinzugefügt!\nGenieße ein werbefreies Erlebnis!",
    "yt": ""
   },
-  "com.pikpok.dr2.play": {
-   "v": "1.89.2",
-   "date": "2026-12-14",
-   "text": "Fehlerbehebungen und Leistungsverbesserungen.",
-   "yt": "W85nPRMRcUo"
-  },
-  "com.madmantragames.kamla": {
-   "v": "1.94",
-   "date": "2026-08-22",
-   "text": "Small Tweaks :)",
-   "yt": "2pjU7T_O8zM"
-  },
-  "com.madfingergames.deadtrigger": {
-   "v": "2.3.5",
-   "date": "2026-12-11",
-   "text": "Tolle Neuigkeiten! Wir haben Update 2.3.5 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit.",
-   "yt": "tuqEk0CtFyM"
-  },
   "com.agaming.reporterii": {
    "v": "1.52",
    "date": "2026-10-05",
    "text": "- Improved graphics and performance. \n- Fixed game crashes on newer Android versions.",
    "yt": "RYc0r5f8t8Q"
   },
-  "com.madfingergames.deadtrigger2": {
-   "v": "3.1.8",
-   "date": "2026-11-23",
-   "text": "Tolle Neuigkeiten! Wir haben Update 3.1.8 voller Verbesserungen und Fehlerbehebungen veröffentlicht.\nTeilt uns auf jeden Fall eure Meinung zu diesem Update mit.",
+  "com.jds.batim": {
+   "v": "2.1.0",
+   "date": "2026-06-25",
+   "text": "Achievements and Traditional Chinese support have been added, with localisation updates and improvements for all existing languages. Introduced several quality of life improvements, including increased Syringe and Plunger weapon range and Xbox controller support. This also includes a wide range of bug fixes and stability improvements.",
    "yt": ""
   },
   "com.agaming.mentalhospitaliv": {
@@ -716,29 +1556,71 @@
    "text": "- Game stability improved on some devices.\n- Improved textures.\n- Minor fixes and improvements.",
    "yt": "wbnuR716Wcs"
   },
-  "com.haiku.adventure.escape.game.mystery.stories": {
-   "v": "42.00",
-   "date": "2026-11-16",
-   "text": "Eine neue Krankenschwester, ein tödliches Fieber und ein Arzt mit Biss. Enthülle die Geheimnisse des Clemency-Hospitals in Dr. Acula – jetzt im Vorabzugang!\n\nKauf das VIP-Paket und spiel sofort und schalte außerdem Nachttransfusion frei, ein exklusives Bonuskapitel als Vorgeschichte. Dr. Acula lässt sich ab dem 17. Dez. mit Schlüsseln freischalten.",
-   "yt": "TjjjSGdIe4w"
+  "com.eg.antarctica88pro": {
+   "v": "1.9.0",
+   "date": "2026-12-08",
+   "text": "❄️ In der Antarktis ist das ganze Jahr Winterspaß… trotzdem wünschen wir dir frohe Weihnachten und einen guten Rutsch! 🎄\nNeu in Antarctica 88 PRO:\n🌍 Bessere Übersetzungen in allen Sprachen\n🐞 Einige Fehler behoben\n⚡ Bessere Optimierung – das Spiel läuft flüssiger\n👀 Während du auf der Station frierst, arbeiten wir an unserem nächsten Spiel – MR404 😈 Verfolge die Entwicklung auf unseren Social-Media-Kanälen!\nUnterstütze uns mit einer Bewertung 🙏",
+   "yt": "UjiHpiE4ZfY"
   },
-  "com.scottgames.fivenightsatfreddys": {
-   "v": "2.0.7",
-   "date": "2025-09-08",
-   "text": "- Updated the Google Play Billing library\n- Updated the target API level",
+  "com.craft.city.blockbuilder.pro": {
+   "v": "0.6.5",
+   "date": "2026-11-19",
+   "text": "",
    "yt": ""
   },
-  "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.59",
+  "com.mmircil.cnb2": {
+   "v": "1.26.51.1",
+   "date": "2026-12-12",
+   "text": "Fixed menus that could stop responding to taps. Store pictures now load again by themselves after a connection drop, a download cut off halfway starts over, and download errors say what went wrong. Updated store worlds and add-ons are downloaded again, so you get the fixed versions. Coins arrive as soon as a payment finishes. Your name and skin are kept after a restart, the game comes back after you lock the phone, and the special first-world seed is given only once.",
+   "yt": ""
+  },
+  "com.diamond.city.house.best.building.craft.vip": {
+   "v": "9111",
+   "date": "2026-09-11",
+   "text": "",
+   "yt": ""
+  },
+  "com.tellurionmobile.realmcraft": {
+   "v": "6.7.1",
+   "date": "2026-12-15",
+   "text": "Version 6.7 ist da! Koop-Modus ist da: Freunde können sich zusammentun und gemeinsam in einer Welt Spaß haben. Zufällige Strukturen erscheinen in der Landschaft, jede Expedition kann mit einem Glücksfund enden. Kerzen erhellen gemütliche Ecken jeder Basis, weicher Pulverschnee verschluckt Unvorsichtige. Der Nebel sieht besser aus, die Steuerung wurde überarbeitet, Blocktexturen lassen sich im Hauptmenü wechseln. Optimierungen sorgen für schnelleren Start und flüssigeres Spiel.",
+   "yt": ""
+  },
+  "zombie.survival.craft.z": {
+   "v": "1.55.1",
+   "date": "2026-12-15",
+   "text": "– Weihnachten kommt ins Ödland! Hilf den Nomaden, der Kälte auf der Schneebedeckten Farm zu entkommen.\n– Triff die neue Begleiterin, Nomadin, die dir gegen Monster hilft. Diese rüstige Dame bekämpft Horden und öffnet gefrorene Truhen.\n– Nomadenzelt — eine einzigartige Belohnung, mit der du die Söldnerin in deiner Basis platzieren kannst.\n– Hol dir während des Events Reparaturstation, Recycler und Kohledepot. Und natürlich lassen wir dich nicht ohne Weihnachtsgeschenke, oder?",
+   "yt": ""
+  },
+  "com.dxx.firenow": {
+   "v": "5.5.1",
    "date": "2026-12-14",
-   "text": "- Zeitlich begrenzte Weihnachts- und Neujahrspakete kommen bald!\n- Flüssigerer Spielstart.\n- Grafikfehler in einigen Leveln behoben.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
+   "text": "- Kapitel 361–365 und ihre Herausforderungskapitel wurden hinzugefügt.\n- Reittier-Limit-Verstärkung und universelles Reittierkomponenten-Modul erscheinen bald.\n- Saisonaler Überlebenden-Rotationsmodus kommt bald zu Operation Rückzug.\n- Neue Sets für Benutzerdefinierte Sammlung\n- Weihnachtsglücksanstieg, Wintergewässer-Karneval und weitere Events erwarten dich für eine gemütliche Winterzeit!",
+   "yt": "0S0J2sbjZTw"
+  },
+  "com.movile.playkids.voxel": {
+   "v": "3.8.7",
+   "date": "2026-12-01",
+   "text": "Weihnachten im Schneedorf ist da!\n\nSpiele vom 1. Dezember bis 31. Januar und hol dir festliche Belohnungen!\n\n* Triff den Weihnachtsmann und Elf Jelly Bean, dazu neue Gebäude und funkelnde Blöcke.\n* Kümmere dich um Rentier Comet und Pinguin Popsicle, deine neuen Haustiere!\n* Mit der Magischen Schneekugel lässt du es schneien, machst Freunde zu Schneemännern und frierst Seen zum Eislaufen ein!\n\nNoch mehr Überraschungen warten auf dich. Entdecke sie alle!",
+   "yt": "U9iVL0SDeUI"
+  },
+  "com.hsyecheng.blockworldcraft": {
+   "v": "1.5.10",
+   "date": "2026-11-12",
+   "text": "Bug fixes and performance improvements.",
    "yt": ""
   },
-  "com.game.tombbusters": {
-   "v": "1.34.29.003",
-   "date": "2026-11-25",
-   "text": "New Employee, New Outfits & More!\nMeet White Night, the newest employee at Tomb Busters! Discover his unique abilities and uncover the secrets behind his mysterious past.\nMia's Legendary Outfit, Unrusted Innocence, and Ms.7's limited Prankster outfit are also here, bringing fresh new looks to the Company!\nPlus, try different characters during the limited-time trials and explore their unique abilities. Don't miss the Double Golden Treasure Drops event for more loot on your adventures!",
-   "yt": "SozbL_ez72Y"
+  "com.craftland.sandboxworld": {
+   "v": "5102-a",
+   "date": "2026-07-16",
+   "text": "",
+   "yt": ""
+  },
+  "com.studiowildcard.arkuse": {
+   "v": "1.10629",
+   "date": "2026-11-18",
+   "text": "Improved in-game store accessible from a new tab in your inventory screen!\nImproved Daily & Monthly Keys UI and moved redemption to the in-game store\nFix for Single Player save loss scenarios\nFixed custom recipe UI\nCrash and stability fixes",
+   "yt": "vg7c5ap5js8"
   },
   "com.mega_play_games.ocean.raft.shark.craft.survival_games.crafting.building.last_day.survive.fishing.hungry": {
    "v": "368",
@@ -746,263 +1628,119 @@
    "text": "Multiplayer - list of rooms and the ability to connect to iOS devices via ID\nSlightly adjusted balance of fire, loot, and shark damage and timing\nVarious minor bug fixes",
    "yt": "NZDcXrEkcmw"
   },
-  "crafterok.survival.gamefirst": {
-   "v": "2.2.65",
-   "date": "2026-11-27",
-   "text": "Unterstützung für kabellose Controller und flüssigeres Spielen.",
-   "yt": ""
-  },
-  "com.action.survival.craft.rpg": {
-   "v": "5.7",
-   "date": "2026-03-30",
-   "text": "Trefft das Hotfix-Update: \n- Probleme im Zusammenhang mit dem Bewertungsfenster der App, dem Sprachwechsel und den Benachrichtigungen wurden behoben",
-   "yt": "a-j36w-AU44"
-  },
-  "com.WinterCraft.ForestSurvival": {
-   "v": "1.2.0.4",
-   "date": "2026-11-06",
-   "text": "- Neue Erfolge hinzugefügt\n- Fehlerbehebungen und Optimierungen",
-   "yt": ""
-  },
-  "com.survivor.craft": {
-   "v": "2.15.1",
-   "date": "2026-10-13",
-   "text": "",
-   "yt": ""
-  },
-  "com.candyrufusgames.survivalcraft2": {
-   "v": "Varies with device",
-   "date": "2026-12-14",
-   "text": "Added multiplayer, up to 32 players in a world",
-   "yt": ""
-  },
-  "com.SerhiiHryn.SurvivalIsland": {
-   "v": "1.8.2",
-   "date": "2025-10-28",
-   "text": "- Bug fixes",
-   "yt": ""
-  },
-  "com.tenstudio.craftbornwilds": {
-   "v": "1.0.5",
-   "date": "2026-10-27",
-   "text": "- Improved block placement responsiveness for quick taps and slight finger movements.\n- Fixed Recall Stone and Teleport Anchor being blocked by distant bosses.\n- Compacted health, hunger, and thirst bars to free up screen space.\n- Improved stability when loading the game interface.",
-   "yt": "6waYLrD18NU"
-  },
-  "com.pixelkeep.taptapsurvival": {
-   "v": "1.1.47",
-   "date": "2026-07-05",
-   "text": "⭐ Bug fix: Rewarded ads sometimes did not give rewards\n⭐ Fast Loading\n⭐ Prestige\n⭐ Tournament\n⭐ Iron Bug Fix\n⭐ Starter Pack Fix\n⭐ Daily Ads Fix\n⭐ Prestige Balancing\n⭐ Field Bug Fix",
-   "yt": "LsrtYq47mc4"
-  },
-  "com.KG.Craftix": {
-   "v": "Varies with device",
-   "date": "2026-12-15",
-   "text": "The New Year update is live!\nDiscover the Ice Lord armor set, new skins, quests, and more!",
-   "yt": ""
-  },
-  "com.candyrufusgames.survivalcraft": {
-   "v": "1.29.57.1",
-   "date": "2026-11-10",
-   "text": "Updated for latest Android",
-   "yt": ""
-  },
-  "com.candyrufusgames.survivalcraft2trial": {
-   "v": "Varies with device",
-   "date": "2026-12-15",
-   "text": "Added multiplayer",
-   "yt": "TA__7nTBUHY"
-  },
-  "com.craftingblock": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "",
-   "yt": "cxNg982JXo4"
-  },
-  "com.dbSoftware.sievolve": {
-   "v": "0.4.0",
-   "date": "2026-11-16",
-   "text": "Bug fixes",
-   "yt": ""
-  },
-  "com.stoneage.privatesub": {
-   "v": "1.189",
-   "date": "2026-12-07",
-   "text": "– Fehler behoben und Stabilität der Anwendung verbessert",
-   "yt": "6h9TiYuqKkk"
-  },
-  "com.supercell.clashofclans": {
-   "v": "19.32.21",
-   "date": "2026-12-11",
-   "text": "Fehlerbeh. und Verbesserungen\n\n· Spielfehler ade: Im letzten Update wurden zahlreiche Bugs ausgemerzt.\n\n· Hochqualitativ: Im letzten Update wurden zahlreiche Quality-of-Life-Verbesserungen eingeführt.",
-   "yt": "T1OlFF2OJmA"
-  },
-  "com.rome.caesar.war.strategy.conqueror.games": {
-   "v": "1361",
-   "date": "2026-12-09",
-   "text": "[Neues Level]\nDas neue Level 23-1 ist erschienen\n[Neues Paket]\nDecebalus & dakische Bogenschützen\n[Sonstiges]\nFehlerbehebungen und Optimierungen von Spieldetails",
-   "yt": "pk2IfRweQmo"
-  },
-  "com.geargames.aow": {
-   "v": "6.11.26",
-   "date": "2026-12-14",
-   "text": "Folgende Fehler wurden behoben:\n- Desynchronisation im Kampf bei aktiver Psion-Fähigkeit\n- Fehler bei Beschriftungen und Fraktionszuordnungen von Waren im Shop und auf dem Schwarzmarkt\n- Fehlerhafte Titel, Beschriftungen, Filter und Bannertexte im Shop und im Aktionsfenster\n- \"null\" in übersetzten Chatnachrichten\n- Die Sprachausgabe des Skorpions wurde aktualisiert\n- Im Support-Chat können nun Bilder gesendet und angesehen werden\n- Fehlerhafte Anzeige eroberter Punkte im Kriegsnebel",
-   "yt": "zSeph8Jzopc"
-  },
-  "com.fun.lastwar.gp": {
-   "v": "1.0.373",
-   "date": "2026-12-09",
-   "text": "Fehlerbehebungen:\nDie Beschreibung von MURPHYs Fähigkeit [Stellung halten] wurde korrigiert. Sie stellt nun klar, dass die Fähigkeit auf deine vordere Reihe einschließlich Overlord wirkt. Der tatsächliche Effekt bleibt unverändert.",
-   "yt": ""
-  },
-  "com.riotgames.league.teamfighttactics": {
-   "v": "19.1-6086653",
+  "com.bethsoft.falloutshelter": {
+   "v": "2.8.0",
    "date": "2026-12-04",
-   "text": "„TFT: Prismatische Tour“ beginnt jetzt! Wähle aus 94 Champions und schalte sie frei, um dein Spielfeld und deinen Track zu gestalten, indem du über 20 Musikgenres kombinierst. \n\nAuf der Webseite von TFT findest du die vollständige Liste aller Änderungen.",
-   "yt": "PjJKr0J8OUY"
+   "text": "Vault‑Tec hat deinem Vault mächtige Instituts-Technologie anvertraut. Hüte sie um jeden Preis!\n\n- Verhindere, dass das Institut sich in die Geschäfte von Vault‑Tec einmischt.\n- Sammle Fusionskerne aus dem Ödland und durch Bündnisse, um das Institut-Wissenschaftsglücksrad anzutreiben.\n- Schließe Herausforderungen ab, um Kellogg freizuschalten und ihn mit seiner Seitenwaffe wiederzuvereinigen.\n- Lass dich in Concord nieder, indem du das einzigartige Design für deine normalen Vaults freischaltest.",
+   "yt": "HY4jCjufLG8"
   },
-  "com.supercell.clashroyale": {
-   "v": "17.456.261206",
-   "date": "2026-11-27",
-   "text": "Neues Update: KAMPF DEM FESTTAGSGEIST!\nCHAMPION: Der Barbarenkönig wird wütend, wenn Gegner gespielt werden.\nENTWICKLUNG: Bogenschützen-Königin, der erste Evo-Champion! Ihre zwei Schleichschützen teilen ihre Fähigkeit.\nC.H.A.O.S.: Mit dem vierten Modifikator bekommt dein erster ein legendäres Upgrade.\nKOMBOTAKTIKEN: Barbarenkönig-Herrscher, das 2-Eigenschaften-System ist zurück, Herrscherquests 2.0 und mehr\nNEUER SAISON-REITER: Entdecke Neues und Anstehendes.\nFehlerbehebungen und Verbesserungen",
-   "yt": "O5yNG1XkL2A"
+  "com.heliogames.westland": {
+   "v": "12.7.0",
+   "date": "2026-12-10",
+   "text": "Die Feiertage kommen nach Westland Survival! Baue deinen Festtagsbaum und verbessere ihn für tägliche Geschenke. Feiere vom 11. Dezember bis 1. Januar beim Winterfestival mit! Verdiene Goldene Bäume und Feuerwerkskörper, besuche zwei Festival-Läden und gewinne Festtagsbelohnungen, darunter einen Eisbären als Haustier. Überspringe knifflige Aufgaben des Saisonalen Pfads mit Feuerwerkskörpern. Am 14. Dezember kehrt Gold der Gesetzlosen zurück: mit neuer Prospektor-Rolle, Schneekarte und Upgrades!",
+   "yt": "53p8IJrjOFQ"
   },
-  "com.proximabeta.aoemobile": {
-   "v": "1.15.103.0",
+  "com.block.craft.world.sandbox.survival.simulator.crafting.building": {
+   "v": "1.6.92",
    "date": "2026-11-13",
-   "text": "[Updates]\n1. Neuer Modus: Chaos-Riss.\n2. Neue Funktion: Automatische Verlagerung für Anfänger.\n3. Neuer Anpassungstyp: Gouverneurkarte.\n4. Neuer Anpassungstyp: Verlagerer-Effekt.\n\n[Optimierungen]\n1. Einige Systemfunktionen und Modi wurden optimiert.\n\n[Fehlerbehebungen]\n1. Einige bestehende Bugs wurden behoben.",
-   "yt": "fMSdCAL34Ak"
+   "text": "Drachen hinzugefügt! Jetzt kannst du mit deinem Drachen durch die Welt fliegen und auf Mobs schießen. Viele Fehler wurden behoben, an der Optimierung gearbeitet und einige Mechaniken verbessert.",
+   "yt": "FX6klFsfOww"
   },
-  "com.totalbattle": {
-   "v": "351.0.163-release",
+  "com.survival.craft.building.master": {
+   "v": "1.50",
+   "date": "2026-11-04",
+   "text": "",
+   "yt": ""
+  },
+  "com.catsbit.oxidesurvivalisland": {
+   "v": "1.23.12092",
+   "date": "2026-12-12",
+   "text": "📍 Kartenmarkierungen: privat, für Gruppe und Clan\n🎒 Sprengladung für Raids, bei Fehlzündung wieder aufhebbar\n🛡️ Schutz vor Offline-Raids für Basen\n🪜 Holzleiter für Wände, beidseitig nutzbar\n🔗 Neue Bauteile: Maschendrahtzaun und Tor\n🚪 Metall- und Panzerluken neu ausbalanciert\n🛠️ Baufehler, Tier-Hitboxen, Parkour und Botverhalten korrigiert; weniger Hänger",
+   "yt": "zXyk6RvkJns"
+  },
+  "com.sybogames.subway.surfers.game": {
+   "v": "Varies with device",
    "date": "2026-12-08",
-   "text": "Bugfixes und Stabilitätsverbesserungen.\nWir würden uns sehr über dein Feedback und deine Anregungen freuen. Bitte sende sie an support@totalbattle.com",
-   "yt": "4x8bbLHoYRo"
-  },
-  "com.innogames.foeandroid": {
-   "v": "1.349.15",
-   "date": "2026-12-02",
-   "text": "Das Winter-Event kommt nach Forge! Besuche Häuser, verdiene Kalenderschlüssel, schließe Quests und Rivalen-Herausforderungen ab und sieh zu, wie Schnee deine Stadt bedeckt! Verpasse nicht die neuen winterlichen Gebäude, die wir für dich vorbereitet haben. Außerdem machen es unsere kürzlich eingeführten Funktionen zur Gebäudeverwaltung einfacher denn je, deine Stadt in Bestform zu halten!",
-   "yt": "omq7oyZGJD0"
-  },
-  "com.abuksigun.rpg_prototype": {
-   "v": "1.4.0r1",
-   "date": "2026-10-10",
-   "text": "• Gewertete Spiele: 1v1 und Teamkämpfe direkt aus dem Hauptmenü\n• Ligen und Titel\n• Rangliste im Hauptmenü\n• 7 neue Kampagnenmissionen\n• Kronen für abgeschlossene Kampagnenmissionen\n• Hardcore-Modus in der Kampagne: Feinde treffen härter und greifen öfter an\n• Level-Editor: Symmetrie, Raster und Wiederherstellen",
-   "yt": "38ahqsyuWfA"
-  },
-  "com.gameloft.android.ANMP.GloftGHHM": {
-   "v": "Varies with device",
-   "date": "2026-12-11",
-   "text": "Das Schwert ist aus dem Stein gezogen. Camelot zieht in den Krieg.\n\n- König Arthur. Der Junge, der die Klinge befreite, tritt als neuer Kommandant deinen Reihen bei, an seiner Seite Merlin und Morgana, alle mit mythischer Macht.\n- Erbstücke. Relikte, gebunden an die Legenden, die sie tragen. Schalte sie frei und verbessere sie, um ihre Träger im Kampf zu stärken.\n- Kommandanten-Klasse. Eine neue Champion-Klasse für deine Heerführer, und die bestehenden erreichen neue Höhen.\n\nLang lebe der König!",
-   "yt": "bf_S073JzBY"
-  },
-  "azurgames.idle.war": {
-   "v": "3.4.1",
-   "date": "2026-11-26",
-   "text": "Players will be able to earn status rewards: avatar frames that showcase their achievements.\nWe’re also continuing to squash bugs and optimize performance for a smoother, more stable gameplay experience.",
-   "yt": "lHeht0gkV38"
-  },
-  "com.ea.game.pvzfree_row": {
-   "v": "3.19.0",
-   "date": "2026-11-10",
-   "text": "Hallo Pflanz-Genies! Wir haben uns die Hirne zermartert und hinter den Kulissen einige Updates und Verbesserungen vorgenommen, mit denen der Kampf gegen die Zombies noch schöner wird. Wie immer sagen wir vielen Dank fürs Spielen!",
-   "yt": "ZTU3oDHveM8"
-  },
-  "com.gameloft.android.ANMP.GloftW2HM": {
-   "v": "8.8.0",
-   "date": "2026-12-14",
-   "text": "Neues Update! Genießt neue Funktionen, Fehlerbehebungen und Verbesserungen.",
-   "yt": "3FDr-MFgOkg"
-  },
-  "com.simutronics.b17": {
-   "v": "7.9.0",
-   "date": "2026-12-04",
-   "text": "- Fehlerbehebungen und UI-Änderungen",
-   "yt": "HDHgiUJwAvs"
-  },
-  "com.ea.game.simcitymobile_row": {
-   "v": "1.86.1.17001155",
-   "date": "2026-12-10",
-   "text": "Tauchen Sie mit der nächsten Bürgermeister-Pass-Saison in eine Ära der Eleganz ein!\n\n*Bürgermeister-Pass-Saison: La Belle Époque – Erleben Sie Pariser Eleganz und schalten Sie Wahrzeichen frei!\n*Palais de la Nouveauté – Durch das Verbessern dieses Einkaufspalasts erleben Sie die Belle Époque!\n*Aufgaben anheften – Behalten Sie Ihre Ziele im Auge! Heften Sie Wohngebäude-Verbesserungen an, um genau hervorzuheben, welche Gegenstände Sie als Nächstes herstellen müssen.\n\nViel Spaß beim Bauen!",
-   "yt": "R7Or3uif2FA"
-  },
-  "com.ea.games.simsfreeplay_row": {
-   "v": "119.0.286149",
-   "date": "2026-11-13",
-   "text": "Sul Sul! FreePlay-Festlichkeiten bringt unsere Feier zum 15. Geburtstag nach Sim Town!\n\nTauche ein in eine Welt voller Geburtstagspartys, Gratisgeschenke und gemütlicher Winterfeiern.\n- Events zum 15. Geburtstag: Hole dir tägliche Geschenke, schalte die Plumbob-Villa frei und feiere mit deinen Sims!\n- Feiertagsquests: Rette die Feiertage und erringe festliche Belohnungen!\n- NEU! Saisonpässe: Schalte zwei neue Saisonpässen mit Geburtstags- und Feiertagsobjekten frei!\n\nDie Festtage haben begonnen!",
-   "yt": "cJlUvJio0dM"
-  },
-  "com.outerminds.tubular": {
-   "v": "2.93.0",
-   "date": "2026-12-11",
-   "text": "Feierliches Festtags-Update\nNeue Masken für die Feier\nNeue Token-Track-Elemente",
-   "yt": "oZUsF8Pa13I"
-  },
-  "com.HoYoverse.Planet": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "Das galaktische Cozy-Life-Sim-Spiel von HoYoverse",
+   "text": "- Eine neue Saison ist da! Schalte King, den selbsternannten Comedystar, samt Outfits und Headliner Board frei.\n- Weihnachten ist endlich da! Erkunde den verschneiten Stadtteil Frostline, nimm an Yule Run teil, den Weekly Wonders zu Weihnachten, und sammle Marken für den Markenshop.\n- Neu: Owning the City! Sammle Hype, werde Top Dog, erobere die neue Stadtkarte und verteidige dein Revier gegen Rivalen.\n- Läute das neue Jahr mit besonderen Pack-Angeboten ein.\n- Neue Saison ab 30. Dezember!",
    "yt": ""
   },
-  "com.supermarkettycoon.idle": {
-   "v": "1.0.76",
-   "date": "2026-12-10",
-   "text": "Inhaltsreicher und in der Lage, ein paar fehler zu reparieren.",
-   "yt": ""
+  "com.robtopx.geometryjumplite": {
+   "v": "2.2.148",
+   "date": "2026-10-21",
+   "text": "Update 2.209:\n- Platformer Saving\n- Death Tracking\n- Death Markers\n- Custom Platformer Controls\n- Emotes :D\n- News tab\n- Improved Options and navigation\n- Bug fixes, tweaks and more!",
+   "yt": "k90y6PIzIaE"
   },
-  "com.trophygames.truckmanager": {
-   "v": "1.5.7",
-   "date": "2026-12-10",
-   "text": "Bug fixes and performance improvements.",
-   "yt": "b_aF52UccY8"
+  "com.sega.sonicdash": {
+   "v": "10.9.0",
+   "date": "2026-12-08",
+   "text": "Neues Inhaltsupdate, 2 neue Charaktere kommen zu Sonic Dash:\nDer epische Deadshot Metal Sonic!\nDer legendäre Angry Birds Bomb in limitierter Edition!\nUpdates für das Belohnungssystem und die Booster-Pakete!",
+   "yt": "XuCHvxzaysY"
   },
-  "com.shimmergames.tenants.gp": {
-   "v": "1.108.5.2",
-   "date": "2026-11-20",
-   "text": "1. Black Friday steht vor der Tür! Freu dich auf zeitlich begrenzte Überraschungen und tolle Belohnungen!\n\n2. Die Namensvergabe wurde für eine einfachere Bedienung optimiert!\n\n3. Einige Spielabläufe und UI-Elemente wurden für eine bessere Bedienung verbessert!\n\n4. Die allgemeine Stabilität und Leistung des Spiels wurden verbessert.",
-   "yt": "mpndX_nKfq4"
+  "com.nintendo.zara": {
+   "v": "3.4.3",
+   "date": "2026-09-14",
+   "text": "Andere Probleme wurden behoben.",
+   "yt": "9WK_XkJNmbc"
   },
-  "com.gamecircus.tycoon": {
-   "v": "3.32",
-   "date": "2026-11-09",
-   "text": "- Neue Links zu Feedback und Hilfecenter",
-   "yt": "TVNCXX-J_aU"
+  "com.FDGEntertainment.redball4.gp": {
+   "v": "1.17.03",
+   "date": "2026-07-23",
+   "text": "Zahlreiche Optimierungen und Bugfixes zur Verbesserung deines Spielerlebnisses.",
+   "yt": "6adrDgBDMQI"
   },
-  "com.fluffyfairygames.idleminertycoon": {
-   "v": "5.71.0",
-   "date": "2026-12-15",
-   "text": "• Auf Idle Earth kommt eine neue Insel an die Oberfläche. Ihre Mysterien werden schon bald aufgedeckt! 🗺️\n• Aktualisierung von Backendsystemen 💻\n\nHast du eine gute Idee? Sende uns eine E-Mail: community@idleminertycoon.com",
-   "yt": "Uj-4A4ECnt4"
+  "com.creations.runnergame": {
+   "v": "2.203",
+   "date": "2026-12-08",
+   "text": "Bug fixes and improvements",
+   "yt": "vJS81m0C0TI"
   },
-  "com.sparklingsociety.cityisland3": {
-   "v": "3.9.0",
-   "date": "2026-03-30",
-   "text": "🔧Einige Anpassungen im Hintergrund, damit Sie das Spiel weiterhin in vollen Zügen genießen können!",
-   "yt": "en5yzkWloyc"
-  },
-  "com.sjkim.retroxel2": {
-   "v": "0.5.12",
-   "date": "2026-11-17",
-   "text": "● Verbesserte App-Stabilität\n● Bibliotheken auf die neuesten Versionen aktualisiert",
-   "yt": ""
-  },
-  "com.os.space.force.galaxy.alien": {
+  "com.crazylabs.lady.bug": {
    "v": "Varies with device",
+   "date": "2026-01-27",
+   "text": "Wir haben ein paar kleine Störungen behoben und das Spiel noch großartiger gemacht! Das Upgraden, Auswählen von Wegen und Freischalten neuer Funktionen ist jetzt reibungsloser als je zuvor. Aktualisiere jetzt und genieße die bisher beste Version!",
+   "yt": "jhBqqGNGLBY"
+  },
+  "com.fdgentertainment.bananakong": {
+   "v": "2.0.8",
+   "date": "2026-12-10",
+   "text": "Update 2.0.8:\n* Neuer epischer Hut: der Astronaut! Schnapp dir im Dschungel eine Rakete und flieg ins All.\n* Weltraumflug: Sammle Bananen, weiche Asteroiden aus und fang Sternschnuppen!\n* Epische Mission: Sammle die Bananen des Weltraum-Drachen und gewinne einen epischen Fallschirm!\n* Neuer epischer Hut: die Heldenmütze! Heldenmission: Sammle leuchtende Rubine in allen Gebieten und gewinne einen epischen Gleiter, der den Aufwind fängt!\n* Verschiedene Verbesserungen und Fehlerbehebungen",
+   "yt": "Fk8h6dF_O4Q"
+  },
+  "com.yodo1.crossyroad": {
+   "v": "7.16.0",
    "date": "2026-12-03",
-   "text": "- Hymn Of Winter event is back with a brand-new squad!\n- Fixed some visual effect issues.",
-   "yt": "Ocd4Diwa7wo"
+   "text": "Fehlerbeseitigungen und Verbesserungen.",
+   "yt": "AeMksgzpkWQ"
   },
-  "com.markspace.retro": {
-   "v": "Varies with device",
-   "date": "2025-09-11",
-   "text": "Bug fixes and enhancements.",
-   "yt": "vuD5leY3eq8"
-  },
-  "com.tuntech.gbaemulatorretrogame": {
-   "v": "2.0.0",
-   "date": "2026-12-10",
-   "text": "Neuer Name, neues Aussehen. Fehlerbehebungen und Leistungsverbesserungen.",
+  "com.outfit7.talkingtomcandyrun": {
+   "v": "1.7.1.398",
+   "date": "2026-10-27",
+   "text": "Problembehebungen und kleinere Spielverbesserungen.",
    "yt": ""
+  },
+  "com.chillingo.incrediblejack.android.rowgplay1": {
+   "v": "1.36.6",
+   "date": "2026-07-22",
+   "text": "",
+   "yt": "Nv0GybFEryY"
+  },
+  "com.frogmind.badland": {
+   "v": "3.2.1.16",
+   "date": "2026-12-03",
+   "text": "Auf Smartphones und Tablets kannst du jetzt Community-Level per Link teilen: Tippe im Pausenmenü oder auf dem Ergebnisbildschirm eines Levels auf Empfehlen, kopiere den Link und schick ihn an Freunde. Ein Tipp auf den Link öffnet das Level in BADLAND. Außerdem haben wir einen seltenen Absturz während des Spiels behoben.",
+   "yt": "FjysXld6GvI"
+  },
+  "com.fungames.blockcraft": {
+   "v": "4.19.1",
+   "date": "2026-12-12",
+   "text": "",
+   "yt": ""
+  },
+  "com.fgol.HungrySharkEvolution": {
+   "v": "14.8.0",
+   "date": "2026-12-07",
+   "text": "HAINACHTSBAUMJAGD\nWeihnachten ist da in Hungry Shark Evolution! Ein riesiger Baum steht da und wartet auf deine Hilfe: sammle Zuckerstangen, Lebkuchenmännchen, Sterne und Kugeln, die über das Meer verstreut sind, um ihn zu schmücken. Füll den Baum und hol dir coole Weihnachts-Belohnungen, wie zum Beispiel den Schlitten vom Weihnachtsmann und das brandneue Weihnachtsmann-Kostüm. Frohe Hainachten!",
+   "yt": "CXC-4ihBPiw"
   },
   "com.os.airforce": {
    "v": "Varies with device",
@@ -1010,47 +1748,41 @@
    "text": "- Fix some bugs",
    "yt": "sYC6i-mby_4"
   },
-  "com.fntlab.arcaderush": {
-   "v": "0.23",
-   "date": "2026-11-01",
-   "text": "Worldwide launch!",
-   "yt": ""
+  "com.biglime.cookingmadness": {
+   "v": "3.5.3",
+   "date": "2026-12-15",
+   "text": "Das neue Update für Cooking Madness ist jetzt verfügbar!\n\nEin neues Restaurant im klassischen Griechenland!\n- Genieße bei einem herrlichen Blick über die Ägäis einzigartige griechische Spezialitäten wie Oktopus mit Saubohnen, Tomaten-Keftedes und Melitinia!\n\nAm 5. Dezember ist der ‚Eisige Weihnachten‘ Pass verfügbar!\n\nZwischen dem 27. November und 3. Dezember sind die Black-Friday-Angebote verfügbar!\n- Alles was du brauchst zu unschlagbar günstigen Preisen!\n\nViel Spaß beim Kochen!",
+   "yt": "NXYU-RWhO28"
   },
-  "com.sjkim.retrodyssey": {
-   "v": "0.5.12",
-   "date": "2026-11-17",
-   "text": "● Verbesserte App-Stabilität\n● Bibliotheken auf die neuesten Versionen aktualisiert",
-   "yt": ""
-  },
-  "com.nbapps.retroarcade": {
-   "v": "1.1.4",
-   "date": "2026-12-02",
-   "text": "",
-   "yt": "fTeXnmeUXJY"
-  },
-  "nes.snes.gba.fcemulator.classic": {
-   "v": "3.0",
-   "date": "2026-11-11",
-   "text": "Bug fixes, resource optimization, and overall game quality enhancements.",
-   "yt": ""
-  },
-  "com.portableandroid.classicboyLite": {
-   "v": "6.7.5",
-   "date": "2026-11-17",
-   "text": "- Fixed file manager issues for Android TV\n- Fixed bugs of touchscreen input\n- Other minor fixes",
-   "yt": ""
-  },
-  "com.arcadenix.arcagames": {
-   "v": "1.1.6",
-   "date": "2026-06-29",
-   "text": "",
-   "yt": ""
-  },
-  "com.retrovault.emulator": {
-   "v": "2.0.0",
+  "com.game.space.shooter2": {
+   "v": "Varies with device",
    "date": "2026-12-11",
-   "text": "🎉 NEW: PS1 support!\n🧪 PS2 and Sega Saturn now in beta on supported 64-bit devices (PS2: 5 GB+ RAM, no BIOS needed)\n• 11 classic systems in one app\n• Performance improvements and bug fixes",
+   "text": "- New event Thanksgiving.\n- Minigame Pikachu.\n- Mini event BattleShip New.\n- New Skin Ship F3 Indra form 2.\n- New Skin Ship F2 Tiamat.\n- New Skin Ship F1 Megatron.\n- New Skin Miniship F1 Reaper.\n- New Skin Miniship F3 Vampire.\n- New Robo F1 Helix.\n- New Robo F2 Thunderhorn.\n- Fix some bugs.",
+   "yt": "rK_6d9du_tc"
+  },
+  "games.vaveda.militaryoverturn": {
+   "v": "1.31.1",
+   "date": "2026-11-24",
+   "text": "⚔️ Clan Wars, New Event\n🎨 Visual Upgrades – Enjoy stunning new visuals and effects\n🆕 New Levels – Push your limits and conquer them all\n\n💬 Keep sending your feedback — let’s make this adventure even more legendary together!",
+   "yt": "U7Kxv3N-lao"
+  },
+  "com.playgendary.sportmasters": {
+   "v": "2.18.3",
+   "date": "2026-12-09",
+   "text": "Wir haben Probleme behoben, um das Spiel stabiler und besser zu machen.",
    "yt": ""
+  },
+  "com.os.space.force.galaxy.alien": {
+   "v": "Varies with device",
+   "date": "2026-12-16",
+   "text": "- Hymn Of Winter event is back with a brand-new squad!\n- Fixed some visual effect issues.",
+   "yt": "Ocd4Diwa7wo"
+  },
+  "invaders.os.galaxy.space.shooter.attack.classic": {
+   "v": "101.07",
+   "date": "2026-12-11",
+   "text": "Verpasse nicht die neuen Funktionen. Jetzt aktualisieren!\n– Feiertags-Eventreihe\n– Fehlerbehebung",
+   "yt": "P1JCDBsqEMk"
   },
   "com.halfbrick.danthemanplus": {
    "v": "1.14.92",
@@ -1058,29 +1790,215 @@
    "text": "Ein neues Update ist da!\n\n-Allgemeine Fehlerbehebung",
    "yt": "5wDSL3eXSKE"
   },
-  "online.limitless.appleknight.dungeons": {
-   "v": "2.1.3",
-   "date": "2026-11-04",
-   "text": "🔮 2 new weapons: Ultimate Fire Sword & Agastia’s Emerald Sword!\n💾 10 save slots!\n🥷 New red outfit for Elite Ninja!\n👑 New game mode – Adventure! Earn crowns by playing random levels with just 1 life.\n✨ You can now hang from ledges, making platforming more fun and dynamic.\n🏃‍♂️ Press and hold dash to run faster!\n⚡ Huge speed + performance upgrade for buttery-smooth action!\n🔧 Some bug fixes, tweaks, and overall improvements.\n\nVersion: 21304",
-   "yt": "GDJR7uzKrGI"
+  "com.igg.android.lordsmobile": {
+   "v": "2.211",
+   "date": "2026-11-27",
+   "text": "#Neuer Event: Königreich-Duell\n．1 vs 1 Königs Clash-Modus. Beende Quests, um Punkte zu verdienen\n．Das siegreiche Königreich gewinnt Edelsteinadern. Das besiegte Königreich wird mit dem Sieger zusammengelegt \n#Neuer Test-Event: Gildenexpedition-Wüstensturm\n．Anzahl der Gilden pro Gruppe auf 4 reduziert\n．Dauer auf 60m reduziert\n．Heilungskosten/-zeit um 90% reduziert\n．Truppen, Fallen und Burgmauer werden beim Verlassen wiederhergestellt",
+   "yt": "pcKTotjdD7Q"
   },
-  "com.Chorrus.SuperOscarRemastered": {
-   "v": "2.8.11",
-   "date": "2026-12-06",
-   "text": "Stability and performance improvements.",
+  "com.fun.lastwar.gp": {
+   "v": "1.0.373",
+   "date": "2026-12-09",
+   "text": "Fehlerbehebungen:\nDie Beschreibung von MURPHYs Fähigkeit [Stellung halten] wurde korrigiert. Sie stellt nun klar, dass die Fähigkeit auf deine vordere Reihe einschließlich Overlord wirkt. Der tatsächliche Effekt bleibt unverändert.",
    "yt": ""
   },
-  "com.halfbrick.dantheman": {
-   "v": "1.14.15",
-   "date": "2026-12-14",
-   "text": "- Dein Held, dein Hautton: Wähle den Hautton deines individuellen Charakters.\n- Verbesserte Übersetzungen in allen Sprachen.\n- Fehlerbehebungen.",
-   "yt": "qVzoSgb3rPE"
+  "com.mobilechess.gp": {
+   "v": "1.3.38.3621",
+   "date": "2026-12-04",
+   "text": "1.Commander Suyou makes his debut! Try out the Altar Synergy!\n2.Over 20 new Go Go Cards are here, giving you more ways to build your lineup!\n3.Chaos Auction House is now part of Magic Auction! Bids can only go up. See who's best at estimating item values!\n4.We've improved 4v4 Ranked across the board, with better team fight alerts and stricter penalties for idling.\n5.Dinosaur-themed equipment and creeps return for a limited time!",
+   "yt": "CjNVDpdBIR4"
   },
-  "com.proxima.dfm": {
+  "com.gof.global": {
    "v": "Varies with device",
-   "date": "",
-   "text": "Delta Force – Neue Saison AURORA!\n\n[NEUE KOLLABORATION] DELTA FORCE × PHANTOM BLADE ZERO\nEntdecke Kungfupunk – eine Neuinterpretation chinesischer Kampfkunst. Befristete Crossover-Waffen- und Nahkampf-Erscheinungen.\n\n[NEUER KÄMPFER] MARTELO: RACHE KOMMT.\n\n[BRAKKESH-KARTEN-UPGRADE] Wähle deine Seite.\nHochwertig – Kopfgeld: Jagd ist da.\n\n[KRIEG] Neue KARTE: ZENIT-HAFEN\nErklimme die Spitze, fühl dich mitten im Geschehen.\n\n[SCHIESSSTAND-UPDATE]\nVerbessere deine Zielsicherheit, teste Ausrüstung.",
+   "date": "2026-10-28",
+   "text": "[Optimierungen und Anpassungen]\n\n1. Mehrere Fehler wurden behoben, um die Stabilität des Spiels zu verbessern und ein reibungsloses Erlebnis zu gewährleisten.",
    "yt": ""
+  },
+  "com.phs.global": {
+   "v": "1.0.129",
+   "date": "2026-12-09",
+   "text": "New Update.",
+   "yt": ""
+  },
+  "com.topgamesinc.evony": {
+   "v": "Varies with device",
+   "date": "2026-12-16",
+   "text": "-Fehlerbehebungen und Verbesserungen.",
+   "yt": ""
+  },
+  "com.igg.android.doomsdaylastsurvivors": {
+   "v": "1.64.0",
+   "date": "2026-12-11",
+   "text": "Updates:\n1. Rostöde-Eroberung optimiert: Koalitions-Buffs/-Teilung, Zeitplan, Kartentempo, Leuchtturm-Kämpfe, Taktische Befehle, Umsiedlungsregeln, Rangbelohnungen.\n2. Neues Event: „Wundersamer Winter“.\n3. Start des 1. Inselüberfalls angepasst.\n4. Autom. Rallye-Teilnahme und Rallyes optimiert.\n5. Bauanforderungen des Allianz-Rohstoffzentrums und Effekte einiger Allianz-Technologien/-Fertigkeiten angepasst.\n6. Edelstein und Shop auf dem Hauptbildschirm fusioniert, Neueste News verschoben.",
+   "yt": "hRyl3k-6Sck"
+  },
+  "com.topwar.gp": {
+   "v": "Varies with device",
+   "date": "2026-12-09",
+   "text": "Update Ankündigung\n1. Andere Behebungen und Optimierungen",
+   "yt": ""
+  },
+  "com.lilithgame.roc.gp": {
+   "v": "Varies with device",
+   "date": "2026-11-25",
+   "text": "Eine neue Eroberungsstaffel-Story, Marsch der Legionen, kommt bald!\nIn dieser Story können Statthalter die folgenden einzigartigen Gameplay-Funktionen erleben:\n1) Civitas-Kämpfe\n2) Leitern\n3) Staffelstrategien\n4) Neue Kommandanten\n5) Kommandantenexklusives Artefakt",
+   "yt": "qcghdnfM_b4"
+  },
+  "com.my.defense": {
+   "v": "39.0.139772",
+   "date": "2026-11-13",
+   "text": "Update 39.0 ist da! Das erwartet dich:\nÜberarbeiteter Phönix: neue, spannende Mechaniken und beeindruckende Optik\nBelohnung für Ausdauer: Behalte bei einer Niederlage einen Teil deiner Trophäen\nTalentfestival: Die neue legendäre Heldin Artio ist der Star des Events\nAußerdem: eine überarbeitete Heldentaverne, die Expeditionsverlosung, der Geburtstag von Rush Royale, Verbesserungen der Weltboss-Oberfläche und vieles mehr!\nWir sehen uns auf der Insel Rhandum!",
+   "yt": "Gn9dYMwqQo0"
+  },
+  "com.totalbattle": {
+   "v": "351.0.163-release",
+   "date": "2026-12-08",
+   "text": "Bugfixes und Stabilitätsverbesserungen.\nWir würden uns sehr über dein Feedback und deine Anregungen freuen. Bitte sende sie an support@totalbattle.com",
+   "yt": "4x8bbLHoYRo"
+  },
+  "com.machinezone.gow": {
+   "v": "12.4.3.677",
+   "date": "2026-11-16",
+   "text": "Unterstützte Android-Versionen: 6.0 und neuere\nFehlerbehebungen.\nVerbesserungen an der Stabilität.\nNeue Inhalte und Events.",
+   "yt": "etyI-NzxKcI"
+  },
+  "com.proximabeta.aoemobile": {
+   "v": "1.15.103.0",
+   "date": "2026-11-13",
+   "text": "[Updates]\n1. Neuer Modus: Chaos-Riss.\n2. Neue Funktion: Automatische Verlagerung für Anfänger.\n3. Neuer Anpassungstyp: Gouverneurkarte.\n4. Neuer Anpassungstyp: Verlagerer-Effekt.\n\n[Optimierungen]\n1. Einige Systemfunktionen und Modi wurden optimiert.\n\n[Fehlerbehebungen]\n1. Einige bestehende Bugs wurden behoben.",
+   "yt": "fMSdCAL34Ak"
+  },
+  "com.strategygame.gameofwarriors": {
+   "v": "1.6.10",
+   "date": "2026-09-02",
+   "text": "Kleinere Fehler behoben.",
+   "yt": "Xc2FIeauZs8"
+  },
+  "com.geargames.aow": {
+   "v": "6.11.26",
+   "date": "2026-12-14",
+   "text": "Folgende Fehler wurden behoben:\n- Desynchronisation im Kampf bei aktiver Psion-Fähigkeit\n- Fehler bei Beschriftungen und Fraktionszuordnungen von Waren im Shop und auf dem Schwarzmarkt\n- Fehlerhafte Titel, Beschriftungen, Filter und Bannertexte im Shop und im Aktionsfenster\n- \"null\" in übersetzten Chatnachrichten\n- Die Sprachausgabe des Skorpions wurde aktualisiert\n- Im Support-Chat können nun Bilder gesendet und angesehen werden\n- Fehlerhafte Anzeige eroberter Punkte im Kriegsnebel",
+   "yt": "zSeph8Jzopc"
+  },
+  "com.riotgames.league.teamfighttactics": {
+   "v": "19.1-6086653",
+   "date": "2026-12-04",
+   "text": "„TFT: Prismatische Tour“ beginnt jetzt! Wähle aus 94 Champions und schalte sie frei, um dein Spielfeld und deinen Track zu gestalten, indem du über 20 Musikgenres kombinierst. \n\nAuf der Webseite von TFT findest du die vollständige Liste aller Änderungen.",
+   "yt": "PjJKr0J8OUY"
+  },
+  "com.ction.playergames": {
+   "v": "5.8.7",
+   "date": "2026-12-11",
+   "text": "5.8.7\n* Neues Minispiel\n* 3 neue 2-gegen-2-Panzerkarten\n* Fehlerbehebungen",
+   "yt": ""
+  },
+  "com.paradyme.solarsmash": {
+   "v": "2.7.6",
+   "date": "2026-11-22",
+   "text": "• Maverick Hunters: 3 neue steuerbare Raumschiffe mit einzigartigen Waffen! Feuere Laser mit Wildcard oder explosive Raketen mit Ironclade ab.\n• Verbesserte Benutzeroberfläche: Funktionen und Fortschritte sind jetzt übersichtlicher.\n• Schnellerer Fortschritt: Schalte Level schneller frei und erhalte mehr XP für zerstörte Planeten.",
+   "yt": "NfQ7ScMkFyo"
+  },
+  "com.studio27.MelonPlayground": {
+   "v": "40.2",
+   "date": "2026-12-10",
+   "text": "Update 40.2 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n64 bugs fixed",
+   "yt": "GTZEbDUzcnI"
+  },
+  "com.decor.life": {
+   "v": "1.1.1",
+   "date": "2026-12-07",
+   "text": "Bug fixes and improvements",
+   "yt": "oWbJH_UIRxg"
+  },
+  "com.WandaSoftware.TruckersofEurope3": {
+   "v": "0.9.86",
+   "date": "2026-12-07",
+   "text": "Bug Fixes",
+   "yt": "NbWgEMu2d3I"
+  },
+  "com.maleo.bussimulatorid": {
+   "v": "4.7.1",
+   "date": "2026-11-21",
+   "text": "4.7.1\n- Underglow lights accessory\n- Fix recent lag case\n- Various bug fixes",
+   "yt": "DCaUu-UI53I"
+  },
+  "com.olzhas.carparking.multyplayer": {
+   "v": "4.10.0",
+   "date": "2026-12-11",
+   "text": "Driver Pass Winter\nNew Vehicle Damage System \nUpgraded Graphics & Performance \nNew Rides: Bicycle, Scooter, Sled\nDrift Rush Event\nSnowball Fights\nVoicemail\nHybrid gamepad and touch controls\nDirectional character movement\nCustom Profile\nNew Garage\nReworked location\nNew Skins\nNew Cars\nImprove Multiplayer Synchronisation \nBug Fixes\nOptimization",
+   "yt": "XJ0GN0ThO6c"
+  },
+  "com.playstrom.my.sticker.room": {
+   "v": "1.5.5",
+   "date": "2026-09-17",
+   "text": "- Gameplay improvements\n- Enjoy the game!",
+   "yt": "1B1ayyDprKU"
+  },
+  "com.oppanagames.car.simulator": {
+   "v": "1.65.4",
+   "date": "2026-11-27",
+   "text": "1. Flagge erobern.\n2. Verbesserte 360°-Kamera.\n3. Aktualisierte Minikarte.",
+   "yt": "VuAs9TSjOFY"
+  },
+  "com.budgestudios.googleplay.BarbieDreamhouse": {
+   "v": "2026.8.0",
+   "date": "2026-11-17",
+   "text": "Feiere mit dem Nussknacker! Festtagsballett mit Barbie und Barbie!\nTanzt ein Ballett mit Barbie und Barbie und kauft auf dem Weihnachtsmarkt Geschenke für Familie und Freunde!",
+   "yt": "6_YDPvhLEIk"
+  },
+  "com.fluffyfairygames.idleminertycoon": {
+   "v": "5.71.0",
+   "date": "2026-12-15",
+   "text": "• Auf Idle Earth kommt eine neue Insel an die Oberfläche. Ihre Mysterien werden schon bald aufgedeckt! 🗺️\n• Aktualisierung von Backendsystemen 💻\n\nHast du eine gute Idee? Sende uns eine E-Mail: community@idleminertycoon.com",
+   "yt": "Uj-4A4ECnt4"
+  },
+  "com.advant.streamer": {
+   "v": "242.0.0",
+   "date": "2026-12-10",
+   "text": "Neuer Tag, neuer Vlog, neues Update!\nEinige Bugs dachten, sie könnten sich verstecken. Wir haben sie gefunden. Wir haben es geregelt.\nWenn das Spiel plötzlich flüssiger, schneller oder wie frisch aufpoliert wirkt - ja, das waren wir.\nGern geschehen.\nWas euch nun bleibt, ist - Liken, kommentieren, abonnieren!\nUnd etwas Liebe teilen!",
+   "yt": ""
+  },
+  "com.ea.games.simsfreeplay_row": {
+   "v": "119.0.286149",
+   "date": "2026-11-13",
+   "text": "Sul Sul! FreePlay-Festlichkeiten bringt unsere Feier zum 15. Geburtstag nach Sim Town!\n\nTauche ein in eine Welt voller Geburtstagspartys, Gratisgeschenke und gemütlicher Winterfeiern.\n- Events zum 15. Geburtstag: Hole dir tägliche Geschenke, schalte die Plumbob-Villa frei und feiere mit deinen Sims!\n- Feiertagsquests: Rette die Feiertage und erringe festliche Belohnungen!\n- NEU! Saisonpässe: Schalte zwei neue Saisonpässen mit Geburtstags- und Feiertagsobjekten frei!\n\nDie Festtage haben begonnen!",
+   "yt": "cJlUvJio0dM"
+  },
+  "com.trophygames.truckmanager": {
+   "v": "1.5.7",
+   "date": "2026-12-10",
+   "text": "Bug fixes and performance improvements.",
+   "yt": "b_aF52UccY8"
+  },
+  "com.dramaton.slimepet": {
+   "v": "5.10",
+   "date": "2026-11-16",
+   "text": "A BRAND NEW JOURNEY FOR BRUNO AND YOU! 🌟💖\nDiscover Bruno's all new Main Campaign, a visual progression adventure filled with exciting milestones, rewards, and unlockables! 🎁✨\nProgress through themed stages, earn new content, and help Bruno grow as you explore everything the game has to offer! 🐌🎨🎉\nEnjoy fresh new Bingsu slime to play with Bruno! 💖🎨",
+   "yt": "_E6VOIpRzmo"
+  },
+  "com.ea.game.simcitymobile_row": {
+   "v": "1.86.1.17001155",
+   "date": "2026-12-10",
+   "text": "Tauchen Sie mit der nächsten Bürgermeister-Pass-Saison in eine Ära der Eleganz ein!\n\n*Bürgermeister-Pass-Saison: La Belle Époque – Erleben Sie Pariser Eleganz und schalten Sie Wahrzeichen frei!\n*Palais de la Nouveauté – Durch das Verbessern dieses Einkaufspalasts erleben Sie die Belle Époque!\n*Aufgaben anheften – Behalten Sie Ihre Ziele im Auge! Heften Sie Wohngebäude-Verbesserungen an, um genau hervorzuheben, welche Gegenstände Sie als Nächstes herstellen müssen.\n\nViel Spaß beim Bauen!",
+   "yt": "R7Or3uif2FA"
+  },
+  "com.bid.master.war.auction.battle": {
+   "v": "0.9.2",
+   "date": "2026-12-15",
+   "text": "1. Das Weihnachtsevent ist da und bietet Herausforderungen sowie den Wunschbaum.\n2. Den Gilden wurde eine Parkplatzfunktion hinzugefügt.\n3. Das Kartensammelevent „Auktionskarneval“ ist gestartet.\n4. Das Erkundungsevent „Schatzsuche in den Atomruinen“ ist gestartet.",
+   "yt": ""
+  },
+  "cat.game.liftapp": {
+   "v": "5.7.1.0",
+   "date": "2026-12-15",
+   "text": "Weihnachtliche Fehlerbehebungen und mehr Stabilität:\n• Absturz bei den Täglichen Belohnungen behoben\n• Stabilere Abos\n• Weitere Absturzkorrekturen und Leistungsverbesserungen\nEs wäre echt toll, wenn du uns 5 Sterne gibst! Teile auch gern all deine Ideen und Fragen mit uns unter support@appsyoulove.com. Dein Feedback hilft uns immer!",
+   "yt": ""
+  },
+  "com.luckyskeletonstudios.idlebanktycoon": {
+   "v": "2.7.0",
+   "date": "2026-12-15",
+   "text": "- Einige Fehlerbehebungen und Benutzerfreundlichkeitsverbesserungen. ✨\n\nVergiss nicht, deinen Fortschritt über die Einstellungen in der Cloud zu speichern! 💾\n\nHast du eine gute Idee? Sende uns eine E-Mail: community@idlebanktycoon.com",
+   "yt": "vVjtIDgJvT0"
   }
  }
 }
