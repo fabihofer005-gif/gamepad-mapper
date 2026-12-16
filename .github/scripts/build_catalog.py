@@ -80,6 +80,12 @@ CASUAL = [
 ]
 
 
+# Spiele, die trotz passender Wörter nicht in eine Kategorie gehören
+EXCLUDE = {
+    "Kampfspiele": {"com.supercell.brawlstars", "jp.pokemon.pokemonunite"},
+}
+
+
 def casual(d):
     text = (str(d.get("title") or "") + " " + str(d.get("summary") or "")).lower()
     return any(k in text for k in CASUAL)
@@ -220,6 +226,8 @@ def main():
             if not d or not d.get("icon"):
                 continue
             if str(d.get("genreId") or "").upper() not in genres:
+                continue
+            if pkg in EXCLUDE.get(de, ()):
                 continue
             if pkg not in fixed and (casual(d) or not matches(de, d)):
                 continue
