@@ -70,6 +70,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -2374,6 +2377,10 @@ private fun BootScreen(
     val ready = missing.none { it }
     val setupMissing = missing[0] || missing[1]
     val padConnected = checks[2].ok
+    // Flacher Bildschirm (z. B. Außendisplay des Fold): Logo links, Rest rechts
+    val conf = androidx.compose.ui.platform.LocalConfiguration.current
+    val wide = conf.screenHeightDp < 520 && conf.screenWidthDp > conf.screenHeightDp * 1.5f
+    val logoDp = if (wide) minOf(170, (conf.screenHeightDp * 0.36f).toInt()) else 170
 
     LaunchedEffect(logoDone, ready, padConnected) {
         if (!logoDone) return@LaunchedEffect
@@ -2412,7 +2419,8 @@ private fun BootScreen(
     Box(Modifier.fillMaxSize()) {
         // Sog-Ringe, Kern und Schockwelle
         Canvas(Modifier.fillMaxSize()) {
-            val c = Offset(size.width / 2f, size.height * 0.36f)
+            // Mitte des Logos (auf flachen Bildschirmen links)
+            val c = if (wide) Offset(size.width * 0.25f + 12f, size.height * 0.39f) else Offset(size.width / 2f, size.height * 0.36f)
             val maxR = size.maxDimension * 0.75f
             if (!hit) {
                 for (i in 0 until 6) {
@@ -2460,192 +2468,218 @@ private fun BootScreen(
             }
         }
 
-        Column(
+        // Logo, Titel und Hinweise – auf flachen Bildschirmen (Außendisplay) nebeneinander
+        val logoPart: @Composable ColumnScope.() -> Unit = {
+        Box(Modifier.size(logoDp.dp), contentAlignment = Alignment.Center) {
+            Image(
+                painterResource(R.drawable.pm_logo_emblem),
+                contentDescription = "OsirisLabs",
+                modifier = Modifier
+                    .size(logoDp.dp)
+                    .graphicsLayer {
+                        scaleX = logoScale.value
+                        scaleY = logoScale.value
+                        rotationZ = logoRot.value + spin
+                        alpha = if (hit) 1f else 0f
+                    },
+            )
+        }
+        Spacer(Modifier.height(22.dp))
+        Text(
+            "PADMAPPER",
+            color = Color.White,
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Light,
+            letterSpacing = spacing.value.sp,
+            modifier = Modifier.alpha(textAlpha.value),
+        )
+        Spacer(Modifier.height(14.dp))
+        Box(
             Modifier
-                .fillMaxSize()
-                .offset { IntOffset(shakeX.roundToInt(), shakeY.roundToInt()) },
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.weight(0.36f))
-            Box(Modifier.size(170.dp), contentAlignment = Alignment.Center) {
-                Image(
-                    painterResource(R.drawable.pm_logo_emblem),
-                    contentDescription = "OsirisLabs",
-                    modifier = Modifier
-                        .size(170.dp)
-                        .graphicsLayer {
-                            scaleX = logoScale.value
-                            scaleY = logoScale.value
-                            rotationZ = logoRot.value + spin
-                            alpha = if (hit) 1f else 0f
-                        },
-                )
-            }
-            Spacer(Modifier.height(22.dp))
-            Text(
-                "PADMAPPER",
-                color = Color.White,
-                fontSize = 34.sp,
-                fontWeight = FontWeight.Light,
-                letterSpacing = spacing.value.sp,
-                modifier = Modifier.alpha(textAlpha.value),
-            )
-            Spacer(Modifier.height(14.dp))
-            Box(
-                Modifier
-                    .width(260.dp * line.value)
-                    .height(1.dp)
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(Color.Transparent, accent.copy(alpha = 0.9f), Color.Transparent),
-                        ),
+                .width(260.dp * line.value)
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.Transparent, accent.copy(alpha = 0.9f), Color.Transparent),
                     ),
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(
-                "powered by OsirisLabs",
-                color = Color.White.copy(alpha = 0.55f),
-                fontSize = 12.sp,
-                letterSpacing = 2.sp,
-                modifier = Modifier.alpha(powered.value),
-            )
+                ),
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "powered by OsirisLabs",
+            color = Color.White.copy(alpha = 0.55f),
+            fontSize = 12.sp,
+            letterSpacing = 2.sp,
+            modifier = Modifier.alpha(powered.value),
+        )
 
-            // Kein Controller: übersichtliche eigene Ansicht
-            AnimatedVisibility(
-                visible = logoDone && !setupMissing && missing[2],
-                enter = fadeIn(tween(500)) + expandVertically(tween(500)),
-                exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+        }
+        val promptPart: @Composable ColumnScope.() -> Unit = {
+        // Kein Controller: übersichtliche eigene Ansicht
+        AnimatedVisibility(
+            visible = logoDone && !setupMissing && missing[2],
+            enter = fadeIn(tween(500)) + expandVertically(tween(500)),
+            exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+        ) {
+            ControllerWait(accent, pulse, onSkipPad)
+        }
+        // Controller verbunden: A pulsiert
+        AnimatedVisibility(
+            visible = logoDone && awaitA,
+            enter = fadeIn(tween(500)) + scaleIn(tween(500), initialScale = 0.7f),
+            exit = fadeOut(tween(250)),
+        ) {
+            PressA(accent, onPressA)
+        }
+        AnimatedVisibility(
+            visible = logoDone && hadMissing && setupMissing,
+            enter = fadeIn(tween(500)) + expandVertically(tween(500)),
+            exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
+        ) {
+            Column(
+                Modifier
+                    .padding(top = 28.dp)
+                    .widthIn(max = 460.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color.Black.copy(alpha = 0.32f))
+                    .padding(horizontal = 22.dp, vertical = 18.dp),
             ) {
-                ControllerWait(accent, pulse, onSkipPad)
-            }
-            // Controller verbunden: A pulsiert
-            AnimatedVisibility(
-                visible = logoDone && awaitA,
-                enter = fadeIn(tween(500)) + scaleIn(tween(500), initialScale = 0.7f),
-                exit = fadeOut(tween(250)),
-            ) {
-                PressA(accent, onPressA)
-            }
-            AnimatedVisibility(
-                visible = logoDone && hadMissing && setupMissing,
-                enter = fadeIn(tween(500)) + expandVertically(tween(500)),
-                exit = fadeOut(tween(300)) + shrinkVertically(tween(400)),
-            ) {
-                Column(
-                    Modifier
-                        .padding(top = 28.dp)
-                        .widthIn(max = 460.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(Color.Black.copy(alpha = 0.32f))
-                        .padding(horizontal = 22.dp, vertical = 18.dp),
-                ) {
-                    // Einrichtungs-Assistent: immer nur ein Schritt, automatisch weiter
-                    val required = listOf(0, 1).filter { it != 1 || keyboardNeeded }
-                    val cur = required.firstOrNull { missing[it] } ?: 0
-                    val stepNo = required.indexOf(cur) + 1
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            tr("Einrichtung · Schritt $stepNo von ${required.size}", "Setup · step $stepNo of ${required.size}"),
-                            color = accent,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.weight(1f),
+                // Einrichtungs-Assistent: immer nur ein Schritt, automatisch weiter
+                val required = listOf(0, 1).filter { it != 1 || keyboardNeeded }
+                val cur = required.firstOrNull { missing[it] } ?: 0
+                val stepNo = required.indexOf(cur) + 1
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        tr("Einrichtung · Schritt $stepNo von ${required.size}", "Setup · step $stepNo of ${required.size}"),
+                        color = accent,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    required.forEachIndexed { k, _ ->
+                        Box(
+                            Modifier
+                                .padding(start = 5.dp)
+                                .size(if (k + 1 == stepNo) 10.dp else 7.dp)
+                                .clip(CircleShape)
+                                .background(if (k + 1 <= stepNo) accent else Color.White.copy(alpha = 0.25f)),
                         )
-                        required.forEachIndexed { k, _ ->
-                            Box(
-                                Modifier
-                                    .padding(start = 5.dp)
-                                    .size(if (k + 1 == stepNo) 10.dp else 7.dp)
-                                    .clip(CircleShape)
-                                    .background(if (k + 1 <= stepNo) accent else Color.White.copy(alpha = 0.25f)),
-                            )
-                        }
                     }
-                    Spacer(Modifier.height(12.dp))
-                    AnimatedContent(targetState = cur, label = "setupStep") { step ->
-                        Column {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    checks[step].icon,
-                                    contentDescription = null,
-                                    tint = Color.White.copy(alpha = if (step == 2) pulse else 1f),
-                                    modifier = Modifier.size(34.dp),
-                                )
-                                Spacer(Modifier.width(14.dp))
-                                Text(
-                                    when (step) {
-                                        0 -> tr("Bedienungshilfe einschalten", "Turn on the accessibility service")
-                                        1 -> tr("Tastatur aktivieren", "Enable the keyboard")
-                                        else -> tr("Controller anschließen", "Connect your controller")
-                                    },
-                                    color = Color.White,
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Medium,
-                                )
-                            }
-                            Spacer(Modifier.height(8.dp))
+                }
+                Spacer(Modifier.height(12.dp))
+                AnimatedContent(targetState = cur, label = "setupStep") { step ->
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                checks[step].icon,
+                                contentDescription = null,
+                                tint = Color.White.copy(alpha = if (step == 2) pulse else 1f),
+                                modifier = Modifier.size(34.dp),
+                            )
+                            Spacer(Modifier.width(14.dp))
                             Text(
                                 when (step) {
-                                    0 -> tr(
-                                        "Damit verwandelt PadMapper deine Tasten in Berührungen im Spiel. PadMapper liest dabei nur, welches Spiel offen ist – sonst nichts.",
-                                        "This lets PadMapper turn your buttons into touches in the game. It only reads which game is open – nothing else.",
-                                    )
-                                    1 -> tr(
-                                        "Darüber kommen die Stick-Bewegungen an. Schalte in der Liste „Key Mapper Input Method“ ein – PadMapper wechselt die Tastatur danach selbst, nur im Spiel.",
-                                        "Stick movement arrives through it. Turn on “Key Mapper Input Method” in the list – PadMapper switches keyboards by itself afterwards, only in games.",
-                                    )
-                                    else -> tr("Steck den Kishi an oder verbinde einen Bluetooth-Controller.", "Plug in your Kishi or connect a Bluetooth controller.")
+                                    0 -> tr("Bedienungshilfe einschalten", "Turn on the accessibility service")
+                                    1 -> tr("Tastatur aktivieren", "Enable the keyboard")
+                                    else -> tr("Controller anschließen", "Connect your controller")
                                 },
-                                color = Color.White.copy(alpha = 0.7f),
-                                fontSize = 14.sp,
+                                color = Color.White,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Medium,
                             )
-                            if (step == 0 && restricted) {
-                                Spacer(Modifier.height(12.dp))
-                                Column(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(WarnAmber.copy(alpha = 0.14f))
-                                        .padding(12.dp),
-                                ) {
-                                    Text(tr("Schalter grau?", "Switch greyed out?"), color = WarnAmber, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                                    Text(
-                                        tr(
-                                            "Android sperrt das bei Apps außerhalb des Play Stores. 1) Tippe einmal auf den grauen Schalter. 2) Tippe hier auf „Freischalten“. 3) Oben rechts ⋮ → „Eingeschränkte Einstellungen zulassen“. Danach geht der Schalter.",
-                                            "Android blocks this for apps outside the Play Store. 1) Tap the grey switch once. 2) Tap “Unlock” here. 3) Top right ⋮ → “Allow restricted settings”. Then the switch works.",
-                                        ),
-                                        color = Color.White.copy(alpha = 0.8f),
-                                        fontSize = 13.sp,
-                                    )
-                                }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            when (step) {
+                                0 -> tr(
+                                    "Damit verwandelt PadMapper deine Tasten in Berührungen im Spiel. PadMapper liest dabei nur, welches Spiel offen ist – sonst nichts.",
+                                    "This lets PadMapper turn your buttons into touches in the game. It only reads which game is open – nothing else.",
+                                )
+                                1 -> tr(
+                                    "Darüber kommen die Stick-Bewegungen an. Schalte in der Liste „Key Mapper Input Method“ ein – PadMapper wechselt die Tastatur danach selbst, nur im Spiel.",
+                                    "Stick movement arrives through it. Turn on “Key Mapper Input Method” in the list – PadMapper switches keyboards by itself afterwards, only in games.",
+                                )
+                                else -> tr("Steck den Kishi an oder verbinde einen Bluetooth-Controller.", "Plug in your Kishi or connect a Bluetooth controller.")
+                            },
+                            color = Color.White.copy(alpha = 0.7f),
+                            fontSize = 14.sp,
+                        )
+                        if (step == 0 && restricted) {
+                            Spacer(Modifier.height(12.dp))
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(WarnAmber.copy(alpha = 0.14f))
+                                    .padding(12.dp),
+                            ) {
+                                Text(tr("Schalter grau?", "Switch greyed out?"), color = WarnAmber, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                                Text(
+                                    tr(
+                                        "Android sperrt das bei Apps außerhalb des Play Stores. 1) Tippe einmal auf den grauen Schalter. 2) Tippe hier auf „Freischalten“. 3) Oben rechts ⋮ → „Eingeschränkte Einstellungen zulassen“. Danach geht der Schalter.",
+                                        "Android blocks this for apps outside the Play Store. 1) Tap the grey switch once. 2) Tap “Unlock” here. 3) Top right ⋮ → “Allow restricted settings”. Then the switch works.",
+                                    ),
+                                    color = Color.White.copy(alpha = 0.8f),
+                                    fontSize = 13.sp,
+                                )
                             }
-                            Spacer(Modifier.height(16.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                when (step) {
-                                    0 -> {
-                                        ChoiceButton(tr("Jetzt einschalten", "Turn on now"), active = true) { onFix(0) }
-                                        if (restricted) ChoiceButton(tr("Freischalten", "Unlock"), active = false, onClick = onUnlock)
-                                    }
-                                    1 -> ChoiceButton(tr("Tastatur aktivieren", "Enable keyboard"), active = true) { onFix(1) }
-                                    else -> {
-                                        Text(tr("Warte auf Controller …", "Waiting for controller …"), color = Color.White.copy(alpha = pulse), fontSize = 14.sp)
-                                        Text(
-                                            tr("Ohne Controller weiter", "Continue without controller"),
-                                            color = Color.White.copy(alpha = 0.55f),
-                                            fontSize = 13.sp,
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(8.dp))
-                                                .clickable(onClick = onSkipPad)
-                                                .padding(6.dp),
-                                        )
-                                    }
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            when (step) {
+                                0 -> {
+                                    ChoiceButton(tr("Jetzt einschalten", "Turn on now"), active = true) { onFix(0) }
+                                    if (restricted) ChoiceButton(tr("Freischalten", "Unlock"), active = false, onClick = onUnlock)
+                                }
+                                1 -> ChoiceButton(tr("Tastatur aktivieren", "Enable keyboard"), active = true) { onFix(1) }
+                                else -> {
+                                    Text(tr("Warte auf Controller …", "Waiting for controller …"), color = Color.White.copy(alpha = pulse), fontSize = 14.sp)
+                                    Text(
+                                        tr("Ohne Controller weiter", "Continue without controller"),
+                                        color = Color.White.copy(alpha = 0.55f),
+                                        fontSize = 13.sp,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable(onClick = onSkipPad)
+                                            .padding(6.dp),
+                                    )
                                 }
                             }
                         }
                     }
                 }
             }
-            Spacer(Modifier.weight(0.64f))
+        }
+        }
+        if (wide) {
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    .offset { IntOffset(shakeX.roundToInt(), shakeY.roundToInt()) }
+                    .padding(horizontal = 24.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, content = logoPart)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    content = promptPart,
+                )
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .offset { IntOffset(shakeX.roundToInt(), shakeY.roundToInt()) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Spacer(Modifier.weight(0.36f))
+                logoPart()
+                promptPart()
+                Spacer(Modifier.weight(0.64f))
+            }
         }
 
         // Blitz beim Einschlag
