@@ -52,12 +52,16 @@ object NetGuard {
         false
     }
 
-    fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS)
+    /** Cover für die Emulator-Bibliothek (libretro-thumbnails auf GitHub) */
+    private const val THUMBS_PREFIX = "https://raw.githubusercontent.com/libretro-thumbnails/"
+
+    fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS) ||
+        (url.startsWith(THUMBS_PREFIX) && !url.contains("..") && !url.contains('@'))
     fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS) ||
         (url.startsWith(RELEASE_PREFIX) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
-        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || hostOk(url, IMAGE_HOSTS) || hostOk(url, PAGE_HOSTS)
+        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS)
 
     /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
     fun open(url: String, userAgent: String? = null): HttpsURLConnection {

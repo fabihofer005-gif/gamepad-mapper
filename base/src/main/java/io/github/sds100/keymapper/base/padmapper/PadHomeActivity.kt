@@ -201,6 +201,14 @@ class PadHomeActivity : ComponentActivity() {
 
     private var resumeTick by mutableIntStateOf(0)
 
+    /** ROM-Ordner wählen (Android fragt nur nach diesem einen Ordner) */
+    private val romFolder = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            EmuLibrary.setFolder(this, uri)
+            lifecycleScope.launch { EmuLibrary.scan(this@PadHomeActivity) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -214,6 +222,13 @@ class PadHomeActivity : ComponentActivity() {
         Lang.init(this)
         SoundFx.init(this)
         Haptics.init(this)
+        EmuLibrary.init(this)
+        EmuLibrary.picker = {
+            try {
+                romFolder.launch(null)
+            } catch (_: Exception) {
+            }
+        }
         val boot = savedInstanceState == null
         setContent {
             PadHome(
@@ -242,6 +257,7 @@ class PadHomeActivity : ComponentActivity() {
         super.onResume()
         ProfileStore.init(this)
         resumeTick++
+        EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
         lifecycleScope.launch { GameUpdates.refresh(this@PadHomeActivity) }
     }
@@ -366,7 +382,7 @@ private class CheckItem(
 
 private val BootBlue = Color(0xFF0B1530)
 private val OkGreen = Color(0xFF7CE0B0)
-private val WarnAmber = Color(0xFFFFC46B)
+internal val WarnAmber = Color(0xFFFFC46B)
 
 // ======================= Zustand des Systems =======================
 
@@ -619,12 +635,13 @@ private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
 // ======================= Oberfläche =======================
 
 private const val TAB_GAMES = 0
-private const val TAB_STORE = 1
-private const val TAB_NEWS = 2
-private const val TAB_CONTROLLER = 3
-private const val TAB_SETTINGS = 4
-private const val TOP_BELL = 5
-private const val TOP_PROFILE = 6
+private const val TAB_EMU = 1
+private const val TAB_STORE = 2
+private const val TAB_NEWS = 3
+private const val TAB_CONTROLLER = 4
+private const val TAB_SETTINGS = 5
+private const val TOP_BELL = 6
+private const val TOP_PROFILE = 7
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -813,6 +830,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val current = games.getOrNull(selected)
     val bgColor = when {
         booting -> BootBlue
+        tab == TAB_EMU -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
         tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
@@ -1425,6 +1443,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         }
                         else -> return@onPreviewKeyEvent false
                     }
+                    return@onPreviewKeyEvent true
+                }
+                // Emulator-Reiter hat eigene Steuerung (B, L1/R1, Select laufen normal weiter)
+                if (tab == TAB_EMU && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) })) {
                     return@onPreviewKeyEvent true
                 }
                 when (code) {
@@ -2371,6 +2393,8 @@ private fun HomeScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent) { onTab(TAB_GAMES) }
                 Spacer(Modifier.width(tabGap))
+                TabLabel("Emulator", tab == TAB_EMU, topFocus == TAB_EMU, accent) { onTab(TAB_EMU) }
+                Spacer(Modifier.width(tabGap))
                 TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(tabGap))
                 TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent) { onTab(TAB_NEWS) }
@@ -2457,6 +2481,7 @@ private fun HomeScreen(
                     TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
                         onTab(TAB_SETTINGS)
                     }
+                    TAB_EMU -> EmuTab(EMU_NAV, accent) { EmuLibrary.picker?.invoke() }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
@@ -2483,6 +2508,7 @@ private fun HomeScreen(
             ) {
                 val hint = when (tab) {
                     TAB_GAMES -> tr("A Spielen   X Optionen   ▲▼ Sammlung   L1/R1 Reiter", "A Play   X Options   ▲▼ Collection   L1/R1 Tabs")
+                    TAB_EMU -> tr("A Spielen   X Emulator wechseln   Y ROM-Ordner   B Zurück   L1/R1 Reiter", "A Play   X Switch emulator   Y ROM folder   B Back   L1/R1 Tabs")
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
