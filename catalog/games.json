@@ -181,6 +181,13 @@
      "score": 4.4
     },
     {
+     "pkg": "com.RC56B.crafty.survival.blox.world",
+     "name": "Crafty Survival: Blox World",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha87a3ZS4gDG4gyYU0JPvpwT4V2KonKUx-oQYtZh6ZgBiRxbB2zyXois3CWXyaPo5ja-eX02gmRvJmciFLDdROtrEETU8M=s256",
+     "genre": "Abenteuer",
+     "score": 0.0
+    },
+    {
      "pkg": "hitzone.anima.spirit.guardians",
      "name": "Invokers: Titan Legacy",
      "icon": "https://play-lh.googleusercontent.com/KDktut_NByIwOyaJg7KdOZqRoUfRHYBXn5X9aSiU-1AW84iTFcyxZ1dBPWwUMbyxMR0EQhAGIuttzJ04NhcfSQ=s256",
@@ -283,13 +290,6 @@
      "name": "Motor Simulator: V8 Sound",
      "icon": "https://play-lh.googleusercontent.com/ELlXqIWSFd1HCrtPok5dQi7kaF375DbLk23YuaNxrobElFGnBHny4xVmoC-H0O4MUmIdFwYZU9tbGUyzXB8ecQ=s256",
      "genre": "Simulation",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.fntlab.arcaderush",
-     "name": "Arcade Rush: Retro Mini Games",
-     "icon": "https://play-lh.googleusercontent.com/Z7Iw1iLLttS2qe74ceq5_tuLnwUEIH_v1KDL3wOH5k-rITXPZg1rsSy6dspHWq2x27ZGIHWmtDWhEskwmq0d4Q=s256",
-     "genre": "Arcade",
      "score": 0.0
     }
    ]
@@ -1669,6 +1669,13 @@
      "score": 4.3
     },
     {
+     "pkg": "com.eapublishing.dhsw.paid",
+     "name": "Shadow Hunter: Offline Premium",
+     "icon": "https://play-lh.googleusercontent.com/-32RAQJYWTdHdGFv3G8517GVPD7rqF6Nf-E4CEAe8gZoZVMf8Dg4P6HqddY1PNiVRiJS-7cb3xX-Q2ILKD_tb7I=s256",
+     "genre": "Action",
+     "score": 4.6
+    },
+    {
      "pkg": "com.direlight.grimvalor",
      "name": "Grimvalor",
      "icon": "https://play-lh.googleusercontent.com/tmqYYlC24al1w_26rbKLfTS--DcpRJxsJqJOuyHtH2ju_VyC9qZFdl5I-aM9smzLWNfEScCjxybWTOOJxJsULkg=s256",
@@ -1702,13 +1709,6 @@
      "icon": "https://play-lh.googleusercontent.com/WgMJWpUl-iBX5XQGP4ZXBh1oLgmo0cLozvk4GItThzIptF3EojTu1gHHDE306BXHTPtPML8YHJE0APxp-FJB7Q=s256",
      "genre": "Rollenspiele",
      "score": 4.0
-    },
-    {
-     "pkg": "com.ring.rpg.en.an",
-     "name": "Soul Of Ring: Revive",
-     "icon": "https://play-lh.googleusercontent.com/ur73rr_O_lVGa8_CJ3ED-3HjsIzJsoAvFJgsLFyHi2ktr_oO-2zkl1TJJzNSy8AVZRrQsMXrQpP9UxsmkC7bhw=s256",
-     "genre": "Rollenspiele",
-     "score": 4.3
     }
    ]
   },
@@ -2155,25 +2155,11 @@
    "en": "Fighting",
    "games": [
     {
-     "pkg": "com.supercell.brawlstars",
-     "name": "Brawl Stars",
-     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
-     "genre": "Action",
-     "score": 4.1
-    },
-    {
      "pkg": "com.nekki.shadowfight",
      "name": "Shadow Fight 2",
      "icon": "https://play-lh.googleusercontent.com/rB5t9vDbW40Dap29jsgFKRJ_hywyXhpGHE_52rZwmkSURnJyubYj58wIb77yflBixBuHpEewAVHaHsjKdv_Ohg=s256",
      "genre": "Action",
      "score": 4.5
-    },
-    {
-     "pkg": "jp.pokemon.pokemonunite",
-     "name": "Pokémon UNITE",
-     "icon": "https://play-lh.googleusercontent.com/Nk76reilDJP3THrTFjD3uJSU9rV8kGt4fa-g3nBjVjjzV4qHHhGlELCN6G6Vm4hQdbgr2J7UVcPVxRVujWKJ=s256",
-     "genre": "Action",
-     "score": 4.3
     },
     {
      "pkg": "com.pixonic.wwr",
@@ -2454,6 +2440,13 @@
      "score": 4.6
     },
     {
+     "pkg": "com.RC56B.crafty.survival.blox.world",
+     "name": "Crafty Survival: Blox World",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha87a3ZS4gDG4gyYU0JPvpwT4V2KonKUx-oQYtZh6ZgBiRxbB2zyXois3CWXyaPo5ja-eX02gmRvJmciFLDdROtrEETU8M=s256",
+     "genre": "Abenteuer",
+     "score": 0.0
+    },
+    {
      "pkg": "com.madfingergames.deadtrigger2",
      "name": "Dead Trigger 2: Zombie Spiele",
      "icon": "https://play-lh.googleusercontent.com/637QSvuzbSVTCm-lfG7IJuknUtklt3nxGlogVkfpk_SOp1HGDOEQqtRgsAoJUiXFIhlViOgoXL9XB2xUlET8Pg=s256",
@@ -2543,13 +2536,6 @@
      "icon": "https://play-lh.googleusercontent.com/0-94hjDsVyTjm0Jic6AP8wVbuSb4SCrrxcZnQDJ5YgNHukFjG-g6C1yMlGmuYDsJW3Pdva4Iqrp9ox5GPFpj-HU=s256",
      "genre": "Abenteuer",
      "score": 4.2
-    },
-    {
-     "pkg": "com.candyrufusgames.survivalcraft2trial",
-     "name": "Survivalcraft 2 Day One",
-     "icon": "https://play-lh.googleusercontent.com/HLAl32l2zJ0GeajY4YEeJgaAmhfeS3MyvdJqaKvxq4TuQHTG3uHlGkA2yLyizefU0dHFw-3ITI02ACjXEm22W9c=s256",
-     "genre": "Abenteuer",
-     "score": 3.4
     }
    ]
   },
@@ -2795,6 +2781,13 @@
      "score": 4.6
     },
     {
+     "pkg": "com.alien.shooter.galaxy.attack",
+     "name": "Galaxy Attack: Alien Shooting",
+     "icon": "https://play-lh.googleusercontent.com/SMfXn4VJhStbSWDqXBdM2j3Fb9dzbYHtctTz7lzs4Rr5fjHbhr3JitUu4bN4qw7QYEcCmkp3Xq6rh3c3IOBL=s256",
+     "genre": "Arcade",
+     "score": 4.3
+    },
+    {
      "pkg": "com.biglime.cookingmadness",
      "name": "Cooking Madness: Kochspiel",
      "icon": "https://play-lh.googleusercontent.com/yU3f6Pnmvf2LAmgIOIcnlhL0ebH6BRfA_3gZQekKFeUfvu3cGD9jPL4eG8nyjxBUlCJr876IbStWfyz8ni2i=s256",
@@ -2821,13 +2814,6 @@
      "icon": "https://play-lh.googleusercontent.com/swDn_qXROSs8TXzo_hi1gVod61shlQxFNSJ5CPVr6h9Q1OYhteaWIo8_VHS-2CPxTtmy70B9OhMcRiUcUYHlsds=s256",
      "genre": "Arcade",
      "score": 3.8
-    },
-    {
-     "pkg": "com.halfbrick.jetpackjoyride",
-     "name": "Jetpack Joyride",
-     "icon": "https://play-lh.googleusercontent.com/fo_dS1ZkonPQsBvxnbuIcPU8kuTbmRHsDojJIRsK1zqtlgDHMmzP8hHL2Ex-aapGjYZC7OfsvX92gZNPzxkAwg=s256",
-     "genre": "Arcade",
-     "score": 4.0
     },
     {
      "pkg": "com.playgendary.sportmasters",
