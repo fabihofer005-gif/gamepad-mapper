@@ -2,7 +2,7 @@ name: Store-Katalog aktualisieren
 
 on:
   schedule:
-    - cron: "17 3 * * 1"   # jeden Montag
+    - cron: "17 3 * * *"   # täglich (für "gerade beliebt")
   workflow_dispatch:
 
 permissions:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +23,7 @@ jobs:
         run: |
           git config user.name "padmapper-bot"
           git config user.email "padmapper-bot@users.noreply.github.com"
-          git add catalog/games.json news/releases.json 2>/dev/null || git add catalog/games.json
+          git add catalog/games.json catalog/history.json news/releases.json
           git diff --cached --quiet && echo "keine Änderung" && exit 0
           git commit -m "chore: Store-Katalog aktualisiert"
           git pull --rebase
