@@ -104,6 +104,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Mouse
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
@@ -138,6 +139,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -660,6 +664,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var volume by remember { mutableIntStateOf(SoundFx.volume) }
     var sndStartup by remember { mutableStateOf(SoundFx.startupOn) }
     var sndClicks by remember { mutableStateOf(SoundFx.clicksOn) }
+    var trailerOn by remember { mutableStateOf(GameLibrary.trailerOn(ctx)) }
+    var trailerSound by remember { mutableStateOf(GameLibrary.trailerSound(ctx)) }
+    var trailerVol by remember { mutableIntStateOf(GameLibrary.trailerVolume(ctx)) }
+    var previewPkg by remember { mutableStateOf<String?>(null) }
+    var storeTileRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     var ctrlVer by remember { mutableIntStateOf(0) }
     var avatar by remember { mutableStateOf(loadAvatar(ctx)) }
     val sections by StoreCatalog.sections
@@ -855,6 +864,42 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     SoundFx.setToggles(ctx, sndStartup, sndClicks)
                 },
             ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Trailer im Store", "Trailers in store"),
+                Icons.Rounded.Movie,
+                subtitle = tr("1 Sekunde auf einem Spiel bleiben – Trailer spielt ab", "Stay on a game for 1 second – trailer plays"),
+                checked = trailerOn,
+                onA = {
+                    trailerOn = !trailerOn
+                    GameLibrary.setTrailer(ctx, trailerOn, trailerSound, trailerVol)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Trailer mit Ton", "Trailer sound"),
+                Icons.Rounded.MusicNote,
+                checked = trailerSound,
+                onA = {
+                    trailerSound = !trailerSound
+                    GameLibrary.setTrailer(ctx, trailerOn, trailerSound, trailerVol)
+                },
+            ),
+            SRow(
+                RowKind.SLIDER,
+                tr("Trailer-Lautstärke", "Trailer volume"),
+                Icons.Rounded.MusicNote,
+                value = trailerVol / 100f,
+                valueText = "$trailerVol %",
+                onStep = { d ->
+                    trailerVol = (trailerVol + d * 5).coerceIn(0, 100)
+                    GameLibrary.setTrailer(ctx, trailerOn, trailerSound, trailerVol)
+                },
+                onSlide = { f ->
+                    trailerVol = (f * 100).roundToInt().coerceIn(0, 100)
+                    GameLibrary.setTrailer(ctx, trailerOn, trailerSound, trailerVol)
+                },
+            ),
             SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
             SRow(
                 RowKind.CHOICE,
@@ -966,6 +1011,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
             ),
         )
+    }
+
+    LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting) {
+        previewPkg = null
+        if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
+        delay(1000)
+        val g = sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel) ?: return@LaunchedEffect
+        if (GameUpdates.trailerFor(g.pkg) == null) GameUpdates.ensure(ctx, g.pkg)
+        if (GameUpdates.trailerFor(g.pkg) != null) previewPkg = g.pkg
     }
 
     // Einstellungen als Ordner wie bei der PS5: erst die Übersicht, dann die Einträge eines Ordners
@@ -1223,6 +1277,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             .focusable()
             .onPreviewKeyEvent { ev ->
                 if (launching != null) return@onPreviewKeyEvent true
+                if (previewPkg != null && ev.type == KeyEventType.KeyDown && ev.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_BUTTON_B) {
+                    SoundFx.back()
+                    previewPkg = null
+                    return@onPreviewKeyEvent true
+                }
                 if (statsOpen) {
                     if (ev.type == KeyEventType.KeyDown) {
                         val c = ev.nativeKeyEvent.keyCode
@@ -1476,10 +1535,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             )
         }
 
+        val blurAmount by animateDpAsState(if (previewPkg != null) 18.dp else 0.dp, tween(450), label = "previewBlur")
         AnimatedVisibility(
             visible = !booting,
             enter = fadeIn(tween(900, delayMillis = 200)) + scaleIn(tween(900, delayMillis = 200), initialScale = 1.04f),
             exit = fadeOut(),
+            modifier = Modifier.blur(blurAmount),
         ) {
             HomeScreen(
                 games = games,
@@ -1526,6 +1587,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     storeSel = i
                     primary()
                 },
+                onStoreTileRect = { storeTileRect = it },
                 newsRow = newsRow,
                 newsSel = newsSel,
                 onNewsItem = { row, i ->
@@ -1632,6 +1694,26 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ) {
                 SoundFx.back()
                 statsOpen = false
+            }
+        }
+
+        previewPkg?.let { pkg ->
+            val yt = GameUpdates.trailerFor(pkg)
+            val name = sections.flatMap { it.games }.firstOrNull { it.pkg == pkg }?.name ?: ""
+            if (yt != null) {
+                TrailerPreview(
+                    yt = yt,
+                    title = name,
+                    from = storeTileRect,
+                    sound = trailerSound,
+                    volume = trailerVol,
+                    accent = accent,
+                    onOpenLink = { url -> actions.openUrl(url) },
+                    onClose = {
+                        SoundFx.back()
+                        previewPkg = null
+                    },
+                )
             }
         }
 
@@ -2185,6 +2267,7 @@ private fun HomeScreen(
     onPlay: () -> Unit,
     onAdd: () -> Unit,
     onStore: (Int, Int) -> Unit,
+    onStoreTileRect: (androidx.compose.ui.geometry.Rect) -> Unit,
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
@@ -2291,7 +2374,7 @@ private fun HomeScreen(
                     TAB_GAMES -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
                         onTab(TAB_SETTINGS)
                     }
-                    TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore)
+                    TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }) {
@@ -2638,6 +2721,7 @@ private fun StoreTab(
     row: Int,
     sel: Int,
     onOpen: (Int, Int) -> Unit,
+    onTileRect: (androidx.compose.ui.geometry.Rect) -> Unit = {},
 ) {
     val outer = rememberLazyListState()
     LaunchedEffect(row) {
@@ -2727,6 +2811,7 @@ private fun StoreTab(
                                     Box(
                                         Modifier
                                             .size(size)
+                                            .onGloballyPositioned { if (s) onTileRect(it.boundsInRoot()) }
                                             .clip(RoundedCornerShape(26.dp))
                                             .background(Color.White.copy(alpha = 0.1f))
                                             .border(if (s) 3.dp else 0.dp, accent, RoundedCornerShape(26.dp)),

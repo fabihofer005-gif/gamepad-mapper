@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -548,4 +549,137 @@ fun LaunchOverlay(icon: ImageBitmap, label: String, tint: Color) {
             )
         }
     }
+}
+
+// =====================================================================
+//  Trailer-Vorschau im Store: Kachel wächst fließend zum Video-Fenster,
+//  der Trailer läuft dabei schon. Nichts liegt über dem Video (YouTube-Regeln).
+// =====================================================================
+
+@android.annotation.SuppressLint("SetJavaScriptEnabled")
+@Composable
+fun TrailerPreview(
+    yt: String,
+    title: String,
+    from: androidx.compose.ui.geometry.Rect?,
+    sound: Boolean,
+    volume: Int,
+    accent: Color,
+    onOpenLink: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    val p = remember(yt) { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(yt) {
+        p.animateTo(1f, androidx.compose.animation.core.tween(650, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+    }
+    val t = p.value
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.foundation.layout.BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.35f * t))
+            .clickable(onClick = onClose),
+    ) {
+        val W = with(density) { maxWidth.toPx() }
+        val H = with(density) { maxHeight.toPx() }
+        // Ziel: 16:9, mittig, etwas über der Mitte (darunter Titel und Hinweise)
+        val tw = minOf(W * 0.66f, (H * 0.62f) * 16f / 9f)
+        val th = tw * 9f / 16f
+        val tx = (W - tw) / 2f
+        val ty = (H - th) / 2f - H * 0.04f
+        val f = from ?: androidx.compose.ui.geometry.Rect(tx + tw * 0.4f, ty + th * 0.4f, tx + tw * 0.6f, ty + th * 0.6f)
+        fun lerp(a: Float, b: Float) = a + (b - a) * t
+        val x = lerp(f.left, tx)
+        val y = lerp(f.top, ty)
+        val w = lerp(f.width, tw).coerceAtLeast(1f)
+        val h = lerp(f.height, th).coerceAtLeast(1f)
+        val corner = lerp(26f, 18f)
+
+        Box(
+            Modifier
+                .offset { androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()) }
+                .size(with(density) { w.toDp() }, with(density) { h.toDp() })
+                .clip(RoundedCornerShape(corner.dp))
+                .background(Color.Black)
+                .clickable(enabled = false) {},
+        ) {
+            YouTubePlayer(yt, sound, volume, onOpenLink)
+        }
+        Column(
+            Modifier
+                .offset { androidx.compose.ui.unit.IntOffset(tx.roundToInt(), (ty + th + with(density) { 14.dp.toPx() }).roundToInt()) }
+                .width(with(density) { tw.toDp() }),
+        ) {
+            Text(
+                title,
+                color = Color.White.copy(alpha = t),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+            )
+            Text(
+                tr("A  Im Play Store öffnen     B  Schließen", "A  Open in Play Store     B  Close"),
+                color = Color.White.copy(alpha = 0.6f * t),
+                fontSize = 13.sp,
+            )
+        }
+    }
+}
+
+/** Offizieller YouTube-Player (IFrame-API) in einer WebView, mit Ton/Lautstärke aus den Einstellungen */
+@android.annotation.SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun YouTubePlayer(yt: String, sound: Boolean, volume: Int, onOpenLink: (String) -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    // Herkunft für YouTube: die App-ID (Vorgabe von YouTube für eingebettete Player in Apps)
+    val origin = "https://" + ctx.packageName
+    val html = remember(yt, sound, volume) {
+        """
+        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head>
+        <body><div id="p"></div>
+        <script src="https://www.youtube.com/iframe_api"></script>
+        <script>
+        var player;
+        function onYouTubeIframeAPIReady(){
+          player=new YT.Player('p',{width:'100%',height:'100%',videoId:'$yt',
+            playerVars:{autoplay:1,playsinline:1,rel:0,mute:${if (sound) 0 else 1},origin:'$origin'},
+            events:{onReady:function(e){
+              ${if (sound) "e.target.unMute();e.target.setVolume($volume);" else "e.target.mute();"}
+              e.target.playVideo();
+            }}});
+        }
+        </script></body></html>
+        """.trimIndent()
+    }
+    androidx.compose.ui.viewinterop.AndroidView(
+        modifier = Modifier.fillMaxSize(),
+        factory = { c ->
+            android.webkit.WebView(c).apply {
+                setBackgroundColor(android.graphics.Color.BLACK)
+                settings.javaScriptEnabled = true
+                settings.mediaPlaybackRequiresUserGesture = false
+                settings.domStorageEnabled = true
+                settings.allowFileAccess = false
+                settings.allowContentAccess = false
+                // Links aus dem Player (z. B. YouTube-Logo) im Browser/YouTube öffnen, nicht hier drin
+                webViewClient = object : android.webkit.WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: android.webkit.WebView, request: android.webkit.WebResourceRequest): Boolean {
+                        if (!request.isForMainFrame) return false
+                        val u = request.url.toString()
+                        if (NetGuard.isLinkOk(u)) onOpenLink(u)
+                        return true
+                    }
+                }
+                loadDataWithBaseURL("$origin/", html, "text/html", "utf-8", null)
+            }
+        },
+        onRelease = { w ->
+            try {
+                w.loadUrl("about:blank")
+                w.destroy()
+            } catch (_: Exception) {
+            }
+        },
+    )
 }

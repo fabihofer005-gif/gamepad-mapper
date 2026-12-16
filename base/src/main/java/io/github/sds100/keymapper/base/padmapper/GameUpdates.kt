@@ -17,7 +17,17 @@ object GameUpdates {
     private const val REMOTE =
         "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/main/catalog/updates.json"
 
-    class Info(val version: String, val date: String, val text: String)
+    class Info(val version: String, val date: String, val text: String, val yt: String = "")
+
+    private val YT_ID = Regex("^[A-Za-z0-9_-]{11}$")
+    private val YT_IN_PAGE = Regex("youtube\\.com/embed/([A-Za-z0-9_-]{11})|ytimg\\.com/vi/([A-Za-z0-9_-]{11})/")
+
+    /** YouTube-ID des Trailers (Play Store), falls bekannt */
+    fun trailerFor(pkg: String): String? {
+        val a = data.value[pkg]?.yt
+        if (!a.isNullOrEmpty()) return a
+        return local[pkg]?.yt?.takeIf { it.isNotEmpty() }
+    }
 
     val data = mutableStateOf<Map<String, Info>>(emptyMap())
 
@@ -46,7 +56,7 @@ object GameUpdates {
     /** Fehlt der Text, ihn einmal am Tag direkt von der Play-Store-Seite holen. */
     suspend fun ensure(ctx: Context, pkg: String) = withContext(Dispatchers.IO) {
         if (!NetGuard.validPackage(pkg)) return@withContext
-        if (data.value[pkg]?.text?.isNotBlank() == true) return@withContext
+        if (data.value[pkg]?.text?.isNotBlank() == true && !data.value[pkg]?.yt.isNullOrEmpty()) return@withContext
         loadLocal(ctx)
         val now = System.currentTimeMillis()
         // mit Text: einmal am Tag auffrischen; ohne Text (fehlgeschlagen): nach 1 Stunde nochmal
@@ -69,7 +79,8 @@ object GameUpdates {
             val text = Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString()
                 .replace(Regex("\\n{3,}"), "\n\n").trim().take(1000)
             val date = UPDATED.find(page)?.groupValues?.get(1)?.trim() ?: ""
-            local[pkg] = Info("", date, text)
+            val yt = YT_IN_PAGE.find(page)?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() } ?: ""
+            local[pkg] = Info("", date, text, yt)
             localAt[pkg] = now
             saveLocal(ctx)
         } catch (_: Exception) {
@@ -90,7 +101,12 @@ object GameUpdates {
             o.keys().forEach { pkg ->
                 if (!NetGuard.validPackage(pkg)) return@forEach
                 val e = o.optJSONObject(pkg) ?: return@forEach
-                local[pkg] = Info("", e.optString("date").take(20), e.optString("text").take(1000))
+                local[pkg] = Info(
+                    "",
+                    e.optString("date").take(20),
+                    e.optString("text").take(1000),
+                    e.optString("yt").takeIf { YT_ID.matches(it) } ?: "",
+                )
                 localAt[pkg] = e.optLong("at")
             }
         } catch (_: Exception) {
@@ -101,7 +117,7 @@ object GameUpdates {
         try {
             val o = JSONObject()
             local.forEach { (pkg, i) ->
-                o.put(pkg, JSONObject().put("date", i.date).put("text", i.text).put("at", localAt[pkg] ?: 0L))
+                o.put(pkg, JSONObject().put("date", i.date).put("text", i.text).put("yt", i.yt).put("at", localAt[pkg] ?: 0L))
             }
             localFile(ctx).writeText(o.toString())
         } catch (_: Exception) {
@@ -120,6 +136,7 @@ object GameUpdates {
                 o.optString("v").take(40),
                 o.optString("date").take(10),
                 o.optString("text").take(1000),
+                o.optString("yt").takeIf { YT_ID.matches(it) } ?: "",
             )
         }
         out

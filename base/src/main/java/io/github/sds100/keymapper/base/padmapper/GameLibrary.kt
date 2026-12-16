@@ -110,6 +110,16 @@ object GameLibrary {
         prefs(ctx).edit().putBoolean("autoOpen", on).apply()
     }
 
+    // ---------- Trailer im Store ----------
+    fun trailerOn(ctx: Context): Boolean = prefs(ctx).getBoolean("trailer", true)
+    fun trailerSound(ctx: Context): Boolean = prefs(ctx).getBoolean("trailerSound", true)
+    fun trailerVolume(ctx: Context): Int = prefs(ctx).getInt("trailerVol", 60).coerceIn(0, 100)
+
+    fun setTrailer(ctx: Context, on: Boolean, sound: Boolean, volume: Int) {
+        prefs(ctx).edit().putBoolean("trailer", on).putBoolean("trailerSound", sound)
+            .putInt("trailerVol", volume.coerceIn(0, 100)).apply()
+    }
+
     /** Leistungs-Overlay im Spiel */
     fun hudEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean("hud", false)
 
