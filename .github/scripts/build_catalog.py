@@ -59,8 +59,8 @@ SECTIONS = [
 KEYWORDS = {
     "Battle Royale": ["battle royale", "battle-royale", "last one standing", "letzter überlebender"],
     "Extraction & Taktik": ["extraction", "extrahier", "evakuier", "evac", "tarkov", "taktisch", "tactical", "loot and extract"],
-    "Kampfspiele": ["fighting game", "fighter", "kampfspiel", "prügel", "beat 'em", "beat em", "martial art", "kampfkunst",
-                    "boxing", "boxen", "mma", "street fighter", "tekken", "mortal kombat", "shadow fight", "1v1", "1 gegen 1"],
+    "Kampfspiele": ["fighting game", "kampfspiel", "prügel", "beat 'em", "beat em", "martial art", "kampfkunst",
+                    "boxing", "boxen", "mma", "street fighter", "tekken", "mortal kombat", "shadow fight"],
     "Horror": ["horror", "grusel", "zombie", "scary", "unheimlich"],
     "Survival & Crafting": ["survival", "überleben", "crafting", "craft", "sandbox", "bauen"],
     "Jump'n'Run & Plattformer": ["platformer", "plattform", "jump", "springe", "runner", "lauf"],
@@ -68,6 +68,21 @@ KEYWORDS = {
     "Action-RPG & Souls-like": ["action rpg", "action-rpg", "actionrpg", "hack and slash", "hack & slash", "souls", "dungeon", "kampfsystem", "combat"],
     "Open World": ["open world", "open-world", "offene welt", "offenen welt"],
 }
+
+
+# Gelegenheits- und Kinderspiele, die man nicht mit Controller spielt, fliegen überall raus
+# (außer sie stehen in der festen Auswahl)
+CASUAL = [
+    "talking tom", "talking angela", "subway surf", "subway princess", "temple run", "aha games", "avatar world",
+    "pk xd", "toca ", "für kinder", "for kids", "kids", "baby", "kleinkind", "idle", "tycoon", "merge",
+    "clicker", "10k+", "offline spiele", "spiele für 2", "decor", "makeover", "dress up", "anziehen",
+    "princess", "prinzessin", "endless runner", "hyper casual", "pou", "my talking",
+]
+
+
+def casual(d):
+    text = (str(d.get("title") or "") + " " + str(d.get("summary") or "")).lower()
+    return any(k in text for k in CASUAL)
 
 
 def matches(sec, d):
@@ -206,7 +221,7 @@ def main():
                 continue
             if str(d.get("genreId") or "").upper() not in genres:
                 continue
-            if pkg not in fixed and not matches(de, d):
+            if pkg not in fixed and (casual(d) or not matches(de, d)):
                 continue
             cand.append(pkg)
             pool[pkg] = d
