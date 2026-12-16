@@ -577,7 +577,7 @@ fun LaunchOverlay(icon: ImageBitmap, label: String, tint: Color) {
             fontWeight = FontWeight.Medium,
             modifier = Modifier
                 .align(Alignment.Center)
-                .offset(y = 80.dp + (1f - t2) * 12.dp),
+                .offset(y = 80.dp + 12.dp * (1f - t2)),
         )
     }
 }
