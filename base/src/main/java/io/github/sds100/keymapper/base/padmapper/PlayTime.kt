@@ -226,3 +226,10 @@ object PlayTime {
         }
     }
 }
+
+
+/** Ist der PadMapper-Startbildschirm gerade sichtbar? (gesetzt von PadHomeActivity) */
+object PadHomeVisible {
+    @Volatile
+    var now = false
+}

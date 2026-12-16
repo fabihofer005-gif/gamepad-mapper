@@ -209,9 +209,30 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     // ================= Lebenszyklus =================
 
+    companion object {
+        /** der laufende Mapper (für PadHome im selben Prozess) */
+        @Volatile
+        var instance: GamepadMode? = null
+    }
+
+    /**
+     * PadMapper startet ein Spiel selbst (Startbildschirm oder Schnell wechseln).
+     * Androids Fenster-Meldung kommt dabei nicht immer an – darum sagen wir dem Mapper direkt Bescheid
+     * und schauen kurz danach nach, ob er das Spiel übernommen hat.
+     */
+    fun expectGame(pkg: String) {
+        if (!NetGuard.validPackage(pkg)) return
+        for (delay in longArrayOf(900L, 2000L, 4000L)) {
+            handler.postDelayed({
+                if (started && editor == null && currentPkg != pkg && !PadHomeVisible.now) switchTo(pkg)
+            }, delay)
+        }
+    }
+
     fun start() {
         if (started) return
         started = true
+        instance = this
         ProfileStore.init(ctx)
         CtrlSettings.init(ctx)
         ProfileStore.onChange = { handler.post { reloadProfile() } }
@@ -238,6 +259,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     fun stop() {
         if (!started) return
+        if (instance === this) instance = null
         setMouse(false)
         removePill()
         handler.removeCallbacks(homeLong)
@@ -814,6 +836,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             val i = ctx.packageManager.getLaunchIntentForPackage(pkg) ?: return
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
             ctx.startActivity(i)
+            expectGame(pkg)
         } catch (_: Exception) {
         }
     }

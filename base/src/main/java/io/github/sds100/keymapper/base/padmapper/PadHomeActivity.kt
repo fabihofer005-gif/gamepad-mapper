@@ -232,8 +232,19 @@ class PadHomeActivity : ComponentActivity() {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             startActivity(i)
+            GamepadMode.instance?.expectGame(pkg)
         } catch (_: Exception) {
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        PadHomeVisible.now = true
+    }
+
+    override fun onStop() {
+        PadHomeVisible.now = false
+        super.onStop()
     }
 
     /** Play Store öffnen ("PLAY") oder eine Play-Store-Adresse direkt in der Play-Store-App. */
