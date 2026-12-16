@@ -78,6 +78,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -3432,7 +3433,7 @@ private fun GamesTab(
             }
         }
 
-        Spacer(if (tall) Modifier.height(30.dp) else Modifier.weight(1f))
+        Spacer(Modifier.weight(1f))
 
         if (checks.take(2).any { !it.ok }) {
             Row(
@@ -3504,11 +3505,21 @@ private fun GamesTab(
             }
             }
             if (tall) {
+                // Hoher Bildschirm: Infos am unteren Rand des Spielbilds, darunter drei Karten nebeneinander
                 Column {
                     info(Modifier.fillMaxWidth())
                     if (g != null) {
-                        Spacer(Modifier.height(22.dp))
-                        GameNewsCard(g.pkg, g.label, accent, onLink, Modifier.fillMaxWidth().widthIn(max = 680.dp))
+                        Spacer(Modifier.height(26.dp))
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(if (short) 170.dp else 210.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            TallUpdateCard(g.pkg, accent, Modifier.weight(1f).fillMaxHeight())
+                            TallWeekCard(g.pkg, accent, Modifier.weight(1f).fillMaxHeight())
+                            TallNewsCard(g.label, accent, onLink, Modifier.weight(1f).fillMaxHeight())
+                        }
                     }
                 }
             } else {
@@ -3528,9 +3539,118 @@ private fun GamesTab(
             }
             }
         }
+        if (tall) Spacer(Modifier.weight(0.35f))
     }
 }
 }
+}
+
+@Composable
+private fun TallCard(title: String, accent: Color, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color.Black.copy(alpha = 0.38f))
+            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp))
+            .padding(16.dp),
+    ) {
+        Text(title, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        Spacer(Modifier.height(8.dp))
+        content()
+    }
+}
+
+@Composable
+private fun TallUpdateCard(pkg: String, accent: Color, modifier: Modifier) {
+    val ctx = LocalContext.current
+    LaunchedEffect(pkg) { GameUpdates.ensure(ctx, pkg) }
+    val info = GameUpdates.infoFor(pkg)
+    val parts = info?.date?.split("-") ?: emptyList()
+    val date = if (parts.size == 3) "${parts[2]}.${parts[1]}.${parts[0]}" else info?.date.orEmpty()
+    TallCard(tr("Neu im Spiel", "What's new") + if (date.isNotBlank()) "  ·  $date" else "", accent, modifier) {
+        Text(
+            info?.text?.takeIf { it.isNotBlank() } ?: tr("Keine Update-Infos gefunden.", "No update info found."),
+            color = Color.White.copy(alpha = 0.85f),
+            fontSize = 13.sp,
+            lineHeight = 17.sp,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (info != null && info.version.isNotBlank() && info.version.length <= 16) {
+            Text("v" + info.version, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun TallWeekCard(pkg: String, accent: Color, modifier: Modifier) {
+    val ctx = LocalContext.current
+    val days = remember(pkg) { PlayTime.lastDays(ctx, pkg, 7) }
+    val names = remember {
+        val c = java.util.Calendar.getInstance()
+        c.add(java.util.Calendar.DAY_OF_YEAR, -6)
+        val n = if (Lang.en) listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa") else listOf("So", "Mo", "Di", "Mi", "Do", "Fr", "Sa")
+        (0 until 7).map {
+            val s = n[c.get(java.util.Calendar.DAY_OF_WEEK) - 1]
+            c.add(java.util.Calendar.DAY_OF_YEAR, 1)
+            s
+        }
+    }
+    TallCard(tr("Diese Woche", "This week"), accent, modifier) {
+        Text(PlayTime.fmt(days.sum()), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(8.dp))
+        val mx = max(1L, days.maxOrNull() ?: 1L)
+        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+            days.forEachIndexed { i, v ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                    Box(
+                        Modifier
+                            .width(14.dp)
+                            .fillMaxHeight((v.toFloat() / mx).coerceIn(0.04f, 1f) * 0.8f)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(if (i == 6) accent else Color.White.copy(alpha = if (v > 0) 0.45f else 0.15f)),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(names[i], color = Color.White.copy(alpha = if (i == 6) 0.9f else 0.5f), fontSize = 11.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TallNewsCard(label: String, accent: Color, onLink: (String) -> Unit, modifier: Modifier) {
+    val ctx = LocalContext.current
+    val news = GameUpdates.newsFor(label)
+    LaunchedEffect(news.map { it.image }) { NewsHub.loadImages(ctx, news.map { it.image }) }
+    TallCard("News", accent, modifier) {
+        if (news.isEmpty()) {
+            Text(tr("Gerade keine News zu diesem Spiel.", "No news for this game right now."), color = Color.White.copy(alpha = 0.55f), fontSize = 13.sp)
+        } else {
+            news.take(3).forEach { n ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onLink(n.url) }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val img = NewsHub.images[n.image]
+                    Box(
+                        Modifier
+                            .size(width = 52.dp, height = 32.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(Color.White.copy(alpha = 0.08f)),
+                    ) {
+                        if (img != null) Image(img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Text(n.title, color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp)
+                }
+            }
+        }
+    }
 }
 
 @Composable

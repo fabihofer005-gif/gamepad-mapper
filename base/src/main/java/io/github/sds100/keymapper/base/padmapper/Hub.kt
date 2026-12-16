@@ -118,7 +118,7 @@ fun HeroBackdrop(pkg: String?) {
             // Hoch oder quadratisch (Fold offen, Handy hochkant): Bild nur oben im Seitenverhältnis des Titelbilds,
             // sonst würde es extrem hineingezoomt
             val tall = maxHeight > maxWidth * 0.75f
-            val imgH = if (tall) minOf(maxHeight, maxWidth * (bmp.height.toFloat() / bmp.width.coerceAtLeast(1)) * 1.15f) else maxHeight
+            val imgH = if (tall) maxHeight * 0.6f else maxHeight
             Image(
                 bmp,
                 contentDescription = null,
@@ -138,7 +138,7 @@ fun HeroBackdrop(pkg: String?) {
                         drawContent()
                         if (tall) {
                             drawRect(
-                                Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = size.height * 0.5f, endY = size.height),
+                                Brush.verticalGradient(listOf(Color.Black, Color.Black, Color.Transparent), startY = size.height * 0.45f, endY = size.height),
                                 blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
                             )
                         }
