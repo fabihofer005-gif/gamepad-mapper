@@ -615,6 +615,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var selected by remember { mutableIntStateOf(0) }
     var tab by remember { mutableIntStateOf(TAB_GAMES) }
     var settingSel by remember { mutableIntStateOf(1) }
+    /** -1 = Übersicht der Ordner, sonst geöffneter Ordner */
+    var settingsCat by remember { mutableIntStateOf(-1) }
+
+    /** Ordner schließen und auf ihm in der Übersicht stehen bleiben */
+    fun closeSettingsFolder(): Boolean {
+        if (settingsCat < 0) return false
+        settingSel = settingsCat + 1
+        settingsCat = -1
+        return true
+    }
     var ctrlSel by remember { mutableIntStateOf(1) }
     var storeRow by remember { mutableIntStateOf(0) }
     var storeSel by remember { mutableIntStateOf(0) }
@@ -773,7 +783,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val unreadNews = news.isNotEmpty() && news.first().id != ui.lastNews
 
     // ---------- Zeilen für Einstellungen ----------
-    val settingsRows: List<SRow> = run {
+    val allSettingsRows: List<SRow> = run {
         val acc = checks[0]
         val ime = checks[1]
         listOf(
@@ -956,6 +966,44 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
             ),
         )
+    }
+
+    // Einstellungen als Ordner wie bei der PS5: erst die Übersicht, dann die Einträge eines Ordners
+    val settingsSections: List<Pair<SRow, List<SRow>>> = run {
+        val out = ArrayList<Pair<SRow, List<SRow>>>()
+        var head: SRow? = null
+        var rows = ArrayList<SRow>()
+        for (r in allSettingsRows) {
+            if (r.kind == RowKind.HEADER) {
+                head?.let { out += it to rows }
+                head = r
+                rows = ArrayList()
+            } else {
+                rows += r
+            }
+        }
+        head?.let { out += it to rows }
+        out
+    }
+    val settingsRows: List<SRow> = if (settingsCat !in settingsSections.indices) {
+        listOf(SRow(RowKind.HEADER, tr("Einstellungen", "Settings"))) +
+            settingsSections.mapIndexed { i, (h, rows) ->
+                SRow(
+                    RowKind.ACTION,
+                    h.title,
+                    rows.firstOrNull { it.icon != null }?.icon,
+                    subtitle = rows.take(3).joinToString(" · ") { it.title } + if (rows.size > 3) " …" else "",
+                    ok = if (rows.any { it.ok == false }) false else null,
+                    onA = {
+                        SoundFx.confirm()
+                        settingsCat = i
+                        settingSel = 1
+                    },
+                )
+            }
+    } else {
+        val (h, rows) = settingsSections[settingsCat]
+        listOf(SRow(RowKind.HEADER, tr("Einstellungen", "Settings") + "  ›  " + h.title)) + rows
     }
 
     // ---------- Zeilen für den Controller-Reiter ----------
@@ -1162,6 +1210,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             newsOpen -> newsOpen = false
             removeAsk != null -> removeAsk = null
             picker -> picker = false
+            tab == TAB_SETTINGS && settingsCat >= 0 -> closeSettingsFolder()
             else -> tab = TAB_GAMES
         }
     }
@@ -1185,6 +1234,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                             statsOpen = false
                             topFocus = -1
                             tab = TAB_SETTINGS
+                            settingsCat = 0
                             settingSel = 1
                         }
                     }
@@ -1383,7 +1433,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B -> {
-                        if (tab != TAB_GAMES) {
+                        if (tab == TAB_SETTINGS && closeSettingsFolder()) {
+                            SoundFx.back()
+                            true
+                        } else if (tab != TAB_GAMES) {
                             SoundFx.back()
                             tab = TAB_GAMES
                             true
@@ -1573,6 +1626,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     statsOpen = false
                     topFocus = -1
                     tab = TAB_SETTINGS
+                    settingsCat = 0
                     settingSel = 1
                 },
             ) {
