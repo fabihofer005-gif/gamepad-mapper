@@ -20,7 +20,8 @@ object GameUpdates {
     class Info(val version: String, val date: String, val text: String, val yt: String = "")
 
     private val YT_ID = Regex("^[A-Za-z0-9_-]{11}$")
-    private val YT_IN_PAGE = Regex("youtube\\.com/embed/([A-Za-z0-9_-]{11})|ytimg\\.com/vi/([A-Za-z0-9_-]{11})/")
+    /** nur der eigene Trailer-Knopf des Spiels, nicht Videos ähnlicher Spiele */
+    private val YT_IN_PAGE = Regex("data-trailer-url=\"https://www\\.youtube\\.com/embed/([A-Za-z0-9_-]{11})")
 
     /** YouTube-ID des Trailers (Play Store), falls bekannt */
     fun trailerFor(pkg: String): String? {
