@@ -99,6 +99,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
+import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Newspaper
+import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.SignalCellularAlt
@@ -3515,7 +3519,7 @@ private fun GamesTab(
                         Row(
                             Modifier
                                 .fillMaxWidth()
-                                .height(if (short) 170.dp else 210.dp),
+                                .height(if (short) 165.dp else 196.dp),
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
                             TallUpdateCard(g.pkg, accent, Modifier.weight(1f).fillMaxHeight())
@@ -3547,17 +3551,63 @@ private fun GamesTab(
 }
 }
 
+/** Aktivitätskarte im Konsolen-Stil: Glas mit leichtem Verlauf, heller Rand oben, Symbol und kleine Überschrift */
 @Composable
-private fun TallCard(title: String, accent: Color, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun TallCard(
+    title: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    accent: Color,
+    modifier: Modifier,
+    badge: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(24.dp)
     Column(
         modifier
-            .clip(RoundedCornerShape(22.dp))
-            .background(Color.Black.copy(alpha = 0.38f))
-            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(22.dp))
-            .padding(16.dp),
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.04f))))
+            .border(
+                1.dp,
+                Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.28f), Color.White.copy(alpha = 0.04f))),
+                shape,
+            )
+            .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        Text(title, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.25f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+            }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                title.uppercase(),
+                color = Color.White.copy(alpha = 0.75f),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.4.sp,
+                maxLines = 1,
+                modifier = Modifier.weight(1f),
+            )
+            if (badge != null) {
+                Text(
+                    badge,
+                    color = Color.White,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(accent.copy(alpha = 0.55f))
+                        .padding(horizontal = 9.dp, vertical = 3.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
         content()
     }
 }
@@ -3569,18 +3619,20 @@ private fun TallUpdateCard(pkg: String, accent: Color, modifier: Modifier) {
     val info = GameUpdates.infoFor(pkg)
     val parts = info?.date?.split("-") ?: emptyList()
     val date = if (parts.size == 3) "${parts[2]}.${parts[1]}.${parts[0]}" else info?.date.orEmpty()
-    TallCard(tr("Neu im Spiel", "What's new") + if (date.isNotBlank()) "  ·  $date" else "", accent, modifier) {
+    val ver = info?.version?.takeIf { it.isNotBlank() && it.length <= 12 }?.let { "v$it" }
+    TallCard(tr("Neu im Spiel", "What's new"), Icons.Rounded.NewReleases, accent, modifier, badge = ver) {
+        if (date.isNotBlank()) {
+            Text(date, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+        }
         Text(
             info?.text?.takeIf { it.isNotBlank() } ?: tr("Keine Update-Infos gefunden.", "No update info found."),
-            color = Color.White.copy(alpha = 0.85f),
+            color = Color.White.copy(alpha = 0.72f),
             fontSize = 13.sp,
-            lineHeight = 17.sp,
+            lineHeight = 18.sp,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        if (info != null && info.version.isNotBlank() && info.version.length <= 16) {
-            Text("v" + info.version, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
-        }
     }
 }
 
@@ -3591,29 +3643,59 @@ private fun TallWeekCard(pkg: String, accent: Color, modifier: Modifier) {
     val names = remember {
         val c = java.util.Calendar.getInstance()
         c.add(java.util.Calendar.DAY_OF_YEAR, -6)
-        val n = if (Lang.en) listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa") else listOf("So", "Mo", "Di", "Mi", "Do", "Fr", "Sa")
+        val n = if (Lang.en) listOf("S", "M", "T", "W", "T", "F", "S") else listOf("S", "M", "D", "M", "D", "F", "S")
         (0 until 7).map {
             val s = n[c.get(java.util.Calendar.DAY_OF_WEEK) - 1]
             c.add(java.util.Calendar.DAY_OF_YEAR, 1)
             s
         }
     }
-    TallCard(tr("Diese Woche", "This week"), accent, modifier) {
-        Text(PlayTime.fmt(days.sum()), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(8.dp))
+    val total = days.sum()
+    val played = days.count { it > 0 }
+    TallCard(tr("Diese Woche", "This week"), Icons.Rounded.Timer, accent, modifier, badge = if (played > 0) tr("$played Tage", "$played days") else null) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(PlayTime.fmt(total), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+            if (played > 0) {
+                Spacer(Modifier.width(8.dp))
+                Text("Ø " + PlayTime.fmt(total / played) + tr(" / Tag", " / day"), color = Color.White.copy(alpha = 0.55f), fontSize = 12.sp, modifier = Modifier.padding(bottom = 4.dp))
+            }
+        }
+        Spacer(Modifier.height(10.dp))
         val mx = max(1L, days.maxOrNull() ?: 1L)
-        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
             days.forEachIndexed { i, v ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                    Box(
-                        Modifier
-                            .width(14.dp)
-                            .fillMaxHeight((v.toFloat() / mx).coerceIn(0.04f, 1f) * 0.8f)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(if (i == 6) accent else Color.White.copy(alpha = if (v > 0) 0.45f else 0.15f)),
+                val today = i == 6
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.Bottom) {
+                    if (v > 0) {
+                        Box(
+                            Modifier
+                                .width(12.dp)
+                                .fillMaxHeight((v.toFloat() / mx).coerceIn(0.08f, 1f) * 0.82f)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(
+                                    if (today) {
+                                        Brush.verticalGradient(listOf(Color.White, accent))
+                                    } else {
+                                        Brush.verticalGradient(listOf(accent.copy(alpha = 0.95f), accent.copy(alpha = 0.35f)))
+                                    },
+                                ),
+                        )
+                    } else {
+                        // kein Spieltag: kleiner Punkt
+                        Box(
+                            Modifier
+                                .size(5.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.22f)),
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        names[i],
+                        color = if (today) Color.White else Color.White.copy(alpha = 0.45f),
+                        fontSize = 11.sp,
+                        fontWeight = if (today) FontWeight.Bold else FontWeight.Normal,
                     )
-                    Spacer(Modifier.height(4.dp))
-                    Text(names[i], color = Color.White.copy(alpha = if (i == 6) 0.9f else 0.5f), fontSize = 11.sp)
                 }
             }
         }
@@ -3625,30 +3707,65 @@ private fun TallNewsCard(label: String, accent: Color, onLink: (String) -> Unit,
     val ctx = LocalContext.current
     val news = GameUpdates.newsFor(label)
     LaunchedEffect(news.map { it.image }) { NewsHub.loadImages(ctx, news.map { it.image }) }
-    TallCard("News", accent, modifier) {
-        if (news.isEmpty()) {
-            Text(tr("Gerade keine News zu diesem Spiel.", "No news for this game right now."), color = Color.White.copy(alpha = 0.55f), fontSize = 13.sp)
-        } else {
-            news.take(3).forEach { n ->
-                Row(
+    if (news.isEmpty()) {
+        // Keine News zu diesem Spiel: stattdessen Trophäen-Fortschritt
+        val unlocked = remember { Trophies.unlocked(ctx) }
+        val all = Trophies.all()
+        TallCard(tr("Trophäen", "Trophies"), Icons.Rounded.EmojiEvents, accent, modifier, badge = "${unlocked.size}/${all.size}") {
+            val pct = unlocked.size.toFloat() / all.size.coerceAtLeast(1)
+            Text("${(pct * 100).roundToInt()} %", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(8.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(Color.White.copy(alpha = 0.12f)),
+            ) {
+                Box(
                     Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { onLink(n.url) }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val img = NewsHub.images[n.image]
-                    Box(
-                        Modifier
-                            .size(width = 52.dp, height = 32.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
-                    ) {
-                        if (img != null) Image(img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                        .fillMaxWidth(pct.coerceIn(0.02f, 1f))
+                        .fillMaxHeight()
+                        .background(Brush.horizontalGradient(listOf(accent, Color.White))),
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                for (tier in Trophies.Tier.entries) {
+                    val n = all.count { it.tier == tier && it.id in unlocked }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TrophyIcon(tier, n > 0, 22)
+                        Spacer(Modifier.width(5.dp))
+                        Text("$n", color = Color.White.copy(alpha = 0.85f), fontSize = 13.sp)
                     }
-                    Spacer(Modifier.width(8.dp))
-                    Text(n.title, color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp)
+                }
+            }
+        }
+        return
+    }
+    TallCard("News", Icons.Rounded.Newspaper, accent, modifier) {
+        news.take(3).forEach { n ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onLink(n.url) }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val img = NewsHub.images[n.image]
+                Box(
+                    Modifier
+                        .size(width = 64.dp, height = 38.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.White.copy(alpha = 0.08f)),
+                ) {
+                    if (img != null) Image(img, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(n.title, color = Color.White.copy(alpha = 0.9f), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp)
+                    if (n.source.isNotBlank()) Text(n.source, color = Color.White.copy(alpha = 0.45f), fontSize = 10.sp, maxLines = 1)
                 }
             }
         }
