@@ -268,7 +268,13 @@ class PadHomeActivity : ComponentActivity() {
     private var trigR = false
     private var realTriggerKeyAt = 0L
 
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        Standby.touch()
+        return super.dispatchTouchEvent(ev)
+    }
+
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        Standby.touch()
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 || event.keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
             if (event.source and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) realTriggerKeyAt = SystemClock.uptimeMillis()
         }
@@ -288,6 +294,12 @@ class PadHomeActivity : ComponentActivity() {
     }
 
     override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
+        // nur deutliche Stickbewegung zählt als Eingabe
+        if (kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_X)) > 0.4f || kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_Y)) > 0.4f ||
+            kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_X)) > 0.5f || kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_Y)) > 0.5f
+        ) {
+            Standby.touch()
+        }
         if (PadInput.onMotion(ev)) return true
         if (ev.source and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK && ev.action == MotionEvent.ACTION_MOVE) {
             val l = triggerAxis(ev, true)
@@ -741,6 +753,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var trophiesOpen by remember { mutableStateOf(false) }
     val trophyNav = remember { ScrollNav() }
     var hubFor by remember { mutableStateOf<GameEntry?>(null) }
+    var standby by remember { mutableStateOf(false) }
+    var standbyOn by remember { mutableStateOf(Standby.enabled(ctx)) }
+    var standbyMin by remember { mutableIntStateOf(Standby.minutes(ctx)) }
     val hubNav = remember { ScrollNav() }
     var padSkipped by remember { mutableStateOf(false) }
     var checks by remember { mutableStateOf(systemChecks(ctx)) }
@@ -936,6 +951,25 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             w.attributes = lp
         }
     }
+    // Standby beim Laden: Bildschirm anlassen und nach einer Weile ohne Eingabe die Standby-Uhr zeigen
+    LaunchedEffect(standbyOn, standbyMin, booting) {
+        while (true) {
+            val charging = DeviceStatus.battery(ctx)?.charging == true
+            (ctx as? android.app.Activity)?.window?.let { w ->
+                if (standbyOn && charging) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+            val idle = SystemClock.uptimeMillis() - Standby.lastInput
+            if (!standby && !booting && standbyOn && charging && PadHomeVisible.now && idle > standbyMin * 60_000L &&
+                !ccOpen && !mediaOpen && !trophiesOpen && hubFor == null && previewPkg == null && launching == null
+            ) {
+                standby = true
+                Ambient.stop()
+            }
+            if (standby && !charging) standby = false
+            delay(3000)
+        }
+    }
+
     // Trophäen prüfen (z. B. nach dem Spielen)
     LaunchedEffect(tick, booting) {
         if (!booting) {
@@ -1117,6 +1151,28 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
             ),
             SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
+            SRow(
+                RowKind.SWITCH,
+                tr("Standby beim Laden", "Standby while charging"),
+                Icons.Rounded.BatteryChargingFull,
+                subtitle = tr("Am Ladekabel: Bildschirm bleibt an, nach einer Weile große Uhr mit Spielbildern", "On the charger: screen stays on, after a while a big clock with game art"),
+                checked = standbyOn,
+                onA = {
+                    standbyOn = !standbyOn
+                    Standby.set(ctx, standbyOn, standbyMin)
+                },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Standby nach", "Standby after"),
+                Icons.Rounded.Timer,
+                choices = Standby.STEPS.map { "$it Min" },
+                choice = Standby.STEPS.indexOf(standbyMin).coerceAtLeast(0),
+                onChoose = {
+                    standbyMin = Standby.STEPS[it]
+                    Standby.set(ctx, standbyOn, standbyMin)
+                },
+            ),
             SRow(
                 RowKind.CHOICE,
                 tr("Akzentfarbe", "Accent colour"),
@@ -1545,6 +1601,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
                 if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val code = ev.nativeKeyEvent.keyCode
+                if (standby) {
+                    standby = false
+                    Ambient.start(200L)
+                    SoundFx.confirm()
+                    return@onPreviewKeyEvent true
+                }
                 if (booting) {
                     if (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) {
                         if (bootAwaitA) {
@@ -2163,6 +2225,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             }
         }
         TrophyToast()
+        androidx.compose.animation.AnimatedVisibility(visible = standby, enter = fadeIn(tween(1200)), exit = fadeOut(tween(400))) {
+            StandbyScreen(games.map { it.pkg }) {
+                standby = false
+                Ambient.start(200L)
+            }
+        }
 
         if (newsOpen) {
             PopIn {
