@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-16 21:30",
+ "updated": "2026-12-17 06:28",
  "games": {
   "com.dts.freefireth": {
    "v": "1.135.1",
@@ -36,6 +36,24 @@
     "https://play-lh.googleusercontent.com/hQn9szyAZZzwHT67mDisY2Inpl6ayNxazNVo-U9UZ-rrSA4bm5ZD9KGUJ-kiO0qzhw0Z51AObcIZFPTYkOV5CA",
     "https://play-lh.googleusercontent.com/D44Qn_dQ5YAgFF0gFdL0dvAVTb67lGHoSk0YLLT3NqoMRwlikRi0wah--LcSZgO9u5ulx2sagCS1q_7XND3rnj4",
     "https://play-lh.googleusercontent.com/WhFbysiYDSQ4lMSgfbdTv5IM9R4fXPJBSVdNS_Eyr6Vuw5tiBWy8RayhlKWTfm0lqzkWWfZNN2aOdsmn9z-Z_w"
+   ]
+  },
+  "com.netmarble.sololv": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Neuer SSR-Hunter hinzugefügt: Jong-In Choi, das Opfer der Unaufrichtigkeit\nNeuer Hunter hinzugefügt: Jong-In Choi, das Opfer der Unaufrichtigkeit\nNeuer Dungeon-Inhalt hinzugefügt: Zusammenstoß der Erinnerungen\nNeuer Inhalt hinzugefügt: Hunterlizenz\nSimulations-Gate-Spielermodus hinzugefügt\n„Schlachtfeld des Chaos“- und „Gespaltener Geist“-Schwierigkeit hinzugefügt\nNeue Events hinzugefügt\nKomfortverbesserungen und Fehlerbehebungen",
+   "yt": "GnMApwU3U-0",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaULTUYJGQ1Kssmjbq1K8xaNlTHLq0R0HlAHcKjKRF9uOCuFOvDWgNh3kH5F4AqPdJxDDIrp8_tMc7mzstzUWooYBNJKWU",
+   "sum": "Neu: SSR-Jong-In Choi, Opfer der Unaufrichtigkeit",
+   "dev": "Netmarble",
+   "inst": "10.000.000+",
+   "age": "PEGI 16",
+   "rel": "09.12.2026",
+   "shots": [
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaf4X9qcAx_l5BBbIIm_gSTMlzmfYfOnbcXMiao6Zkw6ZzRIYdqj6f86uPmGFW9SugUsRXDdVLErKICOZZXIZXr4t0yLQ",
+    "https://play-lh.googleusercontent.com/78pKaie2dOvH9K7gquIyYCwM6pxFd0DXA3UN5loSN5OxR9f5ZHTa06WHBvI_m2JmRbab3Px9nWKimJ522BdunFo",
+    "https://play-lh.googleusercontent.com/8WZTdOHJ5BogGffSm11WXrqJbIxDzU8RZgZJe3cVq_GSzY07A80iZe18y9fImDRx22Xd1zV_j_NYatQkEm7ftw",
+    "https://play-lh.googleusercontent.com/qHIxwJgKhBgAT4-buACZ13NVJ_y_Wb62CRF2KRJ9NLXz0y6vEqWQx6BYmM1M34QGCXxDryO7E2uZZ3nTRKVv0Q"
    ]
   },
   "com.dts.freefiremax": {
@@ -169,7 +187,7 @@
    "date": "2026-11-25",
    "text": "Führe jetzt ein Spiel-Update durch, um dir die optimale Version zu sichern. Wir sehen uns auf dem Rasen!",
    "yt": "t64YEAjIze4",
-   "hero": "https://play-lh.googleusercontent.com/s81s197DBiOTOiZaEfvcG6i_VMNmDTExKXaWMtKn5WKYzuzdtGBaa5Fj1b0-u0Lk2HmjT6tczzVhHCw3ZQH1bw",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYyTpgEsJBEZvuDU2h-QxfW6CX8gRXdpJA76p43CycQ0DLA2jFUi5jFvL1j0CBsyR27Vi1xs4s_vRDtLS2oxof6Z0C5xuI",
    "sum": "Spiele das Fußballspiel der Welt mit Stars aus der Bundesliga und der UCL",
    "dev": "ELECTRONIC ARTS",
    "inst": "500.000.000+",
@@ -234,24 +252,6 @@
     "https://play-lh.googleusercontent.com/fwHn5lgm8eGfNIDtEy6Yk6zxhC3srISFg9PIHMTDSH4q8x5VhPDR9AOqMMuwHTpFRSlUgvarF_XxwDvX5on9CA",
     "https://play-lh.googleusercontent.com/qYI1dxTlD5RYN3MadDrXX-QQqSv9e3vKHdJpnKmYB8tYnCsVrt43kLQ9vvpjyHly85Vhwe2Vu4h_86wxdBFzgQ",
     "https://play-lh.googleusercontent.com/BJLZKQVtXi5vH9seEcINi62mXXetK9JxpqxfaMgpkMxEjr4ElR3jAQzFiWXHBJ8b8gVaKHh9GQI3PWTl4gJvqro"
-   ]
-  },
-  "com.PlayMax.playergames": {
-   "v": "2.4.9.2",
-   "date": "2025-10-22",
-   "text": "",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/g1Vgo9S-prDRXzGWLOyE7bSdUCi4c8NT3Tq5PbpMAPe3O8iKtbRqgQy0LMp33hOm7Oc29_0bTY8x0mKz9Oc6HQ",
-   "sum": "Minispiele für einen, 2, 3 und 4 Spieler - Rennen, Panzer, Fußball",
-   "dev": "PlayMax Game Studio",
-   "inst": "500.000.000+",
-   "age": "PEGI 3",
-   "rel": "23.03.2019",
-   "shots": [
-    "https://play-lh.googleusercontent.com/w6oTo3gTWkMaPIg4zyRV28MhA334Lry1qq-JdYcQxfFpUxSLaGZS1QRRAjsOqmw6lFV1XEgU4lAB9AzrmhQ9kg",
-    "https://play-lh.googleusercontent.com/UYs6OAO43CSbn_r3s9J9kXKyP7KqYvTYp5XZg9WzPKPB9Ji95t76WhVlr4xiOqkbZwPZt8_tWRSR074C3020",
-    "https://play-lh.googleusercontent.com/5xdWfzLYlJa0P6chQXCP5m_jt_ll-_3NRcBJPljTyIpvfTeEKLeByrcMLz4yAsi-etiDoqY5GOfss0R2ujZx",
-    "https://play-lh.googleusercontent.com/N0lY1CBZLsoS3eYULUg1IBxobdP-rrPmxJzSwDIxMTjF4YbeNdDh-skRWaT9Yw70pSmNpPpl5ABS7tgd6DqEGi8"
    ]
   },
   "com.supercell.brawlstars": {
@@ -416,24 +416,6 @@
     "https://play-lh.googleusercontent.com/uYUb-COdSFgUw6UprTaKzI39n1KGxJBDMB-3PNvRWK2pRnmoQM_4pn1Ha6wWKYBfSRM80hJOjjVjhi6Hu7QXUvY"
    ]
   },
-  "com.RC56B.crafty.survival.blox.world": {
-   "v": "0.0.046",
-   "date": "2026-12-14",
-   "text": "- Optimize experience\n- Fix bugs",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphapGrk9o6U4Y3KdutUgRcFDzI3gIcgQ9fQMRTlM9LQsUU-aNZ0dzFvRRWJ3XMhT8E1fAk8XVNYSuhp2LsddlZO3vQTceg",
-   "sum": "Schürfe, baue und überlebe! Erkunde ein unterhaltsames 3D-Blox-Welt-Sandbox-Abenteuer.",
-   "dev": "Sprigame",
-   "inst": "1.000.000+",
-   "age": "PEGI 3",
-   "rel": "26.09.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbBghJ3nFbmDgwbmo3m5TzmkNHb46hQn-OJuQnj9osvqtNn9d8P7Xqw3atwiJFjU8BZK4khcw74c4yQthV3oKSm1sXpx6Se",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbiJ9f5NDiRQJY4CXmZhgBITg_bKDx0OrYGxmaXnTwnQPyzjKtXWRMT9v73WAUII58fJBnGPFJdf-lvBQ8t3mTUnD-SFIo",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYhfzoiNtQej6L6joCoeqco0pdjL0BJpDst0aBr8AeDSzebNkhvj47pDjWfsCWoFBamRxOTXZj9243b_lIQrp7VATkiTSM",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbAyluuzym0GTlZicsM45cY0uj2yuIt6VdgXeKUDd6rQn2ivAyhcSPDpbOIr_8dRBsYew_gLGZCqZUuhn3h4gGmM3XEDw"
-   ]
-  },
   "hitzone.anima.spirit.guardians": {
    "v": "0.63.2169",
    "date": "2026-12-11",
@@ -471,12 +453,12 @@
    ]
   },
   "com.efun.eulqs": {
-   "v": "1.0.4.0",
-   "date": "2026-10-15",
+   "v": "1.0.5.0",
+   "date": "2026-12-16",
    "text": "",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/AE21pPot8CJX3Fhfh-9R4NN-emvoHldhn74aySLB2_hLZJg9gYFdmp2WWjVeguCWTVCaqy8XXXV1hyEhcTaZZw",
-   "sum": "Pre-register for Dragonbound: Wings of Magic and get SSR pet Dudu River Spirit!",
+   "sum": "Download for Dragonbound: Wings of Magic and get SSR pet Dudu River Spirit!",
    "dev": "Efun Game Ltd.",
    "inst": "100.000+",
    "age": "PEGI 7",
@@ -504,24 +486,6 @@
     "https://play-lh.googleusercontent.com/lKH1IjgXo7XmhG1rTYYEf0M5FyBEaSMD0N-G_5bjOp_qLYDbspBrIgM4luQ9BSZl33F6VLgnauNlTLKZ-IXOh9I",
     "https://play-lh.googleusercontent.com/9h-IbUUUNs1_OJWwHmmFnp_uOIo1ePa_UJ-rzOBl9OnFGDfoJNaRdfDmGrK7swikzeTb6v9H5eiMyyryQ8RjdRA",
     "https://play-lh.googleusercontent.com/M5GoEnoxJhjN9Zw7x0yCLCfSvTJTZkSLg50yrNtAnbYCBYOmITmAPwlbEZCFx_yqolGaB1um5bkplNLzgMyGDjo"
-   ]
-  },
-  "com.ccmstudio.survivor": {
-   "v": "1.0.29",
-   "date": "2026-12-10",
-   "text": "",
-   "yt": "v_6_9zuEODk",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYowe4wq0vgInlIlINwSblk8D-s576jaXs0PrjOb7x8d17j844s-Ge8IcLX8pgUHgi_WWdPn79TtN72US3U8Fo3F2Lgzww",
-   "sum": "Zombie-Survival-Spiel mit Story: Jede Wahl bringt dich deiner Familie näher.",
-   "dev": "2cm Studio",
-   "inst": "100.000+",
-   "age": "PEGI 16",
-   "rel": "30.10.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYmgyu_veVL5UDV_yg0TSNIha17sAb_i_51c5ZStx4BkTDA0xTWIrYgcKWK8l_WdcIUkkdjwLxkb7BR0Yax271SVi20l8H9",
-    "https://play-lh.googleusercontent.com/pcsb/AEecpha6voyU_6CvkMadUaQnEKHwkTI5KtdBWfQRYMBPyaaGZ7Fp_vhU5sTPOtj7APFeR4q-qEY_7SHDkOTQ2eZJB50w-I9yaA",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYBfiX3I0t1zbtx1SdXTbzhGyT10Jb_594BvbnPd2J2s68ahrl9V87pwKtCD9fbv_9PWzFMeyn2MJbCGIGXzK59wEvQELVm",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbNcYSNZNJtBTkDsFiptyx6iIyO5g48alTfD9pcLXZoqvHFvHAlZAPTJabSuaXzYcdxLCdok1_kjmz_aupUB8Fpperg6d0"
    ]
   },
   "air.com.taern.BrokenRanks": {
@@ -578,22 +542,22 @@
     "https://play-lh.googleusercontent.com/bUaHjh8OlEyaNRfY0ErCU3dM8JV1HFPUs7JwwicZl3C4z8ouKFzVaDvfOtOW6yWVvMdraYv1IXHrTSWYkvNbuA"
    ]
   },
-  "com.novas.craft.survival.hardcore.world": {
-   "v": "1.0.2",
-   "date": "2026-11-27",
+  "com.thals.gp": {
+   "v": "0.11.7",
+   "date": "2026-09-23",
    "text": "",
    "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/9KgJIsl2maZy-r0on0UyExN3d73JAy8bnZn0kzFehVmYjghysX68-CH4boHrNpo6QXt5YK-toKn6b1_75225Rg",
-   "sum": "Im Hardcore-Modus gilt es, Handwerk zu betreiben, zu bauen, gegen Monster zu kämpfen und die Nacht zu überleben!",
-   "dev": "Appsgrooves",
-   "inst": "50.000+",
-   "age": "PEGI 3",
-   "rel": "21.09.2026",
+   "hero": "https://play-lh.googleusercontent.com/K2nr9ZF9uw1TV8ROYx1JWYwDMmp9b4gXiykEIlQBoDMuNR6pJmG3SNIT3d1FXMxbMMrWtYz76mDOxuEi9ia2",
+   "sum": "Ein entspanntes Abenteuer-MMO-Spiel.",
+   "dev": "HYPER HEAT INTERACTIVE CO., LIMITED",
+   "inst": "100.000+",
+   "age": "PEGI 12",
+   "rel": "04.09.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/DHxEN-PrcWWNQ4KIpNG3Mrl9Olwn8XkardoQgrTqpzGzMpLwefhSUmbDI2jiqLKe0oyZIVGFV8yJMS5RhpibBQ",
-    "https://play-lh.googleusercontent.com/ZDDPt6dVk3ZcesvNdxZPQUMwdfKWWl4JnC4q6l40dCBSw6nrtikj_gOncvzX0jBBug2oVM3WS3IB02Ru0kAY48Q",
-    "https://play-lh.googleusercontent.com/NVEEmQxGJb6LWmtKNLoVLHr1RW6_cJd669y8nkmC_t_edf4YiTXkalHSDFrw4VNbGw4hYzw3PZ5AqLRWa_uXjQ",
-    "https://play-lh.googleusercontent.com/xbFNKLoElVfDoxI4M1UKa1tno4_86LfNgFjIkp7SLIn8yUn5bXfRF6SNhXDLTciqEajBUSETslHXeKA6xA6RuzM"
+    "https://play-lh.googleusercontent.com/D2xHoyEp7RmnbhPmMVsHxCi-bITUdNiWnOibdPboaBUojN9x9due1q9NuvJYpeh4VX3fR-6rEMpxbGSUzEZxUaY",
+    "https://play-lh.googleusercontent.com/zYcgNVUIv0ZLYAS-ZiK-jLyFnCUIGwJN7BDf5axcuf2Wsb3-pcRHoav8yqcTqF-T_LfLL7HRKNF-8Y9rhBZ-1dg",
+    "https://play-lh.googleusercontent.com/5FD3KCegCh3g40OilXWjxVTSyftarYu9na9WATYsmIzERjKPmGEhYQ5zJXxk_9Xt6J9aDZQkcOfnBJY-PayU",
+    "https://play-lh.googleusercontent.com/Bf7sBI73KHnugKr8I-CbbGgvTLvurGRhKZxfwPffnamtFTpgNdtCA4VCSg112d2TxSH_XpK4eumiMhNk8k-Q"
    ]
   },
   "com.pchk.ht": {
@@ -704,6 +668,24 @@
     "https://play-lh.googleusercontent.com/q_o4YJw2m6LbdTEQwYonpAM1xO9BZZvt-aAVGja1PS6TtUebExTucCWo6aWcIn6Qfb7lOznut6cZZGuAcJm8PQ"
    ]
   },
+  "com.fntlab.arcaderush": {
+   "v": "0.23",
+   "date": "2026-11-01",
+   "text": "Worldwide launch!",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/LIMygE0QSioo3IbAyQd31DGvdQe9l7Z5hLQzQEUeYrLeAxrR_8nU1vbEa7eD7j7nbbVsszWTk40-HSo-ZubsaQ",
+   "sum": "Spiele klassische Retro-Minispiele! Ein Offline-Arcade-Mix für ungestörten Spielspaß.",
+   "dev": "colorkids.org",
+   "inst": "10.000+",
+   "age": "PEGI 7",
+   "rel": "21.10.2026",
+   "shots": [
+    "https://play-lh.googleusercontent.com/L6HM7HllG10jfqeo-wUua6VHjbPMUWMJ9P64Qai8UXwR4jngorxxVyIgeebOqnsCq42hUv1lWsr7beYMSPBj7A",
+    "https://play-lh.googleusercontent.com/MRW0hKDeL1-c7OqAoMOyQHaIupx7Q5kbY7lqLWIUk56NXDWe03NCn3x1WdTri6bVCnPlGNgbTcsaqCgq3sG_77c",
+    "https://play-lh.googleusercontent.com/VtM9hwpmRSLkIwZOkP1jHyiJjVCQeMPPQooqFmNXE17oVGPJhpaDYPI5Wienujs_LUrTgQFnWBqvXyt-V0wzMQ",
+    "https://play-lh.googleusercontent.com/OyEfx3qWtGAKM1dsAGp9F5GsssVeExthOTwe6MhuEJm90WJbClIG5pNYaYoL5t4ZgOCsAC63aA_UWBMNelN8eoQ"
+   ]
+  },
   "com.ea.game.pvzfree_row": {
    "v": "3.19.0",
    "date": "2026-11-10",
@@ -759,9 +741,9 @@
    ]
   },
   "com.igg.android.lordsmobile": {
-   "v": "2.211",
-   "date": "2026-11-27",
-   "text": "#Neuer Event: Königreich-Duell\n．1 vs 1 Königs Clash-Modus. Beende Quests, um Punkte zu verdienen\n．Das siegreiche Königreich gewinnt Edelsteinadern. Das besiegte Königreich wird mit dem Sieger zusammengelegt \n#Neuer Test-Event: Gildenexpedition-Wüstensturm\n．Anzahl der Gilden pro Gruppe auf 4 reduziert\n．Dauer auf 60m reduziert\n．Heilungskosten/-zeit um 90% reduziert\n．Truppen, Fallen und Burgmauer werden beim Verlassen wiederhergestellt",
+   "v": "2.214",
+   "date": "2026-12-17",
+   "text": "#NEU Monsterjagd-Event: [Sandmeer-Herausforderung]\n．Kann pro Runde 8 Heldenteams einsetzen\n．Tritt mit anderen Spielern auf der Gesamt-Schadensrangliste um Belohnung an\n\n#NEU [Gildenexpedition - Wüstensturm]-Modus: \n．[Relaisangriff]: Verdiene extra Pionier-Punkte, wenn deine Gilde während der Schlachtenzeit die nötige Zahl an Relaislagern besetzt. Punkte werden abgezogen, wenn deine besetzten Relaislager später unter die Anforderung fallen\n．Relaislager gewähren im Modus keine Erstbesetzungspunkte",
    "yt": "pcKTotjdD7Q",
    "hero": "https://play-lh.googleusercontent.com/KjAMfwp3e8F1xI98R5HlttQ01Q9skyQATOhBfi9AOiSnUm0vaaar8dKUbnTXToyKRQlurAfP_09NldQKXlyXlw",
    "sum": "Strategie und Stärke vereint! Schütze in Lords Mobile dein Territorium!",
@@ -846,6 +828,24 @@
     "https://play-lh.googleusercontent.com/PhBDBmmbWs1WKG6ZVxSxmGjcfc3U5V9mCl78iBlOkxd3dP0ae_25kxumXW05cmBFwm1KN7y6Iu5PXA18Yq0c9pY",
     "https://play-lh.googleusercontent.com/UOMjqZWHHSAqFfKIgElQVeQVgiJ-iS_K3auukFJSK7XSmtz6j95ALENxUOeMIvD4esjkxZWzn3XirB5uXRMg",
     "https://play-lh.googleusercontent.com/mHc5WrfL89KNtko2vuX8u3MYXcRy4dGWvZGDWWoKakD5t1Yd2F7jFJW5905jXGNAjmr3yE9c9IpkZHi1IpbV"
+   ]
+  },
+  "com.nianticlabs.pokemongo": {
+   "v": "0.441.2",
+   "date": "2026-12-11",
+   "text": "Trainer,\n\nes gibt Neuigkeiten zu Pokémon GO:\n\nKleinere Fehlerbehebungen und Leistungsverbesserungen",
+   "yt": "8zVa2fTM2nk",
+   "hero": "https://play-lh.googleusercontent.com/-OaZO0LJ9CSRrNBS8yJhryciXUzrf2vJvgxvO2CahoDEwVQEgxHCS0n_MKbmIVkSvP0tb9meCdflxBAT8-O5xZA",
+   "sum": "Finde Pokémon in AR, vervollständige deinen Pokédex und werde der beste Trainer!",
+   "dev": "Scopely Explore, Inc.",
+   "inst": "500.000.000+",
+   "age": "PEGI 16",
+   "rel": "16.07.2016",
+   "shots": [
+    "https://play-lh.googleusercontent.com/zrDgv0PlSkQgiaCkmXvchaNAKFnJ5AhbCDMiXAlHq2sK1wpl211YEXLGeRKaQ79IH3qYYg7GHxfjzSgzKP9lEPw",
+    "https://play-lh.googleusercontent.com/I0AQjAEjBnYWldbgal0CG7pNssuiFCN7eXYsIwsS8HyRjQPYm5AF-IjjWa5f-9fShdSMqxZqLvW6tDaQfwlhog",
+    "https://play-lh.googleusercontent.com/y781JPKGAMLarvjjR6EaYp1YAJPokWhtrDm3cMwR0yBk15ymgMMAGgw5tODkCY3Fs5ldPTDMpVGYYH5BRNgy",
+    "https://play-lh.googleusercontent.com/z_moY67JIHiauSIRyHQYUH_i5qAd0Ov0B2MFMBPZyp_I_4KPyRRvXz9IG-iArnu7NLdKFSFU3LU1NSlGGMzq"
    ]
   },
   "com.activision.callofduty.shooter": {
@@ -938,24 +938,6 @@
     "https://play-lh.googleusercontent.com/VFkUyMATo68e3W5iXC48CXQlz_WXMZf5Tq-HLRiaQsHVHnx4OIhgxczbYLvExzLs6-ulrVH7ZtiYYBr3VluZnFA"
    ]
   },
-  "com.GnarlyGameStudio.FrontlineHeroes": {
-   "v": "19.0.7",
-   "date": "2026-11-01",
-   "text": "Fehlerbehebung",
-   "yt": "2ussG1nYQyo",
-   "hero": "https://play-lh.googleusercontent.com/fL6Zc2Kgjokae1JYtEMNaLquzI9GNuUHExTacHrlcYS0M0D2VA2da1vuRjLj6hNMWxAMaOXv3sQn2SM8hB-0",
-   "sum": "Kämpfe als Frontsoldat in FPS-Schlachten in diesem spannenden WW2-Spiel!",
-   "dev": "Homa",
-   "inst": "50.000.000+",
-   "age": "PEGI 16",
-   "rel": "15.02.2024",
-   "shots": [
-    "https://play-lh.googleusercontent.com/sny2-H3n1J5UdAbZYkKFHkjH8t633e0xOoFXoIil4sSt3cR80Q7gGwi0BZ32FO8wc66tbu6FFsnejYgPj62rPmI",
-    "https://play-lh.googleusercontent.com/u6EIQ_ML-Frz-gQlZX397g33-NP8HrgO38tjZoYfOllGNjIzQpE_6Ymx8gPRrd6IogmZrBWjbERSEpP1dzomOg",
-    "https://play-lh.googleusercontent.com/onORjz-AeYZyBlOn6wncWFXJehWncc2BAql80LulLC0OiVdetPPhLf5_6ab0iOvzvQQFf4eP4JGW44Hez7ZGzg",
-    "https://play-lh.googleusercontent.com/ImcO5-ggD8YA93mx64R4sxRdae4295Kexp7y7QbA86I6swIGSygyMIqFOAknPGznfdr4VMVtBkyV5xFr-_OjCw"
-   ]
-  },
   "com.generagames.resistance": {
    "v": "1.33.21",
    "date": "2026-09-03",
@@ -1046,24 +1028,6 @@
     "https://play-lh.googleusercontent.com/8ocm7QfZYdqaK5riZuV5ffnss6BAhlRgHK6llEBMZonnfeAw2kMrfzgqeqyC3apwf5_h3FCbjyPmkp_7DaKPEw"
    ]
   },
-  "sniper.war.target.soldier.shooter.aldagames.com": {
-   "v": "1.4.1",
-   "date": "2026-12-08",
-   "text": "Version 1.4.0 ist jetzt da!\n• NEU: Weihnachts-Event - erschieße den Geschenkedieb in Kampagnenmissionen und sammle Geschenke für Belohnungen im Weihnachts-Pass\n• NEU: Winter Ops - 36 festliche Missionen mit neuen Gegnern: Yeti und Nussknacker\n• Zu den Event-Belohnungen gehören Winterhandschuhe und die Arctic Wolf mit Schneeexplosion\n• Neue Umgebungs- und Einschlaggeräusche\n• Leistungsverbesserungen und Fehlerbehebungen",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/BL0sMsACQSVCImraWXLDGFOOU6Z5nrLQG2dpo_RPhda5i_MzYG_aDp6bYbzaAxt75IWtlgrE03xbnlfr6B-hdw",
-   "sum": "Werde zum besten Scharfschützen und triff Militärziele im Offline-3D-FPS-Spiel.",
-   "dev": "Alda Games",
-   "inst": "10.000.000+",
-   "age": "PEGI 16",
-   "rel": "05.05.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/UHZDTLBeWj5AiZnP37ZoP9QtMXx24syQw6CoP22m_Kmof_SsHfcM6aRoAYBacPBu7EaDdiybha56VB85USYsdg",
-    "https://play-lh.googleusercontent.com/6gsA8YUGdWLf5lVWUhM1PRTqObBHFMSnbsChVWPHckMujfq7MMfb2TosoqaGEkW_WXGKxUPC1eNT_GO5EOowdA",
-    "https://play-lh.googleusercontent.com/bql2NQjK2iISJOKNVPh3SnYcWW0XamlPbu-3p92GEWZN6l9nmCrXKBEJEI4551VioqKjc7pIR_AMKYjsjsy1Dw",
-    "https://play-lh.googleusercontent.com/ffqsImhHCFqRI3eSfychvGoe0guiSlBE8hHMrToa4er0EvoYno0Dja9TRPNt8eTqPBU0yDWiPgR1pCde7kp8SQ"
-   ]
-  },
   "com.gameloft.android.ANMP.GloftM5HM": {
    "v": "6.0.12a",
    "date": "2026-10-09",
@@ -1082,22 +1046,58 @@
     "https://play-lh.googleusercontent.com/1ZGkMVokYDWbAGze8DokKwXXkUp67-aJlZNdtRP3mmzvhLkd5Kypi2mlzCGNfWNCnK3oexefpLfhtgtbbqUD"
    ]
   },
-  "com.freeplaysultanov.shootit": {
-   "v": "5.0.2",
-   "date": "2026-12-16",
-   "text": "Bugfixes",
-   "yt": "5RuFr76F6C8",
-   "hero": "https://play-lh.googleusercontent.com/WckzRcuEzqYhhqwG_SabuGtu58XXd3ltJqswVvnBVxeAZU7EDsfIAkgX4aCYvdcYpp3M8q6JfyNNXDy1k5MZNjY",
-   "sum": "Tauche ein in eine Welt aus taktischen Schleichen und intensiven Kampf!",
-   "dev": "Freeplay Inc",
-   "inst": "50.000.000+",
+  "sniper.war.target.soldier.shooter.aldagames.com": {
+   "v": "1.4.1",
+   "date": "2026-12-08",
+   "text": "Version 1.4.0 ist jetzt da!\n• NEU: Weihnachts-Event - erschieße den Geschenkedieb in Kampagnenmissionen und sammle Geschenke für Belohnungen im Weihnachts-Pass\n• NEU: Winter Ops - 36 festliche Missionen mit neuen Gegnern: Yeti und Nussknacker\n• Zu den Event-Belohnungen gehören Winterhandschuhe und die Arctic Wolf mit Schneeexplosion\n• Neue Umgebungs- und Einschlaggeräusche\n• Leistungsverbesserungen und Fehlerbehebungen",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/BL0sMsACQSVCImraWXLDGFOOU6Z5nrLQG2dpo_RPhda5i_MzYG_aDp6bYbzaAxt75IWtlgrE03xbnlfr6B-hdw",
+   "sum": "Werde zum besten Scharfschützen und triff Militärziele im Offline-3D-FPS-Spiel.",
+   "dev": "Alda Games",
+   "inst": "10.000.000+",
    "age": "PEGI 16",
-   "rel": "01.11.2022",
+   "rel": "05.05.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/aGyPXXUoiRqJoAnCm0nM1K9OgrsFRnmk7Iu8zLCgWFzQmOeDKnj0uzQui4lPdanTkhB_GJAgpiUKQPRsSA0VRg",
-    "https://play-lh.googleusercontent.com/C8E3v1FQhsmEZkMNMxZhCTM2Onn2QdgxJ6jwp4UuqYJZGbR_xI9L2xOibIbKnaoNF9FF1c2mo6eAmApepUEOuR4",
-    "https://play-lh.googleusercontent.com/pARdWsL1L2dc6TCwcL4Rn1fJXoPjjRwASuYy6MorLgquKF4kF_QzsmN6T9ZMtBtVH9bi1AxF9SKfXsZxvlzF",
-    "https://play-lh.googleusercontent.com/dJu5APIhbL12q107h_JsWxtQCHpIe5jMokqkmY8T-GdYzQwdSxEMav0jmM6R4YUkW8hLe8_0wxiPty9KvkMj0g"
+    "https://play-lh.googleusercontent.com/UHZDTLBeWj5AiZnP37ZoP9QtMXx24syQw6CoP22m_Kmof_SsHfcM6aRoAYBacPBu7EaDdiybha56VB85USYsdg",
+    "https://play-lh.googleusercontent.com/6gsA8YUGdWLf5lVWUhM1PRTqObBHFMSnbsChVWPHckMujfq7MMfb2TosoqaGEkW_WXGKxUPC1eNT_GO5EOowdA",
+    "https://play-lh.googleusercontent.com/bql2NQjK2iISJOKNVPh3SnYcWW0XamlPbu-3p92GEWZN6l9nmCrXKBEJEI4551VioqKjc7pIR_AMKYjsjsy1Dw",
+    "https://play-lh.googleusercontent.com/ffqsImhHCFqRI3eSfychvGoe0guiSlBE8hHMrToa4er0EvoYno0Dja9TRPNt8eTqPBU0yDWiPgR1pCde7kp8SQ"
+   ]
+  },
+  "com.edkongames.mobs": {
+   "v": "10.19",
+   "date": "2026-12-15",
+   "text": "Saison 33: „Arctic Edge“ startet am 7. Dezember 2026! Erobere die vereisten Berge mit der MAC-7-Schrotflinte und ihrem exklusiven Skin, dem DSR-1-Scharfschützengewehr und dem Kunai-Messer.\nSaisonale Events:\n- „Icebreaker“: 11. Dez. – 28. Dez.\n- „Winter Assault“: 1. Jan. – 18. Jan.\n- „Last Snow“: 22. Januar – 8. Februar.",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/efEjrn0xFDWbWcfC2d73BnN6pN8C7Sfj29H_w_-OAVOYdaiZg5GgZXXhqebh2OKDEnAOWlUj1g89hDFSGk4lBw",
+   "sum": "Erlebe waffen spiele und Shooter Games online mit echter gun Action.",
+   "dev": "Edkon Games GmbH",
+   "inst": "100.000.000+",
+   "age": "PEGI 16",
+   "rel": "19.03.2019",
+   "shots": [
+    "https://play-lh.googleusercontent.com/4eVKuPRrJu_rp5MdzYMO5r8pXEBTh3fVFwyNmk9hwgesmQKGXmnxf-RZEk0yNLrOUy5uFmWynYqayGG6dcs7",
+    "https://play-lh.googleusercontent.com/6v_VZpmDi1a_mNKpq7rC_2r8u2pU-klzZGSS9dL2jCs8JRStSw1Y2QsfIRaVcCjOrMEKnM513NPX9l844nPokP0",
+    "https://play-lh.googleusercontent.com/XVFOjoJUwnhsnWZEjGS32iah3-tdHZACDXGN5VcPEUbBv3yeF0Pi7WKs8Fbpglor4-O0A4nDgJ9KLCjlx08BWg",
+    "https://play-lh.googleusercontent.com/U8mXKyF6rybsisbCHSe5OvYx7dzUXJ65teBsFWop-OrhSlpsASGvxbpxE7hPDLyTbFPGT-YHrJvnQmztMreg8g"
+   ]
+  },
+  "com.miniclip.puresoldier": {
+   "v": "500222",
+   "date": "2026-12-09",
+   "text": "Neue Kampagnenzone: Strandwrack\n• Über 40 neue Missionen!\n• Neue monatliche Events mit tollen Belohnungen!",
+   "yt": "GzpcWk2r0U4",
+   "hero": "https://play-lh.googleusercontent.com/8ZhF5YIBC4sGUT8TdtyZq0DFx4X5W09MPivc_jvoPyovwJcgeQ6kvck0sEKOGg9A4sJ2Roo_zHobLQF4spGqdw",
+   "sum": "Stürze dich in diesem Ego-Shooter in Panzerschlachten und schalte Soldaten aus",
+   "dev": "Mobile Gaming Studios Ltd.",
+   "inst": "10.000.000+",
+   "age": "PEGI 16",
+   "rel": "26.02.2024",
+   "shots": [
+    "https://play-lh.googleusercontent.com/hMzKSccozmtvle59W2X9UE4QSQouiCeAi5ij7flV4W9EqFCgR91vTfjDEhU6VbpBPEWaAdiqS2Y35t-yDwCwA8g",
+    "https://play-lh.googleusercontent.com/sjDO5h-SGcHLEScH8Vdzunweykc5xbryECksA4fBVEdye5Tdkcov58MYwfhL9cmU5VptKTsyUUcBZ9XqoLid",
+    "https://play-lh.googleusercontent.com/N4DRg3nogztldJvT3pSHIsH5XCbcy7FVmTWSHtoffUbAmfvEu1PAFoMTkr4pSDIs24lF9V77442lBAbPIawia-I",
+    "https://play-lh.googleusercontent.com/eP3EaTVla0UeAXLTc8_TKV08ROyFiLPyeCGqfo5ngUZLD3Xd2aIyWetbb4hfOsizqQ7uTzjCyffNuSUqw91yyA"
    ]
   },
   "com.netease.newspike": {
@@ -1206,6 +1206,24 @@
     "https://play-lh.googleusercontent.com/pcsb/AEecphaquWWEzg96FydGi63NKntLoDsnLpXt5LSJKYHN0IPYcbn68G-Lzemsa5-SqvsLfJuz-4WlQn32JaK81rb8q_ZgV02l3A",
     "https://play-lh.googleusercontent.com/pcsb/AEecphawsnN8lsJMy20cXvZVkk_j5PiC9uKcbFiokzpnPpj8DNnUJh-7Qg6UquZW0Jn3f9nhZs2OxRo6PGtI0e0UJO2l17gRv_w",
     "https://play-lh.googleusercontent.com/pcsb/AEecphYYeEFtCO18mpgpiTLOXdfoRs5e2YaXyoIS4kFvfRs2sK-VaUJaL7T6S1QYsJnATvsHzYkQ8lZaYC6aYxwDMO3BqkwWocQ"
+   ]
+  },
+  "com.linegames.sl": {
+   "v": "2.94.2",
+   "date": "2026-08-20",
+   "text": "Ein regelmäßiges Update ist jetzt verfügbar.\nBitte überprüfen Sie nach dem Update im Spiel weitere Details!\nEs warten verschiedenste Belohnungen auf euch.\nLogge dich jetzt ein und spiele!",
+   "yt": "iFAGuOmSEjs",
+   "hero": "https://play-lh.googleusercontent.com/Wye0hQ8oTOzRythRYnniOOXRui6AYYYZKAwisNh1ZlOc_egRuNgRVOZhd0fb5NTYbj2Jp259Ix6W7t65JhFY2Rk",
+   "sum": "Ein Mehrspieler-Kampfspiel in Echtzeit! SMASH LEGENDS!",
+   "dev": "5minlab Corp.",
+   "inst": "10.000.000+",
+   "age": "PEGI 16",
+   "rel": "15.03.2021",
+   "shots": [
+    "https://play-lh.googleusercontent.com/Gdp2cw7sx-Ke-9-uyfvgxFIGEEWgkdaY0d83Fnz_V6iIHubB9i6yDEQqOFqtai_Jjiak-_oIkQHQEnXRXeevEQ",
+    "https://play-lh.googleusercontent.com/VqjWw4HETkr6iBY2Jg1rK1ea5sjx3UEKEWgFLICQaEMz2YHY5M4BlBMJWgqzefxEu3Us4h9eVIOb_js1Ou5JDw",
+    "https://play-lh.googleusercontent.com/RmlS6kJWSrvk1fCBt7b1i8CT8LlHfN7ECa9zSrjZhFD-p4HXUem_ZTbcsw--ewkmzbo0EBXpMZo_B_Kwz-niOw",
+    "https://play-lh.googleusercontent.com/UxbOZ4Btgf4NZUuAJn9Bf8wV6r8SYqVfTWQXibtvp4hBUlIzqeRuBHt9WvlJ-o0M12FGMhnftAoNvajHlE9_"
    ]
   },
   "com.hunt.royale": {
@@ -1442,24 +1460,6 @@
     "https://play-lh.googleusercontent.com/hfn1k6YsUw5jbOKHs2sQj1hljIioaxZVc61Je6UbX0QSO82EL3sOf56sqkUZPmHy_s5pDc3Gzz8e6xbJeR8DWg"
    ]
   },
-  "net.wargaming.wows.blitz": {
-   "v": "9.5.0",
-   "date": "2026-12-09",
-   "text": "Update 9.5 ist da!\n\nTreten Sie mit Ihrem Lieblingsschiff in den überarbeiteten Gewerteten Gefechten an. Wie weit steigen Sie auf? Dank verbesserter Spielersuche und eigener Wertung pro Schiffsklasse lohnt es sich, andere Schiffe auszuprobieren.\n\nZeigen Sie im Hafen die Statistik Ihres Lieblingsschiffs oder eine hart erkämpfte Medaille in Ihrem Profil. Im neuen Menü „Ausrüstung“ finden Sie leichter, was Sie fürs nächste Gefecht brauchen.\n\nWir sehen uns auf hoher See, Kapitän!",
-   "yt": "tZIpKCSbqCM",
-   "hero": "https://play-lh.googleusercontent.com/8BowSiRORRsiaoEJzXOBdHCwie23uX7wxZO2IQrhti0vIKO3aj1g1n3VTpiayXXF3xsSH-AIVIOBPV-VOKED",
-   "sum": "Schiff Spiele, Krieg & Sea Battle: Flotten & Schiffe versenken Multiplayer Blitz",
-   "dev": "Wargaming Group",
-   "inst": "10.000.000+",
-   "age": "PEGI 16",
-   "rel": "17.01.2018",
-   "shots": [
-    "https://play-lh.googleusercontent.com/pJB9Qhbn_0qOLY43jl_bhcn89PLX5u6CoP12ITbJtd2hiFcK3KeCoDFzlmyr3QL_VzA0bVa7jHUpigCYEElR",
-    "https://play-lh.googleusercontent.com/cXStbRwX3G4TGFIZjXokNXkKbwln4RJZC5u5g9LlC8-UcfqAhhNgWDhim1Yg4ZbqcG_x-MXCnp0hxmaL-f0DYcs",
-    "https://play-lh.googleusercontent.com/JFWZiaaJHUyMxUiAEUM1omzCaEMIKTQIxkEoscH8Wmtxus_Yt2Pz67RnbpqdlGCRoUpf6Nnzxr1V4BQPMGPu",
-    "https://play-lh.googleusercontent.com/llHjS_lARkbsjIMtYtXmlxD1XfneMwoqpVL2FJLX_hvvxdKrUxJFX7KdZ-OE--4SH_BgZIRZ7D_pz8A5ULTj"
-   ]
-  },
   "com.panzerdog.tacticool": {
    "v": "2.20.1",
    "date": "2026-12-09",
@@ -1532,6 +1532,42 @@
     "https://play-lh.googleusercontent.com/hSllNVBVesl93-B0XmMEf0emkyqj8AqW_VQzLyzLT3E4IXA1gG0MrVDx7EfEVpc_35NFphSN_hCybdZGzmK9"
    ]
   },
+  "extractio.teagames.com": {
+   "v": "0.0.89",
+   "date": "2026-10-09",
+   "text": "Stability and bug fixes.",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/mcLob9K-iYGzvZdDsrc6p4DfYbsGVntSD8B21gsqLDHG3CwojmVQZg6bOTqGp7hmughnHioJZ2YuyhJGP4F9Cg",
+   "sum": "Stürze dich in die Todeszone, schnapp dir die Beute und verschwinde, bevor die Horde dich findet.",
+   "dev": "Payge Limited",
+   "inst": "10.000+",
+   "age": "PEGI 7",
+   "rel": "01.07.2026",
+   "shots": [
+    "https://play-lh.googleusercontent.com/dJK2oJudtzBJvJ9Dl4fyBHzs8KZl8ZkVwo_5Jr3QvJkQFOhKePhfvTMHhAcZARkonZOgDTxJ1dSOJI518BoGa7Y",
+    "https://play-lh.googleusercontent.com/FZdF9NOb1X3M1fmq_iSpWaEhl--IAKlRUZuQayeBXMDcdNiZSXxgtW_FV1jdQr2L_xDwGbR-b2m3LXlDJ_IEZg",
+    "https://play-lh.googleusercontent.com/EN_KUEX-ZufBaywj_TzzBRP3mOQIZ2PV00E361jnwuLcSr_bKsujFiwImBlKi9GWkObg7gMQG09B57YUkAMV",
+    "https://play-lh.googleusercontent.com/dJq1fzedYPEmS1g0jUR0SbtOM0CWusG_1MSJBPfgGujFJ3zTOt2bCvXrO07wL2EDGrfw_zF2t63eWFW2wiK9"
+   ]
+  },
+  "com.lilagames.black": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "Updated FTUE\nAdded Double Tap to equip items\nAdded Persistant Exit on Combat HUD\nAdded Loot value on backpack\nAdded new and Improved PvE",
+   "yt": "b4IhWAkFeq0",
+   "hero": "https://play-lh.googleusercontent.com/f1CMzvEUbNY2qbORKtdeC7uxcNgRqh6GKL76d4hgKr90Hn3knyQWXpR77xdOP8qPMzf5vjaUOpFkrj3seMlqkYA",
+   "sum": "PvPvE-Schusswaffenspiel, bei dem jedes Match ein hohes Risiko birgt.",
+   "dev": "LILA Games Inc.",
+   "inst": "10.000+",
+   "age": "PEGI 3",
+   "rel": "",
+   "shots": [
+    "https://play-lh.googleusercontent.com/WQp79qqUnstTqkqDNMI-s2WWKidp2XRBVCDNpmSjcRsb7DEhcqR6lk9d7qFvEri9hkFd0OqB0HTe8gd-ReCmW3w",
+    "https://play-lh.googleusercontent.com/C_UHupBgz-Q_truTKwYVBPSKce526saAnvkLNsohiTCgEkZ4qdtsKdeb1-i4fiNrAjHgMFVYDWc8wqo24Ucfxw",
+    "https://play-lh.googleusercontent.com/WlzcdWUmnirl8_EO4LOAGWL9tMCawhp-Jsw8ztYdan0ecfPTeNccVMGU0hvasCYtoXdrAq2ptfHqRYXfkvhc",
+    "https://play-lh.googleusercontent.com/kwdJbkg4dkjAWVAb1aE9lnnVjZ96dREY4phNnk_QYjzpqFo5hgAHUdJVwuuNQqXYAUKvn-3kyTZFHauubCVy7g"
+   ]
+  },
   "com.levelinfinite.sgameGlobal": {
    "v": "12.1.1.10",
    "date": "2026-12-02",
@@ -1548,6 +1584,24 @@
     "https://play-lh.googleusercontent.com/BF1pHTZCx5UDUp6qyon9atpw1DyK0dHxcCeNXnLuxn6l65AN-Sg5iD8Ahd8oC78FYr0KDi_EKysD4DUBAJxvbl8",
     "https://play-lh.googleusercontent.com/vWdOnGD9Eoj7v6CqPH6_7mJjk-_QVUWIzbY9JEdAGWXfADT0UqjAt1Sez1Pr3uNOGChDRO6riKCyZa8BqrQVE24",
     "https://play-lh.googleusercontent.com/lPFXhYzjmo1hTbdA8Y96iW84El-xwHecal6G-GmsyTBFiC-qGAPqebPcSreT8b81BXZpVpqZLF9RqlnNIJEiumU"
+   ]
+  },
+  "com.je.supersus": {
+   "v": "1.84.15.032",
+   "date": "2026-12-16",
+   "text": "Neue Inhalte:\n- Tierbändiger\nYeehaw, Crew! Begrüßt unser neuestes Crew-Mitglied – den Tierbändiger! Erfüllt Aufgaben, um sie freizuschalten, oder kauft sie im Shop mit Goldsternen oder Keksen. Schaut euch auch das Video zu ihren Fähigkeiten auf unseren Social-Media-Kanälen an!\n- Erwachte Rollen\nLord und Kopfgeldjäger sind jetzt erwacht! Entdeckt ihre neuen Fähigkeiten nach dem Update!\n- Weihnachts- und Neujahrsdekoration\nSuper Sus stimmt sich auf die festliche Jahreszeit ein!",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/cYqLMzo1UWLKigiaREXrc6I1ZKJ0DIVPMUkMAEcKI9pdgpUZ_gy61OPOFDXGbmDqouzGlfjFZDj00a_mLVt0",
+   "sum": "Finde den Betrüger im Weltraum",
+   "dev": "PIProductions",
+   "inst": "100.000.000+",
+   "age": "PEGI 16",
+   "rel": "29.11.2021",
+   "shots": [
+    "https://play-lh.googleusercontent.com/Nr8E8V8fnaHtkOcsAeaelnJMRbH8FtBmT5f6N8-f5jnhWa8jnBphyWzMQIf9sjXeGZkycJKdMVLRn5vFRxdUpg",
+    "https://play-lh.googleusercontent.com/lN52WLL5rhQkyytNQQ4lapP9XscHp9FDT97Oy--spXtgaRUeuLAML1h_r-oTgcQFs_S30ZkG06UB-lIHX6oV-g",
+    "https://play-lh.googleusercontent.com/hHvi6u9bF0TZQO0TeuqFyly6uooMJnHKlLcaZ2aI4_He96MgDhlijgqzPHKUkfr_prZ4Agj8VGxjsDvxFT4I",
+    "https://play-lh.googleusercontent.com/5PIKzOIsG9yHHLmmW2UoJJ1omJy0MN5WMQHIBSGQ1pgaTUYPb5g_uVOXRMhi5VW1Y800uBcpk8Uxa7X-nSag"
    ]
   },
   "jp.pokemon.pokemonunite": {
@@ -1622,6 +1676,24 @@
     "https://play-lh.googleusercontent.com/sWGL8_eIuy8m73B8CXExZBj_uSxy02ywiZXKZvMGnzf1GlaUZqz-A-AeM_6jD0l3vgRqsFSfrTak0v8ot23H"
    ]
   },
+  "com.wolffun.herostrike.offline": {
+   "v": "92",
+   "date": "2026-10-06",
+   "text": "",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/bMQ7ZLwpT7fA8Gx1QhKOIox0OHmrGmOZITQJnszGXLOuu9NJ44CahBtscz_S7n2iBtd1pBu63VCmWpuLb_xoySw",
+   "sum": "Battle Royale, 3v3 MOBA & MEHR! – Die perfekte Mischung aus STRATEGIE & ACTION!…",
+   "dev": "Wolffun Pte Ltd",
+   "inst": "10.000.000+",
+   "age": "PEGI 7",
+   "rel": "02.04.2020",
+   "shots": [
+    "https://play-lh.googleusercontent.com/A6FuOSUJrJwmSnhdJSrmaurZG8UYQcgMzYRaclb0JJ2e38c35CSrREYrVVGyeRR6SYAZQym6TGxNqn4rY74aBg",
+    "https://play-lh.googleusercontent.com/NSh7vDUmDhCz8gnsyZR9WX_1QyUCQHYmDeBuXfgff8SNaqberxK_KgZ51gxuuDyjzEGvqoXgVQaFZOTd9Lt_",
+    "https://play-lh.googleusercontent.com/IRcXQqEMRjBC8S_6nUtf07Ge3iU_qhiZ0YrVv4wRx1OND7xcJNXTWuDmbjj7kMAc4MTlS3Td0BiONjDO-_-UQTc",
+    "https://play-lh.googleusercontent.com/kNgz2PEgqpdhH4SKPFa_zbtaK8HEZqyVMIJ1Ou6PmNQj865iAVWAupr81ZgKbE6B2qjMRbruvLxyjN3h6MM3"
+   ]
+  },
   "com.wolffun.thetanarena": {
    "v": "436",
    "date": "2026-06-16",
@@ -1658,15 +1730,33 @@
     "https://play-lh.googleusercontent.com/jqaDyxS4la-Bf0drMky3N1m-Rsy-CNn7U6IzwE-Qeu2wvF1imPgKKTJOdzPujKGY8qpvQTQON2y7BWYHsXfkYw"
    ]
   },
+  "com.indiecode.masters": {
+   "v": "1.50.05",
+   "date": "2026-12-12",
+   "text": "Added 33 languages, improved screen layout and text display, performance optimization",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
+   "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
+   "dev": "Indie Code, Inc.",
+   "inst": "1.000.000+",
+   "age": "PEGI 16",
+   "rel": "31.01.2021",
+   "shots": [
+    "https://play-lh.googleusercontent.com/pcsb/AEecphb5zujyEOw5eJPl9wXwPSIJ_BO81e0vfyff6fnyQFCXvTkCxrDqrYWDAFIx5ZuX736eNeHP4Xp6zSHM9w2ZNm1hOOL3aw",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYvZr0n7qVdJOEl4l8NGorhqLO4bekmJgj2FHz1vW7hVTaFuHwxyReQIu-49lD8bKYiy7aOqesBZPhoW5FIK29rnzLUkQ",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYxzp3osYVbL7o2XwNMgyauL6HjQ9nIToSnuy3ql8uj3Xab69r0I813Sd-lQQQl1MHe9C_9Q5BbOEF00eHtwBv547T6ow",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaC8d1a0i3p_slGt6JRahGJzuqArmELUbHP67SDZ76TXjf0nZPs1CDtjmm3mz27zb0UyLVJHNW4lgpbxr6EwoR2QQG3v68"
+   ]
+  },
   "com.indiecode.aos": {
-   "v": "1.6.021",
-   "date": "2026-12-14",
+   "v": "1.6.022",
+   "date": "2026-12-17",
    "text": "Spieloptimierung",
    "yt": "orwor7yyfD4",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
    "sum": "Klassische MOBA-Strategie, schnelle 3v3-Kämpfe und RPG-Fortschritt.",
    "dev": "Indie Code, Inc.",
-   "inst": "50.000+",
+   "inst": "100.000+",
    "age": "PEGI 7",
    "rel": "11.11.2025",
    "shots": [
@@ -1695,9 +1785,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.62-unity",
-   "date": "2026-12-16",
-   "text": "Fatebound 0.51.62: Animated profile pictures and frames now move everywhere they show up. Quick buy follows your custom loadouts. The achievement unlock banner no longer repeats every launch. New 5v5 goals for achievements.",
+   "v": "0.51.64-unity",
+   "date": "2026-12-17",
+   "text": "Fatebound 0.51.64: Fixes a crash right as a match starts on some phones. Everything else is the same as 0.51.63.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -1982,6 +2072,24 @@
     "https://play-lh.googleusercontent.com/fl5DBQEnraoXADuQ1cSZaogQkgFcsGKuAZADUOskc5uWOqhQVssdptKMuMGGPVBdaHGPYXGYMSbBXvdBAf5NnXE"
    ]
   },
+  "com.dogbytegames.offtheroad": {
+   "v": "1.18.2",
+   "date": "2026-05-18",
+   "text": "Crash fixes\nAdded OTR2 pre-registration screen",
+   "yt": "zFkFoxD-9ak",
+   "hero": "https://play-lh.googleusercontent.com/3hw0HNJ9vgzhSA1MCLzCBy2VIqcg63qThN8Pnh2LaqTiSvvBsnn19m-Z_AlcIFTqURC39Dd9TnTALiYwc_SDT3U",
+   "sum": "Extremer Open-World-Offroad-Autofahrsimulator",
+   "dev": "DogByte Games",
+   "inst": "100.000.000+",
+   "age": "PEGI 3",
+   "rel": "24.07.2018",
+   "shots": [
+    "https://play-lh.googleusercontent.com/q6LOD55Z1AsROLYw-AKJUeRduo-IZ18ibuWvzkS-BhEJmdZ4Z-vbv0NiD4c1q0EVO-C6H2Oi9Ic79j-XZXU7yJ0",
+    "https://play-lh.googleusercontent.com/mTkCT3_q5blDQ0a3wHqi7LbZgI6ptalEYhf531XBWRc2WWY5otpMNLrXEIJ3tshG0TdqboCv99rr233Vvzq6VA",
+    "https://play-lh.googleusercontent.com/K0Ie7wJ_QagyYkBgnl9bQkigx82B9r_mZfZCQXIOBnE5Ga6F62SeItjelauqjriagqpFpiwshtrl_m6oqkTkbQ",
+    "https://play-lh.googleusercontent.com/1xYPFTzI3wXuNDtVTr_46T_q7_YSbtmZvKY5VR4FAUmJOkSB8868dE3ypoZtxQ5l8UFnG_RqVtSERycmzexTmP4"
+   ]
+  },
   "com.CarXTech.highWay": {
    "v": "1.76.0",
    "date": "2026-12-02",
@@ -2000,28 +2108,10 @@
     "https://play-lh.googleusercontent.com/LTc_ShPERYD3DDbB11yYeK-lNnFQYmK4BR2AFoEAs2jXNSEVPaQUOpzN-7N3rAWoU5eHjdjHqvOfeqxd3-igDoY"
    ]
   },
-  "com.budgestudios.googleplay.HotWheelsUnlimited": {
-   "v": "2026.6.0",
-   "date": "2026-12-01",
-   "text": "Neuer Auto-Tuner ist da! Bau dein Hot Wheels-Traumauto!\nVerpasse 16 Klassikern frische Farben und Aufkleber! Speichere deine Autos und fahre damit auf jeder Strecke Rennen!",
-   "yt": "jsp1xsNthWw",
-   "hero": "https://play-lh.googleusercontent.com/62iTP-9ndc0DfdxMpU1hV8t53ZqzCFSRlIm4L56iElzuu3aiLR83B9FGUbwVu2eq3Jd2m8xZBxdkweiBFd8JLv8",
-   "sum": "Baue Rennstrecken! Nimm Herausforderungen an und sammle Autos",
-   "dev": "Budge Studios",
-   "inst": "50.000.000+",
-   "age": "PEGI 3",
-   "rel": "29.09.2020",
-   "shots": [
-    "https://play-lh.googleusercontent.com/7fGllPxtxdFrVfBc3RpQ6aC3UZnVEx4xA6ou8LGTZHYcnUxcFrxB-F6aBtL13MZWv3TVVR-qYEuyGMHRljRKrA",
-    "https://play-lh.googleusercontent.com/jatvaF5S_RtwHlPINpmTfec_QwTBa6sMBP9KHEnlCCkGlas2OQT6XGCHiogcU_2RD1IEhuhhAMl7gYagYCVz",
-    "https://play-lh.googleusercontent.com/lqBZ4KgXlAeoo5Ec60xV9o-BjE4L_tbu3-TxvvQYuvCyrlWAhriFDfk4qIycquU2orZ-8NC1sdKmNEBMwQf8kw",
-    "https://play-lh.googleusercontent.com/5nfJc4KIolmmuTtPVLN_-xmgxHXFhspigea0bYUUnWxNGRjQuzZgIqJ3rNMFEYk7o-xm5Gceg3Yu4J9_hzHuBw"
-   ]
-  },
   "jp.konami.pesam": {
-   "v": "11.2.0",
-   "date": "2026-11-16",
-   "text": "■ Neues Feature und Änderungen\n・ Das neue Community-Feature wurde eingeführt, mit dem Benutzer auf unterschiedliche Arten miteinander interagieren können.\n\n■ Aktualisierungen und neue Inhalte\n・ Aktualisierte Lizenzen.\n・ Verschiedene Daten im Spiel aktualisiert.\n\nAuch verschiedene weitere Probleme wurden in dieser Aktualisierung behoben.\nWeitere Details erfahren Sie im „News“-Bereich des Spiels.",
+   "v": "11.2.1",
+   "date": "2026-12-14",
+   "text": "■ Aktualisierungen und neue Inhalte\n・ Verschiedene Daten im Spiel aktualisiert.\n\nAuch verschiedene weitere Probleme wurden in dieser Aktualisierung behoben.\nWeitere Details erfahren Sie im „News“-Bereich des Spiels.",
    "yt": "clpG1t4gL68",
    "hero": "https://play-lh.googleusercontent.com/icYdbHP_gF_rgr9UjrpXy5faLDH1Apqozq-EuTbBp7MRRloCw_9Gg7mz--0vWBjYJNGr1xP6PIxFfc8m8_cx7QI",
    "sum": "Spielen Sie eFootball™ mit Benutzern aus der ganzen Welt!",
@@ -2414,24 +2504,6 @@
     "https://play-lh.googleusercontent.com/iilLR_3t_tQ5NjkQTHsnB5cgGkwR1HcV4a_EBsP-jonMKiWcJWaG67OntD9UjYLt4BBBqEBfTj6e2DHorv62"
    ]
   },
-  "eu.inlogic.tennis.open.tournament2019": {
-   "v": "1.3.6",
-   "date": "2025-12-15",
-   "text": "- General optimizations\n- Game stability improvements",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/7J41k0bOSyssm6L5w95n7uDNz2u31PsCmbNFMBnM4ov8Cz4RCidbFwWNa74jiqrwwpnhTHdrBFKyGrl0xTmBe1s",
-   "sum": "World Tennis-Open 2027 ist da! Erlebe alle Tennis-Opens weltweit.",
-   "dev": "INLOGIC SPORTS - football tennis golf soccer",
-   "inst": "10.000.000+",
-   "age": "PEGI 3",
-   "rel": "20.02.2019",
-   "shots": [
-    "https://play-lh.googleusercontent.com/iGfFgJg1PYVIdDR1f6c2BqSuHQSatNEkS4rVlbr_qN6V_Oy-hD3b0nPsSbplqoFlPShcVWCMdBBQMxq01ySg",
-    "https://play-lh.googleusercontent.com/XylYGT-xEM15GegtDy_B5RV8wa7-NkthdTrZfX7MI1Wmm-3mIuzlf2Vqxqele3JSUUIrrgSCdgvf3TGdEyi9",
-    "https://play-lh.googleusercontent.com/CVQH9Eq_J80HXrI80EJKuDpjZwPo0QAUMy6V9dpEEOYkOfIO-bnPX93goURPddSqV3ZFX-t_osiUq06eUlt10Qk",
-    "https://play-lh.googleusercontent.com/Q9I8txFBcQaZHOhveEiAmIJ1wGHmd6WbaHxFv29jAFj8TQqLuNV5ZdWPm4T-yApKg7xNN7-_EqC-1Hv0g28HFQ"
-   ]
-  },
   "com.Helium9Games.TennisArena2021": {
    "v": "16.4.10",
    "date": "2026-11-17",
@@ -2522,6 +2594,24 @@
     "https://play-lh.googleusercontent.com/Pl0-V_S2cgVCusJDhul_yHdTj_iyIZ2hsXYjSBYZuMIlZ7yEbxd5ycPWCiEucCXzZpjdg0NdFiQXlJKHClXGZA"
    ]
   },
+  "air.com.sticksports.sticktennis": {
+   "v": "2.24.2",
+   "date": "2026-07-16",
+   "text": "We've fine-tuned the game with bug fixes and performance improvements to keep every match running smoothly. Thanks for playing!",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/MPtecCFw_LPPPG2ck4wWo78lhlmf-pkn8D9q2beQWrPlyq9bVpJydQYwrCqUORAzQJiN_T2kS9Z34nUDhTiZ",
+   "sum": "Hat jemand Lust auf Tennis? Einfach zu spielen, schwer zu meistern.",
+   "dev": "Stick Sports Ltd",
+   "inst": "10.000.000+",
+   "age": "PEGI 3",
+   "rel": "22.08.2012",
+   "shots": [
+    "https://play-lh.googleusercontent.com/SBqdKgDWRR535LYGtaO32niwG08pAhG5IChVd64KlY79LQEABjcS_cGV6XwI8rf9DM92wVNoEAM_3s74X9dn-Q",
+    "https://play-lh.googleusercontent.com/RUQjyym_X64b5UJPQbH-SX4izvpi4Y94-M_i7ymCSOVKA3D6ARz9Quna54nxY7PaD1Z1E688Q9vIUqS0DdWHUQ",
+    "https://play-lh.googleusercontent.com/WbH3MlgThXx26xIQeYdcYf1zbUs2FSRAqDYs-3T_b9fyqtBpqDYC1iAfcgKq3vvPd9GyliHAwKtC6gPGwPng",
+    "https://play-lh.googleusercontent.com/flf_nhXU_A80Yx_iJxoPscl42COmstaOaVqxSfBFwgB2Wb9ETXT4JfX4V6UY3HudpZMwssk1EIuIShvaJviMKZk"
+   ]
+  },
   "com.Three.Point.Contest.Basketball": {
    "v": "5.5.0",
    "date": "2025-11-06",
@@ -2610,24 +2700,6 @@
     "https://play-lh.googleusercontent.com/w2WrzDyStnpo2S4X_b1oc8mekY7qgtrEjAlZDVJgKbSN3jVFevfwh4QiOiNrX9WfF0N4Lw0kOPkvg1uNI5ib",
     "https://play-lh.googleusercontent.com/noWC7JeW2__1BY9qiZ43Yho_lMHH_6VxHXowN95F6TQY6Ao-ljbVh7NlliCDpwNiNrgtzafHtxKASxLC38dv",
     "https://play-lh.googleusercontent.com/o3hovxHr8hXTrFww6C-6fwb69uWmq1eK-6ffcAdw6K7lHC5U6v4oqhghwNZKvc7jwfHDoJZ9vioGCJz5YUb-28Q"
-   ]
-  },
-  "com.reboundcg.tennismanager": {
-   "v": "1.54.6080",
-   "date": "2026-07-24",
-   "text": "The hard tennis season is starting in Tennis Manager too! Come and participate in our new indoor PVP tournaments, win trophies and earn points for the Tennis Live Arena year-end ranking.",
-   "yt": "M0rlmxvCMcA",
-   "hero": "https://play-lh.googleusercontent.com/z1BjRzeCjTVW5qIg4FQs1FPe6Un7rkszDnfn8Jo_AN6stM7tUxPCxwK248wLMPweKqncpI6u5MjXNUC2fb0PBw",
-   "sum": "Werde Tennis Manager. Forme deine Champions und werde zur Legende!",
-   "dev": "ReboundCG",
-   "inst": "1.000.000+",
-   "age": "PEGI 3",
-   "rel": "09.01.2019",
-   "shots": [
-    "https://play-lh.googleusercontent.com/rvCgDyRvrzpMBf7Bevn94QFGbrVuXndBxfEy_MZokqr7dQnklXE9lbkVUa3q3Qr0NSQJmi8L-2YN76ZRhSA1MA",
-    "https://play-lh.googleusercontent.com/tCD-7L6nEMMyI2jeejCcpe90-KAY-1B5L03XJv1OHtIpFkfP5n1gIgpHvaoDuRfvUx2JscdPcUz843NuXwdrUA",
-    "https://play-lh.googleusercontent.com/48rcFjcgGYVwh4InxY3DV7VhOs8216Z1vunADLDe6LUQCMD9sDsp-pxfDGSTTspPmVjh-ZoauVQCelCuMRGi_Q",
-    "https://play-lh.googleusercontent.com/bpvSpMuDO6H5wgICXwKiLiZC1ULOGIG34WUwAV-Z7suYcJORLKWDtF3o7FTJEZqsaMRXYWZN5dy6k2D7UPulow"
    ]
   },
   "com.hottagames.nte": {
@@ -2828,6 +2900,24 @@
     "https://play-lh.googleusercontent.com/A-3vp_XE6fnfTsOi1TJQLN284Yxhap_VfUEC5biyCMHg3nYo_96d2Lep9KIVVlldKoJLVQBFtX4Ml3kOLVwEZg"
    ]
   },
+  "com.ragequitgames.evillands": {
+   "v": "4.5.6",
+   "date": "2026-11-24",
+   "text": "- Es wurde ein Problem behoben, das einige Spieler daran hindern konnte, nach einem Verbindungsabbruch wieder ins Spiel zurückzukehren.\n- Die Prämienbeträge werden nun überall korrekt angezeigt.\n- Ein Layoutproblem auf einem der In-Game-Bildschirme wurde behoben.\n- Geringfügige Stabilitätsverbesserungen.",
+   "yt": "GFONMd_M7eg",
+   "hero": "https://play-lh.googleusercontent.com/Bt_Yt8mifvfnO1M2JZwRYVQNF4mipK2OZ_iMpLjJWC_JJ6lwAxX8RL1J33eXL4zhT1lK4uN_52BiZNDVT8N1k8k",
+   "sum": "Episches RPG & MMO. Ritterspiel mit Open World, PvP, Dungeons, Raids & Quests",
+   "dev": "Rage Quit Games Group",
+   "inst": "10.000.000+",
+   "age": "PEGI 12",
+   "rel": "08.07.2019",
+   "shots": [
+    "https://play-lh.googleusercontent.com/-GrEv-4VXA4yDjlQvo4DYvB2WMlgY2KPmiUK1bDI1ep1Np8V1sJRar8fj3WsY_7kRJ-huNwp8vcJZs5w2JFUWw",
+    "https://play-lh.googleusercontent.com/WfcbBd728Xbwtq65G0Ae10q9hbIB6uBE1v_oJhe90qEHoanLjkQ22BA6LEQy8dgeYV8fGFVB_bZG9KmaP2hUog",
+    "https://play-lh.googleusercontent.com/fmsz9jdDwfbIarhlTDI6lKboBaexqtAf7iekxV9VfWajdAsQ44wcGH12S9fdTVV6mJiKQcNmePNpyfUvrPCPqw",
+    "https://play-lh.googleusercontent.com/6zuRjve5d9jX7aLwl3eVWexYA8wP47lHoPRJPBwJ2jGOLcz1auYz6L7KUcra444dKQ751oTa8T9h0Z1kkYcqpg"
+   ]
+  },
   "com.farlightgames.igame.gp": {
    "v": "Varies with device",
    "date": "",
@@ -2936,24 +3026,6 @@
     "https://play-lh.googleusercontent.com/lyo5CkQpfRqN96X0anVSs5CWKVIpUOCgpsIF-wWJflUrt2JvssLJBRL0kadmiNpuh6sK6F9jGEu1ygZ5AWxf2g"
    ]
   },
-  "com.earlymorningstudio.vampiresfall2": {
-   "v": "1.18.129",
-   "date": "2026-12-03",
-   "text": "Bug fixes",
-   "yt": "uQ4oCV0mCek",
-   "hero": "https://play-lh.googleusercontent.com/R-EQVoMWeY9CBC9F3v88xXWF6YkdqD73NLbiTwm4khUlQbAvudHFGWOdrzbKdczuBQ_uuXRRCB0fX0yvgklNbg",
-   "sum": "Rundenbasiertes Vampir-RPG in offener Welt. Quests & PvP. Offline spielbar.",
-   "dev": "Early Morning Studio",
-   "inst": "10.000.000+",
-   "age": "PEGI 12",
-   "rel": "06.09.2018",
-   "shots": [
-    "https://play-lh.googleusercontent.com/m8WoskbVlN8g8twHq8nxu_K3w2N2XhukFi8iuBtklL8hl4rQ5bOskd2D-zt3q0Iwmwg8ozghBp_Mo2hj8IxkGnY",
-    "https://play-lh.googleusercontent.com/sl6SD0toczGjdwjW8Pe31Z8x3wq1x-XH1MNLa6mqozj2mD2Ae7QJWtIq9jCJTeCSqwcmkzTWvf5qSsW-M9Y_",
-    "https://play-lh.googleusercontent.com/O_t4f2aQbHphsIop9hoAobu-wv-S-dwRzN756T9UpoCxFqtdEnh_TLPLM_OrOriREVeaw2dSsWtprQPkeT_0n40",
-    "https://play-lh.googleusercontent.com/UgQubl5xVC26cQXPcunv36k3K_ZK231EX-6gP30xPD6taSPHbJH577GQgqpBUHAeui2NvMq6i5o3YocuWSIAvEY"
-   ]
-  },
   "com.netmarble.mherosgb": {
    "v": "12.4.1",
    "date": "2026-11-20",
@@ -2970,6 +3042,24 @@
     "https://play-lh.googleusercontent.com/u1GEGhlDkQgLrJwJhgL4FCx_oIvecbHs6SQEW5f8luWERcEHac9_BK_b-Tssd8pgBkOB4ibz4e4r5dPzjHdu",
     "https://play-lh.googleusercontent.com/SmVcy89U9YYdL_rzMnqqFQ4TiBu_WysWbFZMIL4ynzClAthvKNVXzXcU6Vvz6p3kwVEXLf7C9X7w4utKNV6w0g",
     "https://play-lh.googleusercontent.com/BmzsL5RnYEXSLDSW6kfeb50nZow3wMCRraJDGrBBcapg1o2wYsRa4VC4Xs5VtUGYXOI9NG8keSxGa5LbpikIFP8"
+   ]
+  },
+  "com.bandainamcoent.dblegends_ww": {
+   "v": "6.34.0",
+   "date": "2026-12-07",
+   "text": "【Details】\n- Fehlerbehebungen verschiedener Art",
+   "yt": "4cDHO_kPLhU",
+   "hero": "https://play-lh.googleusercontent.com/_8LFwfhNwnPie9veSlh4iQbiD7CdybLH43Ip34qn5wENmjAOHWy3GFeaoLPOAH0U3Rm09hy2k0cpBUE0fSv_Kw",
+   "sum": "Freue dich auf Kämpfe mit Gegnern aus aller Welt!",
+   "dev": "Bandai Namco Entertainment Inc.",
+   "inst": "50.000.000+",
+   "age": "PEGI 16",
+   "rel": "06.05.2018",
+   "shots": [
+    "https://play-lh.googleusercontent.com/Uaq4ElK-qjUUjZjdTwRWlJThQi96kyEGcDlp2oqJv1AAqHhQit22GWp4fuEk_NUSan8UBq7wITrfagiEYFLg",
+    "https://play-lh.googleusercontent.com/LwXW4wcPs1d_zg5qqDPen-7R4uhXritp-qVRWLt1NhogB4JMJmZiiWLZEAwSKOY7--h1vq89J2YavPHApQ3I",
+    "https://play-lh.googleusercontent.com/SE1rjtWt-s5tsztDe0ZW-3gISFNBKkRo0Zbl-WbczVcse8fJWcRCmOpqIte6YM_VSWz3kqT5Y_5yE57qJqRtAMY",
+    "https://play-lh.googleusercontent.com/bmJ552wjr-MTr_tIgO5USsqiZEP9GTPN-TGiDZPXqA7nFBptTTZLLlIl4efxk3kqnhGgFJ5bx25U_Y_FWgLc"
    ]
   },
   "com.ChillyRoom.DungeonShooter": {
@@ -3044,22 +3134,22 @@
     "https://play-lh.googleusercontent.com/lswLnHhzXjDYp2oU-mETPXhcEqboEGmJjGB6JtdQmKi7KWlSegotMWMLzuzXQbMQmm_-Xbzw-umt06FMrEnMf60"
    ]
   },
-  "com.proximabeta.nikke": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "GODDESS OF VICTORY: NIKKE „A.C.P.U. HO HO HOLD IT!“-Update jetzt verfügbar!\n\nNeue Nikke\nSSR – Knusprig: Weihnachtsmann-Stollen\nSSR – Quiry: Blinder Rudolf\n\nNeue Events\nNeues Story-Event: A.C.P.U. HO HO HOLD IT!\nMinispiel\n21-Tage-Login-Event\n\nNeue Kostüme\nRosanna – Verschleierte Päonie\nPoli – Verborgenes Abzeichen\nAnchors: Unschuldige Maid – Flauschiger Schal\n\nAndere\nAuswahl von Schnellkämpfen\nNeue Profilkarten-Objekte\nNeue Titel\n\nVerbesserungen\n* Mehr Infos im Spiel.",
-   "yt": "7mgSwVAVi_E",
-   "hero": "https://play-lh.googleusercontent.com/kyen76tvsVvUubS5QFz-qogVAJa6v7VbiQpfHSnynQ5ZChQfklmseVV8iX7m3Hjbyqhmfff1CaisKyogaye7",
-   "sum": "Packender Sci-Fi-RPG-Shooter",
-   "dev": "Level Infinite",
+  "com.chillyroom.zhmr.gp": {
+   "v": "3.9.0",
+   "date": "2026-12-07",
+   "text": "*Weihnachtsevent: Sammle Weihnachtsgeschenke in Schneeballschlacht oder Weihnachtsgeheimräumen und tausche sie gegen festliche Belohnungen ein, darunter Karamellchen.\n*Befristetes Gacha: Ginzos Premiumware-Skin „Stille Nacht, wilde Jagd“ und 6 Farbvarianten. Vervollständige eine Bingo-Reihe für das exklusive Haustier Schneepüppchen!\n*Der Illusionspass startet am 12. Dezember: Sichere dir Jadekralles Premiumpass-Skin „Prismatica“.\n*3 Haustiere: Karamellchen, Schneeflöckchen und Schneepüppchen.",
+   "yt": "YO-5GkflmXI",
+   "hero": "https://play-lh.googleusercontent.com/dmTWcDPlgW0yVq5Twz8PVnKxvqUdwAiMciDnBoHrdDPyvcQ331uH6cf-bO5qN-DMEZRxR6VLIgwTm1qSNIsJuA",
+   "sum": "Superhektisches Action-Roguelike-Spiel",
+   "dev": "ChillyRoom",
    "inst": "10.000.000+",
-   "age": "PEGI 16",
-   "rel": "30.10.2022",
+   "age": "PEGI 12",
+   "rel": "19.08.2020",
    "shots": [
-    "https://play-lh.googleusercontent.com/vdu2cQuOiHwJtW8F8P_m_zh3EJq-j77ltLvUKDphQ8v8Ot6OszWwPOjkf-3_w9Em-9DrGSxEJ4BaAM5cz7qxw1w",
-    "https://play-lh.googleusercontent.com/rKfhgNn7ft3itRaD4CPqAidFyt96OUrK-ZaF2tBiNs8Vveg_Se9Ep6-NN4PvqgrApaBRNiUQEz77LzPEbrt34k0",
-    "https://play-lh.googleusercontent.com/utBIl6oWhDDL07iKqgGsY4whEeDzMGqUJbcxiATpFlOpuCYXtY3K7HELxJPfcy3z4ePJ7rjxs_jEdEC7Ti1Y",
-    "https://play-lh.googleusercontent.com/A-RrUsFg8X0JjXz6rgYYJMA9kyyhBCdPAmChssfeGBpD6nHbTujiXwycWRo08boelNe3LnKOoTaEmlIcDsAJ"
+    "https://play-lh.googleusercontent.com/7nuyFTq__79KfH787UKBIzq2QcN-kEf4i2FUBJu7_BrOxfwUgaLrJCTWssCmECPvnFFGC_NKHeEA6mFdbR_BL7E",
+    "https://play-lh.googleusercontent.com/NtyumS31cMXx_sQ92ZDaul0zZ_cLiG9EEw6n8GceVDyNiv-g0OFl9P7ANNTHRrA4NREELoEa2w1u7l8XWiMDYS0",
+    "https://play-lh.googleusercontent.com/gv7dhnseHYT7ZVOI68hY4tsEZFcH_kOG4cnqcPetsSvxeipiDj5DXRBSnpi9WxY3Bzs9lzl-BpXv5rtYNQiSPA",
+    "https://play-lh.googleusercontent.com/bUM1lpOs4zWPKWjYBro20nlDGkbHRmDPBHGGQzQzhdNhPkgT1QKEmYChAoiEOJ7jpxUmNliyTm_xzToyqmhuCF4"
    ]
   },
   "com.eapublishing.dhsw.free": {
@@ -3134,6 +3224,24 @@
     "https://play-lh.googleusercontent.com/NMmSLmnSltjn-sORLm5r6UDolPzxFp3zAvWAOR0hzc6HqLg5qHAeAbmAiwZ5kCgIeWuWEQz5obXCkT25o_xmHw"
    ]
   },
+  "com.global.sea.slmmo": {
+   "v": "2.7.1",
+   "date": "2026-08-26",
+   "text": "fixed some bugs",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/ZCBIc2-uWK41y5eU8OMFxbqeKtCM8GgCpqecmca-OvkiPS_rSuxNwzMbnlQheiJ9TE82FrE1sQqzZaG4_RY5RxU",
+   "sum": "Definiere das Soul Land-Universum neu!",
+   "dev": "37games.Japan",
+   "inst": "500.000+",
+   "age": "PEGI 16",
+   "rel": "22.05.2026",
+   "shots": [
+    "https://play-lh.googleusercontent.com/LKRnAB0UwYC7w2N2VDHaX90NiXsMrPpMk7R81Tf4KFFo3TTOiIRyrZbyZ0NSist-5tNmw8zQhDQksCGJpkmCEA",
+    "https://play-lh.googleusercontent.com/RY3s-a3x5efkkwZEIXkoH0N0eMomPLNQbGyV2enip2R6Jpi0uvoduD-A09CfEFaKHePrGqBq1ewxdk2GfFX5",
+    "https://play-lh.googleusercontent.com/HStCl8ISJQcymqc-_f_60U3oINvACeNgFiyMLnQW6MqVZ_RgqWaZYcf0vCv5C98AE4449D-6Lb5httDJNgEj",
+    "https://play-lh.googleusercontent.com/lxZfvo4CnejU5U7QNfmlC3Sjq6-QG_ff-9AnYmOOnSdjf8GlgHOJLVZTi2VZeW2o7mkN2x9JGu3_MGzNBZryHGc"
+   ]
+  },
   "com.eapublishing.dhsw.paid": {
    "v": "61.142.3.0",
    "date": "2026-11-09",
@@ -3188,78 +3296,6 @@
     "https://play-lh.googleusercontent.com/-andgwg281ugR2xJciu2Ta7IlghFAHBTvyI9eFyg-SJd4UBcgGPoamHTWcstcEnMRipaUDxGCg02Mo76kvn0"
    ]
   },
-  "com.Roika.Darkrise": {
-   "v": "0.27.27",
-   "date": "2026-06-16",
-   "text": "- Corrupted Bloom event has been added.\n- Companions have been added\n- Additional lore quests have been added in Elmort.",
-   "yt": "VPVT6v91UH8",
-   "hero": "https://play-lh.googleusercontent.com/TCujAi0ivaxuwDf2sXnyWl3kYkDgh73A9ECTqnkSlRBp4QueBgupmKHqw4_7tTvMf3ztKfTIWCw9ZXURURA1Huo",
-   "sum": "Klassisches RPG-Spiel im Pixel-Retro-Stil",
-   "dev": "Roika",
-   "inst": "5.000.000+",
-   "age": "PEGI 7",
-   "rel": "04.03.2021",
-   "shots": [
-    "https://play-lh.googleusercontent.com/S13YcumvrUhsAOwig72nPGWFw6dY5FQq5nF8NOyvRrUnIC4Zw5hExecKr7uyv270vrODjEvUBOnlgk3cOF6_RA",
-    "https://play-lh.googleusercontent.com/-uxLZU625_34aHkaPb6LX8ITWkqp-eGF_pSiKq3k2Fb8caYlPsoWbwTE-FHGV3ZFOHkYB7l0o0ydnchyiPlv-2o",
-    "https://play-lh.googleusercontent.com/viXowzv7k08D__egSET17e1ujaRQkQETU1hlC64xgEBTqD1db8ki6jnsP05XaGpymzll3jbxjPCDcBRp0lrz",
-    "https://play-lh.googleusercontent.com/uCt0XmfycmqNiZCpJ9cg49w0NQPJJRkJkvCM3zeTwoEIyou2l0CxOb6A0mo8ggcCd3QrSL4wWD-4DGkU6pxnCA"
-   ]
-  },
-  "com.ExiliumGames.Anima": {
-   "v": "3.1.9",
-   "date": "2026-10-28",
-   "text": "",
-   "yt": "t0c1_sN_sKY",
-   "hero": "https://play-lh.googleusercontent.com/4W1HkyP4Wn1eCs2RblWObls8UDKUXbGZxLyKniaaX3GhC9YTlQlZq3tbNls7CEWHRAXJVqKeioOpC0tDRjounNY",
-   "sum": "Action-Rollenspiel mit klassischem Stil und dunkler mittelalterlicher Umgebung",
-   "dev": "Redeev",
-   "inst": "5.000.000+",
-   "age": "PEGI 12",
-   "rel": "01.11.2019",
-   "shots": [
-    "https://play-lh.googleusercontent.com/vaTfMNcFdXrYDAHxza209iH7iz0YRn-TxveD_bjKm0XQZtq2CXwEzhz_j7jGPIppoRiLdVxqcrNQ3znpEifEnQ",
-    "https://play-lh.googleusercontent.com/q475WOX7uZ_xGkGVAKxSB228t8oaHEv7gIhnee7EguKlZP9lCNxGJWNtAoeUDmaIKM26tmKH53QncNcHLUbu",
-    "https://play-lh.googleusercontent.com/W25eQSpFwtLEitvvIraiXioJsmzLq2GythN-2FhcMO40IAtWCjrMqJkOyGKkWwuCKwUWG6pucgB-dyTvj8X_5g",
-    "https://play-lh.googleusercontent.com/r0e8k4ugk_t0YvT3E9gsiGRYzc_L5p_A539C4ugn_OJSup1xtEnf3f4AxGCdK0WGO2v14xxcVtrjmKM0KuNArOk"
-   ]
-  },
-  "com.nhn.abyssdia": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "- New SSR Vanguard 'Witch Lapis' & Exclusive Artifact Arrive!\n- New Seasonal Event 'Trick or Cookie!' Begins!\n- Seasonal Synergy Pickup 'Fate' Available!\n- Abyss Invader Season 13 'Rock Spirit' Opens!",
-   "yt": "u2qeIRu5opE",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphasBNQZrK7g-rZqFtoPx-ja4XI0yXFNly9gkBZtN7Lqv9Os5jWlLLnUG6QKp3TjBRFpZvUwAXqI2-fJZ4bXHkKFFjwkvXU",
-   "sum": "Anime-artiges Action-Rollenspiel mit vier Charakteren und Echtzeitkämpfen.",
-   "dev": "RING GAMES",
-   "inst": "100.000+",
-   "age": "PEGI 16",
-   "rel": "12.02.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZ8ggzb9I77bz61fh-xJ6euceH5XcXR9L2Y7ruZv_3dwA8UmCa5lkCyAc5fYJfvVCHDT3eEt37b4cPSq8eTIxYeKXExXA4",
-    "https://play-lh.googleusercontent.com/ABdE6ugRFcXochctpJNaaQlcd1iePpFygEOcNDVWXwEg0q63bNfi6Rfw7oPWYcQLmdiVcS_3Db6EqaXNL1it5Lc",
-    "https://play-lh.googleusercontent.com/FA5aeeXC1VVHPbXxlVg7tWLv7xWxviU1Q68qXl6yViD6auvOqn4LFXqfFimvIsvnu11bJRteUxvRiQLwiNDUWhg",
-    "https://play-lh.googleusercontent.com/4QPEcnFQp7EFWEHOUVKjuwSaI_OuOsxKq3mVM11C5hPtWnsDNxBhY6C96vmUSb286_aTphQ9IOtOAazedlcY16c"
-   ]
-  },
-  "com.bandainamcoent.dblegends_ww": {
-   "v": "6.34.0",
-   "date": "2026-12-07",
-   "text": "【Details】\n- Fehlerbehebungen verschiedener Art",
-   "yt": "4cDHO_kPLhU",
-   "hero": "https://play-lh.googleusercontent.com/_8LFwfhNwnPie9veSlh4iQbiD7CdybLH43Ip34qn5wENmjAOHWy3GFeaoLPOAH0U3Rm09hy2k0cpBUE0fSv_Kw",
-   "sum": "Freue dich auf Kämpfe mit Gegnern aus aller Welt!",
-   "dev": "Bandai Namco Entertainment Inc.",
-   "inst": "50.000.000+",
-   "age": "PEGI 16",
-   "rel": "06.05.2018",
-   "shots": [
-    "https://play-lh.googleusercontent.com/Uaq4ElK-qjUUjZjdTwRWlJThQi96kyEGcDlp2oqJv1AAqHhQit22GWp4fuEk_NUSan8UBq7wITrfagiEYFLg",
-    "https://play-lh.googleusercontent.com/LwXW4wcPs1d_zg5qqDPen-7R4uhXritp-qVRWLt1NhogB4JMJmZiiWLZEAwSKOY7--h1vq89J2YavPHApQ3I",
-    "https://play-lh.googleusercontent.com/SE1rjtWt-s5tsztDe0ZW-3gISFNBKkRo0Zbl-WbczVcse8fJWcRCmOpqIte6YM_VSWz3kqT5Y_5yE57qJqRtAMY",
-    "https://play-lh.googleusercontent.com/bmJ552wjr-MTr_tIgO5USsqiZEP9GTPN-TGiDZPXqA7nFBptTTZLLlIl4efxk3kqnhGgFJ5bx25U_Y_FWgLc"
-   ]
-  },
   "com.bandainamcogames.dbzdokkanww": {
    "v": "6.7.5",
    "date": "2026-12-09",
@@ -3276,24 +3312,6 @@
     "https://play-lh.googleusercontent.com/7TSOXujZ8gcrSJ95DXWKS1dOGetsB_zUqSMYonPuDwhIS0Vw-p2XUHL2AlEry9Vi4ws8EyVQlMipJ8ZVz7xKUg",
     "https://play-lh.googleusercontent.com/4Vh_R7o_q9fuHd0g8HkSRPpo59cHhdOrAtU7WoF642BgPhAOAvNSyflyLHUas3abuwkKZMvp_P24Hm58EkOB",
     "https://play-lh.googleusercontent.com/3Jz7so3_xIl0FfWCPIWzOhFvprVapP9SdvFbSbZSxyeuiPyxx3q8pHP16R9cr41xkHQyzmx2iaX8ihYqOrjqx0I"
-   ]
-  },
-  "com.bilibilihk.jujutsuphanparagp": {
-   "v": "3.10.0",
-   "date": "2026-11-10",
-   "text": "・Versionsbezogenes Event-Update\n・Neue Funktion verfügbar",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/WUCRHqb1rDg00Ab8kHx3ztLAph3RmBNjpTYQkLMUkwy9N5cj0kHH2p1xwnSCxLQ8JsN2qhP-EJjzyc-Ror6bsA",
-   "sum": "Treibe mächtige Flüche ausmit der Kraft deiner Hände!",
-   "dev": "BILIBILI",
-   "inst": "10.000.000+",
-   "age": "PEGI 16",
-   "rel": "26.10.2024",
-   "shots": [
-    "https://play-lh.googleusercontent.com/HfUC2PVFo5jDL-7wGvhNYPDJoIegof2y6Jm_FKyn3oH0pALjteB5FAuHO05BBQmUC-rTUsV_KVK7lHNcfWtE1Q",
-    "https://play-lh.googleusercontent.com/65p9yPkq5GRacKDE-MYNC1F6Jkm64UNO0M82X7uBW09PkkL_O8agyzEfQ0jmN3QUNOIe7xaxigcZGl27j9BTLpA",
-    "https://play-lh.googleusercontent.com/4Otozg-STcoM1hl3B4CNM32d5c82XBReaWtw6KiBhdpkfzxlL0LIrDfoCSW56qivnBGCa8KCVEwSnCctR_0k",
-    "https://play-lh.googleusercontent.com/S2O10z_W6IF4MQK8ZmHU92RzB2pSvVTDiLJfT9sQSph8TT6sHc4qBiXKa4ptIwE8Phyz1oWJqnWfcErDJ6nH"
    ]
   },
   "com.moonton.mobilehero": {
@@ -3330,6 +3348,24 @@
     "https://play-lh.googleusercontent.com/E-OUQdyn-G_RSEnNI6mxjCE0jFox1tu5ZXTKm5zvf7Y5I2u8T_ExFDmvXpJvoyZQj44LUmp1J_gltILtVvI7pA",
     "https://play-lh.googleusercontent.com/mAyOTBKsU9e0ZnGiau3r5sNeLZkksZhZv3VGaIVlaWgpSx4nU9nwFZ7zw8EFek6IroEuXzdxpPT9fT0Ee4OGZA",
     "https://play-lh.googleusercontent.com/lGsCc8P4bE4-N-_8MzfWzLBPa-HePg3B8BLuy-6AvNqMbQxnT_CG4abcxVIVW8-nwnWybMZyeQLPBubZrSdwCEo"
+   ]
+  },
+  "com.proximabeta.nikke": {
+   "v": "Varies with device",
+   "date": "",
+   "text": "GODDESS OF VICTORY: NIKKE „A.C.P.U. HO HO HOLD IT!“-Update jetzt verfügbar!\n\nNeue Nikke\nSSR – Knusprig: Weihnachtsmann-Stollen\nSSR – Quiry: Blinder Rudolf\n\nNeue Events\nNeues Story-Event: A.C.P.U. HO HO HOLD IT!\nMinispiel\n21-Tage-Login-Event\n\nNeue Kostüme\nRosanna – Verschleierte Päonie\nPoli – Verborgenes Abzeichen\nAnchors: Unschuldige Maid – Flauschiger Schal\n\nAndere\nAuswahl von Schnellkämpfen\nNeue Profilkarten-Objekte\nNeue Titel\n\nVerbesserungen\n* Mehr Infos im Spiel.",
+   "yt": "7mgSwVAVi_E",
+   "hero": "https://play-lh.googleusercontent.com/kyen76tvsVvUubS5QFz-qogVAJa6v7VbiQpfHSnynQ5ZChQfklmseVV8iX7m3Hjbyqhmfff1CaisKyogaye7",
+   "sum": "Packender Sci-Fi-RPG-Shooter",
+   "dev": "Level Infinite",
+   "inst": "10.000.000+",
+   "age": "PEGI 16",
+   "rel": "30.10.2022",
+   "shots": [
+    "https://play-lh.googleusercontent.com/vdu2cQuOiHwJtW8F8P_m_zh3EJq-j77ltLvUKDphQ8v8Ot6OszWwPOjkf-3_w9Em-9DrGSxEJ4BaAM5cz7qxw1w",
+    "https://play-lh.googleusercontent.com/rKfhgNn7ft3itRaD4CPqAidFyt96OUrK-ZaF2tBiNs8Vveg_Se9Ep6-NN4PvqgrApaBRNiUQEz77LzPEbrt34k0",
+    "https://play-lh.googleusercontent.com/utBIl6oWhDDL07iKqgGsY4whEeDzMGqUJbcxiATpFlOpuCYXtY3K7HELxJPfcy3z4ePJ7rjxs_jEdEC7Ti1Y",
+    "https://play-lh.googleusercontent.com/A-RrUsFg8X0JjXz6rgYYJMA9kyyhBCdPAmChssfeGBpD6nHbTujiXwycWRo08boelNe3LnKOoTaEmlIcDsAJ"
    ]
   },
   "com.klab.bleach": {
@@ -3402,24 +3438,6 @@
     "https://play-lh.googleusercontent.com/kOm8DtoyqDGVS47AqoLikg1aFeks2wFEaKfAWXhMaYXxIyOZSzGw8QxUZd0ip441-aYR-2gyah6_SFXhmNKYOW4",
     "https://play-lh.googleusercontent.com/lPORx5UElK8RFfctYI-7sgffC4sM8lAjNlGcRP6YrqEcft6XIl4xTs9E0O1kGVnTlOye6FLDC7HLnz6FJjmw0Q",
     "https://play-lh.googleusercontent.com/xzbLD_7J1KrNKrqGpqUsUVKh5z6c7nKaQ4qcwpVD2BfqH7IeAvKdtJByqG9DXs9OaoqTnlbupUL39EQ452Woi54"
-   ]
-  },
-  "com.global.sea.slmmo": {
-   "v": "2.7.1",
-   "date": "2026-08-26",
-   "text": "fixed some bugs",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/ZCBIc2-uWK41y5eU8OMFxbqeKtCM8GgCpqecmca-OvkiPS_rSuxNwzMbnlQheiJ9TE82FrE1sQqzZaG4_RY5RxU",
-   "sum": "Definiere das Soul Land-Universum neu!",
-   "dev": "37games.Japan",
-   "inst": "500.000+",
-   "age": "PEGI 16",
-   "rel": "22.05.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/LKRnAB0UwYC7w2N2VDHaX90NiXsMrPpMk7R81Tf4KFFo3TTOiIRyrZbyZ0NSist-5tNmw8zQhDQksCGJpkmCEA",
-    "https://play-lh.googleusercontent.com/RY3s-a3x5efkkwZEIXkoH0N0eMomPLNQbGyV2enip2R6Jpi0uvoduD-A09CfEFaKHePrGqBq1ewxdk2GfFX5",
-    "https://play-lh.googleusercontent.com/HStCl8ISJQcymqc-_f_60U3oINvACeNgFiyMLnQW6MqVZ_RgqWaZYcf0vCv5C98AE4449D-6Lb5httDJNgEj",
-    "https://play-lh.googleusercontent.com/lxZfvo4CnejU5U7QNfmlC3Sjq6-QG_ff-9AnYmOOnSdjf8GlgHOJLVZTi2VZeW2o7mkN2x9JGu3_MGzNBZryHGc"
    ]
   },
   "com.smilegate.outerplane.stove.google": {
@@ -3513,8 +3531,8 @@
    ]
   },
   "com.crunchyroll.eminenceinshadowrpg": {
-   "v": "5.1.0",
-   "date": "2026-11-12",
+   "v": "5.2.0",
+   "date": "2026-12-09",
    "text": "Experience The Eminence in Shadow's epic story modes! Continue the saga with new chapters, beat exciting new challenges and get the latest characters after every new episode with anime-updates!",
    "yt": "U-S7AktcfZE",
    "hero": "https://play-lh.googleusercontent.com/s32AvLfy467K6GTWAEXxLdIgjpX8NodmuFvyz090kdu7Yv9IfIy0-cBr0-szjI5ItJX0CFAPXAoEnexciuJi",
@@ -3546,6 +3564,24 @@
     "https://play-lh.googleusercontent.com/piXBKr730eOn6YDezbw6otVqctMKb_JoV7Glphz4tQgDA7i8o05VoTVx8K8m293g6y2_JgAgX2LteHjLz7al7A",
     "https://play-lh.googleusercontent.com/54Yw4X_GjPveHwD_crGnIWFBkXvAx7uPlW98g6fcrCVIV6tJXpEDWkD_2q9L0fMMHqbJ2fc-0V0k3S8kPz9bNw",
     "https://play-lh.googleusercontent.com/p1jZQ7Ksv7eztUg_CW-ydtsZ9S5Izgfg2m_GvXssoJ-djG6uwU5ymZ-K1suCdmsuBC3CPfQeEA8HK9jo86lXZdw"
+   ]
+  },
+  "com.rayark.sdorica": {
+   "v": "4.7.0",
+   "date": "2025-12-30",
+   "text": "[Fix] Issues with the in-game system",
+   "yt": "IHj01zuMXLc",
+   "hero": "https://play-lh.googleusercontent.com/fSLgxFKeyTp-1bZOxZtNo-fANblRBOF6TdTdLMjGSgNlkuZoApPhzagPbJijPiK4D3gLkJVpjOBh-tGbBoByCg",
+   "sum": "Puzzle- und Taktik-Rollenspiel.",
+   "dev": "Rayark International Limited",
+   "inst": "1.000.000+",
+   "age": "PEGI 12",
+   "rel": "18.04.2018",
+   "shots": [
+    "https://play-lh.googleusercontent.com/i1VZgNs2M5_oDVMspiAhNoWkh2p_kb7dwslMYznAFDpt-luFExR_OzPUTZWeHOp7KZKIUz6VjvH3kJ9NMYx2IjQ",
+    "https://play-lh.googleusercontent.com/iGNNQtZ3K_aAGC16I3o9oYcgyVd4tD0fSzO7EDg0f02DMRMUopnzrHWAW1kPP6HShRHWOL1-rO4FqC3w_cpzEA",
+    "https://play-lh.googleusercontent.com/DYgsJ2OOcsVxUHGbtdQdUnfDOC5OMbkx2L9hK1DWC9MjWk46IR2Qm9KIatIIo4nM3_D6LjHz5mtyeF-q61w3",
+    "https://play-lh.googleusercontent.com/Drz0_O9E9x_HzcA-qaXnY0k9WYVpJcOmsIcaaoqVevniak8sC1Z4iaRDV_td_Wl289TCa37QMeVs1peJvZZb3_A"
    ]
   },
   "com.miHoYo.GenshinImpact": {
@@ -3654,24 +3690,6 @@
     "https://play-lh.googleusercontent.com/tGABBxax_8obkY8Z6gxIPHX42Sva9k8ZCUxszZXRWNOX1ulqCCLAV1E3L62sLBGjOFDfHiQgkDp1U70nh4zr",
     "https://play-lh.googleusercontent.com/u5V3uOh6w-PpZz48A2sVn0qPBnd9r2I7RO8XTqfHi7IuRmJ9VTssfi0giHVBjDAA3OhCMBXT5x5Onvea_tBcIw",
     "https://play-lh.googleusercontent.com/xgZSrsv-0rJ1VSkYtaQ-keKAlL7dIH7rTI5SUo8-legrjSBdxVH79pMgh30i18NKraDziPW_wVy74GWBKbGtMA"
-   ]
-  },
-  "com.kakaogames.gbod": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "Bug fix and service stabilization",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/c7KncH5DuBrEaxZN7UKSH2OeHZ3_M4gNXIIMQnapHu-ltm1F2KvmZjFoiE61iGeCdNFaqmkEGUZgNnQ6P5XzOw",
-   "sum": "Schreiben Sie Ihre eigene nordische Legende im nahtlosen Open-World-MMORPG",
-   "dev": "Kakao Games Corp.",
-   "inst": "1.000.000+",
-   "age": "PEGI 12",
-   "rel": "27.04.2025",
-   "shots": [
-    "https://play-lh.googleusercontent.com/q__LX5-bjOWHDJiEqs7moH2513n4YZman-LBrrnTtV8_z0QeJWxVwt4rkK5kO6wu8EyM9_UZZ5FQx5mcHp1hZw",
-    "https://play-lh.googleusercontent.com/p85-0TAA2wSDe0s74PWxcn6EDYGBp3EMOzxr6jk0TUEdgNEoC8dXIDgNMajRI0GcBPhLzSw3Wh6vnn6LPe0j1w",
-    "https://play-lh.googleusercontent.com/TENcz-gzT6dgknzwJl7amujKQN8qIMPCpTdcXNZBGkZPLkCT4j1LQm5v6PjeeHC_wmkagzPLikny7leOo03T2Qg",
-    "https://play-lh.googleusercontent.com/3-UQ3fpY-2q5u5p7ccc3WyO7XVT42Jk0OvQ_z8Aaco9aVxXmjuCguDuirF7DT5L6u32dI8ZvTM68skZ1zTFl"
    ]
   },
   "com.tencent.cosg": {
@@ -3836,22 +3854,22 @@
     "https://play-lh.googleusercontent.com/PB40gnexPkM4UMPPhyymsWbZHpVZCuOz0_5t2T1W4YGNHoSO9n1MI0-0pEoFWEU5D6-jEYLDge9dbNbHE8VhYQ"
    ]
   },
-  "com.nianticlabs.pokemongo": {
-   "v": "0.441.2",
-   "date": "2026-12-11",
-   "text": "Trainer,\n\nes gibt Neuigkeiten zu Pokémon GO:\n\nKleinere Fehlerbehebungen und Leistungsverbesserungen",
-   "yt": "8zVa2fTM2nk",
-   "hero": "https://play-lh.googleusercontent.com/-OaZO0LJ9CSRrNBS8yJhryciXUzrf2vJvgxvO2CahoDEwVQEgxHCS0n_MKbmIVkSvP0tb9meCdflxBAT8-O5xZA",
-   "sum": "Finde Pokémon in AR, vervollständige deinen Pokédex und werde der beste Trainer!",
-   "dev": "Scopely Explore, Inc.",
-   "inst": "500.000.000+",
-   "age": "PEGI 16",
-   "rel": "16.07.2016",
+  "com.quattroplay.GraalEra": {
+   "v": "Varies with device",
+   "date": "2026-04-06",
+   "text": "bug fixes",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/2PUr0UYpewirBex4_RYx5OufCWDZp1UdDWF1Gv7-7hQ1ynSB4HZSLmQGhYh80g9pNHomp35xDB3GayLNEthnlg",
+   "sum": "Open-World-RPG in einer 2D-Pixelstadt: Gangs, Rollenspiel, PvP und Avatare!",
+   "dev": "GRAALONLINE",
+   "inst": "1.000.000+",
+   "age": "PEGI 7",
+   "rel": "01.09.2013",
    "shots": [
-    "https://play-lh.googleusercontent.com/zrDgv0PlSkQgiaCkmXvchaNAKFnJ5AhbCDMiXAlHq2sK1wpl211YEXLGeRKaQ79IH3qYYg7GHxfjzSgzKP9lEPw",
-    "https://play-lh.googleusercontent.com/I0AQjAEjBnYWldbgal0CG7pNssuiFCN7eXYsIwsS8HyRjQPYm5AF-IjjWa5f-9fShdSMqxZqLvW6tDaQfwlhog",
-    "https://play-lh.googleusercontent.com/y781JPKGAMLarvjjR6EaYp1YAJPokWhtrDm3cMwR0yBk15ymgMMAGgw5tODkCY3Fs5ldPTDMpVGYYH5BRNgy",
-    "https://play-lh.googleusercontent.com/z_moY67JIHiauSIRyHQYUH_i5qAd0Ov0B2MFMBPZyp_I_4KPyRRvXz9IG-iArnu7NLdKFSFU3LU1NSlGGMzq"
+    "https://play-lh.googleusercontent.com/tqTNv66tGu4YxLCtXokuI-RgiNFzvPiBs4oMkppHuNp__u7zKwMGdSus7xWc0-KlPOJPkChgf45MizkWp7W7",
+    "https://play-lh.googleusercontent.com/5G4r0cmxs1ITQUC-6J-ddJ293H0CWDz0I7R4myOhs2Rywx0gVNdodyNhm24QhWERZhBHVEAaAQ2aNGaoeLfbdw",
+    "https://play-lh.googleusercontent.com/jbi2Mjh1KbkkCrBVDtUOlJodbzhGyOZQOgDC4gPET4v5LEEiPxelOnWwz8Km9WBgtPuNpsX-IS2jhpfXA8Upb2c",
+    "https://play-lh.googleusercontent.com/ODi8iQnedZk1RyPbIPrYOb9nCLOq0t0wZMDxj5KaXtFxmAqzZgVk0uvo5p400pOC92fTJy1aLn-Imo0lprkL"
    ]
   },
   "com.Earthkwak.Platformer": {
@@ -3980,24 +3998,6 @@
     "https://play-lh.googleusercontent.com/oSumRAgRV_N9GJwRZARllTBapO2jT4k3E2BZev1nbKFNOmNWO545C49LJZPI6Q2dq9Tj-rlipu-CNsZDEC2ZZw"
    ]
   },
-  "com.innplaylabs.animalkingdomraid": {
-   "v": "17.6.0",
-   "date": "2026-12-04",
-   "text": "Neu\n\n- Wir halten alles in Topform! Dieses Update bringt Fehlerbehebungen und Leistungsverbesserungen für ein stabileres Spiel. Viel Spaß bei deinem nächsten Insel-Abenteuer!\n\nFolge uns:\nhttps://www.facebook.com/AnimalsandCoins\nhttps://www.instagram.com/animalsandcoins",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/7mlBZTFWZlaZo8k6q6aJtWb1DS4XZgRTNF0RNsr1y9lAfUF_V06errTfTvRMiXhucXun6q9yRTDd8CedkCqV7A",
-   "sum": "Plündere Münzen der Schatzinsel, um Münzmeister des Raubzugs zu werden!",
-   "dev": "Innplay Labs",
-   "inst": "10.000.000+",
-   "age": "PEGI 18",
-   "rel": "13.05.2021",
-   "shots": [
-    "https://play-lh.googleusercontent.com/lWXjnxscozgu-ar3ac72Q4iB-ei3Co1QQznvY5xjizH_KUWSCJModKhMSiUPySpXVZf9Ma_1ndgQ0jo2pSCd7Q",
-    "https://play-lh.googleusercontent.com/UEu-F5mRfRAq3bXBG12Ba1mCVp5-PoUfqF8oUlXSt3vEd4DEqqE4F4yzo_uhbvLBwa43beLFYwiVP0LMFKdI",
-    "https://play-lh.googleusercontent.com/V2_9RXeaCLGkgmNO91xuwPjfNsrwoeBbIENv55Pz-jHU59WBn4KMo_GETAXHHl3k_P88wFp7vC5_KfxcsJOc3A",
-    "https://play-lh.googleusercontent.com/GmIqvUcmzm7V6B0-NmfCXCsC77_2OzH61q7x1wn9C6LA1u0novnZkcFr4LAsCTfjJ6oNxDwQTM28gx02tbYu"
-   ]
-  },
   "com.eyesthegame.eyes": {
    "v": "8.4.14",
    "date": "2026-12-11",
@@ -4014,6 +4014,24 @@
     "https://play-lh.googleusercontent.com/p3HVv-LnOkuTYdTGl_I2u23xH0vYL7bWmHEsoPVROjF9vK6uYLWbaspziRl3wdIlQ9CHlJHwlERbIkzzmfve",
     "https://play-lh.googleusercontent.com/pYqXELqPngD60JZvS7849Z-zDizJgTvH7n18gz9boGJk5fwHpjg4xHXSkg9zJpwNoyV1QinFmxIp84bINZYy",
     "https://play-lh.googleusercontent.com/a9hzy_CuAYAUtTerTvKNqDgDW0aHhpM3qdyi_CYuqWoBe8thdTvkp23b6OaHk9pbOrcmtZ_TRUMeeeaudUvppg"
+   ]
+  },
+  "com.innplaylabs.animalkingdomraid": {
+   "v": "17.6.0",
+   "date": "2026-12-04",
+   "text": "Neu\n\n- Wir halten alles in Topform! Dieses Update bringt Fehlerbehebungen und Leistungsverbesserungen für ein stabileres Spiel. Viel Spaß bei deinem nächsten Insel-Abenteuer!\n\nFolge uns:\nhttps://www.facebook.com/AnimalsandCoins\nhttps://www.instagram.com/animalsandcoins",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/7mlBZTFWZlaZo8k6q6aJtWb1DS4XZgRTNF0RNsr1y9lAfUF_V06errTfTvRMiXhucXun6q9yRTDd8CedkCqV7A",
+   "sum": "Plündere Münzen der Schatzinsel, um Münzmeister des Raubzugs zu werden!",
+   "dev": "Innplay Labs",
+   "inst": "10.000.000+",
+   "age": "PEGI 18",
+   "rel": "13.05.2021",
+   "shots": [
+    "https://play-lh.googleusercontent.com/lWXjnxscozgu-ar3ac72Q4iB-ei3Co1QQznvY5xjizH_KUWSCJModKhMSiUPySpXVZf9Ma_1ndgQ0jo2pSCd7Q",
+    "https://play-lh.googleusercontent.com/UEu-F5mRfRAq3bXBG12Ba1mCVp5-PoUfqF8oUlXSt3vEd4DEqqE4F4yzo_uhbvLBwa43beLFYwiVP0LMFKdI",
+    "https://play-lh.googleusercontent.com/V2_9RXeaCLGkgmNO91xuwPjfNsrwoeBbIENv55Pz-jHU59WBn4KMo_GETAXHHl3k_P88wFp7vC5_KfxcsJOc3A",
+    "https://play-lh.googleusercontent.com/GmIqvUcmzm7V6B0-NmfCXCsC77_2OzH61q7x1wn9C6LA1u0novnZkcFr4LAsCTfjJ6oNxDwQTM28gx02tbYu"
    ]
   },
   "com.playrix.manormatters": {
@@ -4053,9 +4071,9 @@
    ]
   },
   "com.RetrostyleGames.LastPirate.deadthieves": {
-   "v": "1.14.335",
-   "date": "2026-12-05",
-   "text": "Fixed duplicate reporting of in-app purchases.",
+   "v": "1.14.338",
+   "date": "2026-12-16",
+   "text": "v1.14.338 🏴‍☠️\n⚡ Faster loading and much fewer freezes across the island\n🚀 Lower RAM usage and smoother FPS, especially on 2–4 GB phones\n🎧 Background music keeps playing when returning to the game\n🛠️ Journal, water reflections, notifications and UI polish",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/CycnfPoHiZsSY91uYnmP0M5NxzUBXVO5QG0TqDLpgVpXDmm6Jbatz6Rs6C1yx32oV-DkRefGupwK14PLaGqU",
    "sum": "Angeln ohne Internet: Waffen herstellen, Schiff bauen. Gegen Monster kämpfen.",
@@ -4322,24 +4340,6 @@
     "https://play-lh.googleusercontent.com/hNyjBhUut9reyXKbFXGoYdS5RAYavaCSwO1K_GOMKKlM1mFzeX6UG2VpxQIvdsCTojgPxAhEiXxoFUEyiDuz"
    ]
   },
-  "com.linegames.sl": {
-   "v": "2.94.2",
-   "date": "2026-08-20",
-   "text": "Ein regelmäßiges Update ist jetzt verfügbar.\nBitte überprüfen Sie nach dem Update im Spiel weitere Details!\nEs warten verschiedenste Belohnungen auf euch.\nLogge dich jetzt ein und spiele!",
-   "yt": "iFAGuOmSEjs",
-   "hero": "https://play-lh.googleusercontent.com/Wye0hQ8oTOzRythRYnniOOXRui6AYYYZKAwisNh1ZlOc_egRuNgRVOZhd0fb5NTYbj2Jp259Ix6W7t65JhFY2Rk",
-   "sum": "Ein Mehrspieler-Kampfspiel in Echtzeit! SMASH LEGENDS!",
-   "dev": "5minlab Corp.",
-   "inst": "10.000.000+",
-   "age": "PEGI 16",
-   "rel": "15.03.2021",
-   "shots": [
-    "https://play-lh.googleusercontent.com/Gdp2cw7sx-Ke-9-uyfvgxFIGEEWgkdaY0d83Fnz_V6iIHubB9i6yDEQqOFqtai_Jjiak-_oIkQHQEnXRXeevEQ",
-    "https://play-lh.googleusercontent.com/VqjWw4HETkr6iBY2Jg1rK1ea5sjx3UEKEWgFLICQaEMz2YHY5M4BlBMJWgqzefxEu3Us4h9eVIOb_js1Ou5JDw",
-    "https://play-lh.googleusercontent.com/RmlS6kJWSrvk1fCBt7b1i8CT8LlHfN7ECa9zSrjZhFD-p4HXUem_ZTbcsw--ewkmzbo0EBXpMZo_B_Kwz-niOw",
-    "https://play-lh.googleusercontent.com/UxbOZ4Btgf4NZUuAJn9Bf8wV6r8SYqVfTWQXibtvp4hBUlIzqeRuBHt9WvlJ-o0M12FGMhnftAoNvajHlE9_"
-   ]
-  },
   "com.darkcurry.darksteel": {
    "v": "1.26",
    "date": "2026-08-08",
@@ -4356,6 +4356,24 @@
     "https://play-lh.googleusercontent.com/ZFo2MllYp7YKdFTcP0WaFsJJPr7jf7_zppe8llM_iFClsFKEwxg5H1RM7O-1MyKxKU9jNdTeD9MmxKgHDYHQ",
     "https://play-lh.googleusercontent.com/znrTdB0tzXH1-Xj8QIeuDbj_kRu-RLljr8W3rXdXk2MmRseV4p5_ajj6L7ELizZaf_4XnTucCRvS5pjzUb3yYg",
     "https://play-lh.googleusercontent.com/7rjOzwYAwX54TTISrBNHf1z6eG1hM7RT4-3A8mMCQDTCvX4Zf7fDpTN5wvGVaTevVVeq7MWHZUIUkID1Ed8I"
+   ]
+  },
+  "com.nekki.shadowfight2.paid": {
+   "v": "3.0.8",
+   "date": "2026-08-18",
+   "text": "Dieses Update enthält:\n• Verbesserte Benutzeroberfläche: Schriftarten, Farben, UI-Elemente und große Zahlen aktualisiert.\n• Shop-Oberfläche aktualisiert.\n• Neue Option zur Anpassung der Steuerung.\n• Verbesserungen bei Soundtracks, Erfolgen und lokalen Push-Benachrichtigungen.\n• Fehlerbehebungen.\n\nFolge uns!\nDiscord: https://discord.gg/shadowfight\nFacebook: https://www.facebook.com/shadowfight2shades/",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/ZQvkYBOsHqBDZqlhCr1GzM5S32evCYghrMsd6nzARM07sRpde-S1PXJROaUqZGYN2oj8hpuCG4mG1RZ-omBgQQ",
+   "sum": "Aufregender Mix aus zwei Spielegenres - Fighting und RPG. Kämpfe mit Schatten!",
+   "dev": "NEKKI",
+   "inst": "1.000.000+",
+   "age": "PEGI 12",
+   "rel": "17.08.2017",
+   "shots": [
+    "https://play-lh.googleusercontent.com/cNvX__GfJWB1UFGf5yhJve4VRxrEvlt7COyahZy3ws5CHfwUq2OVisd_JLSsoceqq7cKXX0eepKHwCLlkbRLsQ",
+    "https://play-lh.googleusercontent.com/A16oH2Y2V1zTkzRZ7ak7JbjnWnAflzCmyoG2klJkJNfNuF3-M94xIIdWIuEY6lVI0a1wuh7cDBXxL5Nu1byDNQ",
+    "https://play-lh.googleusercontent.com/q4JhAgKNCMZLdcTGbcaikOf0fJTMnENkebrn-v7cGyIbtSaLQ2qUYb_ePK3ZcGgVxbROGU7xvFac-sJNJjdc",
+    "https://play-lh.googleusercontent.com/gJd4FU4yTFPgHPhgZdvUV9BO6WYc4EtIdK9tfo9BLkhuWUYVZRA9U3GiFS0xO6YbwsFyIA8rhcnCqj-kV5kevQ"
    ]
   },
   "com.madmantragames.kamla": {
@@ -4628,6 +4646,24 @@
     "https://play-lh.googleusercontent.com/TIJoyJp2RjElbSX8b2bpN4jPA2im9DeMaKmyZi-NfU9_8gQ_5BL5vdiqMP55qMpwpLdYbvGOBa5Kt-E1s1fiOB8"
    ]
   },
+  "com.dominigames.mt10": {
+   "v": "1.0.21",
+   "date": "2026-01-30",
+   "text": "",
+   "yt": "yKIb61gHTRY",
+   "hero": "https://play-lh.googleusercontent.com/DTX0CjdUrQWA0hz4Czgk1TuzYT5aN4SItpUrnPtbKeb2pyzSnt86CT_gDmKo_OdkH3laDN1FsgkE_WCw-8d3HA",
+   "sum": "Stoppen Sie Direktor und finden Sie Wimmelbild in Such Wimmelbildspiele!",
+   "dev": "Do Games Limited",
+   "inst": "100.000+",
+   "age": "PEGI 7",
+   "rel": "03.04.2020",
+   "shots": [
+    "https://play-lh.googleusercontent.com/hgfSGupB9NsbXqEghK0lzTMDHBVD8SzRSm19fqYIJC2vmlkXymrISI0wg8tV43MzVeAcqaC5qUuIF6o1-yXuYBs",
+    "https://play-lh.googleusercontent.com/WbzsDja20jVpBYRzZjywGQ2-46tZApOH4hQQ4FrVU044Svq7Vu_kkjg-iwGnWjILrTAm20vU05YR-D7dJ0YmJQ",
+    "https://play-lh.googleusercontent.com/fG2DGFLt9dJ5wTZV8Q9TTb8cfeX-df37MdMsNMYOv_S0ZMRbpuirKZnVkTTXMEoY1HMFQffD0imQXyiPBR08qw",
+    "https://play-lh.googleusercontent.com/AbaKyWM0Q93zFa5gRW11DGXZtbD-J0cPnsCDZjF9htK6Yt87c7jBQ0uwG4qneOsLfqXrLoEQ_000VY4ZPBAQTQ"
+   ]
+  },
   "com.jds.batim": {
    "v": "2.1.0",
    "date": "2026-06-25",
@@ -4718,6 +4754,24 @@
     "https://play-lh.googleusercontent.com/2o3tmCHwJSV1wqDJQZyi26mILR6o-oKW0l_2lC8vaQ9aA8VIzQshs0lpW_h8KIMh9044F1oPucSJw5cNVTUFrg"
    ]
   },
+  "com.diamond.city.house.best.building.craft.vip": {
+   "v": "9111",
+   "date": "2026-09-11",
+   "text": "",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/lQPA076QqBZgNgcupcLdGtIEv12bWV3GQj5eBtgXBxBAWQreWdhxHm6CR0mKbTrJoel9Yg3D2EdT1Q5BY7BG",
+   "sum": "Block World – Lassen Sie Ihrer Fantasie freien Lauf und bauen Sie die ultimative Blockwelt!",
+   "dev": "Patane Global",
+   "inst": "10.000.000+",
+   "age": "PEGI 3",
+   "rel": "03.10.2025",
+   "shots": [
+    "https://play-lh.googleusercontent.com/oQUwstgCozUYFip6wZCVVVbbY-o7RryZvbL_rChnGClzg85m_s4ktIbcuBPNsJw0ZmuApWnwbvH57Rrbov4DXlk",
+    "https://play-lh.googleusercontent.com/_hjw6M051FuNC68ozvUDVDd-GDaaPgeveIRdM8J6sqjhyq1jNCP4I9mqkYFLAGzv4UusEbtR-vnWydrdges7yA",
+    "https://play-lh.googleusercontent.com/KmpyxUgAbQl0zcf45df57K6FJB6_1Bw9smUxUOGPYC4xjNACC9rpRGMLSlNVhSvC_XIX9XBy-ElAPZ2NB4Oe",
+    "https://play-lh.googleusercontent.com/BcSj6dyJNbCMu16UR_EIl6M1hDFO0DIFMHsDKupmaLSxNNyXv3yQyqS6SN_DAKfuv5Z-zPabATu5sRa4glOT9w"
+   ]
+  },
   "com.tellurionmobile.realmcraft": {
    "v": "6.7.1",
    "date": "2026-12-15",
@@ -4770,6 +4824,24 @@
     "https://play-lh.googleusercontent.com/BYpbgEWEcK-DtU5QuWbS-6EeME_M4g_q6FH47m39uuv7N7xo3lLq5Vy3Qb3G35sLJdv4zfAyMSVLGqUYT2eEaA",
     "https://play-lh.googleusercontent.com/ttXp9Pq_kuuJt-B1rirrg9reM7Ky1JMqE5SvI5hZxaVgKzP7cakp7nOrTzhU_myux1gNeXAeThB8_qZjyKjCU8k",
     "https://play-lh.googleusercontent.com/NZ_VQ0so_MOkv4nQqF-mIFqfgfSHz9m9KOALmv5KhoJyZXYulhIBsd75yvUTadH9E1s98mI7_34NpImqoO3sLA"
+   ]
+  },
+  "com.education.game.builder.good.building.pro.craft": {
+   "v": "6105",
+   "date": "2026-08-28",
+   "text": "",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/iGL81h8qkEAsSNMWf7sQDg8JUa99ovzpCBZue5NHUpJXraAgMI7kWZYtpROW7ltD0Kb5u1aTG7VmlqVWUNnz",
+   "sum": "Bauen, basteln und erkunden! Erschaffe deine Traumwelt im Bausimulator",
+   "dev": "InsafBook Platform LTD",
+   "inst": "10.000.000+",
+   "age": "PEGI 3",
+   "rel": "21.04.2025",
+   "shots": [
+    "https://play-lh.googleusercontent.com/KTqq4hmKWNVB6udfj54z_EpBW4n0Y8al99_IjZyqy_MNCro7q381_9fswhw2nkAdmfJaOA4YvoWrz6EDLDiTdQ",
+    "https://play-lh.googleusercontent.com/46JjPaAwrcVPTkq5nys1eeRK5604oXB8JJK_85n9yNtqPuwKm0oNKNnmYqqmw0ChuH0_ue3OeYQSA8z5dQ9efbY",
+    "https://play-lh.googleusercontent.com/HywZhOBIPZOyybB9e2h1LABjkchOgWBoXUmIgV6vU9_-Sf_VnYXzsKDvyT7fhpIWWxyPjaR76w7sW7cmBBxzxw",
+    "https://play-lh.googleusercontent.com/3wHtHiahWnB5Khli6tfpd9Ju0wMM22ikNTPHvVJrEd81MUsaPn3KSauhIIuftvWSi1J8jt4zr1BqVxTFsd7gmxU"
    ]
   },
   "com.movile.playkids.voxel": {
@@ -4914,24 +4986,6 @@
     "https://play-lh.googleusercontent.com/iBRaafFpnUqHuQUvI0pzR_vhVbfNwkNi0SXfZP612VytnLhYUUfawmzAL-sMh5_EOHXbOyW4Etwj_hkKKfhh",
     "https://play-lh.googleusercontent.com/dFAozXBN_H4eU98Fc6ur8LVQ6QyWB64nO8izXMAZrVsiSeZ-mfFWrKDPQlyNs6j2ysS4_Pta5_fa5ddu5iK7xA",
     "https://play-lh.googleusercontent.com/NG5H3Q7v03alpDOKUuujESXTECUgPHUWeHFbbZOY7Dmx60LvLrAirZgnqU194QdvL3EdVN7nwV777YkKmUGEqQ"
-   ]
-  },
-  "com.survival.craft.building.master": {
-   "v": "1.50",
-   "date": "2026-11-04",
-   "text": "",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/Z9dxoN6_7T9bOAox9bnJWt2EmnHkbvrrhC74yQfdp4hYSBodJyFb08sU6n08xY_lNDu4OqVg_St9ULre-uUg",
-   "sum": "Errichte dein Dorf, stelle Werkzeuge her und überlebe in deiner Blockwelt!",
-   "dev": "Epus Group",
-   "inst": "1.000.000+",
-   "age": "PEGI 7",
-   "rel": "09.06.2026",
-   "shots": [
-    "https://play-lh.googleusercontent.com/plJtj5YsQvzmeUC7FK1qttIdeLKAuZc-feiQ0eTqI9YVBHqZ9Jw-gDAGq5tNRD26ydmenhs29ChH6pSQlWMekw",
-    "https://play-lh.googleusercontent.com/C-dTCbTPcwHzyuMnZuLZ6QveiQeVeDlhU9HV_TxoXizxqTxjaDdGL8cDYkwljcfdTQVO2XMKGMBybtHKlPxr",
-    "https://play-lh.googleusercontent.com/392INjFeefSqhoIo_KDMXYr32bVvD_qxONQUzKwAyhipE9z7w2xNObKfUZ7Ctkp87KFrY0sFLmeFFw9Vgybbbn8",
-    "https://play-lh.googleusercontent.com/_8RsxAxkz8utHmR3_IydEqEveV6OOpEZr-6hUstcTTgM6JxzIj3X03JOHz7Mqeba9t5jN4nhBtIb6YII6eWTFNw"
    ]
   },
   "com.sega.sonicdash": {
@@ -5330,24 +5384,6 @@
     "https://play-lh.googleusercontent.com/NoLPUjr8yPb7Isit3zIK4dRp7hBPC0qQj0DMkCIhlUXcOpO9NS5qkCpo9Pj4k1KO6PqjA2UskobSAmOpjW2uxmk"
    ]
   },
-  "com.alien.shooter.galaxy.attack": {
-   "v": "77.7",
-   "date": "2026-12-14",
-   "text": "🚀 Mini event: Mythical Diamond features Neo Frost S7, whose ice shards break the PvP Attack Blocker for 5 seconds, plus Crimson Reaper and Null Wings. PvP Master features Predator Drake's rotating beams, Mystic Tyrant's shield-powered overload, Bomb Master S5, and Suicide Shark S6. \n✨ New feature: Build your own lineup with Ship Decks in Presets.\n🛠️ Improvements and fixes: More details on GAAS Hub",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/BBQv20mqULlBwE58on87z3ED0JTt0rn8imTAm-tbZ_olN1qt7q9ccNO237EUu_3pfIGY-I3JsmgRoV0o9Rym-A",
-   "sum": "Rette die Galaxie vor Schwärmen feindlicher Aliens.",
-   "dev": "ABI GAMES PTE. LTD.",
-   "inst": "100.000.000+",
-   "age": "PEGI 16",
-   "rel": "22.10.2016",
-   "shots": [
-    "https://play-lh.googleusercontent.com/V0OZq7ohKv8RIhd_igP6jrcqXtzQ1IEE1QMHMdWhuuoeuIEGAniBZykASY1wwkrXat4rXgLckSA7p4JB52kJ2w",
-    "https://play-lh.googleusercontent.com/Ys4J0xgamUKiys2vyXAZyx77NmhfsF1LH1wfy3UmkY1dQiIZYh_pcJW5rJWU4pRdb5o4wF00BPxuNAek4z-fPg",
-    "https://play-lh.googleusercontent.com/0C__vrvEZgEu5qm3Dpl12KpZ2y7Tuk4EnW64FYu1G-ENA7jlEKyfpSz9IEsOcziqMWr7V7uS5orZqpqw4KtNfQ",
-    "https://play-lh.googleusercontent.com/mCen9eII8Pn-ZpFc2Ieb_sQ6rmTrt8nUNRb8r7hnQkLDtWTXrgBxP119_T01IsvV7avL-30xYsTeyiear0aG"
-   ]
-  },
   "com.biglime.cookingmadness": {
    "v": "3.5.3",
    "date": "2026-12-15",
@@ -5436,6 +5472,24 @@
     "https://play-lh.googleusercontent.com/0Mx_ZRNJDEnXT0ZpA2EEY2UBLgy5EZzaPxCPEyxVH9NzOu3n4rmcdYVvVyeEkIc9wW2VPWQdJ2ZeEb03T8UVbA",
     "https://play-lh.googleusercontent.com/OGK71JXYuOgxoljOmspkaJkQKfCx8KxSt2_Md0UZ_XJi8Oe1-jW2yASkriolN8b9NxwYvUDd1sdraVNQ6LCv7Q",
     "https://play-lh.googleusercontent.com/yH-Kn0nmDhYFXSbbMzpBg0ywsuAzL6-KhOglmFRngz6p37t_OLiAVwx-dPVrb64cn4ioiqaWx6C-WMG96ASdnQ"
+   ]
+  },
+  "com.os.space.force.galaxy.alien": {
+   "v": "Varies with device",
+   "date": "2026-12-16",
+   "text": "- Hymn Of Winter event is back with a brand-new squad!\n- Fixed some visual effect issues.",
+   "yt": "Ocd4Diwa7wo",
+   "hero": "https://play-lh.googleusercontent.com/vb-hTMQo9ZzUiwOuP_XQXzuKZVwiZsuvj5QHje4zuXgySVlytLkEew8KVoQAK4UMMAYNTFPd6uR9DRyUTF6nUg",
+   "sum": "Klassisches Weltraum-Arcade-Spiel! Verteidige die Galaxie vor Invasoren",
+   "dev": "1SOFT",
+   "inst": "100.000.000+",
+   "age": "PEGI 16",
+   "rel": "15.07.2019",
+   "shots": [
+    "https://play-lh.googleusercontent.com/k1WGjYbozhFtxwJH9zX4AYj4Wv-4ouIH3Nzqjpo2BQif0fAp91NG4EaPVq7Ahs1n3rhVU_yadskEP1gkc1a7CQ",
+    "https://play-lh.googleusercontent.com/5uLsUyx72JAbzmuhxVIsWRfRqWxRj_P5CcbYWQ0yX7HnKVVj2A2xYIoTyFVL2YP639giKk0sBP_EEwyvC6P-",
+    "https://play-lh.googleusercontent.com/htWkKALqMvpZV3mFzUzue51rNI5i3x39p34oNn9lvHcSLOl7tBgq2BZ45kCQBGkhcI8b8TdmknxEF3W1CyJ7wg",
+    "https://play-lh.googleusercontent.com/HiLAdHmBbGWBHBmK2vu0VURSUXckv9-DKcRa6I6aPBSnJhsWkNZs6Oom6aOq1Di81JnOl8atNb_uEOydO-kJiA"
    ]
   },
   "com.fun.lastwar.gp": {
@@ -5996,24 +6050,6 @@
     "https://play-lh.googleusercontent.com/uRfbwK_TIRfhO7Gd56emM9WXXTk8ZYHZf5TSdRpcUX0R6PQRlSmV_8VJeSH0LiY839LG-Nz7ACE116pd5ldr"
    ]
   },
-  "adventure.party.real.life": {
-   "v": "1.15.1",
-   "date": "2026-12-09",
-   "text": "Das \"Dream Island\"-Update ist da!\n\n• Klubs mit bis zu 30 Mitgliedern und neuen sozialen Mechaniken\n• Klub-Event: Lucky Catch\n• Automatische Übersetzung von Nachrichten\n• Neuer Standort: Klubinsel\n• Neue Events: Power Up! und Sticker Book\n• Meowpatra's Tales überarbeitet\n• Cozy Shop überarbeitet: keine Timer und mehr Möbel\n• Heimeligkeitssystem mit Belohnungen für die Bewahrung des Ambientes\n• Drei neue Skins, ein neues Haustier und Winterdekor",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/QN7Am07XHRud4ADLIwp5j3pgTlFGY1B4tnzrHkYkglD6eMl_0Uz4TeiSZnZOZsrvWz70fBipKueMAPA_lTclpw",
-   "sum": "Verwirkliche deine Träume im Lebenssimulator Sunday City!",
-   "dev": "KEFIR!",
-   "inst": "5.000.000+",
-   "age": "PEGI 18",
-   "rel": "05.11.2025",
-   "shots": [
-    "https://play-lh.googleusercontent.com/8z7OH3K0_23w1-1gEikjmqZaAi0JFRmQgL_SaNltRuZRyQu5ZB7SLRP29BgADh7gGNnO7hfQaJ3AmfY0NuhnCg",
-    "https://play-lh.googleusercontent.com/qzWdPbJeSpgdPHZIwYFM8PL0AoqdT2wbeSQAmHtFTmlRyPhV35MejReWwNZ5VGNpTYGIczGqCLEsvVkmn_6a",
-    "https://play-lh.googleusercontent.com/JskodkA_IV4vQBN4IwD6epqEj29BWFSlY_keUkUhkfjcFQ0TmDoZeIY2GvAmXfjY8cvHmAE0KwTXLTt2DJrEYg",
-    "https://play-lh.googleusercontent.com/CAediTgYdyUiXl6GPijztDykN1CgwifFHSlzzzGRyOMbTWDy0WR8oU2ztuTqPqnalqILd9_li6nFwLPdSQ57hzQ"
-   ]
-  },
   "com.candywriter.bitlife": {
    "v": "3.29.0",
    "date": "2026-12-09",
@@ -6030,6 +6066,24 @@
     "https://play-lh.googleusercontent.com/zdjaCqtqCmSgGfwNwBbIh5HPpqviskQ9f0uGmpZjtTtEErEJrVeG6JUJGZHKknsiyrb6dSpo_DIw6XsRDKOYM08",
     "https://play-lh.googleusercontent.com/ybKJZN-XmrEV9uwCFIZAV2k7ADtSi0Q54SBZr0QckhBDioE58_bbB0lOuu_-5RDbETlBVUelMfTYAZ0rl00pgEQ",
     "https://play-lh.googleusercontent.com/0Hm5jbswY64vuH6S_wCdlWbFcGoqma94zHDa16QdHXeMFIZGHXVYOdn3uV2hbpT_6d15SFhUWJZMN_DXa6EOg6c"
+   ]
+  },
+  "adventure.party.real.life": {
+   "v": "1.15.1",
+   "date": "2026-12-09",
+   "text": "Das \"Dream Island\"-Update ist da!\n\n• Klubs mit bis zu 30 Mitgliedern und neuen sozialen Mechaniken\n• Klub-Event: Lucky Catch\n• Automatische Übersetzung von Nachrichten\n• Neuer Standort: Klubinsel\n• Neue Events: Power Up! und Sticker Book\n• Meowpatra's Tales überarbeitet\n• Cozy Shop überarbeitet: keine Timer und mehr Möbel\n• Heimeligkeitssystem mit Belohnungen für die Bewahrung des Ambientes\n• Drei neue Skins, ein neues Haustier und Winterdekor",
+   "yt": "",
+   "hero": "https://play-lh.googleusercontent.com/QN7Am07XHRud4ADLIwp5j3pgTlFGY1B4tnzrHkYkglD6eMl_0Uz4TeiSZnZOZsrvWz70fBipKueMAPA_lTclpw",
+   "sum": "Verwirkliche deine Träume im Lebenssimulator Sunday City!",
+   "dev": "KEFIR!",
+   "inst": "5.000.000+",
+   "age": "PEGI 18",
+   "rel": "05.11.2025",
+   "shots": [
+    "https://play-lh.googleusercontent.com/8z7OH3K0_23w1-1gEikjmqZaAi0JFRmQgL_SaNltRuZRyQu5ZB7SLRP29BgADh7gGNnO7hfQaJ3AmfY0NuhnCg",
+    "https://play-lh.googleusercontent.com/qzWdPbJeSpgdPHZIwYFM8PL0AoqdT2wbeSQAmHtFTmlRyPhV35MejReWwNZ5VGNpTYGIczGqCLEsvVkmn_6a",
+    "https://play-lh.googleusercontent.com/JskodkA_IV4vQBN4IwD6epqEj29BWFSlY_keUkUhkfjcFQ0TmDoZeIY2GvAmXfjY8cvHmAE0KwTXLTt2DJrEYg",
+    "https://play-lh.googleusercontent.com/CAediTgYdyUiXl6GPijztDykN1CgwifFHSlzzzGRyOMbTWDy0WR8oU2ztuTqPqnalqILd9_li6nFwLPdSQ57hzQ"
    ]
   },
   "com.aceviral.petrun": {
