@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.netmarble.sololv",
+   "name": "Solo Leveling:Arise",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
+   "section_de": "Gerade beliebt",
+   "section_en": "Trending now",
+   "date": "2026-12-17"
+  },
+  {
    "pkg": "com.lanternfall.dark.platformer",
    "name": "Lanternfall: Dark Platformer",
    "icon": "https://play-lh.googleusercontent.com/FMgspGKigx5CIYTrUMrhc5PXVP00StYxaFI4lAcqfMmBHHFwlyyawAagHMcAuU2Lk2Fp5Jen6-jh86VMfaRL1bs=s256",
@@ -308,14 +316,6 @@
    "pkg": "com.trophymanager.pro11",
    "name": "Pro 11 - Fußball Manager",
    "icon": "https://play-lh.googleusercontent.com/tKo7H0Y56R2szoIios1r5yo9DA6MMUqH4uVNE1mhTyFDYqklGL0H8nge8ZTAPt_hiM3yPl-Lw4Y8eErwChcvyg=s256",
-   "section_de": "Sport",
-   "section_en": "Sports",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "football.legacy",
-   "name": "Football Legacy Fußball",
-   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYcOxPghpqQh-81lM8FeRZqX0B-kdljJK0LwqOHm3ocr01kwdLYT0Q2XEqVnpVu9XbGw8U3FhSMoYT0Q4nspFVql7Ubxb01=s256",
    "section_de": "Sport",
    "section_en": "Sports",
    "date": "2026-12-14"
