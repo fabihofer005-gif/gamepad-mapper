@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-17 06:28",
+ "updated": "2026-12-17 18:18",
  "games": {
   "com.dts.freefireth": {
    "v": "1.135.1",
@@ -219,9 +219,9 @@
    ]
   },
   "com.kitkagames.fallbuddies": {
-   "v": "0.105.5",
+   "v": "0.106",
    "date": "2026-12-14",
-   "text": "Neu in Version 0.105.5\nHo Ho Havoc bringt festliches Chaos und Belohnungen!\nNeue Fähigkeit Love Bomb: Gib die tickende Bombe weiter, bevor sie explodiert!\nAdventskalender: Tägliche Geschenke und eine besondere Belohnung vom Weihnachtsmann am 25. Dez.!\nWöchentliche Rennen, Eliminierungen und Brav-oder-Schlimm-Showdowns!\nJurassic World kehrt mit Dino-Events und Angeboten zurück!\nFeiere 2027 mit Community-Events und einem kostenlosen Geschenk!",
+   "text": "Neu in Version 106\nMuseum Madness bringt alte Legenden, lebendige Kunst, Skelette & Dinosaurier zusammen!\nNeue Saison mit thematischen Skins und Events!\nNeue Sweet-View-Fähigkeit: Verspritze Honey und lass Rivalen ausrutschen!\nAvatar – Der Herr der Elemente kehrt mit Skins, Events & Angeboten im Shop zurück!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/1wgzoConNvdQg3fSX03QHkcimP5I30hdzMHmDbu99N76byTXMmq2hq0v_uRjpM3rik5OdeKtcfO4ZzLTg0KmZ6U",
    "sum": "Spaßiges Knockout-Battle-Royale! Spiele mit deinen Freunden",
@@ -597,12 +597,12 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.27",
-   "date": "2026-12-16",
-   "text": "• Shop: Verbesserungen bei der Bezahlung\n• Fehlerbehebungen",
+   "v": "0.1.29",
+   "date": "2026-12-17",
+   "text": "• Ruf bei Händlern und Quests wurden für alle zurückgesetzt: Die neuen Questreihen beginnen von vorn\n• Gegenstände, Geld und Versteck bleiben erhalten\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
-   "sum": "Isometrischer Extraction-Shooter: Raids in die Zone, Beute, lebend raus",
+   "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
    "dev": "polyforma",
    "inst": "10.000+",
    "age": "PEGI 16",
@@ -796,7 +796,7 @@
   },
   "com.fungames.blockcraft": {
    "v": "4.20.0",
-   "date": "2026-12-12",
+   "date": "2026-12-16",
    "text": "We update the game regularly so we can make it better for you. Get the latest version for all of the available features. Thanks for playing Block Craft!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/7AWLgvfuYSLy4xHpC_kmolnek9psOVAn-TDefmHQIFP8uvP6UI7sYEFtCW4XoI43XM3GNpAedTgg_BdRGxdf",
@@ -1191,9 +1191,9 @@
    ]
   },
   "com.epicgames.fortnite": {
-   "v": "44.00.0-61384392-Android",
-   "date": "2026-12-07",
-   "text": "NEUE SAISON IN BATTLE ROYALE: Die nächste Ära von Battle Royale ist da. Erringe einen epischen Sieg und werde zu einem Unendlichen: Lande in einem laufenden Match mit deiner siegreichen Ausrüstung aus dem letzten Match. Wenn du in einem neuen Match landest, fegt eine Schockwelle über die neue „Barrier Bay“-Karte, die Schauplätze verwandelt, seltene Geister hervor lockt und neue Waffen mit dem Häufigkeitsgrad „Unendlich“ für alle freischaltet. Gewinne erneut und stürze dich ins nächste Match.",
+   "v": "44.10.0-61568780-Android",
+   "date": "2026-12-11",
+   "text": "Das Winterfest ist da! Unter dem Baum stehen 14 Geschenke und du kannst jeden Tag eins öffnen, wenn du dich einloggst. Belohnungen beinhalten Outfits, Spitzhacken und mehr. Hol dir dann festliche Feuerkraft – mit eiskalten neuen und wieder verfügbaren Waffen und Gegenständen. Schnapp dir einen Stuhl am Feuer. Du wirst pünktlich zum Winterfest zu Hause sein!",
    "yt": "kRQDTlYrVJk",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY3vC0YvsGLHhsOoU59ZVmurdrPSoZ3mTKJKo2cNPqRn25JicTojCXaCjc6G0M4FLvAoyKWXz_v8Y1o8Ulb17ssLTNwevA",
    "sum": "Battle Royale, Social Games, Brainrot & mehr. Spiele alleine oder mit Freunden!",
@@ -1228,7 +1228,7 @@
   },
   "com.hunt.royale": {
    "v": "3.38.1",
-   "date": "2026-11-30",
+   "date": "2026-12-15",
    "text": "Der Party-Modus für zwei Spieler ist da! Lade Freunde, Clanmitglieder oder letzte Teamkollegen ein, chatte gemeinsam und spiele Co-op, Dungeons, Duel, Hunt und Boss Hunt ohne neue Einladungen nach jedem Match weiter. Prüfe den Loadout deines Partners (hunter, gear, stones, talisman, pet) oder verstecke deinen eigenen. Dazu bessere Performance, Querformat-Layout und HUD-Zoom.",
    "yt": "iNXvd8TdbkE",
    "hero": "https://play-lh.googleusercontent.com/vZjiF9yAFoilFzot1Bf6SE0-2lO3yuyxFDj1-oXMyv9ZArED1W1nW72-CxEP-bc7xafZjDTLodFHydjEZaYl",
@@ -1354,7 +1354,7 @@
   },
   "com.criticalforceentertainment.criticalops": {
    "v": "1.90.2.f3471",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "text": "Servergesteuerte Bewegung",
    "yt": "w0HUWdCGpxk",
    "hero": "https://play-lh.googleusercontent.com/bsgQZFU5h6fy9MhTE91UVbzPILcmZHQ2oz9SAl_lsYRd7sqxwCBdyp0FYRKQgMGXGjL71yuWdV_LXplDJz3aLdc",
@@ -1624,7 +1624,7 @@
   },
   "com.riotgames.league.wildrift": {
    "v": "7.3.0.2813",
-   "date": "2026-09-13",
+   "date": "2026-12-17",
    "text": "Die Scheinwerfer sind eingeschaltet und Patch 7.3: „Im Scheinwerferlicht“ ist bereit, für Furore zu sorgen! Ab September:\n\n• NEUE CHAMPIONS: Stiehl anderen die Show mit Hwei, Sylas und Rek’Sai! \n• SMASH: Sieh dir an, wie die Besten der „Wild Rift“-Community „Im Scheinwerferlicht“ erstrahlen.\n• NEUE MODI: Schnapp dir deine Freunde und stürz dich in unserem neuen 3vs3vs3vs3-Modus in die Rauferei!",
    "yt": "tiJzaNEv5Y0",
    "hero": "https://play-lh.googleusercontent.com/7Y8fCyWPrNSVMpYDs6R9sPTw_SPXsgkdjrPcVH79yToYQtLnM26LWgDC7O6pClKpGw-dbp-2h5ioEThdXd3TT78",
@@ -1731,9 +1731,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.05",
-   "date": "2026-12-12",
-   "text": "Added 33 languages, improved screen layout and text display, performance optimization",
+   "v": "1.50.07",
+   "date": "2026-12-17",
+   "text": "We've optimized the game for a smoother experience and made the notice screen larger and easier to read.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
@@ -1785,9 +1785,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.64-unity",
+   "v": "0.51.65-unity",
    "date": "2026-12-17",
-   "text": "Fatebound 0.51.64: Fixes a crash right as a match starts on some phones. Everything else is the same as 0.51.63.",
+   "text": "Creator Rewards: link TikTok, YouTube, Instagram, or X and post daily Fatebound clips to earn Gold, Gems, and Chests\nImproved Match Grade & MVP scoring so big carry performances get the credit they deserve\nUI polish for leaderboard avatar frames, profile rank animations, and the spectator indicator",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -1930,7 +1930,7 @@
   },
   "com.topfreegames.bikeracefreeworld": {
    "v": "8.34.0",
-   "date": "2026-12-12",
+   "date": "2026-12-16",
    "text": "+ Bugfixes and optimizations",
    "yt": "TJmt9cBjDLc",
    "hero": "https://play-lh.googleusercontent.com/er9YGF9EDnLsa3sZ2UiEPjL3XWAmWlKqp53QNnX0NG3ZJkh0Zbm3ntO7YJQTckF3IjsMYhnS_M6zIOgJps-9",
@@ -2128,7 +2128,7 @@
   },
   "com.miniclip.footballstrike": {
    "v": "1.64.0",
-   "date": "2026-11-19",
+   "date": "2026-12-17",
    "text": "\"Ein neues Update ist da! ⚽\n\n🃏 Wild Cards: Nutze diese Items, um beliebige Bälle derselben Qualität zu verbessern! Jetzt im Shop erhältlich, weitere Möglichkeiten zum Erhalten folgen in Kürze. (Diese Funktion wird schrittweise eingeführt und ist möglicherweise noch nicht für alle Spieler verfügbar.)\n\n🛠️ Bugfixes & Performance-Optimierungen: Wir haben Fehler behoben und die Performance optimiert, damit das Spielgeschehen flüssig bleibt.\"",
    "yt": "wwFdsyNEvSw",
    "hero": "https://play-lh.googleusercontent.com/6MUflOpriDh7QxYElr29Zw2EZey1pzHP1cdz190iCYapzhHnu_besZglDFgERiXY_Mwik1tSvMAk8qdNb-vkHg",
@@ -2236,7 +2236,7 @@
   },
   "eu.nordeus.topeleven.android": {
    "v": "27.16",
-   "date": "2026-12-10",
+   "date": "2026-12-16",
    "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
    "yt": "e5PDKXQRKI4",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
@@ -2271,9 +2271,9 @@
    ]
   },
   "com.miniclip.soccerstars": {
-   "v": "37.4.0",
+   "v": "37.6.0",
    "date": "2026-12-16",
-   "text": "* Einführung der Flashback Season: Vikings, ab dem 23. November 2026\n - Sammle Season-Punkte, indem du in jeder Liga spielst, um jede Menge Belohnungen freizuschalten\n - Kaufe den Galaxy Pass, um die Season auf das nächste Level zu bringen und super exklusive Teams und Belohnungen zu erhalten",
+   "text": "* Einführung der Flashback Season: Primal Predators, ab dem 9. Dezember 2026\n - Sammle Season-Punkte, indem du in jeder Liga spielst, um jede Menge Belohnungen freizuschalten\n - Kaufe den Galaxy Pass, um die Season auf das nächste Level zu bringen und super exklusive Teams und Belohnungen zu erhalten",
    "yt": "JDqCI2cqgD4",
    "hero": "https://play-lh.googleusercontent.com/h3RlU-HOAQLeU1RTOH2mOMxRrM8r6stF9P1YWu2_Pb_7eJ4_cp7Yaa-O57rN3dqdYY73_EiRWAtXjM71RNB4gg",
    "sum": "Spiele den Fußball-Superhit! \nMach JETZT mit beim Mehrspieler-Spaß!",
@@ -2289,9 +2289,9 @@
    ]
   },
   "com.invinciblesstudioltd.soccermanager2025": {
-   "v": "4.2.2",
-   "date": "2026-12-02",
-   "text": "- Neue Vereinsschwerpunkte: Ziele rund um die Vereinsgeschichte mit einzigartigen Belohnungen.\n- Neue Effektive Bewertungen zeigen die Spielerleistung anhand mehrerer Faktoren.\n- Unter anderem wurden Gegnerübersicht, Rückennummernauswahl, „Im Rampenlicht“ und die Anzeigen bei Cloud-Speicherkonflikten überarbeitet.\n- Ein Fehler wurde behoben, der das Ändern bestimmter Anweisungen im Spiel verhinderte.\n- Das Tutorial wurde für einen leichteren Einstieg überarbeitet.",
+   "v": "4.2.3",
+   "date": "2026-12-17",
+   "text": "Event modal bug fixes and general improvements.",
    "yt": "IXDo_FUSNaQ",
    "hero": "https://play-lh.googleusercontent.com/53ItyFedFLGPiP7Pz0qG9C0B778h4qiv1NasJ_Pc_Z39JBgtsd-TLUO2zRPyGEuXdqXtTHPUK77XhUB30hma1Q",
    "sum": "Führe dein Dream-Team als Fußballmanager in realistischen 3D-Fußballspielen!",
@@ -2325,7 +2325,7 @@
    ]
   },
   "com.gamebasics.osm": {
-   "v": "4.5.0.0",
+   "v": "4.5.0.1",
    "date": "2026-12-16",
    "text": "Ein schönes neues Update, in dem wir ein paar Fehler behoben haben, die unsere Manager aufgespürt haben. Vielen Dank an alle!\n\nManage wie ein Champion und genieße es!",
    "yt": "CfLUwAnsTsM",
@@ -2847,9 +2847,9 @@
    ]
   },
   "com.blizzard.diablo.immortal": {
-   "v": "5.1.3",
-   "date": "2026-11-24",
-   "text": "Kleine Fehlerbehebungen und Verbesserungen",
+   "v": "5.2.1",
+   "date": "2026-12-14",
+   "text": "Erlebt Herrschaft in Flammen, das neueste große Update von Diablo Immortal. Wagt euch unter Lut Gholein, stellt euch Andariel und Duriel, entscheidet, welches Übel ihr zuerst bindet, sammelt neue legendäre Gegenstände und kämpft, um die Gequälte Nation zu einem feurigen Finale zu bringen.",
    "yt": "3WQdcdbZXvs",
    "hero": "https://play-lh.googleusercontent.com/vVZdyCmy1haurXmgFotRJrxqWmQxgD-IXOsUMDCqXivhZrG2t-ru4EhNxmWlYbSMa7vZsAOIafsFKEdrNGOl",
    "sum": "Führt Krieg zwischen Engeln und Dämonen! Erlebt echte MMORPG-Action hautnah.",
@@ -3117,8 +3117,8 @@
    ]
   },
   "fantasy.survival.game.rpg": {
-   "v": "8.8.0",
-   "date": "2026-12-11",
+   "v": "8.8.1",
+   "date": "2026-12-16",
    "text": "– Weihnachten in Lubenia: Sammle Weihnachtskränze und tausche sie gegen wertvolle Belohnungen ein.\n– Ereignisfestival: Du wählst die Ereignisse aus, an denen du teilnehmen möchtest.\n– Dekoriere den Weihnachtsbaum im Lager von Kommandant Klaus und verdiene Booster für Feiertagsereignisse.\n– Neues Weihnachts-Kartenspiel mit neuen Belohnungen, aber denselben alten Regeln.\n– Neue Begleiter: ein Weihnachts-Wolfswelpe und eine epische Katze.\n– Neue Eiswaffen und Formeln für die Elementarschmiede.",
    "yt": "k8T4x6pNyUk",
    "hero": "https://play-lh.googleusercontent.com/2CVgAOx2sRYi6HSPdMkfCGQFU5TBC1rybs6Oi0dU-qI87fVZ-xC1i4_cuVFjoO36oHPlrJS7fMZqTepViFkyjQc",
@@ -3495,9 +3495,9 @@
    ]
   },
   "com.bandainamcoent.tensuramrkww": {
-   "v": "5.0.35",
-   "date": "2026-12-02",
-   "text": "ver5.0.35\nFixed a few bugs.",
+   "v": "5.0.40",
+   "date": "2026-12-17",
+   "text": "ver5.0.40\nFixed a few bugs.",
    "yt": "p3qi1t_EvDw",
    "hero": "https://play-lh.googleusercontent.com/nQ9su_67zNKeIXsKuE0ANZtIHJcxpWy7lbCHSzDRcnzsNQ6HJUp4akZ44AofN-gQfXn_lO_K4ZzyrD9xsh1tFQ",
    "sum": "beinhaltet zufällige Gegenstandskäufe Reinkarnation als Schleim",
@@ -3909,9 +3909,9 @@
    ]
   },
   "com.kgs.housedesigner": {
-   "v": "2.04",
+   "v": "2.08",
    "date": "2026-12-14",
-   "text": "Liebe Spieler!\nIn diesem Update haben wir viele neue Aufgaben hinzugefügt, um das Spiel noch spannender und abwechslungsreicher zu gestalten. Außerdem haben wir die Steuerungseinstellungen optimiert – ihr könnt sie jetzt ganz nach euren Wünschen anpassen und so maximalen Spielkomfort genießen.\nVielen Dank, dass ihr uns treu bleibt! Viel Spaß beim Spielen!",
+   "text": "Liebe Spielerinnen und Spieler!\n\nMit diesem Update haben wir einige neue Aufträge hinzugefügt und die Farbauswahl für Möbel überarbeitet.\n\nWir haben die Berechnung der Erfahrungspunkte für abgeschlossene Aufträge korrigiert, den Einfluss von Hunger auf die Geschwindigkeit von Aktionen angepasst und die Übersetzungen aktualisiert. Außerdem haben wir die Leistung verbessert, damit das Spiel flüssiger läuft.\n\nDanke, dass ihr dabei seid. Viel Spaß beim Spielen!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Mx1tN5yf6Dsv9bdKsdzbR-iFZPXiZFDdoXyEktdXrYwmR_OPmYOOpoFYUt6Xs99OovNoKL0Zp19ZbT7Syz9GZcI",
    "sum": "Lieben Sie es zu entwerfen? Mit House Designer ist diese Chance enger geworden.",
@@ -4342,7 +4342,7 @@
   },
   "com.darkcurry.darksteel": {
    "v": "1.26",
-   "date": "2026-08-08",
+   "date": "2026-12-17",
    "text": "Neu in 1.26\n- Bots zur Arena hinzugefügt\n- NPC-Kämpfe verbessert\n- Separate Vibrationseinstellungen\n- Inaktive Charaktere entfernt\n- Fehlerbehebungen und Verbesserungen",
    "yt": "v3JES250VNM",
    "hero": "https://play-lh.googleusercontent.com/JW2HW1rOPIL3kTfO5Ot0lNfbIq8hNrrf3AUN4UYub57nsQBgs6X3TfdoFo_eW4GeE1B0O5UjM-PMWygdeyetZQ",
@@ -4756,7 +4756,7 @@
   },
   "com.diamond.city.house.best.building.craft.vip": {
    "v": "9111",
-   "date": "2026-09-11",
+   "date": "2026-12-17",
    "text": "",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/lQPA076QqBZgNgcupcLdGtIEv12bWV3GQj5eBtgXBxBAWQreWdhxHm6CR0mKbTrJoel9Yg3D2EdT1Q5BY7BG",
@@ -4791,8 +4791,8 @@
    ]
   },
   "zombie.survival.craft.z": {
-   "v": "1.55.1",
-   "date": "2026-12-15",
+   "v": "1.55.2",
+   "date": "2026-12-17",
    "text": "– Weihnachten kommt ins Ödland! Hilf den Nomaden, der Kälte auf der Schneebedeckten Farm zu entkommen.\n– Triff die neue Begleiterin, Nomadin, die dir gegen Monster hilft. Diese rüstige Dame bekämpft Horden und öffnet gefrorene Truhen.\n– Nomadenzelt — eine einzigartige Belohnung, mit der du die Söldnerin in deiner Basis platzieren kannst.\n– Hol dir während des Events Reparaturstation, Recycler und Kohledepot. Und natürlich lassen wir dich nicht ohne Weihnachtsgeschenke, oder?",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/cLpFDfnBWAczycQkRuR-PT1RfZXyoQJbeTch_swOURGjke9FmJWYotUWTnKkyGRJJLt0IMETcUBXM0y6CP0Krg",
@@ -4845,9 +4845,9 @@
    ]
   },
   "com.movile.playkids.voxel": {
-   "v": "3.8.7",
-   "date": "2026-12-01",
-   "text": "Weihnachten im Schneedorf ist da!\n\nSpiele vom 1. Dezember bis 31. Januar und hol dir festliche Belohnungen!\n\n* Triff den Weihnachtsmann und Elf Jelly Bean, dazu neue Gebäude und funkelnde Blöcke.\n* Kümmere dich um Rentier Comet und Pinguin Popsicle, deine neuen Haustiere!\n* Mit der Magischen Schneekugel lässt du es schneien, machst Freunde zu Schneemännern und frierst Seen zum Eislaufen ein!\n\nNoch mehr Überraschungen warten auf dich. Entdecke sie alle!",
+   "v": "3.8.8",
+   "date": "2026-12-17",
+   "text": "Auf die Plätze, fertig, los! Die Minispiele starten mit Crazy Race!\n\nRase über Himmelsinseln, Schneestraßen und Süßigkeiten-Strecken.\n\nSchnapp dir Power-ups für Temposchübe, Schneebälle und Schleimfallen!\n\nTritt allein gegen Bots oder mit Freunden um das Podium an.\n\nBau deine eigene Strecke und rase direkt darauf los!\n\nKnacke deine Bestzeit und bleib dran: Bald kommen noch mehr Minispiele!",
    "yt": "U9iVL0SDeUI",
    "hero": "https://play-lh.googleusercontent.com/f0Tj6T9J_jw4_ASnNTzECHyLuyRd16RQ6cKsL4nMkxZ-U1ZBypFHwcNWAU8jDh1qDvxkR9IJHyziM5-vyltOoQ",
    "sum": "Baue Häuser und Städte aus Blöcken, erkunde 3D-Welten und spiel mit Freunden!",
@@ -5277,9 +5277,9 @@
    ]
   },
   "com.vincentb.MobControl": {
-   "v": "3.26.2",
+   "v": "3.27.0",
    "date": "2026-12-15",
-   "text": "- Fehlerbehebungen und technische Verbesserungen.",
+   "text": "- Vorbereitung auf die UFO Heist-Saison: neue Saison, Piggy Race- und World Clash-Teams im Themen-Look\n- Valentins-Treasure Hunt\n- Neue Kraken Clash-Avatare\n- Galactic Alarm-Startbildschirm, -Symbol und -Umgebung im Base Builder\n- Unterstützung für Eingabestifte\n- Flüssigeres Gameplay: Verbesserungen bei Bildrate und Leistung\n- Fehlerbehebungen: Ton nach dem Neuladen stumm, doppelte Geschenk-Pop-ups aus dem Webshop\n- Diverse Fehlerbehebungen und Verbesserungen",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pbnB0_0VcYtozhDKI42xqtO0NBxoXaChikvGQcvPYYR3zXIh1Am0sqqPMEmQoUcWXzbB5YKga6o3bwgGWxnxsQ",
    "sum": "Tritt Mob Control bei: Baue deine Armee auf an und erobere das Schlachtfeld!",
@@ -5295,9 +5295,9 @@
    ]
   },
   "com.master.hotelmaster": {
-   "v": "1.39.5",
+   "v": "1.40.0",
    "date": "2026-12-11",
-   "text": "Das Barbie Dream Hotel ist eröffnet!\nKomm herein und hilf mit, das Dream Hotel zum Leben zu erwecken – triff legendäre Charaktere aus der Barbie-Welt, entdecke ihre Geschichten und sammle dabei exklusive Charakter-Skins.\nSchließe den Event-Pass ab oder erklimme die Rangliste, um Barbie-Charaktere freizuschalten.\nDas bisher legendärste Update für dein Hotel ist da.\nMachen wir dieses Hotel berühmt!",
+   "text": "Die weihnachtliche Schneemannjagd ist da!\n• Schmilz Schneemänner mit der Heißluftpistole und sammle Lutscher\n• Tausche Lutscher gegen Tickets und dreh am Glücksrad\n• Gewinne Ressourcen, Gästeschlüssel und Zuckerstangen\n• Hol dir mit Zuckerstangen Weihnachtsmann-, Pinguin- und Panda-Skins im Shop\n• Heuere einen Helfer an, der die Schneemänner für dich schmilzt",
    "yt": "6rcVjMYFwg8",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphb8d06ruaMrFXnz2OvRkWVnIp1GTupUNpO7U6zzyWPKig7FnP0GBlBcxHaazgjpxheOvLNHF2gKHlB1ciI2MMYvzf2cTE4",
    "sum": "Bau dir ein Gastgewerbe-Imperium auf und widme dich dem Geschäft mit Hingabe!",
@@ -5314,7 +5314,7 @@
   },
   "com.JindoBlu.TwoPlayerGamesChallenge": {
    "v": "7.22.2",
-   "date": "2026-12-07",
+   "date": "2026-12-17",
    "text": "• New game: Barrier\n• New game: Line Them Up\n• Bug fixes and improvements",
    "yt": "1J5rQZ5QFTc",
    "hero": "https://play-lh.googleusercontent.com/7TRHNVu00Wn5RtW1IwsQmmSXPkU6MlM7EyGkfhqCurVRXNjdqlxLSBLgRAbuuIevwg0nj4W3l3mBBIHXFRny",
@@ -5385,9 +5385,9 @@
    ]
   },
   "com.biglime.cookingmadness": {
-   "v": "3.5.3",
+   "v": "3.5.5",
    "date": "2026-12-15",
-   "text": "Das neue Update für Cooking Madness ist jetzt verfügbar!\n\nEin neues Restaurant im klassischen Griechenland!\n- Genieße bei einem herrlichen Blick über die Ägäis einzigartige griechische Spezialitäten wie Oktopus mit Saubohnen, Tomaten-Keftedes und Melitinia!\n\nAm 5. Dezember ist der ‚Eisige Weihnachten‘ Pass verfügbar!\n\nZwischen dem 27. November und 3. Dezember sind die Black-Friday-Angebote verfügbar!\n- Alles was du brauchst zu unschlagbar günstigen Preisen!\n\nViel Spaß beim Kochen!",
+   "text": "Das neue Update für Cooking Madness ist jetzt verfügbar!\n\nAb dem 12. Dezember ist der Weihnachts-Event verfügbar!\n- Das Weihnachtsrestaurant ist eröffnet! Serviere glasierten Schinken, Räucherlachs und Austern-Eintopf!\n- Begib dich in die Schneekugel und schaffe die Event-Restaurant-Level für tolle Belohnungen!\n- Probiere das neue Minispiel: Weihnachtsmannlauf!\n- Der Weihnachts-Pass ist da!\n- Verpasse nicht die zeitlich-limitierten Angebots-Pakete!\n\nViel Spaß beim Kochen!",
    "yt": "NXYU-RWhO28",
    "hero": "https://play-lh.googleusercontent.com/8vnvfI_jEEq7zEEahrsarNNnGlUvwHHl2IL5bK6Sf79AlleZdz1w6VYD3Q-XINBkHP85S9rUqDKV6nN_dwpKnPU",
    "sum": "Bringt in einem NEUEN Kochspiel deinen inneren Koch zum Vorschein!",
@@ -5422,7 +5422,7 @@
   },
   "games.vaveda.militaryoverturn": {
    "v": "1.31.1",
-   "date": "2026-11-24",
+   "date": "2026-12-17",
    "text": "⚔️ Clan Wars, New Event\n🎨 Visual Upgrades – Enjoy stunning new visuals and effects\n🆕 New Levels – Push your limits and conquer them all\n\n💬 Keep sending your feedback — let’s make this adventure even more legendary together!",
    "yt": "U7Kxv3N-lao",
    "hero": "https://play-lh.googleusercontent.com/RcslZxnJcw6uTZAeMdmfLJs8U32p-EORu3eohTlwTDadQ5INIrxvJOEoz1cOhuO8oWWG-MpsK6tUfYfcK7WR8w",
@@ -5547,7 +5547,7 @@
    ]
   },
   "com.topgamesinc.evony": {
-   "v": "Varies with device",
+   "v": "5.41.0",
    "date": "2026-12-16",
    "text": "-Fehlerbehebungen und Verbesserungen.",
    "yt": "",
@@ -5584,7 +5584,7 @@
   },
   "com.topwar.gp": {
    "v": "1.689.0",
-   "date": "2026-12-09",
+   "date": "2026-12-16",
    "text": "Update Ankündigung\n1. Andere Behebungen und Optimierungen",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/9xjX32m2mEwUuXmXTxwuQMPRQO99zwDLFrZY6ZLrsbFH5OgOhP1JHnaDtN01dje9jcs7nG9p0PLXPOUoPPW6",
@@ -5619,11 +5619,11 @@
    ]
   },
   "com.my.defense": {
-   "v": "39.0.139772",
+   "v": "40.0.141354",
    "date": "2026-12-15",
-   "text": "Update 39.0 ist da! Das erwartet dich:\nÜberarbeiteter Phönix: neue, spannende Mechaniken und beeindruckende Optik\nBelohnung für Ausdauer: Behalte bei einer Niederlage einen Teil deiner Trophäen\nTalentfestival: Die neue legendäre Heldin Artio ist der Star des Events\nAußerdem: eine überarbeitete Heldentaverne, die Expeditionsverlosung, der Geburtstag von Rush Royale, Verbesserungen der Weltboss-Oberfläche und vieles mehr!\nWir sehen uns auf der Insel Rhandum!",
+   "text": "Update 40.0 ist da:\nGroßes Weltboss-Update: Admiral Krabbe, der Abgrundpass und Änderungen an den Verteidigern!\nFestival der Talente: neue legendäre Einheit, die Mumie!\nRhandum-Liga: Mechanik für wichtige Helden und die Möglichkeit, sie per Community-Abstimmung zu verbieten.\nPremium und Werbung überspringen: niedrigere Preise, zwei separate Optionen.\nVerbesserte Anzeige der Legendarität und neuer Boss ab Welle 10: der Rittergeist!\nWir sehen uns auf der Insel Rhandum!",
    "yt": "Gn9dYMwqQo0",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYmAFmMeHkBt9WX29tcvzFDMqmcBpoVwBphCGwaihLlucK95SORZ7DbeI6EKMuGP0DxA8JV_sEpbTt0dEv4axOGAOvOxkU",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecpha_2zULS-duzkaN-HAhDRFKecZ0xICHp5EqJo2DxEV4S9ivuresykv0dFocVEtUhU1S2QYQKhR4ZKwyeFgPm5cgQjQ8Lbc",
    "sum": "Beschütz deine Burg, erhöhe die Stufen deiner Helden und gewinne PvP-Schlachten!",
    "dev": "MYGAMES MENA FZ LLC",
    "inst": "50.000.000+",
@@ -5637,8 +5637,8 @@
    ]
   },
   "com.totalbattle": {
-   "v": "351.0.163-release",
-   "date": "2026-12-08",
+   "v": "351.1.164-release",
+   "date": "2026-12-15",
    "text": "Bugfixes und Stabilitätsverbesserungen.\nWir würden uns sehr über dein Feedback und deine Anregungen freuen. Bitte sende sie an support@totalbattle.com",
    "yt": "4x8bbLHoYRo",
    "hero": "https://play-lh.googleusercontent.com/Y7MAWewScMrqI8vGttprlMesxQSt_6TtT31QiBe51RjlF1wfOuxGsCFzHoomcR6-3HEKi3s9-gPySONwKg1ru1w",
@@ -5727,9 +5727,9 @@
    ]
   },
   "com.geargames.aow": {
-   "v": "6.11.26",
+   "v": "6.12.3",
    "date": "2026-12-14",
-   "text": "Folgende Fehler wurden behoben:\n- Desynchronisation im Kampf bei aktiver Psion-Fähigkeit\n- Fehler bei Beschriftungen und Fraktionszuordnungen von Waren im Shop und auf dem Schwarzmarkt\n- Fehlerhafte Titel, Beschriftungen, Filter und Bannertexte im Shop und im Aktionsfenster\n- \"null\" in übersetzten Chatnachrichten\n- Die Sprachausgabe des Skorpions wurde aktualisiert\n- Im Support-Chat können nun Bilder gesendet und angesehen werden\n- Fehlerhafte Anzeige eroberter Punkte im Kriegsnebel",
+   "text": "Fehler behoben:\n- Der Eroberungskreis von Containern und Kontrollpunkten verschwand im Kriegsnebel\n- Der private Chat öffnete sich ohne Nachrichtenverlauf und Eingabefeld\n- Die Turnierplatzierung im Profil wurde erst nach einem erneuten Einloggen aktualisiert\n- Fehlerhafte Texte und Fraktionszuordnung von Waren im Shop\n- Container und Kontrollpunkte werden kurz vor ihrem Erscheinen als Hologramme angezeigt",
    "yt": "zSeph8Jzopc",
    "hero": "https://play-lh.googleusercontent.com/dSgA3Kk5flAcBGcYsBYSwZ2zfQpMYfZ5X_OeZ86HizfYzmZRAPHsFU6dzt6CULXNnaf5f2AWWHnVkSGz4NYAjQ",
    "sum": "Bauen Sie Ihre Basis auf, erfinden Sie Ihre siegreiche Taktik und kämpfen online",
@@ -5799,9 +5799,9 @@
    ]
   },
   "com.studio27.MelonPlayground": {
-   "v": "40.2",
-   "date": "2026-12-10",
-   "text": "Update 40.2 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n64 bugs fixed",
+   "v": "40.3",
+   "date": "2026-12-17",
+   "text": "Update 40.3 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n71 bugs fixed",
    "yt": "GTZEbDUzcnI",
    "hero": "https://play-lh.googleusercontent.com/dKauIsgUpa8KZ094j_M4a0Eqr23DmhdFdr3HvMr5kFcFuSVC00ixH49XBfaZlXxkiHrb5DL0JZ8x69YnlO1edA",
    "sum": "Ein einfaches Sandbox-Spiel, bei dem Sie Ihre eigenen Szenarien erstellen.",
@@ -5927,7 +5927,7 @@
   "com.turborocketgames.wildcraft": {
    "v": "Varies with device",
    "date": "2026-12-14",
-   "text": "Wild Pass Saison 24 mit exklusiven Skins und Outfits für Puma, Luchs und Pferd.\nFeiere Halloween mit gruseligen Events, darunter der neue Verteidigungsmodus! Freu dich auf Halloween-Outfits und -Aktionen für Puma und Elefant, Mystische Puma-Skins und Mystische Gorilla-Kleidung für Wild Club-Mitglieder. Tauche in die Ozeanwelt ein und entdecke den Legendären Wal und ein neues Mystisches Hai-Outfit-Set.",
+   "text": "Das Weihnachts-Update ist da!\nWild Pass Saison 25 bringt exklusive Skins und Outfits für Känguru, Fuchs und Tiger sowie das bezaubernde Haustier Lamm.\nEntdecke mystische Outfits für den Puma, neue Club-Elefant-Skins und mystische Club-Kleidung für das Känguru.\nBelebe deine Chats mit neuen Gepard-Emojis und tauche in die Ozeanwelt ein, um den atemberaubenden Mystischen Rochen zu entdecken.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iG7XCDxyYMshqOreqo1IM8nRBCSlZZnYRiY8qw0FL3n9-GknLfo2I1JflItU5nAvJz4oG9NCBiKkOwqGInxkpc4",
    "sum": "Erkunde die Wildnis mit benutzerdefinierten Tieren.",
@@ -5980,7 +5980,7 @@
   },
   "com.vizorapps.klondike": {
    "v": "2.154.1",
-   "date": "2026-12-02",
+   "date": "2026-12-17",
    "text": "Fest-Update in Klondike!\nRENNSTRECKE\n- Die Aufregung des Wettbewerbs, dröhnende Motoren und ganz viel Wissenschaft ... Hilf Sir Chaney beim Organisieren des perfekten Rennens!\nPOSTTOUR\n- Wohin führt ein sehr wichtiger Brief Kate und Stiller Schatten?\nWUNDERBÜRO\n- Jessie und Mike suchen den verschwundenen Weihnachtsmann!\nDORF DER MEISTER\n- Wie kommt man in Feststimmung? Erfahre das Geheimnis mit Journalistin Marianne.",
    "yt": "iO6wwqq_Y7k",
    "hero": "https://play-lh.googleusercontent.com/HB3jwnI1s4qEuDePX7HQKn51mC_6olMAWhlB4dMF9pjB8iswr6SSj1pH9hSiZack3vdEsv43h47tTilEwk4ILw",
@@ -6033,9 +6033,9 @@
    ]
   },
   "cat.game.liftapp": {
-   "v": "5.7.1.0",
+   "v": "5.7.2.0",
    "date": "2026-12-15",
-   "text": "Weihnachtliche Fehlerbehebungen und mehr Stabilität:\n• Absturz bei den Täglichen Belohnungen behoben\n• Stabilere Abos\n• Weitere Absturzkorrekturen und Leistungsverbesserungen\nEs wäre echt toll, wenn du uns 5 Sterne gibst! Teile auch gern all deine Ideen und Fragen mit uns unter support@appsyoulove.com. Dein Feedback hilft uns immer!",
+   "text": "Neues in My Cat:\n• Absturz-Fixes für ein stabileres Spiel\n• Seife und Shampoo verschwinden nicht mehr mitten im Bad\n• Hänger beim Überspringen der Schlafanimation deiner Katze behoben\nEs wäre echt toll, wenn du uns 5 Sterne gibst! Teile auch gern all deine Ideen und Fragen mit uns unter support@appsyoulove.com. Dein Feedback hilft uns immer!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/s3hHMLn6eG_nLji9-eMd2m8E6-iDy6K3GcTSzXWWUBm0Qv-3QCn_np63e24HJUvoZGYrhPMmYqU6N85Qehxg",
    "sum": "Pass auf dich auf und ziehe deine AR-Katze auf. App mit Minispielen und Match 3",
