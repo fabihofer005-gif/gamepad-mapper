@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-17T13:38:40Z",
+ "updated": "2026-12-17T19:24:01Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "I Spoke to the Wild Rift Devs in Korea about the FUTURE of the game...",
+   "url": "https://www.youtube.com/watch?v=N205zuBgFbk",
+   "image": "https://i.ytimg.com/vi/N205zuBgFbk/hqdefault.jpg",
+   "date": "2026-12-17T18:01:23+00:00"
+  },
   {
    "kind": "video",
    "source": "Levinho",
@@ -75,14 +83,6 @@
   },
   {
    "kind": "video",
-   "source": "iTzSTU4RT",
-   "title": "NEW Items, Runes & Changes in Wild Rift Patch 8.0 - Full Breakdown",
-   "url": "https://www.youtube.com/watch?v=6eaOzH6QUtU",
-   "image": "https://i.ytimg.com/vi/6eaOzH6QUtU/hqdefault.jpg",
-   "date": "2026-12-13T11:42:52+00:00"
-  },
-  {
-   "kind": "video",
    "source": "iFerg",
    "title": "I Hosted A $50,000 Team Deathmatch in COD Mobile",
    "url": "https://www.youtube.com/watch?v=WiznaPErXsI",
@@ -133,43 +133,11 @@
  "articles": [
   {
    "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Wild Rift Rek’Sai Build Guide: Skill Analysis, Best Runes, and Gameplay Tips",
-   "url": "https://gamingonphone.com/guides/wild-rift-reksai-build-guide-skill-analysis-best-runes-and-gameplay-tips/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/Wild-Rift-RekSai-Build-Guide-cover.jpg?w=480",
-   "date": "2026-12-17T13:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Basketball Legends Codes (December 2026): Free Coins and Cases",
    "url": "https://mobilegaminghub.com/basketball-legends-codes/",
    "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/basketball-legends-codes-cover.jpg?w=480",
    "date": "2026-12-17T12:44:58Z"
-  },
-  {
-   "kind": "article",
-   "source": "GamingonPhone",
-   "title": "DungeonTop brings its roguelike deck-building experience to mobile with heroes, loot, and dungeon battles",
-   "url": "https://gamingonphone.com/news/dungeontop-brings-its-roguelike-deck-building-experience-to-mobile-with-heroes-loot-and-dungeon-battles/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/dungeontop-available-cover.jpg?w=480",
-   "date": "2026-12-17T11:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "GamingonPhone",
-   "title": "eFootball 2027 brings the v6.2.1 patch with the Festive Season Campaign",
-   "url": "https://gamingonphone.com/news/efootball-2027-brings-the-v6-2-1-patch-with-the-festive-season-campaign/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/eFootball-2027-v6.2.1-patch-Festive-Season-Campaign.jpg?w=480",
-   "date": "2026-12-17T09:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Minecraft Dungeons makes its way to the small screen after six years, mob-filled action now on iOS",
-   "url": "https://gamingonphone.com/news/minecraft-dungeons-makes-its-way-to-the-small-screen-after-six-years-mob-filled-action-now-on-ios/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/Minecraft-Dungeons-key-art-cover.jpg?w=480",
-   "date": "2026-12-17T07:00:00Z"
   },
   {
    "kind": "article",
@@ -205,22 +173,6 @@
   },
   {
    "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Arknights x My Little Pony collab is here: Themed outfits, friendship sign-in rewards, limited packs, and more",
-   "url": "https://gamingonphone.com/news/arknights-my-little-pony-collaboration-details/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/Arknights-x-MLP-Cover.jpg?w=480",
-   "date": "2026-12-17T05:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Your guide to earning free coins in eFootball 2027",
-   "url": "https://gamingonphone.com/guides/your-guide-to-earning-free-coins-in-efootball-2027/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2025/04/eFootball-coins.jpg?w=480",
-   "date": "2026-12-17T01:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "New Pokémon TCG Pocket Expansion Is Now Live With Lugia ex and Mega Delphox ex",
    "url": "https://gamerant.com/pokemon-tcg-pocket-expansion-lugia-ex-mega-delphox-ex/",
@@ -229,26 +181,10 @@
   },
   {
    "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Warhammer Survivors Review: Two universes of bullet heaven that demand your patience",
-   "url": "https://gamingonphone.com/reviews/warhammer-survivors-game-review/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/Warhammer-Survivors-Review-cover.jpg?w=480",
-   "date": "2026-12-16T21:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "GamingonPhone",
-   "title": "Genshin Impact Version 7.3 Event Calendar: List of Events and Rewards",
-   "url": "https://gamingonphone.com/adventure/genshin-impact-version-7-3-event-calendar-list-of-events-and-rewards/",
-   "image": "https://i0.wp.com/gamingonphone.com/wp-content/uploads/2026/12/Genshin-Impact-Version-7.3-Event-Calendar.jpeg?w=480",
-   "date": "2026-12-16T18:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Again, But Worse Walkthrough (Roblox): All 12 Levels",
    "url": "https://mobilegaminghub.com/again-but-worse-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/again-but-worse-00-cover.jpg?w=480",
+   "image": "",
    "date": "2026-12-16T06:03:10Z"
   },
   {
@@ -256,7 +192,7 @@
    "source": "Mobile Gaming Hub",
    "title": "Terminal Escape Room Dino Town Walkthrough (Roblox)",
    "url": "https://mobilegaminghub.com/terminal-escape-room-season-2-part-2-dino-town-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/terminal-s2-dino-town-00-cover.jpg?w=480",
+   "image": "",
    "date": "2026-12-15T05:29:56Z"
   },
   {
@@ -264,7 +200,7 @@
    "source": "Mobile Gaming Hub",
    "title": "Survive the Liminal Train Walkthrough (Roblox): 12 Minigames",
    "url": "https://mobilegaminghub.com/survive-the-liminal-train-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/survive-the-liminal-train-00-cover.jpg?w=480",
+   "image": "",
    "date": "2026-12-15T05:29:04Z"
   },
   {
