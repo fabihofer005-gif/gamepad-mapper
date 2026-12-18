@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-17T19:24:01Z",
+ "updated": "2026-12-18T01:37:57Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "Don't miss out on these FREE Mythics! ⚠️",
+   "url": "https://www.youtube.com/watch?v=l89JOesZGH0",
+   "image": "https://i.ytimg.com/vi/l89JOesZGH0/hqdefault.jpg",
+   "date": "2026-12-17T22:13:51+00:00"
+  },
   {
    "kind": "video",
    "source": "iTzSTU4RT",
@@ -67,14 +75,6 @@
   },
   {
    "kind": "video",
-   "source": "Bobby Plays",
-   "title": "3 levels of aim assist in COD Mobile",
-   "url": "https://www.youtube.com/watch?v=7Or6CUk5CvY",
-   "image": "https://i.ytimg.com/vi/7Or6CUk5CvY/hqdefault.jpg",
-   "date": "2026-12-15T01:31:32+00:00"
-  },
-  {
-   "kind": "video",
    "source": "iTzSTU4RT",
    "title": "🔴 €8,000 Rift Legends 3rd Place & GRAND FINAL | Bo5 Fearless",
    "url": "https://www.youtube.com/watch?v=bKWzPLcfmx4",
@@ -133,6 +133,14 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Fortnite Complete Guide",
+   "url": "https://gamerant.com/fortnite-complete-guide-beginner-tips-tricks-build-quests-battle-pass-skins-weapons-lego/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/fortnite-infinite-ch8-s1-complete-guide.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-18T01:30:14Z"
+  },
+  {
+   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Basketball Legends Codes (December 2026): Free Coins and Cases",
    "url": "https://mobilegaminghub.com/basketball-legends-codes/",
@@ -184,7 +192,7 @@
    "source": "Mobile Gaming Hub",
    "title": "Again, But Worse Walkthrough (Roblox): All 12 Levels",
    "url": "https://mobilegaminghub.com/again-but-worse-walkthrough-roblox/",
-   "image": "",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/again-but-worse-00-cover.jpg?w=480",
    "date": "2026-12-16T06:03:10Z"
   },
   {
@@ -192,7 +200,7 @@
    "source": "Mobile Gaming Hub",
    "title": "Terminal Escape Room Dino Town Walkthrough (Roblox)",
    "url": "https://mobilegaminghub.com/terminal-escape-room-season-2-part-2-dino-town-walkthrough-roblox/",
-   "image": "",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/terminal-s2-dino-town-00-cover.jpg?w=480",
    "date": "2026-12-15T05:29:56Z"
   },
   {
@@ -200,7 +208,7 @@
    "source": "Mobile Gaming Hub",
    "title": "Survive the Liminal Train Walkthrough (Roblox): 12 Minigames",
    "url": "https://mobilegaminghub.com/survive-the-liminal-train-walkthrough-roblox/",
-   "image": "",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/survive-the-liminal-train-00-cover.jpg?w=480",
    "date": "2026-12-15T05:29:04Z"
   },
   {
@@ -226,14 +234,6 @@
    "url": "https://www.techradar.com/phones/krillion-has-taken-the-internet-by-storm-i-spoke-to-gamers-and-publishers-about-what-the-browser-based-trivia-phenomenon-could-mean-for-the-future-of-mobile-gaming-i-play-it-every-day-when-i-wake-up",
    "image": "https://cdn.mos.cms.futurecdn.net/fdNNWghrf8jiDuiwBddHL9-480-80.jpg",
    "date": "2026-12-12T18:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Fortnite Complete Guide",
-   "url": "https://gamerant.com/fortnite-complete-guide-beginner-tips-tricks-build-quests-battle-pass-skins-weapons-lego/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/fortnite-infinite-ch8-s1-complete-guide.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-10T02:45:13Z"
   },
   {
    "kind": "article",
