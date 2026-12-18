@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "pkg": "com.lanternband.game",
+   "name": "Lantern Legends: Helden-RPG",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZrVRIcevoJep0ZGe2QeIKRb3YB7D68BPYodtP0rs9B1YTt7Ms3yDlilSGyDnafewcRG_eu0uc68hVX2Xf9IyPGptC_Ir4=s256",
+   "section_de": "Anime & Gacha",
+   "section_en": "Anime & gacha",
+   "date": "2026-12-18"
+  },
+  {
+   "pkg": "com.koropets.retrolife",
+   "name": "Retrolife: Life Simulator",
+   "icon": "https://play-lh.googleusercontent.com/seqrIklIPih_jQ7biB2hPwiZkrEaxvV9RzOEIu7gZxmjmOTd6KiGRTFiCK7tzOy_d_MBp6g1x-qxvMy8aE-hEQ=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-18"
+  },
+  {
+   "pkg": "com.breakpointgames.manifesto",
+   "name": "MANIFESTO Capitalism Roguelike",
+   "icon": "https://play-lh.googleusercontent.com/Avagp4U6boyFug15gj4Sdy4ytTTWN9sOwoeMrv-Zh0xikyiRYNXtMycbTCLrhqvq6yK4OY4eDTyeg-XfcTUDKw=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-18"
+  },
+  {
    "pkg": "com.netmarble.sololv",
    "name": "Solo Leveling:Arise",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
@@ -294,30 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/tYpfZON_LjEQN3ACSWV4UJikDQ5wvOZoRoSZofIiyAvX5gv-zLBBGNECkUhgLvsuvKuvZ2TrZ3LV-lr_gIfSdA=s256",
    "section_de": "Rollenspiele",
    "section_en": "Role-playing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.gryphline.endfield.gp",
-   "name": "Arknights: Endfield",
-   "icon": "https://play-lh.googleusercontent.com/l6FVNa293RykBWy88TqEhUakIcGSC8bRygSnKOBgztln48JX-WzMWnrBAETrKZsxDNC4HhwCsvfle_UI7rBE=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.asobimo.toramonline",
-   "name": "RPG Toram Online - MMORPG",
-   "icon": "https://play-lh.googleusercontent.com/DsLFbYlkQeah-R6gWYdstbgmy6PwQjVDCvNFfLnV2d2Ki6vYq0ZET2IwSq9PS-rK7aHlvXpPBcSKlSaoH45LHAc=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.trophymanager.pro11",
-   "name": "Pro 11 - Fußball Manager",
-   "icon": "https://play-lh.googleusercontent.com/tKo7H0Y56R2szoIios1r5yo9DA6MMUqH4uVNE1mhTyFDYqklGL0H8nge8ZTAPt_hiM3yPl-Lw4Y8eErwChcvyg=s256",
-   "section_de": "Sport",
-   "section_en": "Sports",
    "date": "2026-12-14"
   }
  ]
