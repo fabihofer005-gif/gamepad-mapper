@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18 06:23",
+ "updated": "2026-12-18 18:17",
  "games": {
   "com.dts.freefireth": {
    "v": "1.135.1",
@@ -273,8 +273,8 @@
    ]
   },
   "com.firsttouchgames.dls7": {
-   "v": "27.030",
-   "date": "2026-12-15",
+   "v": "27.040",
+   "date": "2026-12-17",
    "text": "DLS 2027 ist hier!\n• Aktualisierte Spielerdaten – Mehr klassische und Spezialspieler.\n• Neue Spielersammlungen – Vervollständige sie für Belohnungen!\n• Überarbeiteter Trikot- & Logo-Editor – Ein Hoch auf die Kreativität!\n• Neue Karriereherausforderungen – Mehr Belohnungen!\n• Neue Clanevents – Gewinne Preise!\n• Verbesserte Grafik – Einschließlich Spielerköpfen und mehr.\n• Neue Kommentarsprache – Französisch ist hier!\n• Gameplay-Verbesserungen – Das bisher beste DSL-Erlebnis.\nUnd vieles mehr …",
    "yt": "-SB2dpaHB3o",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYsl6JdhYOzZwUckj8UV88qC5lNDWzbFLS5oR-_XVtou1L5h_MC9QggzBLhrxnFieQuq7cYTKJAH35nxmibtpLaDfyRlB4",
@@ -327,8 +327,8 @@
    ]
   },
   "com.aim.racing": {
-   "v": "7.27.0",
-   "date": "2026-12-15",
+   "v": "7.27.1",
+   "date": "2026-12-18",
    "text": "- New car: Outlaw V8! Experience pure American muscle with this powerful Class A beast, featuring an aggressive design, a roaring V8 engine, and brutal acceleration. Get behind the wheel, burn rubber, and dominate the streets!\n- Huge performance improvements.\n- Thanks for your feedback! Your suggestions help us continue improving the game with every update.",
    "yt": "R0-ZxmQc974",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecpha_v7G1m129nwcLMh_-yw3cL1hW_oe7B5avSwnmB-gBAR0J3BJdPj2_gTd491uG4LNT71lZfMEXLHv7-FKUu8QXHlbRHw",
@@ -582,7 +582,7 @@
    "v": "1.0.10",
    "date": "2026-12-05",
    "text": "- Improved riders boosts\n- Improved crashes and start benefits balancing\n- UI/UX fixes and improvements",
-   "yt": "8_Ncs-xRiLQ",
+   "yt": "hBzGqXruC3I",
    "hero": "https://play-lh.googleusercontent.com/R_EPQmsFHqpK0MOo5k6CYMkfDFnsNcHJsosycUevlrnhanpktYdsXBD4LfzyfH28OcgHgm69_4ZNeVxvs0J8Uw",
    "sum": "Baue dein MotoGP™-Team, verpflichte Fahrer und tritt weltweit an.",
    "dev": "The Tiny Digital Factory",
@@ -597,9 +597,9 @@
    ]
   },
   "com.koropets.retrolife": {
-   "v": "1.4.0",
-   "date": "2026-12-08",
-   "text": "Zwei neue Länder: Indonesien und Brasilien!\n• Wachse auf Java oder Bali oder im Nordosten oder Südosten Brasiliens auf.\n• Fast 600 neue Ereignisse: Heimreise zu Lebaran, ogoh-ogoh am Vorabend von Nyepi, Karneval, São João und WM 2014.\n• Echte Nachrichten jedes Jahr, die Rupiah und sechs Währungen in Brasilien, vom Cruzeiro bis zum Real.\n• 75 Berufe und 7 neue Erfolge.\n• Flüssiger auf Handys mit bis zu 4 GB RAM.\n• Aus Indonesien oder Brasilien? Das Spiel schlägt dir zuerst dein Land vor.",
+   "v": "1.4.1",
+   "date": "2026-12-18",
+   "text": "Dein Charakter formt sich von Geburt an!\n• Anlagen von Geburt an, mit 18 die Bilanz. Dinge „liegen dir“ oder „kosten Kraft“.\n• Kinderschwärmerei, erster Kuss, Teenager-Rebellion.\n• Treffen in der Gruppe, eine zweite Chance mit dem Ex.\n• Adoption, Geschenke für Kinder und Enkel, Hochzeit, Reisen.\n• Ein zweites Zuhause.\n• „Hart“ ist jetzt wirklich hart.\n• Keine Kinder mehr? Dann erzählen die Enkel weiter.\n• Rund 70 „Echos aus der Vergangenheit“, neue Geschichten für Indonesien und Brasilien.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYQP4KpTnplxtORFku4hqjoyQEU6G7iYEbHr2hgx_HwpRurZ0VAF4a_06StX83sHjrrc84m6LFr16CXZ1bHDsa4ZfjotoU",
    "sum": "Lebenssimulator als Text-Adventure: Familie, Stammbaum, Karriere, Jahr für Jahr",
@@ -669,9 +669,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.29",
-   "date": "2026-12-17",
-   "text": "• Ruf bei Händlern und Quests wurden für alle zurückgesetzt: Die neuen Questreihen beginnen von vorn\n• Gegenstände, Geld und Versteck bleiben erhalten\n• Fehlerbehebungen",
+   "v": "0.1.31",
+   "date": "2026-12-18",
+   "text": "• Blutung: 1 HP pro Sekunde, hört nach 20 Sekunden von selbst auf\n• Medkit heilt 70 HP, stoppt aber keine Blutung mehr: Verband, Aderpresse oder Chirurgie-Set nutzen\n• Jeder dritte Scav trägt jetzt einen Verband\n• Auto-Zielen erfasst zuerst eine Hexe, wenn sie am nächsten ist, und einen Läufer aus nächster Nähe\n• Balance und Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -1011,7 +1011,7 @@
    ]
   },
   "com.pixonic.wwr": {
-   "v": "12.6.0",
+   "v": "12.6.1",
    "date": "2026-12-09",
    "text": "WINTERSONNENWENDE: Kämpft um den Titel unter dem Glanz des Leitsterns!\nASTRA: Die Klingen des Lichts!\nOPHAN: Zerbrechliches Äußeres, beispiellose Feuerkraft!\nULTIMATE FAFNIR: Der fliegende Titan-Kämpfer kehrt zurück!\nBEHOBENE FEHLER: Fehler behoben und Optimierung verbessert.",
    "yt": "sQ24Ov2rNlw",
@@ -1065,9 +1065,9 @@
    ]
   },
   "com.edkongames.mobs": {
-   "v": "10.19",
+   "v": "10.20",
    "date": "2026-12-15",
-   "text": "Saison 33: „Arctic Edge“ startet am 7. Dezember 2026! Erobere die vereisten Berge mit der MAC-7-Schrotflinte und ihrem exklusiven Skin, dem DSR-1-Scharfschützengewehr und dem Kunai-Messer.\nSaisonale Events:\n- „Icebreaker“: 11. Dez. – 28. Dez.\n- „Winter Assault“: 1. Jan. – 18. Jan.\n- „Last Snow“: 22. Januar – 8. Februar.",
+   "text": "Bug fixes and optimization",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/efEjrn0xFDWbWcfC2d73BnN6pN8C7Sfj29H_w_-OAVOYdaiZg5GgZXXhqebh2OKDEnAOWlUj1g89hDFSGk4lBw",
    "sum": "Erlebe waffen spiele und Shooter Games online mit echter gun Action.",
@@ -1371,7 +1371,7 @@
    ]
   },
   "com.criticalforceentertainment.criticalops": {
-   "v": "1.90.2.f3471",
+   "v": "1.90.2.f3484",
    "date": "2026-12-17",
    "text": "Servergesteuerte Bewegung",
    "yt": "w0HUWdCGpxk",
@@ -1839,9 +1839,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.68-unity",
+   "v": "0.51.70-unity",
    "date": "2026-12-18",
-   "text": "Match Replays: watch, save, and share your matches in chat with fog-of-war toggle\nMP4 Clip Exporter & Auto Montage: export <20 MB highlight reels with a cinematic Fatebound title outro\nShare Post dialog: type a custom caption and tap Add Reward Code to include your Creator Rewards tag\nMatch Grade badges on the Results screen and Scoreboard now clearly show they can be tapped for full breakdown details",
+   "text": "- Smoother replay playback and 16:9 MP4 export\n- Cleaner replay recording controls and download confirmations\n- Fixed Items & Loadouts filter tabs and Results Match Grade layout\n- Chests now prioritize all unowned cosmetics before duplicate gems\n- Added in-game match music during replays",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -1984,7 +1984,7 @@
   },
   "com.topfreegames.bikeracefreeworld": {
    "v": "8.34.1",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "text": "🎄 Happy holidays from Bike Race!\n+ NEW WORLD: Dunes 3, 8 new tracks after Arctic 3\n+ A festive new Christmas app icon\n+ Christmas screens now show only during the holiday season\n+ Bugfixes and optimizations",
    "yt": "TJmt9cBjDLc",
    "hero": "https://play-lh.googleusercontent.com/er9YGF9EDnLsa3sZ2UiEPjL3XWAmWlKqp53QNnX0NG3ZJkh0Zbm3ntO7YJQTckF3IjsMYhnS_M6zIOgJps-9",
@@ -2037,9 +2037,9 @@
    ]
   },
   "com.MadOut.BIG": {
-   "v": "21.50",
+   "v": "22.10",
    "date": "2026-12-16",
-   "text": "💰 Raub-Event: Brich ein, schnapp dir die Beute und entkomme der Polizei!\n⚔️ Gebietseroberung: Kämpfe um Territorien und verbessere den Clanrang.\n⭐ Profilfortschritt: Level, Belohnungen und Fortschritt.\n💥 Überarbeitetes Zerstörungssystem.\n📽️ Einzelspieler-Boni für kurze Videos.\n🔫 Munition über das Waffenrad nachladen.\n📻 Clan-Funk für Clanmitglieder auf demselben Server.\n🍂 Jahreszeitenwechsel.\n🎯 Verkaufsautomat mit täglichen Belohnungen.",
+   "text": "👯 Gemeinsame Animationen: Interagiere mit anderen Spielern durch neue Animationen\n🏆 Neuer Modus „Eliminierung“: Battle Royale auf vier Rädern!\n☁️ Gleiter: Erobere den Himmel über Novagrad\n🚗 Neues Weltevent „Massenrennen“: Tritt in einer Rennserie gegen viele Spieler an\n🧑‍🏭 Neue Jobs: Feuerwehrmann und Müllmann!\n⚔️ Einseitiger Krieg: Erkläre anderen Clans den Krieg und kämpfe ohne Limits\n🧒 Neue Rolle „Rekrut“!\n💰 Fahrzeugverwertung: Verkaufe Autos aus deiner Garage",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/ppXmT-yz5hADm5mo2W73qXquSiGtyPEGsq7mOxWZEJl_LvzGZmSJCnPZo7sTgvmDVnPjRe25xkVZnr7Rv0MJ",
    "sum": "Die Nummer eins unter den Handyspielen mit offener Welt!",
@@ -2164,7 +2164,7 @@
   },
   "com.miniclip.footballstrike": {
    "v": "1.64.0",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "text": "\"Ein neues Update ist da! ⚽\n\n🃏 Wild Cards: Nutze diese Items, um beliebige Bälle derselben Qualität zu verbessern! Jetzt im Shop erhältlich, weitere Möglichkeiten zum Erhalten folgen in Kürze. (Diese Funktion wird schrittweise eingeführt und ist möglicherweise noch nicht für alle Spieler verfügbar.)\n\n🛠️ Bugfixes & Performance-Optimierungen: Wir haben Fehler behoben und die Performance optimiert, damit das Spielgeschehen flüssig bleibt.\"",
    "yt": "wwFdsyNEvSw",
    "hero": "https://play-lh.googleusercontent.com/6MUflOpriDh7QxYElr29Zw2EZey1pzHP1cdz190iCYapzhHnu_besZglDFgERiXY_Mwik1tSvMAk8qdNb-vkHg",
@@ -2271,7 +2271,7 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "27.16",
+   "v": "Varies with device",
    "date": "2026-12-16",
    "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
    "yt": "e5PDKXQRKI4",
@@ -2380,7 +2380,7 @@
   },
   "com.mage.goalbattle": {
    "v": "4.805.4",
-   "date": "2026-12-04",
+   "date": "2026-12-18",
    "text": "",
    "yt": "Fk9Ds4fG7V4",
    "hero": "https://play-lh.googleusercontent.com/IgqcmBhvNunEK90i7kCBwcK1j4FmyqakmMUNC6aGNB4ufbalDntX8HaWHE8gQAZszAR9v6AsZRBxs265oGhl",
@@ -4989,9 +4989,9 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.23.12092",
-   "date": "2026-12-12",
-   "text": "📍 Kartenmarkierungen: privat, für Gruppe und Clan\n🎒 Sprengladung für Raids, bei Fehlzündung wieder aufhebbar\n🛡️ Schutz vor Offline-Raids für Basen\n🪜 Holzleiter für Wände, beidseitig nutzbar\n🔗 Neue Bauteile: Maschendrahtzaun und Tor\n🚪 Metall- und Panzerluken neu ausbalanciert\n🛠️ Baufehler, Tier-Hitboxen, Parkour und Botverhalten korrigiert; weniger Hänger",
+   "v": "1.24.12102",
+   "date": "2026-12-17",
+   "text": "🐎 Wildpferde: Aufsitzen und die Welt erkunden\n🏚️ PvE-Raidbasen mit Bots, Fallen und Beute\n💀 Todesbildschirm: Killer, Waffe, Todesort und verlorene Items\n🧩 HUD-Anpassung mit neuen Funktionen überarbeitet\n👋 Emote-Rad: Winken, Klatschen und mehr; Auswahl unter SKINS\n⛰️ DeathMatch Village verbessert, mehr zu entdecken\n⚡ Strommodus überarbeitet: Kabel einfacher und schneller verlegen",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
    "sum": "Bauen und Überleben: Erkunden Mehrspieler Spiel und Auf Einer Insel Überleben",
@@ -5296,7 +5296,7 @@
   },
   "com.vincentb.MobControl": {
    "v": "3.27.0",
-   "date": "2026-12-15",
+   "date": "2026-12-17",
    "text": "- Vorbereitung auf die UFO Heist-Saison: neue Saison, Piggy Race- und World Clash-Teams im Themen-Look\n- Valentins-Treasure Hunt\n- Neue Kraken Clash-Avatare\n- Galactic Alarm-Startbildschirm, -Symbol und -Umgebung im Base Builder\n- Unterstützung für Eingabestifte\n- Flüssigeres Gameplay: Verbesserungen bei Bildrate und Leistung\n- Fehlerbehebungen: Ton nach dem Neuladen stumm, doppelte Geschenk-Pop-ups aus dem Webshop\n- Diverse Fehlerbehebungen und Verbesserungen",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pbnB0_0VcYtozhDKI42xqtO0NBxoXaChikvGQcvPYYR3zXIh1Am0sqqPMEmQoUcWXzbB5YKga6o3bwgGWxnxsQ",
@@ -5331,9 +5331,9 @@
    ]
   },
   "com.JindoBlu.TwoPlayerGamesChallenge": {
-   "v": "7.22.2",
+   "v": "7.22.3",
    "date": "2026-12-17",
-   "text": "• New game: Barrier\n• New game: Line Them Up\n• Bug fixes and improvements",
+   "text": "• New game: Barrier\n• New game: 5 in a Row\n• Bug fixes and improvements",
    "yt": "1J5rQZ5QFTc",
    "hero": "https://play-lh.googleusercontent.com/7TRHNVu00Wn5RtW1IwsQmmSXPkU6MlM7EyGkfhqCurVRXNjdqlxLSBLgRAbuuIevwg0nj4W3l3mBBIHXFRny",
    "sum": "Fordern Sie Ihre Freunde in diesem Spiel heraus! Zwei Spieler auf einem Gerät!",
@@ -5350,7 +5350,7 @@
   },
   "com.os.airforce": {
    "v": "Varies with device",
-   "date": "2026-12-15",
+   "date": "2026-12-18",
    "text": "- Fix some bugs",
    "yt": "sYC6i-mby_4",
    "hero": "https://play-lh.googleusercontent.com/L-ArTQFMe0_K0Dw1O3MFThlpxDx6bgqEvPQS90JCyBgKidkJ1FinIZ73xkX4Kf2VxOA0Oeyw6vxAjSKTwKOBCw",
@@ -5386,7 +5386,7 @@
   },
   "com.JindoBlu.FourPlayers": {
    "v": "3.5.1",
-   "date": "2026-11-26",
+   "date": "2026-12-18",
    "text": "• New game: Reflex Race\n• New game: Charades\n• New game: 5 Fruits\n• Bug fixes and improvements",
    "yt": "AP1FzPenOn0",
    "hero": "https://play-lh.googleusercontent.com/OluzR89ONbfMYtc1Tch2QR21WMfeQVKMMN1lFgpJ5fTCpz4ekfU-_pWinIzR5GXxZZgifTW03S2tidwh-aZ6",
@@ -5457,7 +5457,7 @@
    ]
   },
   "com.playgendary.sportmasters": {
-   "v": "2.18.3",
+   "v": "2.18.4",
    "date": "2026-12-09",
    "text": "Wir haben Probleme behoben, um das Spiel stabiler und besser zu machen.",
    "yt": "",
@@ -5782,7 +5782,7 @@
   },
   "com.geargames.aow": {
    "v": "6.12.3",
-   "date": "2026-12-14",
+   "date": "2026-12-18",
    "text": "Fehler behoben:\n- Der Eroberungskreis von Containern und Kontrollpunkten verschwand im Kriegsnebel\n- Der private Chat öffnete sich ohne Nachrichtenverlauf und Eingabefeld\n- Die Turnierplatzierung im Profil wurde erst nach einem erneuten Einloggen aktualisiert\n- Fehlerhafte Texte und Fraktionszuordnung von Waren im Shop\n- Container und Kontrollpunkte werden kurz vor ihrem Erscheinen als Hologramme angezeigt",
    "yt": "zSeph8Jzopc",
    "hero": "https://play-lh.googleusercontent.com/dSgA3Kk5flAcBGcYsBYSwZ2zfQpMYfZ5X_OeZ86HizfYzmZRAPHsFU6dzt6CULXNnaf5f2AWWHnVkSGz4NYAjQ",
