@@ -71,6 +71,10 @@ Android only lets apps create touches on screen through an accessibility service
 
 PadMapper does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check).
 
+## Fair play
+
+Touch mapping can be against the terms of service of some online games, and games with anti-cheat may detect it. Check the rules of the games you play – **use PadMapper at your own risk**. PadMapper only turns your controller input into touches; it does not read game memory, automate gameplay or give any aim assistance.
+
 ## Feedback
 
 Found a bug or tested PadMapper on another device? Open an [issue](../../issues/new/choose) – or use *Settings → Other → Report a bug* in the app, which fills in your phone model, Android version and controller for you.
