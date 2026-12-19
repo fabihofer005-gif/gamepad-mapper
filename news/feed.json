@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-19T01:36:37Z",
+ "updated": "2026-12-19T07:28:49Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - GLACIER GROZA vs CONQUEROR LOBBY | MLMS Watch Party Later",
+   "url": "https://www.youtube.com/watch?v=MJUHsyecBHQ",
+   "image": "https://i.ytimg.com/vi/MJUHsyecBHQ/hqdefault.jpg",
+   "date": "2026-12-19T06:28:40+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -75,14 +83,6 @@
   },
   {
    "kind": "video",
-   "source": "Dynamo Gaming",
-   "title": "🔴LIVE - DYNAMO vs CONQEUROR LOBBY | Godl Matches Watch Party on !kick",
-   "url": "https://www.youtube.com/watch?v=xblkjLLHC5g",
-   "image": "https://i.ytimg.com/vi/xblkjLLHC5g/hqdefault.jpg",
-   "date": "2026-12-16T11:06:19+00:00"
-  },
-  {
-   "kind": "video",
    "source": "iTzSTU4RT",
    "title": "🔴 €8,000 Rift Legends 3rd Place & GRAND FINAL | Bo5 Fearless",
    "url": "https://www.youtube.com/watch?v=bKWzPLcfmx4",
@@ -133,6 +133,38 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Little Mouse Story 2 Full Walkthrough (Roblox): Easy Guide",
+   "url": "https://mobilegaminghub.com/little-mouse-story-2-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/little-mouse-story-2-00-cover.jpg?w=480",
+   "date": "2026-12-19T06:28:19Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Good Boy [HORROR] Chapter 3 Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/good-boy-chapter-3-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/good-boy-chapter-3-00-cover.jpg?w=480",
+   "date": "2026-12-19T06:24:24Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "GOOF [HORROR] All 3 Endings Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/goof-all-endings-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/goof-endings-00-cover.jpg?w=480",
+   "date": "2026-12-19T06:23:20Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Detective Duck Missing Cookies Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/detective-duck-missing-cookies-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/duck-missing-cookies-00-cover.jpg?w=480",
+   "date": "2026-12-19T06:20:59Z"
+  },
+  {
+   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Free Dice Dreams Rolls (Updated Regularly)",
    "url": "https://gamerant.com/dice-dreams-free-rolls-links/",
@@ -170,38 +202,6 @@
    "url": "https://mobilegaminghub.com/best-idle-games/",
    "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/best-idle-games-cover.jpg?w=480",
    "date": "2026-12-18T09:50:26Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Best Gacha Games (2026)",
-   "url": "https://mobilegaminghub.com/best-gacha-games/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/best-gacha-games-cover.jpg?w=480",
-   "date": "2026-12-18T09:50:25Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Genshin Impact Boss Guides: Childe, Oceanid, Andrius, Cryo and Geo Hypostasis",
-   "url": "https://mobilegaminghub.com/genshin-impact-boss-guides/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/genshin-impact-boss-guides-cover.jpg?w=480",
-   "date": "2026-12-18T09:39:56Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "COD Mobile Ranked Tips and Mode Guides",
-   "url": "https://mobilegaminghub.com/cod-mobile-ranked-tips/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/cod-mobile-ranked-tips-cover.jpg?w=480",
-   "date": "2026-12-18T09:33:58Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "COD Mobile: How to Get Older Weapons Today",
-   "url": "https://mobilegaminghub.com/cod-mobile-how-to-get-older-weapons/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/cod-mobile-how-to-get-older-weapons-cover.jpg?w=480",
-   "date": "2026-12-18T09:33:58Z"
   },
   {
    "kind": "article",
