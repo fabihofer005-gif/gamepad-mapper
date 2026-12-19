@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.dynoracer.game",
+   "name": "DynoRacer: Racing & Car Tuning",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbmpYTQLkmthpzmzPGCyxREtkW3X1irRMAYIqUQJYZpNdSZAbO_Lp8ngBQFH2I5c0Mm2PE5hcXbUX1oLiKmst7GTBTn667Q=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-19"
+  },
+  {
    "pkg": "com.lanternband.game",
    "name": "Lantern Legends: Helden-RPG",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZrVRIcevoJep0ZGe2QeIKRb3YB7D68BPYodtP0rs9B1YTt7Ms3yDlilSGyDnafewcRG_eu0uc68hVX2Xf9IyPGptC_Ir4=s256",
@@ -310,14 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/Pn5l06VAjzIu47TlBYpVNubkgkwt6DBivr-0PzIQVnGJ7kkuWzBzzFWiszXHbsB9-Q1PtVmfBodQ_49tgO2Q8AI=s256",
    "section_de": "Abenteuer",
    "section_en": "Adventure",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.yoozoogames.fwgame",
-   "name": "Forsaken World: Gods&Demons",
-   "icon": "https://play-lh.googleusercontent.com/tYpfZON_LjEQN3ACSWV4UJikDQ5wvOZoRoSZofIiyAvX5gv-zLBBGNECkUhgLvsuvKuvZ2TrZ3LV-lr_gIfSdA=s256",
-   "section_de": "Rollenspiele",
-   "section_en": "Role-playing",
    "date": "2026-12-14"
   }
  ]

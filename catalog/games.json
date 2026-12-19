@@ -1,11 +1,18 @@
 {
  "version": 3,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "sections": [
   {
    "de": "Gerade beliebt",
    "en": "Trending now",
    "games": [
+    {
+     "pkg": "com.roblox.client",
+     "name": "Roblox",
+     "icon": "https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s256",
+     "genre": "Abenteuer",
+     "score": 4.6
+    },
     {
      "pkg": "com.dts.freefireth",
      "name": "Free Fire: Winterlands",
@@ -14,18 +21,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.tencent.igfit",
-     "name": "PUBG MOBILE FLASH",
-     "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+     "pkg": "com.sniper.shoot.hide.game",
+     "name": "Shoot & Hide",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZvnypmIG-GMXujjc-Ov6QQ8TsxIkBkh-Cv3SZK0L9VpjtTO4yNGkgb5dmmTsG-LGR0UCPR4VBBgUAfKIfPi8z4aMc-2g7f=s256",
      "genre": "Action",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.netmarble.sololv",
-     "name": "Solo Leveling:Arise",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
-     "genre": "Action",
-     "score": 3.9
+     "score": 4.2
     },
     {
      "pkg": "com.dts.freefiremax",
@@ -35,25 +35,18 @@
      "score": 4.7
     },
     {
-     "pkg": "com.roblox.client",
-     "name": "Roblox",
-     "icon": "https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s256",
-     "genre": "Abenteuer",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.tencent.ig",
-     "name": "PUBG MOBILE",
-     "icon": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.football.soccer.league",
-     "name": "Football League 2027",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZcjHd3Cv2UjIyaNmZI0dZuyPqJW2PWeaCf1G3Ye1MXwq1Z2H3UIcDvzqBshg0RD8rcAd1cf82ZWZNtDXVHezYqvNcwy1kM=s256",
-     "genre": "Sport",
+     "pkg": "com.fungames.blockcraft",
+     "name": "Block Craft 3D：Simulator Spiel",
+     "icon": "https://play-lh.googleusercontent.com/Nu36aaM2u2mVaItdPaWfHDWp1pi-yExZ_ibd2_ElMmaIuyZ7lB3IxA_p-6tpCTSICDYGQGW9j-Uua20dxBcQEw=s256",
+     "genre": "Arcade",
      "score": 4.3
+    },
+    {
+     "pkg": "jp.konami.pesam",
+     "name": "eFootball™",
+     "icon": "https://play-lh.googleusercontent.com/jn-jaGEFUPiu0dBP9O6PjiRk-BCwFFLm0RdeOjLH-qLYjhHJlzNBMgl3Sah24htajj67_fdve-DzGsqmMUx1tqQ=s256",
+     "genre": "Sport",
+     "score": 4.4
     },
     {
      "pkg": "com.mobile.legends",
@@ -63,53 +56,25 @@
      "score": 3.9
     },
     {
-     "pkg": "com.easygames.race",
-     "name": "Race Master 3D: Auto Rennen",
-     "icon": "https://play-lh.googleusercontent.com/-dgmy1tX42EGfXRFTfSzCmSNbj3KZIdkE6vNS69cVcVUEFMdq_WWHI7Yb2Z9p4-7nym3VXhHIZhXUOmgNrtUIl8=s256",
-     "genre": "Racing",
-     "score": 4.4
+     "pkg": "com.football.soccer.league",
+     "name": "Football League 2027",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha4bjDaGkHBBiPuabjfA3OE71_MH8toeM14SOVK8XaHyuPNkYaMKxnTuhK9m-l8nPGjWH_S7H_vQaJmOVSqxLTYtbuL03M=s256",
+     "genre": "Sport",
+     "score": 4.3
     },
     {
-     "pkg": "com.fingersoft.hillclimb",
-     "name": "Hill Climb Racing",
-     "icon": "https://play-lh.googleusercontent.com/7YJtBKClRTrPRIO-vm-_GoqAEwob4kQ-wJd0qmUMLdbor5Jxj-IKpsXOj6MQejf2XYN9YE0q6IUgYnu-fcAGIg=s256",
-     "genre": "Racing",
+     "pkg": "com.vincentb.MobControl",
+     "name": "Mob Control",
+     "icon": "https://play-lh.googleusercontent.com/nJoghcUfRMRF4PJbdTKwz_3Y5ESi8fZUyFc9TcQ5yjhlXaT6U_c852ESmXqpRyGbSO1PeYDyO8l90i0kq4N4Rg=s256",
+     "genre": "Arcade",
+     "score": 3.9
+    },
+    {
+     "pkg": "com.maleo.bussimulatorid",
+     "name": "Bus Simulator Indonesia",
+     "icon": "https://play-lh.googleusercontent.com/LfdrSSQioww3knCgypAnz9E0S1iDxBsLam8kW3UjnDjUfuAbR0WJ0eEih7V065fvRO0twziFp5LiVyRt64rwIA=s256",
+     "genre": "Simulation",
      "score": 4.2
-    },
-    {
-     "pkg": "com.ea.gp.fifamobile",
-     "name": "EA SPORTS FC Fußball Mobile 27",
-     "icon": "https://play-lh.googleusercontent.com/uT1JkXWK9pv1DWWOuVebnsbATHMZmhG4LUDkvoXne9H2MDF1im00_-U4taZPifIBpJ47sA0i8IoCh5aEVuUG5JI=s256",
-     "genre": "Sport",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.soccer.score.star",
-     "name": "Soccer Superstar - Fussball",
-     "icon": "https://play-lh.googleusercontent.com/MdoTVASukr_V4kJr04Q8VyQa9VXk7IUKZszDVBWgA1GUrwOXlrH0cIjQnVIvklg-jjYUXdxEwZCxtLl6hn25=s256",
-     "genre": "Sport",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.kitkagames.fallbuddies",
-     "name": "Stumble Guys",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb8VKz3TsRg60OlXZrIrdQXuxk9vTph9rITBW7d1tzmD1akca6xLsBrkxUovLzrtZdfl8c2bX3A2CfYdYa40l_qkG0eYG4=s256",
-     "genre": "Action",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.skgames.trafficrider",
-     "name": "Traffic Rider",
-     "icon": "https://play-lh.googleusercontent.com/Eki6lQF8HawMz0M5pD-4d8g_VV-EybGQSTtsgkhX10F4rU4oHrP6sug9tLsVPFIk0iVe2rwUmFPj7uWRJCZr=s256",
-     "genre": "Racing",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.supercell.brawlstars",
-     "name": "Brawl Stars",
-     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
-     "genre": "Action",
-     "score": 4.1
     },
     {
      "pkg": "com.firsttouchgames.dls7",
@@ -119,18 +84,18 @@
      "score": 4.3
     },
     {
-     "pkg": "com.supercell.clashofclans",
-     "name": "Clash of Clans",
-     "icon": "https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s256",
-     "genre": "Strategie",
-     "score": 4.5
+     "pkg": "com.ea.gp.fifamobile",
+     "name": "EA SPORTS FC Fußball Mobile 27",
+     "icon": "https://play-lh.googleusercontent.com/uT1JkXWK9pv1DWWOuVebnsbATHMZmhG4LUDkvoXne9H2MDF1im00_-U4taZPifIBpJ47sA0i8IoCh5aEVuUG5JI=s256",
+     "genre": "Sport",
+     "score": 4.7
     },
     {
-     "pkg": "com.fungames.sniper3d",
-     "name": "Sniper 3D：Waffen Baller Spiele",
-     "icon": "https://play-lh.googleusercontent.com/seWyOBcAUUgzE8USqm7I5W9qZ2McX6USk8aRBSQ7HJLLwjPyjnrJV9rf66ZD2icbwKUXcBnB3fCchLqXGtGEEKY=s256",
-     "genre": "Action",
-     "score": 4.4
+     "pkg": "com.robtopx.geometryjumplite",
+     "name": "Geometry Dash Lite",
+     "icon": "https://play-lh.googleusercontent.com/StEbdIF-rV4EoYfIdaP07zClA50KSs-i9o12kceyecfw8R0nwYfzqV64h3UlEzh_fCqxyNCj7Bb7ro86pfYDsSU=s256",
+     "genre": "Arcade",
+     "score": 4.3
     },
     {
      "pkg": "com.aim.racing",
@@ -140,11 +105,46 @@
      "score": 4.2
     },
     {
-     "pkg": "io.supercent.linkedcubic",
-     "name": "Snake Clash",
-     "icon": "https://play-lh.googleusercontent.com/Fn91f9AaIOMqiUGloLfSpA384sfuFdp8ZKF4fAte4T5KSXC-07GMFSriOorIyvkOvy0v2uB_8xIb4ozawiKh=s256",
-     "genre": "Arcade",
+     "pkg": "com.vectorunit.purple.googleplay",
+     "name": "Beach Buggy Racing",
+     "icon": "https://play-lh.googleusercontent.com/SEYvChlcEIii7XknQ7bZOoznL0HL1WKYCxMDlCs88mhraX1aHMmIrytCcadg8gPGv9Lw5gMc3821KUxFUpFwkQ=s256",
+     "genre": "Racing",
+     "score": 3.9
+    },
+    {
+     "pkg": "com.activision.callofduty.shooter",
+     "name": "Call of Duty®: Mobile",
+     "icon": "https://play-lh.googleusercontent.com/vI0QtL4Qe8BM0MmotrAHnIr6NBNuOdHoluGDlpzAbXNnnLmvUQym36UX3grSfxNlEqEfJZSZH1AV_TuEqWoeRw=s256",
+     "genre": "Action",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.soccer.score.star",
+     "name": "Soccer Superstar - Fussball",
+     "icon": "https://play-lh.googleusercontent.com/MdoTVASukr_V4kJr04Q8VyQa9VXk7IUKZszDVBWgA1GUrwOXlrH0cIjQnVIvklg-jjYUXdxEwZCxtLl6hn25=s256",
+     "genre": "Sport",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.easygames.race",
+     "name": "Race Master 3D: Auto Rennen",
+     "icon": "https://play-lh.googleusercontent.com/-dgmy1tX42EGfXRFTfSzCmSNbj3KZIdkE6vNS69cVcVUEFMdq_WWHI7Yb2Z9p4-7nym3VXhHIZhXUOmgNrtUIl8=s256",
+     "genre": "Racing",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.skgames.trafficracer",
+     "name": "Traffic Racer",
+     "icon": "https://play-lh.googleusercontent.com/_ejsrjZE5qRla9oF57hoqWuOxHH0GzpxoGNTp9vXGQjcJx2WtXluQ82IWmBXgCS3FuQjGHps6_CNuLadFhCDMQ=s256",
+     "genre": "Racing",
      "score": 4.5
+    },
+    {
+     "pkg": "com.tencent.igfit",
+     "name": "PUBG MOBILE FLASH",
+     "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+     "genre": "Action",
+     "score": 4.1
     }
    ]
   },
@@ -160,25 +160,11 @@
      "score": 4.1
     },
     {
-     "pkg": "com.netmarble.sololv",
-     "name": "Solo Leveling:Arise",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
-     "genre": "Action",
-     "score": 3.9
-    },
-    {
-     "pkg": "com.solace.fifaheroes",
-     "name": "FIFA Heroes: Action Fußball",
-     "icon": "https://play-lh.googleusercontent.com/LFSkn4iEaJW4XsaeM2GkYHh6gSGA0X30jnInM_Gt0z16x7ih2kIXwz1LhOUsOWEkj2EBaMuVg8mzhXVebzdE=s256",
-     "genre": "Sport",
-     "score": 3.9
-    },
-    {
-     "pkg": "com.netmarble.thered",
-     "name": "Vampir",
-     "icon": "https://play-lh.googleusercontent.com/O3AtBJqCPmOHow-d2tskDjwXGWpYpgz2bPEJC5s-FQ1BzmtxnFTQ4h6OTTJ74pyih8KBs78UsTk7w6PAHkbt=s256",
-     "genre": "Rollenspiele",
-     "score": 2.2
+     "pkg": "com.fetaone.hirtsimulator",
+     "name": "Hırt Simulator",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZh5tV0JXvTX8za59xGf_MqtwjOuGpiRF2KaKrre8feoQdUcij3Jft_UpSVxreiTq6_szQDWpb75b9H2W3P1ugJpmQ179Hf=s256",
+     "genre": "Simulation",
+     "score": 0.0
     },
     {
      "pkg": "com.x.aniimos",
@@ -188,11 +174,11 @@
      "score": 4.8
     },
     {
-     "pkg": "com.HoYoverse.Planet",
-     "name": "Petit Planet",
-     "icon": "https://play-lh.googleusercontent.com/9FI3Ynto6pCldvXRHps-U_IcrKaVUlUZ6H-OsLANOr7-pshvIeN6DdmgMMXyStbE3wQl5qE57EhVDiii9YseHQ=s256",
-     "genre": "Simulation",
-     "score": 4.4
+     "pkg": "com.solace.fifaheroes",
+     "name": "FIFA Heroes: Action Fußball",
+     "icon": "https://play-lh.googleusercontent.com/LFSkn4iEaJW4XsaeM2GkYHh6gSGA0X30jnInM_Gt0z16x7ih2kIXwz1LhOUsOWEkj2EBaMuVg8mzhXVebzdE=s256",
+     "genre": "Sport",
+     "score": 3.9
     },
     {
      "pkg": "com.breakpointgames.manifesto",
@@ -202,32 +188,18 @@
      "score": 0.0
     },
     {
+     "pkg": "com.HoYoverse.Planet",
+     "name": "Petit Planet",
+     "icon": "https://play-lh.googleusercontent.com/9FI3Ynto6pCldvXRHps-U_IcrKaVUlUZ6H-OsLANOr7-pshvIeN6DdmgMMXyStbE3wQl5qE57EhVDiii9YseHQ=s256",
+     "genre": "Simulation",
+     "score": 4.4
+    },
+    {
      "pkg": "com.lavalabs.horderush",
      "name": "Horde Rush",
      "icon": "https://play-lh.googleusercontent.com/khVrwiVsh8__1enCIUHDrDUO_PyknfTmSqVR221ZvU89aWoFh3lElF0dhrJ75sDxoVwoNmyWo3qxQSNFeQPA=s256",
      "genre": "Strategie",
      "score": 3.6
-    },
-    {
-     "pkg": "hitzone.anima.spirit.guardians",
-     "name": "Invokers: Titan Legacy",
-     "icon": "https://play-lh.googleusercontent.com/KDktut_NByIwOyaJg7KdOZqRoUfRHYBXn5X9aSiU-1AW84iTFcyxZ1dBPWwUMbyxMR0EQhAGIuttzJ04NhcfSQ=s256",
-     "genre": "Rollenspiele",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.efun.eulqs",
-     "name": "Dragonbound: Wings of Magic",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha4g9xkqkdPWKU9zvGArpRm2ohgY9bczgudySAZgADGkXURcighNWUxJqRRLCX9CQfB_UArZ1rZZLuslDqNimG0goT5xTqK=s256",
-     "genre": "Rollenspiele",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.mob.volley",
-     "name": "Blast Busters: PVP Mob Battles",
-     "icon": "https://play-lh.googleusercontent.com/jkAXAbT0lnTFP1ufDHKl-DU1FJojHEpM-RJ-B3S_uA97TiowiSIm386qG3GaxPDCRVOwUXxN4a9iqIx97lpyZQ=s256",
-     "genre": "Action",
-     "score": 4.1
     },
     {
      "pkg": "football.legacy",
@@ -237,46 +209,32 @@
      "score": 0.0
     },
     {
-     "pkg": "com.quickmagic.kuroko.eu",
-     "name": "Kurokos Basketball: SR",
-     "icon": "https://play-lh.googleusercontent.com/vLbLnxqwb7kFOifrXztP6yAQ8SCXslEPT3O_mcB_WpI3itJgqmaDNOJnCKtRAGEKgVIL2pnK2vtAEFBvpWWPqCU=s256",
+     "pkg": "dev.savassi.hoopscareer",
+     "name": "BallSZN: Basketball-Karriere",
+     "icon": "https://play-lh.googleusercontent.com/kjSwPNbuBx_MR6mXdfQvX5BmeF4Hlpi1z6ni_GmzDQNJRa5nBUYF9QpPSQjYDXr5n8rfepxQhqMEjcQ6IgqTrZg=s256",
      "genre": "Sport",
      "score": 0.0
     },
     {
-     "pkg": "air.com.taern.BrokenRanks",
-     "name": "Broken Ranks: Düsteres MMORPG",
-     "icon": "https://play-lh.googleusercontent.com/GGGXdNMX2mOuRj3fcPD8QaG9rpPhf5erpu-Y-eZ3AJCWr_e9suNc7Xy2sC4vfIrPJUHiPInsHJ4rxOWJudvL=s256",
-     "genre": "Rollenspiele",
-     "score": 3.6
+     "pkg": "com.mob.volley",
+     "name": "Blast Busters: PVP Mob Battles",
+     "icon": "https://play-lh.googleusercontent.com/jkAXAbT0lnTFP1ufDHKl-DU1FJojHEpM-RJ-B3S_uA97TiowiSIm386qG3GaxPDCRVOwUXxN4a9iqIx97lpyZQ=s256",
+     "genre": "Action",
+     "score": 4.1
     },
     {
-     "pkg": "com.TDF.MGPManager",
-     "name": "MotoGP™ Rivals - Official Game",
-     "icon": "https://play-lh.googleusercontent.com/zmTGOIDxlsZKpiuiCQFZbqRMD0Nv6hli7JGlt66iJxOq6J81d_K4n-sb1sWT-lKi9rEkCwDceGH_2s1XUu06Fw=s256",
+     "pkg": "com.netmarble.sololv",
+     "name": "Solo Leveling:Arise",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
+     "genre": "Action",
+     "score": 3.9
+    },
+    {
+     "pkg": "com.dynoracer.game",
+     "name": "DynoRacer: Racing & Car Tuning",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbmpYTQLkmthpzmzPGCyxREtkW3X1irRMAYIqUQJYZpNdSZAbO_Lp8ngBQFH2I5c0Mm2PE5hcXbUX1oLiKmst7GTBTn667Q=s256",
      "genre": "Racing",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.koropets.retrolife",
-     "name": "Retrolife: Life Simulator",
-     "icon": "https://play-lh.googleusercontent.com/seqrIklIPih_jQ7biB2hPwiZkrEaxvV9RzOEIu7gZxmjmOTd6KiGRTFiCK7tzOy_d_MBp6g1x-qxvMy8aE-hEQ=s256",
-     "genre": "Simulation",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.thals.gp",
-     "name": "Lumina Saga",
-     "icon": "https://play-lh.googleusercontent.com/M_OPnI1rbiMIo-Eu1xILsuSzMjBFIg_CtGtuuZiZ102XoP5kn6CZroYAtdGTGFpZWYLsHfr2R0Qq7FVYBdWdZw=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.pchk.ht",
-     "name": "Helix Tracker: gacha adventure",
-     "icon": "https://play-lh.googleusercontent.com/Z3ooDCYHT90zbDYcblt5sPqDF5cKGt03rORBweTYcTFuoz0_PHGaOpNLMm60bprqCLVCavlBxpLXoZOIw0zg=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
+     "score": 5.0
     },
     {
      "pkg": "com.antiherostudios.misfitzgame",
@@ -291,6 +249,48 @@
      "icon": "https://play-lh.googleusercontent.com/HbB0eUqSete32Y_cYJVgYE09evB1HtM4Qn3pfHIbiZPzvsPrrpa2dg2-xH2e4e0qcCCE8f74FzHJ8dgR-G5792s=s256",
      "genre": "Action",
      "score": 0.0
+    },
+    {
+     "pkg": "com.TDF.MGPManager",
+     "name": "MotoGP™ Rivals - Official Game",
+     "icon": "https://play-lh.googleusercontent.com/zmTGOIDxlsZKpiuiCQFZbqRMD0Nv6hli7JGlt66iJxOq6J81d_K4n-sb1sWT-lKi9rEkCwDceGH_2s1XUu06Fw=s256",
+     "genre": "Racing",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.quickmagic.kuroko.eu",
+     "name": "Kurokos Basketball: SR",
+     "icon": "https://play-lh.googleusercontent.com/vLbLnxqwb7kFOifrXztP6yAQ8SCXslEPT3O_mcB_WpI3itJgqmaDNOJnCKtRAGEKgVIL2pnK2vtAEFBvpWWPqCU=s256",
+     "genre": "Sport",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.netmarble.thered",
+     "name": "Vampir",
+     "icon": "https://play-lh.googleusercontent.com/O3AtBJqCPmOHow-d2tskDjwXGWpYpgz2bPEJC5s-FQ1BzmtxnFTQ4h6OTTJ74pyih8KBs78UsTk7w6PAHkbt=s256",
+     "genre": "Rollenspiele",
+     "score": 2.2
+    },
+    {
+     "pkg": "me.jagar.enginesim",
+     "name": "Motor Simulator: V8 Sound",
+     "icon": "https://play-lh.googleusercontent.com/ELlXqIWSFd1HCrtPok5dQi7kaF375DbLk23YuaNxrobElFGnBHny4xVmoC-H0O4MUmIdFwYZU9tbGUyzXB8ecQ=s256",
+     "genre": "Simulation",
+     "score": 0.0
+    },
+    {
+     "pkg": "air.com.taern.BrokenRanks",
+     "name": "Broken Ranks: Düsteres MMORPG",
+     "icon": "https://play-lh.googleusercontent.com/GGGXdNMX2mOuRj3fcPD8QaG9rpPhf5erpu-Y-eZ3AJCWr_e9suNc7Xy2sC4vfIrPJUHiPInsHJ4rxOWJudvL=s256",
+     "genre": "Rollenspiele",
+     "score": 3.6
+    },
+    {
+     "pkg": "com.efun.eulqs",
+     "name": "Dragonbound: Wings of Magic",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha4g9xkqkdPWKU9zvGArpRm2ohgY9bczgudySAZgADGkXURcighNWUxJqRRLCX9CQfB_UArZ1rZZLuslDqNimG0goT5xTqK=s256",
+     "genre": "Rollenspiele",
+     "score": 4.5
     }
    ]
   },
@@ -452,11 +452,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.tencent.igfit",
-     "name": "PUBG MOBILE FLASH",
-     "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+     "pkg": "com.sniper.shoot.hide.game",
+     "name": "Shoot & Hide",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZvnypmIG-GMXujjc-Ov6QQ8TsxIkBkh-Cv3SZK0L9VpjtTO4yNGkgb5dmmTsG-LGR0UCPR4VBBgUAfKIfPi8z4aMc-2g7f=s256",
      "genre": "Action",
-     "score": 4.1
+     "score": 4.2
     },
     {
      "pkg": "com.dts.freefiremax",
@@ -466,9 +466,44 @@
      "score": 4.7
     },
     {
-     "pkg": "com.tencent.ig",
-     "name": "PUBG MOBILE",
-     "icon": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s256",
+     "pkg": "com.activision.callofduty.shooter",
+     "name": "Call of Duty®: Mobile",
+     "icon": "https://play-lh.googleusercontent.com/vI0QtL4Qe8BM0MmotrAHnIr6NBNuOdHoluGDlpzAbXNnnLmvUQym36UX3grSfxNlEqEfJZSZH1AV_TuEqWoeRw=s256",
+     "genre": "Action",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.tencent.igfit",
+     "name": "PUBG MOBILE FLASH",
+     "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
+     "genre": "Action",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.epicgames.fortnite",
+     "name": "Fortnite",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbXuJX_knuj_iEdeTlOXknAnAHM1pNknoA36I-KEAEix7lJXRBdgo5Apv-6MuR4mSKTcLURLXfWvi9OqwF9xPodbHM12xBr=s256",
+     "genre": "Action",
+     "score": 4.7
+    },
+    {
+     "pkg": "com.miniclip.realsniper",
+     "name": "Pure Sniper: 3D Baller Spiele",
+     "icon": "https://play-lh.googleusercontent.com/HZi7L6r_HonuqWwKeGdrjgPVDv4QbtlWKN6lArvT5mURkrPifLe9wqTzbbrsfUWukaUzf4Pnl6hd-mMiCw3o-w=s256",
+     "genre": "Action",
+     "score": 4.8
+    },
+    {
+     "pkg": "com.fungames.sniper3d",
+     "name": "Sniper 3D：Waffen Baller Spiele",
+     "icon": "https://play-lh.googleusercontent.com/seWyOBcAUUgzE8USqm7I5W9qZ2McX6USk8aRBSQ7HJLLwjPyjnrJV9rf66ZD2icbwKUXcBnB3fCchLqXGtGEEKY=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "sniper.war.target.soldier.shooter.aldagames.com",
+     "name": "Ghost Sniper: Krieg FPS",
+     "icon": "https://play-lh.googleusercontent.com/75K0gIcTq9VlnOHwKB5Iz5tCVVxMmL2bXWlPT_FbytKAeOLmgvcQTH1UV0y-3bN4S3J5y_KX3v-NI8TzBpQCBQ=s256",
      "genre": "Action",
      "score": 4.4
     },
@@ -480,32 +515,18 @@
      "score": 4.1
     },
     {
-     "pkg": "com.fungames.sniper3d",
-     "name": "Sniper 3D：Waffen Baller Spiele",
-     "icon": "https://play-lh.googleusercontent.com/seWyOBcAUUgzE8USqm7I5W9qZ2McX6USk8aRBSQ7HJLLwjPyjnrJV9rf66ZD2icbwKUXcBnB3fCchLqXGtGEEKY=s256",
+     "pkg": "com.tencent.ig",
+     "name": "PUBG MOBILE",
+     "icon": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s256",
      "genre": "Action",
      "score": 4.4
     },
     {
-     "pkg": "com.activision.callofduty.shooter",
-     "name": "Call of Duty®: Mobile",
-     "icon": "https://play-lh.googleusercontent.com/vI0QtL4Qe8BM0MmotrAHnIr6NBNuOdHoluGDlpzAbXNnnLmvUQym36UX3grSfxNlEqEfJZSZH1AV_TuEqWoeRw=s256",
+     "pkg": "com.miniclip.puresoldier",
+     "name": "War Sniper: Ego-Shooter",
+     "icon": "https://play-lh.googleusercontent.com/Awj7-gEB9lcXam1-_5KcGReRTNwJsTWaT0fudaZ7QroztyRAB4-w9HC8NcefUxP_1lUy1PFkBLyplA0vdOD_SNg=s256",
      "genre": "Action",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.gnarlygamestudio.agenthunt",
-     "name": "Agent Hunt Profikiller–Shooter",
-     "icon": "https://play-lh.googleusercontent.com/TUOS9QhjUz008F2TT1yWzCO0OUfgPlhynytDST3kpcjW-IsJ-laL2WZCf5d50eJNNh3zoiqRkXERf9UVEPcd0SM=s256",
-     "genre": "Action",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.miniclip.realsniper",
-     "name": "Pure Sniper: 3D Baller Spiele",
-     "icon": "https://play-lh.googleusercontent.com/HZi7L6r_HonuqWwKeGdrjgPVDv4QbtlWKN6lArvT5mURkrPifLe9wqTzbbrsfUWukaUzf4Pnl6hd-mMiCw3o-w=s256",
-     "genre": "Action",
-     "score": 4.8
+     "score": 4.7
     },
     {
      "pkg": "com.axlebolt.standoff2",
@@ -515,25 +536,18 @@
      "score": 4.4
     },
     {
-     "pkg": "com.wildlife.games.battle.royale.free.zooba",
-     "name": "Zooba: lustiges Battle Royale",
-     "icon": "https://play-lh.googleusercontent.com/l_a--pJdSAhHlfzYARavDr3zCFyx0bUkYtkLf2QdhGIFSbYhfg32wn3vONylf1F2vbolwc_yMtsYHFzH95vKNw=s256",
+     "pkg": "com.edkongames.mobs",
+     "name": "Modern Ops – Online Spiele FPS",
+     "icon": "https://play-lh.googleusercontent.com/3aHhBr48iAUEeLQvR6yn4y1c7OCOYDmkXd6qGsbYXpEi9253G-rnxRnt3SvmfwoMp2y8mazW_1KDaar-5IK0=s256",
      "genre": "Action",
      "score": 4.6
     },
     {
-     "pkg": "com.generagames.resistance",
-     "name": "Cover Fire: Schießspiele",
-     "icon": "https://play-lh.googleusercontent.com/1ND-xKX5STyosxDim6LppRwRp4-BlnmS9sGB9axjN_QQcAECU5yicyKmgkA6LZ2rXfZ3yrnwh3cEC27mcJz7Ew=s256",
+     "pkg": "com.edkongames.ww2",
+     "name": "World War 2: Online Spiele FPS",
+     "icon": "https://play-lh.googleusercontent.com/Wc4NTGlcin5Q1-64Ed2Z5lulFciG_R0AfRQiIqUGO6YyLuFM3wBq-sP2ioApJjEBtbi2Udhz_TP_ygHpAq1vSQ=s256",
      "genre": "Action",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.ubisoft.rainbowsixmobile.r6.fps.pvp.shooter",
-     "name": "Rainbow Six Mobile",
-     "icon": "https://play-lh.googleusercontent.com/ToIBUUKye6KvvzgqS__jJpTygpHJBwNjeDgwJtFZEULzu0f0wDmG6fHe6hyG03ZLYEKqnLAV_QuNtCpVSZV3=s256",
-     "genre": "Action",
-     "score": 4.4
+     "score": 4.3
     },
     {
      "pkg": "com.gamedevltd.wwh",
@@ -543,13 +557,6 @@
      "score": 4.5
     },
     {
-     "pkg": "com.proximabeta.mf.uamo",
-     "name": "Arena Breakout: Immersiv-FPS",
-     "icon": "https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s256",
-     "genre": "Action",
-     "score": 3.9
-    },
-    {
      "pkg": "com.pixonic.wwr",
      "name": "War Robots: 3D Roboter Shooter",
      "icon": "https://play-lh.googleusercontent.com/spGFwB3OfBO5yqEqTH3TRkk5im3P_Q0fj2z4jW5mJmJzBpAVOD_XkcFbNFNDZa_Mit4pqCn390ebCWReXNFWtw0=s256",
@@ -557,25 +564,18 @@
      "score": 4.3
     },
     {
-     "pkg": "com.gameloft.android.ANMP.GloftM5HM",
-     "name": "Modern Combat 5: mobile FPS",
-     "icon": "https://play-lh.googleusercontent.com/MedXjRImtdS3zHe5MrKuiSeEO5V2QDzlJT8FUblIOM_sIqFSMtqobLdnQwGpo5YRBmhNj4ckp6B9femCz-p9=s256",
-     "genre": "Action",
-     "score": 4.5
-    },
-    {
-     "pkg": "sniper.war.target.soldier.shooter.aldagames.com",
-     "name": "Ghost Sniper: Krieg FPS",
-     "icon": "https://play-lh.googleusercontent.com/75K0gIcTq9VlnOHwKB5Iz5tCVVxMmL2bXWlPT_FbytKAeOLmgvcQTH1UV0y-3bN4S3J5y_KX3v-NI8TzBpQCBQ=s256",
-     "genre": "Action",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.edkongames.mobs",
-     "name": "Modern Ops – Online Spiele FPS",
-     "icon": "https://play-lh.googleusercontent.com/3aHhBr48iAUEeLQvR6yn4y1c7OCOYDmkXd6qGsbYXpEi9253G-rnxRnt3SvmfwoMp2y8mazW_1KDaar-5IK0=s256",
+     "pkg": "com.critical.strike2",
+     "name": "Critical Strike CS: Online FPS",
+     "icon": "https://play-lh.googleusercontent.com/Dl_asV3wZ7ut0v0oVlt_CjOTFmj6bvy48V-Wdq7ZiLg6Gi9yzkeIec841WYcNTFDI5vxmNiY2ItpCtD3Zd0Tlg=s256",
      "genre": "Action",
      "score": 4.6
+    },
+    {
+     "pkg": "com.proxima.dfm",
+     "name": "Delta Force",
+     "icon": "https://play-lh.googleusercontent.com/7k3okyUB23lQ2SxeonOmMhrVZqV6oTdCIvY3xNVNoEAeUn7GfCB7Wd9yFNdi3xXL0Op_Hg1GF6K0lUf0-cUm=s256",
+     "genre": "Action",
+     "score": 4.2
     },
     {
      "pkg": "com.gamedevltd.modernstrike",
@@ -605,20 +605,6 @@
      "score": 4.7
     },
     {
-     "pkg": "com.tencent.ig",
-     "name": "PUBG MOBILE",
-     "icon": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.supercell.brawlstars",
-     "name": "Brawl Stars",
-     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
-     "genre": "Action",
-     "score": 4.1
-    },
-    {
      "pkg": "com.activision.callofduty.shooter",
      "name": "Call of Duty®: Mobile",
      "icon": "https://play-lh.googleusercontent.com/vI0QtL4Qe8BM0MmotrAHnIr6NBNuOdHoluGDlpzAbXNnnLmvUQym36UX3grSfxNlEqEfJZSZH1AV_TuEqWoeRw=s256",
@@ -626,11 +612,18 @@
      "score": 4.2
     },
     {
-     "pkg": "com.wildlife.games.battle.royale.free.zooba",
-     "name": "Zooba: lustiges Battle Royale",
-     "icon": "https://play-lh.googleusercontent.com/l_a--pJdSAhHlfzYARavDr3zCFyx0bUkYtkLf2QdhGIFSbYhfg32wn3vONylf1F2vbolwc_yMtsYHFzH95vKNw=s256",
+     "pkg": "com.tencent.igfit",
+     "name": "PUBG MOBILE FLASH",
+     "icon": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA=s256",
      "genre": "Action",
-     "score": 4.6
+     "score": 4.1
+    },
+    {
+     "pkg": "com.epicgames.fortnite",
+     "name": "Fortnite",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbXuJX_knuj_iEdeTlOXknAnAHM1pNknoA36I-KEAEix7lJXRBdgo5Apv-6MuR4mSKTcLURLXfWvi9OqwF9xPodbHM12xBr=s256",
+     "genre": "Action",
+     "score": 4.7
     },
     {
      "pkg": "com.netease.newspike",
@@ -640,18 +633,25 @@
      "score": 4.7
     },
     {
-     "pkg": "com.indusgame.play",
-     "name": "Prime Rush:",
-     "icon": "https://play-lh.googleusercontent.com/5GZdAI6Ke7o64k_xjnzIYbCiVUsY-09TcnVc5tgnNab5vjCyuAWscWxxzGK_laJTy4OnZ8Lq4vdKFOW-kRHG1w=s256",
+     "pkg": "com.supercell.brawlstars",
+     "name": "Brawl Stars",
+     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
      "genre": "Action",
-     "score": 0.0
+     "score": 4.1
     },
     {
-     "pkg": "com.pubg.newstate",
-     "name": "NEW STATE : NEW ERA OF BR",
-     "icon": "https://play-lh.googleusercontent.com/sZ2d6_SNtbzGF-LUsIhGqxnqceEphqIv5cThn7v_kuhfKjJD3lCDhMhdyYL0OwvK4HZj56IuHLyR_SvCBIgwndQ=s256",
+     "pkg": "com.tencent.ig",
+     "name": "PUBG MOBILE",
+     "icon": "https://play-lh.googleusercontent.com/Se7jR6A5R0Mk9ClaIguf46yi2K3k32JsqKb3gAtrktIh3JwnFfxrQRmG9GLvdMpbxbMrReUOxzDkStxGxNo-5Q=s256",
      "genre": "Action",
-     "score": 3.9
+     "score": 4.4
+    },
+    {
+     "pkg": "com.wildlife.games.battle.royale.free.zooba",
+     "name": "Zooba: lustiges Battle Royale",
+     "icon": "https://play-lh.googleusercontent.com/l_a--pJdSAhHlfzYARavDr3zCFyx0bUkYtkLf2QdhGIFSbYhfg32wn3vONylf1F2vbolwc_yMtsYHFzH95vKNw=s256",
+     "genre": "Action",
+     "score": 4.6
     },
     {
      "pkg": "com.miraclegames.farlight84",
@@ -668,16 +668,37 @@
      "score": 5.0
     },
     {
-     "pkg": "com.epicgames.fortnite",
-     "name": "Fortnite",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbXuJX_knuj_iEdeTlOXknAnAHM1pNknoA36I-KEAEix7lJXRBdgo5Apv-6MuR4mSKTcLURLXfWvi9OqwF9xPodbHM12xBr=s256",
+     "pkg": "com.pubg.newstate",
+     "name": "NEW STATE : NEW ERA OF BR",
+     "icon": "https://play-lh.googleusercontent.com/sZ2d6_SNtbzGF-LUsIhGqxnqceEphqIv5cThn7v_kuhfKjJD3lCDhMhdyYL0OwvK4HZj56IuHLyR_SvCBIgwndQ=s256",
      "genre": "Action",
-     "score": 4.7
+     "score": 3.9
+    },
+    {
+     "pkg": "com.prty.hpz",
+     "name": "HAPPY ZONE - Battle Royale",
+     "icon": "https://play-lh.googleusercontent.com/DvMam4Ijm2aAawVsMNg_Y4ES4mrvT6HVVa_5tf0NjtobJXp8YfPXpeoyNPbNlVm6tTs_N5FNzf3IrXI4idCm=s256",
+     "genre": "Action",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.indusgame.play",
+     "name": "Prime Rush:",
+     "icon": "https://play-lh.googleusercontent.com/5GZdAI6Ke7o64k_xjnzIYbCiVUsY-09TcnVc5tgnNab5vjCyuAWscWxxzGK_laJTy4OnZ8Lq4vdKFOW-kRHG1w=s256",
+     "genre": "Action",
+     "score": 0.0
     },
     {
      "pkg": "com.hunt.royale",
      "name": "Hunt Royale: Action RPG Battle",
      "icon": "https://play-lh.googleusercontent.com/hc7YvCo662el-jxru2nDBh2w1lSy-vgiPM5xEvmXo23FmKcA1__wp0lT57WaHxV-f9N-_vmYQhfHcUZQ5cWGyg=s256",
+     "genre": "Action",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.NeverGames.Gridpunk",
+     "name": "Gridpunk Battle Royale 3v3 PvP",
+     "icon": "https://play-lh.googleusercontent.com/oQ3SeGH4iHO4UWQz3XY3WbcaeYW2Y7VjRx8XFWvn3wrc3bYJ-eBRtd0GmL-7tZXZGASWZeD6SrwoZSDuWvVUZg=s256",
      "genre": "Action",
      "score": 4.5
     },
@@ -689,6 +710,13 @@
      "score": 4.3
     },
     {
+     "pkg": "com.winterpixel.rocketbotroyale",
+     "name": "Rocket Bot Royale",
+     "icon": "https://play-lh.googleusercontent.com/RslAughMZyD_gXv7o0UGltNwxQbGmEUPQxrrDy-HnPj-4DAFNWwUpVeWXpAPBFxVm9G6o2qHVLQdqJJM8TE9YA=s256",
+     "genre": "Action",
+     "score": 4.0
+    },
+    {
      "pkg": "com.yangcliu.zombsroyale",
      "name": "ZombsRoyale.io - Battle Royale",
      "icon": "https://play-lh.googleusercontent.com/9OhR4aEw2GuxKtoZnCLBu1W5jny4WXUDbo3XZjkMNwXlRshSHZ6bVvxm2ulc4tzwg3SI_uuDNoskYqZErgSAPQ=s256",
@@ -696,39 +724,11 @@
      "score": 4.2
     },
     {
-     "pkg": "com.NeverGames.Gridpunk",
-     "name": "Gridpunk Battle Royale 3v3 PvP",
-     "icon": "https://play-lh.googleusercontent.com/oQ3SeGH4iHO4UWQz3XY3WbcaeYW2Y7VjRx8XFWvn3wrc3bYJ-eBRtd0GmL-7tZXZGASWZeD6SrwoZSDuWvVUZg=s256",
-     "genre": "Action",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.prty.hpz",
-     "name": "HAPPY ZONE - Battle Royale",
-     "icon": "https://play-lh.googleusercontent.com/DvMam4Ijm2aAawVsMNg_Y4ES4mrvT6HVVa_5tf0NjtobJXp8YfPXpeoyNPbNlVm6tTs_N5FNzf3IrXI4idCm=s256",
-     "genre": "Action",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.birdletter.villains.android",
-     "name": "Villains: Robot BattleRoyale",
-     "icon": "https://play-lh.googleusercontent.com/dM_FNCj83K6EkNW28WefzTfk3DQUcmkVq_812c5Clq78-JQGNOugEG3CzW9IMa7XSC0rhMdyPtQPnurYCJmq=s256",
-     "genre": "Action",
-     "score": 0.0
-    },
-    {
      "pkg": "com.tapanywhere.magicarena",
      "name": "Spell Arena: Battle Royale",
      "icon": "https://play-lh.googleusercontent.com/f3FyzOGG7uBQUIvZY5b9VeYZAQOexfBqupRgQ3IgfKIwSkmhi9kVX5WbBHLxEQeS1CuVwaxBPRineMl0ppjx8g=s256",
      "genre": "Action",
      "score": 3.2
-    },
-    {
-     "pkg": "com.dfystudios.vara",
-     "name": "Battle Royale Starvara",
-     "icon": "https://play-lh.googleusercontent.com/KmMUXy7mo0kywIjnhFVgHzYaKU-ciVMU6aXRvZhQmuRWsYzz_NRtN5J4qGCRhUJOcxC8gWRf4_jk5mL9V39Tn4E=s256",
-     "genre": "Action",
-     "score": 0.0
     }
    ]
   },
@@ -737,11 +737,11 @@
    "en": "Extraction & tactical",
    "games": [
     {
-     "pkg": "com.ubisoft.rainbowsixmobile.r6.fps.pvp.shooter",
-     "name": "Rainbow Six Mobile",
-     "icon": "https://play-lh.googleusercontent.com/ToIBUUKye6KvvzgqS__jJpTygpHJBwNjeDgwJtFZEULzu0f0wDmG6fHe6hyG03ZLYEKqnLAV_QuNtCpVSZV3=s256",
+     "pkg": "com.epicgames.fortnite",
+     "name": "Fortnite",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbXuJX_knuj_iEdeTlOXknAnAHM1pNknoA36I-KEAEix7lJXRBdgo5Apv-6MuR4mSKTcLURLXfWvi9OqwF9xPodbHM12xBr=s256",
      "genre": "Action",
-     "score": 4.4
+     "score": 4.7
     },
     {
      "pkg": "com.gamedevltd.wwh",
@@ -749,13 +749,6 @@
      "icon": "https://play-lh.googleusercontent.com/A3vX6NM_pZY-PJ0NE7awYXai8bav5OF7fDlmIF72JCfdaOjW6aL9dI4S64JBY76Ax8UFoehMrdDO9mjoFEjG=s256",
      "genre": "Action",
      "score": 4.5
-    },
-    {
-     "pkg": "com.proximabeta.mf.uamo",
-     "name": "Arena Breakout: Immersiv-FPS",
-     "icon": "https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s256",
-     "genre": "Action",
-     "score": 3.9
     },
     {
      "pkg": "com.pixonic.wwr",
@@ -772,23 +765,23 @@
      "score": 4.2
     },
     {
-     "pkg": "com.criticalforceentertainment.criticalops",
-     "name": "Critical Ops: Multiplayer FPS",
-     "icon": "https://play-lh.googleusercontent.com/ntBQOU8-BJMo8jpcELXb5YhduCZMYbv6G95znTIP83fTWWsFV6oY3V1x2ou9mK8flFTWRITUCIamEcwGzIvaiMA=s256",
+     "pkg": "com.zeptolab.bulletecho.google",
+     "name": "Bullet Echo: Tactical TDS",
+     "icon": "https://play-lh.googleusercontent.com/Rkz2MrSLKuN3EG7odvoj5B025V8V2aL5W-TKGvczmUw1b07SLn8W6-1FEG2ly6izydhm2Nocd1lJhZp008oQwA=s256",
      "genre": "Action",
      "score": 4.4
     },
     {
-     "pkg": "com.epicgames.fortnite",
-     "name": "Fortnite",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbXuJX_knuj_iEdeTlOXknAnAHM1pNknoA36I-KEAEix7lJXRBdgo5Apv-6MuR4mSKTcLURLXfWvi9OqwF9xPodbHM12xBr=s256",
+     "pkg": "com.proximabeta.mf.uamo",
+     "name": "Arena Breakout: Immersiv-FPS",
+     "icon": "https://play-lh.googleusercontent.com/vL-xYJhmXTiaQewThy9DMHkk_zdtSHqKcRDp8iYip6C-OB764enYRA1CrmHSRoW1rsAEkyJT5a8By3ADMbd5=s256",
      "genre": "Action",
-     "score": 4.7
+     "score": 3.9
     },
     {
-     "pkg": "com.zeptolab.bulletecho.google",
-     "name": "Bullet Echo: Tactical TDS",
-     "icon": "https://play-lh.googleusercontent.com/Rkz2MrSLKuN3EG7odvoj5B025V8V2aL5W-TKGvczmUw1b07SLn8W6-1FEG2ly6izydhm2Nocd1lJhZp008oQwA=s256",
+     "pkg": "com.criticalforceentertainment.criticalops",
+     "name": "Critical Ops: Multiplayer FPS",
+     "icon": "https://play-lh.googleusercontent.com/ntBQOU8-BJMo8jpcELXb5YhduCZMYbv6G95znTIP83fTWWsFV6oY3V1x2ou9mK8flFTWRITUCIamEcwGzIvaiMA=s256",
      "genre": "Action",
      "score": 4.4
     },
@@ -800,13 +793,6 @@
      "score": 4.8
     },
     {
-     "pkg": "com.blitzteam.battleprime",
-     "name": "Battle Prime: Waffen spiele",
-     "icon": "https://play-lh.googleusercontent.com/Vzp90H_cLZ5ANlXCy5mPDjpUq4Yl9IRojvb9tLfF1Pf8ObJbrekdNFBLfECAqwFxiKqnq0dTuAzLIBOgD0Kz=s256",
-     "genre": "Action",
-     "score": 4.3
-    },
-    {
      "pkg": "com.AlfaBravo.CombatMaster",
      "name": "Combat Master Mobile FPS",
      "icon": "https://play-lh.googleusercontent.com/en3g1dM5nDUEcoeGkSsCkj7BXOU7afvfuas7xUnu-PkQNg9DoiOX-NJFpBPczYXCKkN9IFSA9stBPnyf-cSs=s256",
@@ -814,11 +800,25 @@
      "score": 4.5
     },
     {
-     "pkg": "net.wargaming.wows.blitz",
-     "name": "World of Warships Blitz: Sea",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb-9L86FHZ-1oAOYluQEeaZ9nunlyAssw58Nf-IvDhymAyaQq0wUh-JjcWWmKEpHhBDqKmaAVCi9l5-cDzElQjIygUr2GA=s256",
+     "pkg": "com.blitzteam.battleprime",
+     "name": "Battle Prime: Waffen spiele",
+     "icon": "https://play-lh.googleusercontent.com/Vzp90H_cLZ5ANlXCy5mPDjpUq4Yl9IRojvb9tLfF1Pf8ObJbrekdNFBLfECAqwFxiKqnq0dTuAzLIBOgD0Kz=s256",
      "genre": "Action",
-     "score": 4.2
+     "score": 4.3
+    },
+    {
+     "pkg": "com.miraclegames.farlight84",
+     "name": "Farlight 84",
+     "icon": "https://play-lh.googleusercontent.com/t1F-BjuuQoS-dSRA3Zboa1l46wntO0YlML42_-Fgk8xkPZcRA8R2fQtR0eaSnzKp8HkRmuTihOCqeOTJomLn=s256",
+     "genre": "Action",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.antiherostudios.misfitzgame",
+     "name": "MISFITZ PvP Extraction Shooter",
+     "icon": "https://play-lh.googleusercontent.com/2E7DQTyrsYZPnQK051LaNzV-xstQVyDQAM4U_0EOv43d68FiqVL3Gka2yxk76ZSl4H4tAmV2C-YhqOR0jI3f=s256",
+     "genre": "Action",
+     "score": 0.0
     },
     {
      "pkg": "com.panzerdog.tacticool",
@@ -826,6 +826,13 @@
      "icon": "https://play-lh.googleusercontent.com/592EFRKAPJsXyJjSLtG2yChoWkyR2Klp8TQ6wvbPjQ1mp8_LK_yEN0vfuW5bE6NKqFM4h52zsmpRjIBRXsg5=s256",
      "genre": "Action",
      "score": 4.4
+    },
+    {
+     "pkg": "com.Polyforma.stlk",
+     "name": "STLK: Extraction-Shooter",
+     "icon": "https://play-lh.googleusercontent.com/HbB0eUqSete32Y_cYJVgYE09evB1HtM4Qn3pfHIbiZPzvsPrrpa2dg2-xH2e4e0qcCCE8f74FzHJ8dgR-G5792s=s256",
+     "genre": "Action",
+     "score": 0.0
     },
     {
      "pkg": "com.netease.h75na",
@@ -842,20 +849,6 @@
      "score": 4.1
     },
     {
-     "pkg": "com.antiherostudios.misfitzgame",
-     "name": "MISFITZ PvP Extraction Shooter",
-     "icon": "https://play-lh.googleusercontent.com/2E7DQTyrsYZPnQK051LaNzV-xstQVyDQAM4U_0EOv43d68FiqVL3Gka2yxk76ZSl4H4tAmV2C-YhqOR0jI3f=s256",
-     "genre": "Action",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.Polyforma.stlk",
-     "name": "STLK: Extraction-Shooter",
-     "icon": "https://play-lh.googleusercontent.com/HbB0eUqSete32Y_cYJVgYE09evB1HtM4Qn3pfHIbiZPzvsPrrpa2dg2-xH2e4e0qcCCE8f74FzHJ8dgR-G5792s=s256",
-     "genre": "Action",
-     "score": 0.0
-    },
-    {
      "pkg": "com.godot.hazarddays",
      "name": "Hazard Days: Überlebensspiele",
      "icon": "https://play-lh.googleusercontent.com/KPhXoOkQWYLOvO9i00BJ-3DGjCGygW3GVD-aPZbI8aNXLmig5uMYVHBFlFruEdpyd8Dba3VYUZpjMScPQSjx=s256",
@@ -866,6 +859,13 @@
      "pkg": "extractio.teagames.com",
      "name": "Extract.io",
      "icon": "https://play-lh.googleusercontent.com/R9feboun9ts9WSJbo5EUzBRIb_XuXFWCSysZVDassgJN1PXCwjqkBcd9ZNmxiE0SnBW_JPwgDVmj6-NeD7kJ=s256",
+     "genre": "Action",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.bubblesquid.extractionzero",
+     "name": "Extraction Zero: Loot Shooter",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb7bljQRYxoB1Isn0pMy7BCz1QY-hA8fptBG6_DRj7p2zPw_-VoAnx1Z8Dt_I4A0SxpoL09GDnzVyqqY6Qcp-zvR-9f7E0=s256",
      "genre": "Action",
      "score": 0.0
     },
@@ -890,11 +890,11 @@
      "score": 3.9
     },
     {
-     "pkg": "com.supercell.brawlstars",
-     "name": "Brawl Stars",
-     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
+     "pkg": "com.je.supersus",
+     "name": "Super Sus",
+     "icon": "https://play-lh.googleusercontent.com/tAVkllG0IjoaIwE_NXDo8D7LPPonuyXhaD5JT002E3IM8gk5co26H4oC257MFI_bqhBi9zIMVTwxpQMhm7JFIXQ=s256",
      "genre": "Action",
-     "score": 4.1
+     "score": 4.4
     },
     {
      "pkg": "com.levelinfinite.sgameGlobal",
@@ -904,18 +904,11 @@
      "score": 4.1
     },
     {
-     "pkg": "com.je.supersus",
-     "name": "Super Sus",
-     "icon": "https://play-lh.googleusercontent.com/tAVkllG0IjoaIwE_NXDo8D7LPPonuyXhaD5JT002E3IM8gk5co26H4oC257MFI_bqhBi9zIMVTwxpQMhm7JFIXQ=s256",
+     "pkg": "com.supercell.brawlstars",
+     "name": "Brawl Stars",
+     "icon": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs=s256",
      "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "jp.pokemon.pokemonunite",
-     "name": "Pokémon UNITE",
-     "icon": "https://play-lh.googleusercontent.com/Nk76reilDJP3THrTFjD3uJSU9rV8kGt4fa-g3nBjVjjzV4qHHhGlELCN6G6Vm4hQdbgr2J7UVcPVxRVujWKJ=s256",
-     "genre": "Action",
-     "score": 4.3
+     "score": 4.1
     },
     {
      "pkg": "com.riotgames.league.wildrift",
@@ -925,39 +918,11 @@
      "score": 3.1
     },
     {
-     "pkg": "com.ngame.allstar.eu",
-     "name": "Arena of Valor",
-     "icon": "https://play-lh.googleusercontent.com/1h6ybDTSF5ihGyJRcFOkRglBaOZ79K77mdsCmS8UZZ1fJTXRJxt4IEOaivOuIQ4D06GKVe92z9Yhg_WvcziCAw=s256",
+     "pkg": "jp.pokemon.pokemonunite",
+     "name": "Pokémon UNITE",
+     "icon": "https://play-lh.googleusercontent.com/Nk76reilDJP3THrTFjD3uJSU9rV8kGt4fa-g3nBjVjjzV4qHHhGlELCN6G6Vm4hQdbgr2J7UVcPVxRVujWKJ=s256",
      "genre": "Action",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.bandainamcoent.dbgekishinsquadra",
-     "name": "DRAGON BALL GEKISHIN SQUADRA",
-     "icon": "https://play-lh.googleusercontent.com/TqqdRA7lVJfBWaFa1JSipDIudm-4HmQ5xkp53PB5V4iSGASiGFeF19DWXJrwNthCgHanIfDZ3hNeHuQpVKMqVw=s256",
-     "genre": "Action",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.ucool.heroesarena",
-     "name": "Heroes Arena",
-     "icon": "https://play-lh.googleusercontent.com/KqH4ny14_wY7kZtfRvv3cQbxO44x4UUGkSoNewM2DSTpSiOaP55u9QJFVtegtbWCpZtj5fgC_MptulaV00rx2g=s256",
-     "genre": "Action",
-     "score": 3.6
-    },
-    {
-     "pkg": "com.wolffun.thetanarena",
-     "name": "Thetan Arena: MOBA Survival",
-     "icon": "https://play-lh.googleusercontent.com/ywHTwqfGWzAdNTxL6NkNsue7yMxJEYKA3-G3lfi_8Dk1N3mx27ZQoZkHV5BbpD_e4FtUwoAF7pbcYFDMz0rMRQ=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.rsg.heroesevolved",
-     "name": "Heroes Evolved",
-     "icon": "https://play-lh.googleusercontent.com/dNgP7XNUcBI-bQzTjbX31kOGJNq--LZqjCjUIBi9piUl34KC_xyv1d5z0fpzisEFIudd7rlvnrq7wAMuYi9N=s256",
-     "genre": "Strategie",
-     "score": 4.5
+     "score": 4.3
     },
     {
      "pkg": "com.netease.g78na.gb",
@@ -974,6 +939,41 @@
      "score": 3.6
     },
     {
+     "pkg": "com.rsg.heroesevolved",
+     "name": "Heroes Evolved",
+     "icon": "https://play-lh.googleusercontent.com/dNgP7XNUcBI-bQzTjbX31kOGJNq--LZqjCjUIBi9piUl34KC_xyv1d5z0fpzisEFIudd7rlvnrq7wAMuYi9N=s256",
+     "genre": "Strategie",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.ngame.allstar.eu",
+     "name": "Arena of Valor",
+     "icon": "https://play-lh.googleusercontent.com/1h6ybDTSF5ihGyJRcFOkRglBaOZ79K77mdsCmS8UZZ1fJTXRJxt4IEOaivOuIQ4D06GKVe92z9Yhg_WvcziCAw=s256",
+     "genre": "Action",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.bandainamcoent.dbgekishinsquadra",
+     "name": "DRAGON BALL GEKISHIN SQUADRA",
+     "icon": "https://play-lh.googleusercontent.com/TqqdRA7lVJfBWaFa1JSipDIudm-4HmQ5xkp53PB5V4iSGASiGFeF19DWXJrwNthCgHanIfDZ3hNeHuQpVKMqVw=s256",
+     "genre": "Action",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.indiecode.masters",
+     "name": "Moba-Liga:PvP-Trainer",
+     "icon": "https://play-lh.googleusercontent.com/y5sfQp7TWQnf4ZdtYZXvr2GTKFXXFDdBLlxdTwfrh_zMU2wFnjD5HOiK56sl2hVCBXpjTg0srLhissYaDOOK=s256",
+     "genre": "Strategie",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.ucool.heroesarena",
+     "name": "Heroes Arena",
+     "icon": "https://play-lh.googleusercontent.com/KqH4ny14_wY7kZtfRvv3cQbxO44x4UUGkSoNewM2DSTpSiOaP55u9QJFVtegtbWCpZtj5fgC_MptulaV00rx2g=s256",
+     "genre": "Action",
+     "score": 3.6
+    },
+    {
      "pkg": "com.indiecode.aos",
      "name": "League of Masters: Legend MOBA",
      "icon": "https://play-lh.googleusercontent.com/sUx6DRCdwzPN_UOKbSiQc4egNU5aLZIUix9CA8w7ueOObJSnr-VLwt6JxzlSvWf9-NkIM9nSz0z7fb8VtyWT=s256",
@@ -981,16 +981,23 @@
      "score": 0.0
     },
     {
-     "pkg": "com.welove.slg",
-     "name": "Drei Königreiche: Strategie",
-     "icon": "https://play-lh.googleusercontent.com/et9LkF6n-rog0xFLw2Xbu-EirM5sxvi_TOyobfMgJZUfeHgW6rR_liTZwJRQN5tWYf_gRci8P9ESztCWTzeD2Q=s256",
+     "pkg": "com.hantro.blockblastmaster",
+     "name": "Moba Manager: Esport-Coach",
+     "icon": "https://play-lh.googleusercontent.com/1hlkac01luglAiTsk-IX_3yYFoUhVful8iNgP4w4m_Xs1zQ92GqpRQQ3oBQ_gwWREEmyd1xz7MHAI0nrxET4Xm4=s256",
      "genre": "Strategie",
      "score": 0.0
     },
     {
-     "pkg": "com.hantro.blockblastmaster",
-     "name": "Moba Manager: Esport-Coach",
-     "icon": "https://play-lh.googleusercontent.com/1hlkac01luglAiTsk-IX_3yYFoUhVful8iNgP4w4m_Xs1zQ92GqpRQQ3oBQ_gwWREEmyd1xz7MHAI0nrxET4Xm4=s256",
+     "pkg": "com.wolffun.thetanarena",
+     "name": "Thetan Arena: MOBA Survival",
+     "icon": "https://play-lh.googleusercontent.com/ywHTwqfGWzAdNTxL6NkNsue7yMxJEYKA3-G3lfi_8Dk1N3mx27ZQoZkHV5BbpD_e4FtUwoAF7pbcYFDMz0rMRQ=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.welove.slg",
+     "name": "Drei Königreiche: Strategie",
+     "icon": "https://play-lh.googleusercontent.com/et9LkF6n-rog0xFLw2Xbu-EirM5sxvi_TOyobfMgJZUfeHgW6rR_liTZwJRQN5tWYf_gRci8P9ESztCWTzeD2Q=s256",
      "genre": "Strategie",
      "score": 0.0
     },
@@ -1015,27 +1022,6 @@
    "en": "Racing",
    "games": [
     {
-     "pkg": "com.easygames.race",
-     "name": "Race Master 3D: Auto Rennen",
-     "icon": "https://play-lh.googleusercontent.com/-dgmy1tX42EGfXRFTfSzCmSNbj3KZIdkE6vNS69cVcVUEFMdq_WWHI7Yb2Z9p4-7nym3VXhHIZhXUOmgNrtUIl8=s256",
-     "genre": "Racing",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.fingersoft.hillclimb",
-     "name": "Hill Climb Racing",
-     "icon": "https://play-lh.googleusercontent.com/7YJtBKClRTrPRIO-vm-_GoqAEwob4kQ-wJd0qmUMLdbor5Jxj-IKpsXOj6MQejf2XYN9YE0q6IUgYnu-fcAGIg=s256",
-     "genre": "Racing",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.skgames.trafficrider",
-     "name": "Traffic Rider",
-     "icon": "https://play-lh.googleusercontent.com/Eki6lQF8HawMz0M5pD-4d8g_VV-EybGQSTtsgkhX10F4rU4oHrP6sug9tLsVPFIk0iVe2rwUmFPj7uWRJCZr=s256",
-     "genre": "Racing",
-     "score": 4.4
-    },
-    {
      "pkg": "com.aim.racing",
      "name": "Extreme Car Driving Simulator",
      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaunYgJ9_Y1ECPgcZlknDY0x5Dh6RUQPv5xJ8nXpkD7CVLmSuQihyZqbYMQYKZWSM4A7i8VyC1kwGKK4-3UEgSCDI1efbpp=s256",
@@ -1043,9 +1029,30 @@
      "score": 4.2
     },
     {
-     "pkg": "com.fingersoft.hcr2",
-     "name": "Hill Climb Racing 2",
-     "icon": "https://play-lh.googleusercontent.com/txB7-bJOtbijarGbXMB4hMmwFM3Xp_zyR3esLFMBco2wIGsrodNow8_HZSjKNgHT3GhPdBunMf6Fu_kJmwe57g=s256",
+     "pkg": "com.vectorunit.purple.googleplay",
+     "name": "Beach Buggy Racing",
+     "icon": "https://play-lh.googleusercontent.com/SEYvChlcEIii7XknQ7bZOoznL0HL1WKYCxMDlCs88mhraX1aHMmIrytCcadg8gPGv9Lw5gMc3821KUxFUpFwkQ=s256",
+     "genre": "Racing",
+     "score": 3.9
+    },
+    {
+     "pkg": "com.easygames.race",
+     "name": "Race Master 3D: Auto Rennen",
+     "icon": "https://play-lh.googleusercontent.com/-dgmy1tX42EGfXRFTfSzCmSNbj3KZIdkE6vNS69cVcVUEFMdq_WWHI7Yb2Z9p4-7nym3VXhHIZhXUOmgNrtUIl8=s256",
+     "genre": "Racing",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.skgames.trafficracer",
+     "name": "Traffic Racer",
+     "icon": "https://play-lh.googleusercontent.com/_ejsrjZE5qRla9oF57hoqWuOxHH0GzpxoGNTp9vXGQjcJx2WtXluQ82IWmBXgCS3FuQjGHps6_CNuLadFhCDMQ=s256",
+     "genre": "Racing",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.skgames.trafficrider",
+     "name": "Traffic Rider",
+     "icon": "https://play-lh.googleusercontent.com/Eki6lQF8HawMz0M5pD-4d8g_VV-EybGQSTtsgkhX10F4rU4oHrP6sug9tLsVPFIk0iVe2rwUmFPj7uWRJCZr=s256",
      "genre": "Racing",
      "score": 4.4
     },
@@ -1057,25 +1064,32 @@
      "score": 4.4
     },
     {
-     "pkg": "com.skgames.trafficracer",
-     "name": "Traffic Racer",
-     "icon": "https://play-lh.googleusercontent.com/_ejsrjZE5qRla9oF57hoqWuOxHH0GzpxoGNTp9vXGQjcJx2WtXluQ82IWmBXgCS3FuQjGHps6_CNuLadFhCDMQ=s256",
+     "pkg": "com.MadOut.BIG",
+     "name": "MadOut 2: Autorennspiel Online",
+     "icon": "https://play-lh.googleusercontent.com/2eSb9TG9zaS6IHmc-P8cYoDAGV7rPeOaR6v8OK_t_h3GpsnRgMaQLYPPSldQPJtbcFKC5WjVDvTiVwfwimw4Gw=s256",
      "genre": "Racing",
-     "score": 0.0
+     "score": 4.1
     },
     {
-     "pkg": "com.ea.game.nfs14_row",
-     "name": "Need for Speed: NL Rennsport",
-     "icon": "https://play-lh.googleusercontent.com/oDE3uQuehhsunvS9RbLkT-OoiEGLI42hg5metQxxJzEBqRppVwcgUdA_hzQhQBysH4IFPiT-9PejQlXh-kHKHg=s256",
+     "pkg": "com.fingersoft.hcr2",
+     "name": "Hill Climb Racing 2",
+     "icon": "https://play-lh.googleusercontent.com/txB7-bJOtbijarGbXMB4hMmwFM3Xp_zyR3esLFMBco2wIGsrodNow8_HZSjKNgHT3GhPdBunMf6Fu_kJmwe57g=s256",
+     "genre": "Racing",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.fingersoft.hillclimb",
+     "name": "Hill Climb Racing",
+     "icon": "https://play-lh.googleusercontent.com/7YJtBKClRTrPRIO-vm-_GoqAEwob4kQ-wJd0qmUMLdbor5Jxj-IKpsXOj6MQejf2XYN9YE0q6IUgYnu-fcAGIg=s256",
      "genre": "Racing",
      "score": 4.2
     },
     {
-     "pkg": "com.vectorunit.purple.googleplay",
-     "name": "Beach Buggy Racing",
-     "icon": "https://play-lh.googleusercontent.com/SEYvChlcEIii7XknQ7bZOoznL0HL1WKYCxMDlCs88mhraX1aHMmIrytCcadg8gPGv9Lw5gMc3821KUxFUpFwkQ=s256",
+     "pkg": "com.dogbytegames.offtheroad",
+     "name": "OTR - Offroad Car Driving Game",
+     "icon": "https://play-lh.googleusercontent.com/TuINr8VkC-Nv2Xy9bpsFUsdr0_yq7rKJx3CsQx2RTZomJUJCUnPr63tGfPpPn1cnsOoojEsQ4PZAokzD7t6Mnw=s256",
      "genre": "Racing",
-     "score": 3.9
+     "score": 4.7
     },
     {
      "pkg": "com.rush.xtreme.sports",
@@ -1092,6 +1106,20 @@
      "score": 3.6
     },
     {
+     "pkg": "com.ea.game.nfs14_row",
+     "name": "Need for Speed: NL Rennsport",
+     "icon": "https://play-lh.googleusercontent.com/oDE3uQuehhsunvS9RbLkT-OoiEGLI42hg5metQxxJzEBqRppVwcgUdA_hzQhQBysH4IFPiT-9PejQlXh-kHKHg=s256",
+     "genre": "Racing",
+     "score": 4.2
+    },
+    {
+     "pkg": "air.com.aceviral.motox3m",
+     "name": "Moto X3M Bike Race Game",
+     "icon": "https://play-lh.googleusercontent.com/h4VaVu607Cj-9wIJf8AWuSo_zdMIHHAGldVQV2iGNAtMxuY9lVcVEnndZB5JXOJTG8t3RpcP4QLLP53SvsnZ_A=s256",
+     "genre": "Racing",
+     "score": 4.1
+    },
+    {
      "pkg": "com.topfreegames.bikeracefreeworld",
      "name": "Bike Race：Rennspiele",
      "icon": "https://play-lh.googleusercontent.com/12LtSiIFju0HEbALFBLRssXvz4OYW-n5dNsPF67qgjtmmkX8VRz26TlTKRI-sOST50BK4H2GxMcqSy2bX1aO=s256",
@@ -1099,9 +1127,23 @@
      "score": 4.3
     },
     {
+     "pkg": "com.vectorunit.cobalt.googleplay",
+     "name": "Beach Buggy Racing 2",
+     "icon": "https://play-lh.googleusercontent.com/GtNEtXx-j1BXHsd5TtBBgLuMB2dkJn4hxGkQpReEzV7Kz82f6dhtClEK6a0NG5F8rBkF8zZsiPwO1nNfIRaguLM=s256",
+     "genre": "Racing",
+     "score": 4.4
+    },
+    {
      "pkg": "com.gameloft.android.ANMP.GloftA9HM",
      "name": "Asphalt Legends - Racing Game",
      "icon": "https://play-lh.googleusercontent.com/53ngsanoIl6vcppIwZD2LGMcjT9j5beVN_GakLncwrIr7WjTXYs6lnaSef-zlKmWr2NaaoSmMs1qQjtyXgLnSiw=s256",
+     "genre": "Racing",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.olzhas.carparking.multyplayer2",
+     "name": "Car Parking Multiplayer 2",
+     "icon": "https://play-lh.googleusercontent.com/oCYZs3vR72j0dAo2K2Q7PPQuYg_q_GRUfqwBgWX_tVgh4j4yODpc-JIJUEoe5P5nKZjHDm17Wh1ANNAi6pevWg=s256",
      "genre": "Racing",
      "score": 4.2
     },
@@ -1113,44 +1155,9 @@
      "score": 4.7
     },
     {
-     "pkg": "com.MadOut.BIG",
-     "name": "MadOut 2: Autorennspiel Online",
-     "icon": "https://play-lh.googleusercontent.com/2eSb9TG9zaS6IHmc-P8cYoDAGV7rPeOaR6v8OK_t_h3GpsnRgMaQLYPPSldQPJtbcFKC5WjVDvTiVwfwimw4Gw=s256",
-     "genre": "Racing",
-     "score": 4.1
-    },
-    {
-     "pkg": "air.com.aceviral.motox3m",
-     "name": "Moto X3M Bike Race Game",
-     "icon": "https://play-lh.googleusercontent.com/h4VaVu607Cj-9wIJf8AWuSo_zdMIHHAGldVQV2iGNAtMxuY9lVcVEnndZB5JXOJTG8t3RpcP4QLLP53SvsnZ_A=s256",
-     "genre": "Racing",
-     "score": 4.1
-    },
-    {
      "pkg": "com.tiramisu.driftmax2",
      "name": "Drift Max Pro-Auto Drift Spiel",
      "icon": "https://play-lh.googleusercontent.com/0674BGYV6M_d32EANFI_uSJWQpl0Y0kAj4R4BC_7okQWsNmwEB0YfWdWYY8Y6N9wPEJfaJeRm8kLDgXABwlA=s256",
-     "genre": "Racing",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.olzhas.carparking.multyplayer2",
-     "name": "Car Parking Multiplayer 2",
-     "icon": "https://play-lh.googleusercontent.com/oCYZs3vR72j0dAo2K2Q7PPQuYg_q_GRUfqwBgWX_tVgh4j4yODpc-JIJUEoe5P5nKZjHDm17Wh1ANNAi6pevWg=s256",
-     "genre": "Racing",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.vectorunit.cobalt.googleplay",
-     "name": "Beach Buggy Racing 2",
-     "icon": "https://play-lh.googleusercontent.com/GtNEtXx-j1BXHsd5TtBBgLuMB2dkJn4hxGkQpReEzV7Kz82f6dhtClEK6a0NG5F8rBkF8zZsiPwO1nNfIRaguLM=s256",
-     "genre": "Racing",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.dogbytegames.offtheroad",
-     "name": "OTR - Offroad Car Driving Game",
-     "icon": "https://play-lh.googleusercontent.com/TuINr8VkC-Nv2Xy9bpsFUsdr0_yq7rKJx3CsQx2RTZomJUJCUnPr63tGfPpPn1cnsOoojEsQ4PZAokzD7t6Mnw=s256",
      "genre": "Racing",
      "score": 4.7
     }
@@ -1161,9 +1168,23 @@
    "en": "Football",
    "games": [
     {
+     "pkg": "jp.konami.pesam",
+     "name": "eFootball™",
+     "icon": "https://play-lh.googleusercontent.com/jn-jaGEFUPiu0dBP9O6PjiRk-BCwFFLm0RdeOjLH-qLYjhHJlzNBMgl3Sah24htajj67_fdve-DzGsqmMUx1tqQ=s256",
+     "genre": "Sport",
+     "score": 4.4
+    },
+    {
      "pkg": "com.football.soccer.league",
      "name": "Football League 2027",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZcjHd3Cv2UjIyaNmZI0dZuyPqJW2PWeaCf1G3Ye1MXwq1Z2H3UIcDvzqBshg0RD8rcAd1cf82ZWZNtDXVHezYqvNcwy1kM=s256",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha4bjDaGkHBBiPuabjfA3OE71_MH8toeM14SOVK8XaHyuPNkYaMKxnTuhK9m-l8nPGjWH_S7H_vQaJmOVSqxLTYtbuL03M=s256",
+     "genre": "Sport",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.firsttouchgames.dls7",
+     "name": "Dream League Soccer 2027",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYM_X5FYFFw2swRgZ1pH2VKAO11zUts9XoBwS0g1n8JbAf6TKiUsRZtzaatiUU1667LbFjdpXnu-nbxSMr5afJu9DN8YA=s256",
      "genre": "Sport",
      "score": 4.3
     },
@@ -1182,32 +1203,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.firsttouchgames.dls7",
-     "name": "Dream League Soccer 2027",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYM_X5FYFFw2swRgZ1pH2VKAO11zUts9XoBwS0g1n8JbAf6TKiUsRZtzaatiUU1667LbFjdpXnu-nbxSMr5afJu9DN8YA=s256",
+     "pkg": "com.xten.ufl",
+     "name": "UFL - Fußballspiel 2026",
+     "icon": "https://play-lh.googleusercontent.com/tQota7DjpIQ0z8t7VSnzDV4tDHi3XdmSVXmjYhyDjht8Oh_RoH72SGEWb8rYzdz5bGhdzuEjWtq3TBDfDEeUJ2Y=s256",
      "genre": "Sport",
-     "score": 4.3
-    },
-    {
-     "pkg": "jp.konami.pesam",
-     "name": "eFootball™",
-     "icon": "https://play-lh.googleusercontent.com/jn-jaGEFUPiu0dBP9O6PjiRk-BCwFFLm0RdeOjLH-qLYjhHJlzNBMgl3Sah24htajj67_fdve-DzGsqmMUx1tqQ=s256",
-     "genre": "Sport",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.miniclip.footballstrike",
-     "name": "Football Strike: Online Soccer",
-     "icon": "https://play-lh.googleusercontent.com/y2mjtqXy4fvavDziNtjteAIwq4MEKpHP_SzL5Q8B3-u1pOhx7UzpX_t8gKhqD8nAtoNylBWXdvU44gXXZ4Iu=s256",
-     "genre": "Sport",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.firsttouchgames.story",
-     "name": "Score! Hero",
-     "icon": "https://play-lh.googleusercontent.com/ufqvcHKWB7NVjQ1wLtacnwSj-Jx6PtYuGJtxTp09eGTRtBHSD5Q8gzw-Jq-PBhaH4UXPnUskWfZrMDaGZd8h=s256",
-     "genre": "Sport",
-     "score": 4.3
+     "score": 4.0
     },
     {
      "pkg": "com.masomo.headball2",
@@ -1224,30 +1224,23 @@
      "score": 3.9
     },
     {
-     "pkg": "com.xten.ufl",
-     "name": "UFL - Fußballspiel 2026",
-     "icon": "https://play-lh.googleusercontent.com/tQota7DjpIQ0z8t7VSnzDV4tDHi3XdmSVXmjYhyDjht8Oh_RoH72SGEWb8rYzdz5bGhdzuEjWtq3TBDfDEeUJ2Y=s256",
+     "pkg": "eu.nordeus.topeleven.android",
+     "name": "Top Eleven 2027 Fußballmanager",
+     "icon": "https://play-lh.googleusercontent.com/OhvL-2l0Vj4UsBa1x7zMvmayXbxI2_5Ue-9yHk80U6q84MxeQw2Btj8DuPEysJkI4-YuMBqqGrGBuavx0OPXOGs=s256",
      "genre": "Sport",
-     "score": 4.0
+     "score": 4.4
     },
     {
-     "pkg": "com.firsttouchgames.smp",
-     "name": "Score! Match - PvP Fussball",
-     "icon": "https://play-lh.googleusercontent.com/6da6-O65WJ674kVxvm2ZFrbaygjS-kKiXO6QmVb7wVru9AlPJay90JykpGsHQMQfifes1Ft6J_1M_ykbhRXC=s256",
-     "genre": "Sport",
-     "score": 3.6
-    },
-    {
-     "pkg": "com.miniclip.minifootball",
-     "name": "Mini Football - Fußballspiel",
-     "icon": "https://play-lh.googleusercontent.com/M3vlgdTalXtGbagf85l6DXTwPyjklhmpJo-7t-sSXqCOxTIyFyoHhKQL2Aqj-18CMtOVEdedV3x9QEsiItgTYAA=s256",
+     "pkg": "com.miniclip.footballstrike",
+     "name": "Football Strike: Online Soccer",
+     "icon": "https://play-lh.googleusercontent.com/y2mjtqXy4fvavDziNtjteAIwq4MEKpHP_SzL5Q8B3-u1pOhx7UzpX_t8gKhqD8nAtoNylBWXdvU44gXXZ4Iu=s256",
      "genre": "Sport",
      "score": 4.7
     },
     {
-     "pkg": "eu.nordeus.topeleven.android",
-     "name": "Top Eleven 2027 Fußballmanager",
-     "icon": "https://play-lh.googleusercontent.com/OhvL-2l0Vj4UsBa1x7zMvmayXbxI2_5Ue-9yHk80U6q84MxeQw2Btj8DuPEysJkI4-YuMBqqGrGBuavx0OPXOGs=s256",
+     "pkg": "com.invinciblesstudioltd.soccermanager2025",
+     "name": "Soccer Manager 2027 - Fußball",
+     "icon": "https://play-lh.googleusercontent.com/nx5zgQM8jG6JZwhHVFbyFFl9zt52uk7Y_QGaEUImaQILY5XUEaIsvb2s1cpt799ZlTcUsWZIscjynhCSZ9lZvIk=s256",
      "genre": "Sport",
      "score": 4.4
     },
@@ -1259,23 +1252,44 @@
      "score": 4.6
     },
     {
-     "pkg": "com.miniclip.soccerstars",
-     "name": "Soccer Stars: Football Kick",
-     "icon": "https://play-lh.googleusercontent.com/_C_2LH1Vj75yvTDbLIt8SL2UrdE1M_P4yhfLqNlRsiZRbiZ6ZD2wONXNPk9EbLwliUJImnSHfYbAuyQSxz_3XA=s256",
+     "pkg": "com.firsttouchgames.story",
+     "name": "Score! Hero",
+     "icon": "https://play-lh.googleusercontent.com/ufqvcHKWB7NVjQ1wLtacnwSj-Jx6PtYuGJtxTp09eGTRtBHSD5Q8gzw-Jq-PBhaH4UXPnUskWfZrMDaGZd8h=s256",
      "genre": "Sport",
-     "score": 4.4
+     "score": 4.3
     },
     {
-     "pkg": "com.invinciblesstudioltd.soccermanager2025",
-     "name": "Soccer Manager 2027 - Fußball",
-     "icon": "https://play-lh.googleusercontent.com/nx5zgQM8jG6JZwhHVFbyFFl9zt52uk7Y_QGaEUImaQILY5XUEaIsvb2s1cpt799ZlTcUsWZIscjynhCSZ9lZvIk=s256",
+     "pkg": "jp.konami.wecc",
+     "name": "eFootball™  CHAMPION SQUADS",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbNkvRuHvppoDH0pwK2uTmfoj4YSpROVVBO5rKbcHeIBmsss0PZPRSniyWAr6yJUnBZxHXaskaBLctpXXqYL_7PMxy0y3s=s256",
      "genre": "Sport",
-     "score": 4.4
+     "score": 4.1
     },
     {
-     "pkg": "com.firsttouchgames.mpx",
-     "name": "Ultimate Clash Soccer",
-     "icon": "https://play-lh.googleusercontent.com/4CxLS06kvGA3n7H3G2FOkc2Z1_LysK-QTAik9g6_KzU_9Ao5Igc84_44HFIFPjEpQMetix6ghSoHDA3H-cCnB6c=s256",
+     "pkg": "com.miniclip.minifootball",
+     "name": "Mini Football - Fußballspiel",
+     "icon": "https://play-lh.googleusercontent.com/M3vlgdTalXtGbagf85l6DXTwPyjklhmpJo-7t-sSXqCOxTIyFyoHhKQL2Aqj-18CMtOVEdedV3x9QEsiItgTYAA=s256",
+     "genre": "Sport",
+     "score": 4.7
+    },
+    {
+     "pkg": "football.legacy",
+     "name": "Football Legacy Fußball",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYcOxPghpqQh-81lM8FeRZqX0B-kdljJK0LwqOHm3ocr01kwdLYT0Q2XEqVnpVu9XbGw8U3FhSMoYT0Q4nspFVql7Ubxb01=s256",
+     "genre": "Sport",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.ea.gp.fifaultimate",
+     "name": "EA SPORTS FC™ 27 Companion",
+     "icon": "https://play-lh.googleusercontent.com/xUtrF2Fij5yTQvbg-yvvjTc0XVX1MtV8To0nVfqIuMl-r39jtLUwBflnsUVm2rVEBtlt8E2TPawGnsUo5rMY=s256",
+     "genre": "Sport",
+     "score": 3.2
+    },
+    {
+     "pkg": "com.newstargames.newstarsoccer",
+     "name": "New Star™ Fußball",
+     "icon": "https://play-lh.googleusercontent.com/9YUjIlBjyutUDoq2XSQ1RIH5uG_18ncrv9BwZRPkuk3KKDHW0_RHVF7vyCVPEYLCZnYrNXrL83BZJ_OplzL9rIQ=s256",
      "genre": "Sport",
      "score": 4.4
     },
@@ -1287,18 +1301,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.mage.goalbattle",
-     "name": "Goal Battle - Fußballspiele",
-     "icon": "https://play-lh.googleusercontent.com/EJ0maMhQbmk6tVA7roVn9c1jZhFSqepGQuPtZZdYltljdNRQLM5_uz2V63Fn42wAlvAWd4cIpn79zGUqbIDa=s256",
+     "pkg": "com.monkeyibrow.worldsoccerchamps",
+     "name": "World Soccer Champs",
+     "icon": "https://play-lh.googleusercontent.com/tIe9nxOsuK31JERNTtxeX3J7eskd7Ev-ldWT7gt-e_ERrAM7Y_OgUOSJB_jhizF_mR4tWe5RORs5Ecx9U_eUF1I=s256",
      "genre": "Sport",
      "score": 4.7
-    },
-    {
-     "pkg": "com.ea.gp.fifaultimate",
-     "name": "EA SPORTS FC™ 27 Companion",
-     "icon": "https://play-lh.googleusercontent.com/xUtrF2Fij5yTQvbg-yvvjTc0XVX1MtV8To0nVfqIuMl-r39jtLUwBflnsUVm2rVEBtlt8E2TPawGnsUo5rMY=s256",
-     "genre": "Sport",
-     "score": 3.2
     }
    ]
   },
@@ -1314,6 +1321,20 @@
      "score": 4.5
     },
     {
+     "pkg": "com.catdaddy.nba2km",
+     "name": "NBA 2K Mobile Basketballspiel",
+     "icon": "https://play-lh.googleusercontent.com/zPiD-p3erN8ug8IxSFzj1-miTd_LJYdXF0ioHoy62uRLMgLuu4V0ggxAGTWTn0TewD8XC3LIY6ggIjokmiqE=s256",
+     "genre": "Sport",
+     "score": 4.7
+    },
+    {
+     "pkg": "dev.savassi.hoopscareer",
+     "name": "BallSZN: Basketball-Karriere",
+     "icon": "https://play-lh.googleusercontent.com/kjSwPNbuBx_MR6mXdfQvX5BmeF4Hlpi1z6ni_GmzDQNJRa5nBUYF9QpPSQjYDXr5n8rfepxQhqMEjcQ6IgqTrZg=s256",
+     "genre": "Sport",
+     "score": 0.0
+    },
+    {
      "pkg": "com.miniclip.basketballstars",
      "name": "Basketball Stars: Multiplayer",
      "icon": "https://play-lh.googleusercontent.com/91sjR800OHK6eE6ZX4Du6n9SelSrnWZzgSqKSuj88PUW-yFoBMueQLROB_HTpyOvHpFYM-LHDbRG6Z3uzB80=s256",
@@ -1321,9 +1342,51 @@
      "score": 4.6
     },
     {
+     "pkg": "com.miniclip.minibasketball",
+     "name": "Mini Basketball",
+     "icon": "https://play-lh.googleusercontent.com/G_geckPgl6xk4EWWAnr1pKxQ9HF5tkB90_R7kLJlkIHqBwMHaTYXa-WnddGTEwg9HqFi8TdTP5wKOOfZQeNzkg=s256",
+     "genre": "Sport",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.Helium9Games.TennisArena2021",
+     "name": "Tennis Arena",
+     "icon": "https://play-lh.googleusercontent.com/xBiIImyICOQiDSlRI_B7IscDE5fdT6ApFw1Lwmr68KZ289mSQxobDckdRl63GCdNGUjoljDn0_ITXLxORXtlIAQ=s256",
+     "genre": "Sport",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.dnddream.HeadBasketball",
+     "name": "Head Basketball",
+     "icon": "https://play-lh.googleusercontent.com/EvUxk3qqR-KoZl3vsKV2hto7C4LxA9L6622TkGGy3YcuGJu0W19Fp_n87Cf0IXIVNnQsrVHgaQVHjmY1dy07RMU=s256",
+     "genre": "Sport",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.t2ksports.myteam2k26v2",
+     "name": "NBA 2K26 MyTEAM",
+     "icon": "https://play-lh.googleusercontent.com/0Uad8tn5mLx96mKGwhEicrjs5oQOVWPNExJ3EcGOgUw9AsAPjxdU-1XskjDzxu1oE_Fp90IYQJbC2MuLgUi0=s256",
+     "genre": "Sport",
+     "score": 5.0
+    },
+    {
      "pkg": "com.cg.tennis",
      "name": "Berühr Tennis 3D",
      "icon": "https://play-lh.googleusercontent.com/gSWiJi1wwMOxwrY8aHSG28ojGUm3v-9INBF_J8nXRTNwUTp6TAQaUXx6_D18f_fri2bbzvvRVH8O2tVq5XWKOA=s256",
+     "genre": "Sport",
+     "score": 3.8
+    },
+    {
+     "pkg": "uk.co.yakuto.TableTennisTouch",
+     "name": "Table Tennis Touch",
+     "icon": "https://play-lh.googleusercontent.com/Vp2rEF8nZiuzN0mX7oLIdcHKhnmsDo7r0eKvseHD5OzyHUwuWFlIQ1lB0YNwftasXsSo-TBM83XCbj3-pv39tBI=s256",
+     "genre": "Sport",
+     "score": 3.7
+    },
+    {
+     "pkg": "air.com.sticksports.sticktennis",
+     "name": "Stick Tennis",
+     "icon": "https://play-lh.googleusercontent.com/4Pw1ZW0H8TNyFsR0gMjsDiGJ-Yd7FW1Jzm0EyNBtFoCx-6F1q-ZdHWfZhdzA1DizkHjud_AHlzF5WiKPPaMEfA=s256",
      "genre": "Sport",
      "score": 3.8
     },
@@ -1335,60 +1398,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.miniclip.minibasketball",
-     "name": "Mini Basketball",
-     "icon": "https://play-lh.googleusercontent.com/G_geckPgl6xk4EWWAnr1pKxQ9HF5tkB90_R7kLJlkIHqBwMHaTYXa-WnddGTEwg9HqFi8TdTP5wKOOfZQeNzkg=s256",
-     "genre": "Sport",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.catdaddy.nba2km",
-     "name": "NBA 2K Mobile Basketballspiel",
-     "icon": "https://play-lh.googleusercontent.com/zPiD-p3erN8ug8IxSFzj1-miTd_LJYdXF0ioHoy62uRLMgLuu4V0ggxAGTWTn0TewD8XC3LIY6ggIjokmiqE=s256",
+     "pkg": "games.meteorik.pingpong",
+     "name": "Ping Pong Squad : Tischtennis",
+     "icon": "https://play-lh.googleusercontent.com/yx5oEwsSzfrgMirHqjEStioInGOp-nVLs6l0RBtVng_0yQ5M-QfA2GLDOE8phinUVfcJyg-iL1hJsxInxwd2Vg=s256",
      "genre": "Sport",
      "score": 4.7
-    },
-    {
-     "pkg": "uk.co.yakuto.TableTennisTouch",
-     "name": "Table Tennis Touch",
-     "icon": "https://play-lh.googleusercontent.com/Vp2rEF8nZiuzN0mX7oLIdcHKhnmsDo7r0eKvseHD5OzyHUwuWFlIQ1lB0YNwftasXsSo-TBM83XCbj3-pv39tBI=s256",
-     "genre": "Sport",
-     "score": 3.7
-    },
-    {
-     "pkg": "com.Helium9Games.TennisArena2021",
-     "name": "Tennis Arena",
-     "icon": "https://play-lh.googleusercontent.com/xBiIImyICOQiDSlRI_B7IscDE5fdT6ApFw1Lwmr68KZ289mSQxobDckdRl63GCdNGUjoljDn0_ITXLxORXtlIAQ=s256",
-     "genre": "Sport",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.ninemgames.tennis.google",
-     "name": "Ultimate Tennis",
-     "icon": "https://play-lh.googleusercontent.com/cBf1s5kH7e_AnjjgLaAhfpnmuih0eyPHsIFrCKoZ1KvrTUiM31EAvDuINR7QG17-yRRcVumX--puczZuqNrcEQ=s256",
-     "genre": "Sport",
-     "score": 4.0
-    },
-    {
-     "pkg": "com.quickmagic.kuroko.eu",
-     "name": "Kurokos Basketball: SR",
-     "icon": "https://play-lh.googleusercontent.com/vLbLnxqwb7kFOifrXztP6yAQ8SCXslEPT3O_mcB_WpI3itJgqmaDNOJnCKtRAGEKgVIL2pnK2vtAEFBvpWWPqCU=s256",
-     "genre": "Sport",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.miniclip.minitennis",
-     "name": "Mini Tennis",
-     "icon": "https://play-lh.googleusercontent.com/O_wuQmpUsehSo91IDOUxGTSR0Ox-EgwlG0_mMBbp7aDgYuNkyg6sEaFpuyT0dFAChSbdTi6KWQSa7t9Xx36N=s256",
-     "genre": "Sport",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.t2ksports.myteam2k26v2",
-     "name": "NBA 2K26 MyTEAM",
-     "icon": "https://play-lh.googleusercontent.com/0Uad8tn5mLx96mKGwhEicrjs5oQOVWPNExJ3EcGOgUw9AsAPjxdU-1XskjDzxu1oE_Fp90IYQJbC2MuLgUi0=s256",
-     "genre": "Sport",
-     "score": 5.0
     },
     {
      "pkg": "com.koalitygame.hoopland",
@@ -1398,32 +1412,11 @@
      "score": 5.0
     },
     {
-     "pkg": "air.com.sticksports.sticktennis",
-     "name": "Stick Tennis",
-     "icon": "https://play-lh.googleusercontent.com/4Pw1ZW0H8TNyFsR0gMjsDiGJ-Yd7FW1Jzm0EyNBtFoCx-6F1q-ZdHWfZhdzA1DizkHjud_AHlzF5WiKPPaMEfA=s256",
+     "pkg": "com.quickmagic.kuroko.eu",
+     "name": "Kurokos Basketball: SR",
+     "icon": "https://play-lh.googleusercontent.com/vLbLnxqwb7kFOifrXztP6yAQ8SCXslEPT3O_mcB_WpI3itJgqmaDNOJnCKtRAGEKgVIL2pnK2vtAEFBvpWWPqCU=s256",
      "genre": "Sport",
-     "score": 3.8
-    },
-    {
-     "pkg": "com.Three.Point.Contest.Basketball",
-     "name": "Shooting Hoops Basketballspiel",
-     "icon": "https://play-lh.googleusercontent.com/hxIBcwJpItRT_JfNeg5puM8tt6oKTUktZrBszLju2_cFbLTNtW-9162taMawqZrWAQYNc4xvC30ssyN4huR5Bg=s256",
-     "genre": "Sport",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.greenhorsegames.basketballrivals",
-     "name": "Basketball Rivals: Showdown",
-     "icon": "https://play-lh.googleusercontent.com/QLv6PUQDRaD-68YnEZ0wGDutWqM8TezLhiTo4e8ZoVrv4HZyB5WmpAwrSXf3OslDCVKLxA1p7GlcCSar_EX1=s256",
-     "genre": "Sport",
-     "score": 4.7
-    },
-    {
-     "pkg": "games.meteorik.pingpong",
-     "name": "Ping Pong Squad : Tischtennis",
-     "icon": "https://play-lh.googleusercontent.com/yx5oEwsSzfrgMirHqjEStioInGOp-nVLs6l0RBtVng_0yQ5M-QfA2GLDOE8phinUVfcJyg-iL1hJsxInxwd2Vg=s256",
-     "genre": "Sport",
-     "score": 4.7
+     "score": 0.0
     },
     {
      "pkg": "com.aerilys.basketball.twentyone",
@@ -1433,18 +1426,32 @@
      "score": 4.2
     },
     {
-     "pkg": "com.reboundcg.tennismanager",
-     "name": "Tennis Manager Mobile",
-     "icon": "https://play-lh.googleusercontent.com/WbiuBtcEUrIDw4A5Y8PtIPGYmqnPVhHNI84r9wFik2HO48Dlpt1z972UCSOKdBp_LWPueOP9FY2h_rJk2STo=s256",
+     "pkg": "com.onlinebasketballmanager",
+     "name": "Online Basketball Manager",
+     "icon": "https://play-lh.googleusercontent.com/W8CGJ2KEpBnz_L92_ta9sC6BP8Ip7s_dwEKq81aTMzBvhEtwx--KJ7ybvV7wd7k1cenGf2aM998ZNKZbTHdEC0o=s256",
      "genre": "Sport",
-     "score": 4.3
+     "score": 0.0
     },
     {
-     "pkg": "com.koalitygame.hoopleaguetactics",
-     "name": "Hoop League Tactics",
-     "icon": "https://play-lh.googleusercontent.com/NUgkbFh9qCEuBRtA5DGzsqKYNbUDE4TWH4X8zttYmMqj9mJMGyqvm0Y5sZJr2Kd91icL3KLi6dH4LWrjZaWoVQ=s256",
+     "pkg": "com.ninemgames.tennis.google",
+     "name": "Ultimate Tennis",
+     "icon": "https://play-lh.googleusercontent.com/cBf1s5kH7e_AnjjgLaAhfpnmuih0eyPHsIFrCKoZ1KvrTUiM31EAvDuINR7QG17-yRRcVumX--puczZuqNrcEQ=s256",
      "genre": "Sport",
-     "score": 4.8
+     "score": 4.0
+    },
+    {
+     "pkg": "com.miniclip.minitennis",
+     "name": "Mini Tennis",
+     "icon": "https://play-lh.googleusercontent.com/O_wuQmpUsehSo91IDOUxGTSR0Ox-EgwlG0_mMBbp7aDgYuNkyg6sEaFpuyT0dFAChSbdTi6KWQSa7t9Xx36N=s256",
+     "genre": "Sport",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.Three.Point.Contest.Basketball",
+     "name": "Shooting Hoops Basketballspiel",
+     "icon": "https://play-lh.googleusercontent.com/hxIBcwJpItRT_JfNeg5puM8tt6oKTUktZrBszLju2_cFbLTNtW-9162taMawqZrWAQYNc4xvC30ssyN4huR5Bg=s256",
+     "genre": "Sport",
+     "score": 4.3
     }
    ]
   },
@@ -1453,18 +1460,25 @@
    "en": "Role-playing",
    "games": [
     {
-     "pkg": "com.netmarble.thered",
-     "name": "Vampir",
-     "icon": "https://play-lh.googleusercontent.com/O3AtBJqCPmOHow-d2tskDjwXGWpYpgz2bPEJC5s-FQ1BzmtxnFTQ4h6OTTJ74pyih8KBs78UsTk7w6PAHkbt=s256",
+     "pkg": "com.zigzagame.evertale",
+     "name": "Evertale",
+     "icon": "https://play-lh.googleusercontent.com/9nZjArhTESER-BINXd2CcC8U3PJt4zLBvxSFREu_qA-SBx-V-HmdpCQ6XpNlg5PE41uuwbskSxuPAmAXApdWsA=s256",
      "genre": "Rollenspiele",
-     "score": 2.2
+     "score": 4.7
     },
     {
-     "pkg": "com.hottagames.nte",
-     "name": "NTE: Neverness to Everness",
-     "icon": "https://play-lh.googleusercontent.com/TGl3DdDbi4hty6ooOhEvv_2s5tkpGLbL6derP8y5hK-_Bw--Ve375b08ba9HHQ9ueRpoQ9oye1T_T24BJriLUmw=s256",
+     "pkg": "com.tgc.sky.android",
+     "name": "Sky: Kinder des Lichts",
+     "icon": "https://play-lh.googleusercontent.com/WBrFmea-56AVIz9PT2p0my6axz38cYGa53hZfT2Pz75-mDHlDYo55Qyg_415xOWOBVzydATkMmrdtixpC2wuhg=s256",
      "genre": "Rollenspiele",
-     "score": 4.6
+     "score": 4.5
+    },
+    {
+     "pkg": "com.ragequitgames.evillands",
+     "name": "Evil Lands: Rollenspiel MMORPG",
+     "icon": "https://play-lh.googleusercontent.com/2V_SiKbOvYL48om042BnQ99bYRzIVrTTWy3h82XN-PGqBxOvxsqPf-y04Af8qO6lN9Gc8xi6ILzhNptb3D6pLQ=s256",
+     "genre": "Rollenspiele",
+     "score": 4.2
     },
     {
      "pkg": "com.plarium.raidlegends",
@@ -1481,34 +1495,6 @@
      "score": 4.5
     },
     {
-     "pkg": "com.ea.game.starwarscapital_row",
-     "name": "Star Wars™: Galaxy of Heroes",
-     "icon": "https://play-lh.googleusercontent.com/RXUeJn7Eas8mkAf8KxMxR9NF9zUwWWb5W6u5KntDZUlTND31x6yusb9tGJ4aV40JwU1HxeSA_fHqwxndiRU2Bg=s256",
-     "genre": "Rollenspiele",
-     "score": 4.0
-    },
-    {
-     "pkg": "com.tgc.sky.android",
-     "name": "Sky: Kinder des Lichts",
-     "icon": "https://play-lh.googleusercontent.com/WBrFmea-56AVIz9PT2p0my6axz38cYGa53hZfT2Pz75-mDHlDYo55Qyg_415xOWOBVzydATkMmrdtixpC2wuhg=s256",
-     "genre": "Rollenspiele",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.gryphline.endfield.gp",
-     "name": "Arknights: Endfield",
-     "icon": "https://play-lh.googleusercontent.com/l6FVNa293RykBWy88TqEhUakIcGSC8bRygSnKOBgztln48JX-WzMWnrBAETrKZsxDNC4HhwCsvfle_UI7rBE=s256",
-     "genre": "Rollenspiele",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.com2us.smon.normal.freefull.google.kr.android.common",
-     "name": "Summoners War: Sky Arena",
-     "icon": "https://play-lh.googleusercontent.com/MUCpc9V1KmbWYb2Cv6p3aSVyzBo-uuG_iMPWY0vZSRh9cpDadSM07vaWHJXE6Yrpxj-wH1y55mO6Bo6B3_2k=s256",
-     "genre": "Rollenspiele",
-     "score": 4.0
-    },
-    {
      "pkg": "com.HoYoverse.Nap",
      "name": "Zenless Zone Zero",
      "icon": "https://play-lh.googleusercontent.com/N8j-t_IXvDvqFzN3U_19OJPIyAHHgljwVa7TMyCYpdRXRykalU3HKq9u9oPnzDXEkUOX1yyuX16yuWNDrUC_Uw=s256",
@@ -1523,11 +1509,18 @@
      "score": 4.7
     },
     {
-     "pkg": "com.arkgames.ggplay.tlonglobal",
-     "name": "The Legend of Neverland",
-     "icon": "https://play-lh.googleusercontent.com/cl9yr_Ez5fsQOYFUEE496zSV7QG7JmZbf7zYp4MxVxtF28Ncmmc7tLCyx1fpDi3opefMjp3jo6njeTRgEowQ3oY=s256",
+     "pkg": "com.hottagames.nte",
+     "name": "NTE: Neverness to Everness",
+     "icon": "https://play-lh.googleusercontent.com/TGl3DdDbi4hty6ooOhEvv_2s5tkpGLbL6derP8y5hK-_Bw--Ve375b08ba9HHQ9ueRpoQ9oye1T_T24BJriLUmw=s256",
      "genre": "Rollenspiele",
-     "score": 4.5
+     "score": 4.6
+    },
+    {
+     "pkg": "com.gryphline.endfield.gp",
+     "name": "Arknights: Endfield",
+     "icon": "https://play-lh.googleusercontent.com/l6FVNa293RykBWy88TqEhUakIcGSC8bRygSnKOBgztln48JX-WzMWnrBAETrKZsxDNC4HhwCsvfle_UI7rBE=s256",
+     "genre": "Rollenspiele",
+     "score": 4.4
     },
     {
      "pkg": "com.albiononline",
@@ -1537,11 +1530,25 @@
      "score": 4.6
     },
     {
-     "pkg": "com.ragequitgames.evillands",
-     "name": "Evil Lands: Rollenspiel MMORPG",
-     "icon": "https://play-lh.googleusercontent.com/2V_SiKbOvYL48om042BnQ99bYRzIVrTTWy3h82XN-PGqBxOvxsqPf-y04Af8qO6lN9Gc8xi6ILzhNptb3D6pLQ=s256",
+     "pkg": "com.arkgames.ggplay.tlonglobal",
+     "name": "The Legend of Neverland",
+     "icon": "https://play-lh.googleusercontent.com/cl9yr_Ez5fsQOYFUEE496zSV7QG7JmZbf7zYp4MxVxtF28Ncmmc7tLCyx1fpDi3opefMjp3jo6njeTRgEowQ3oY=s256",
      "genre": "Rollenspiele",
-     "score": 0.0
+     "score": 4.5
+    },
+    {
+     "pkg": "com.pearlabyss.blackdesertm.gl",
+     "name": "Black Desert Mobile",
+     "icon": "https://play-lh.googleusercontent.com/TBB1yIwUQePZjwTcnw8jhUy833w4sJIsyWmKX2VB5CO0umlKNPvC3xh8ll633UuGmAW7WC1NGOyQVmoc3b7q=s256",
+     "genre": "Rollenspiele",
+     "score": 3.6
+    },
+    {
+     "pkg": "com.ea.game.starwarscapital_row",
+     "name": "Star Wars™: Galaxy of Heroes",
+     "icon": "https://play-lh.googleusercontent.com/RXUeJn7Eas8mkAf8KxMxR9NF9zUwWWb5W6u5KntDZUlTND31x6yusb9tGJ4aV40JwU1HxeSA_fHqwxndiRU2Bg=s256",
+     "genre": "Rollenspiele",
+     "score": 4.0
     },
     {
      "pkg": "com.farlightgames.igame.gp",
@@ -1551,32 +1558,32 @@
      "score": 4.4
     },
     {
-     "pkg": "com.pearlabyss.blackdesertm.gl",
-     "name": "Black Desert Mobile",
-     "icon": "https://play-lh.googleusercontent.com/TBB1yIwUQePZjwTcnw8jhUy833w4sJIsyWmKX2VB5CO0umlKNPvC3xh8ll633UuGmAW7WC1NGOyQVmoc3b7q=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.netmarble.raven2",
-     "name": "RAVEN2",
-     "icon": "https://play-lh.googleusercontent.com/hEsBJTaH7At6ftH03ozxXvBxaeIVN_lAdlBIFGZJj-Yhozr7lDJtw4CAPvckCrw1elZZ3dVxx3mVpc7L7uy5_XY=s256",
-     "genre": "Rollenspiele",
-     "score": 3.2
-    },
-    {
-     "pkg": "com.efun.eulqs",
-     "name": "Dragonbound: Wings of Magic",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha4g9xkqkdPWKU9zvGArpRm2ohgY9bczgudySAZgADGkXURcighNWUxJqRRLCX9CQfB_UArZ1rZZLuslDqNimG0goT5xTqK=s256",
+     "pkg": "com.featherweightgames.fx",
+     "name": "Botworld Adventure",
+     "icon": "https://play-lh.googleusercontent.com/ZE6An2olX6T1OfEeFzaPBfmdGfBViWsjq9carmtQuXLbNR46UnkNOiRLxc5II-0NT-GwMMpcoqr6FxHqtKMMDA=s256",
      "genre": "Rollenspiele",
      "score": 4.5
     },
     {
-     "pkg": "com.gameloft.android.ANMP.Gloft5DHM",
-     "name": "Dungeon Hunter 5:  Action RPG",
-     "icon": "https://play-lh.googleusercontent.com/gmrHAdSmgsRvKR54kVcb3EBZ74ujamQL9hFy1IbYMGC7VlJl9GayI1Git8s-c-LynBcBV19OmuQpRQacnPjmiUs=s256",
+     "pkg": "com.com2us.smon.normal.freefull.google.kr.android.common",
+     "name": "Summoners War: Sky Arena",
+     "icon": "https://play-lh.googleusercontent.com/MUCpc9V1KmbWYb2Cv6p3aSVyzBo-uuG_iMPWY0vZSRh9cpDadSM07vaWHJXE6Yrpxj-wH1y55mO6Bo6B3_2k=s256",
      "genre": "Rollenspiele",
      "score": 4.0
+    },
+    {
+     "pkg": "com.earlymorningstudio.vampiresfall2",
+     "name": "Vampire's Fall: Origins RPG",
+     "icon": "https://play-lh.googleusercontent.com/jTIKWWPSykbvJE3_xfR1yrpQgeGH0_LHab5aeu9ie-DbFBSmUCtvOxX0EtOgoVOVqfbo_3wmDV1_eSkFFI_86ek=s256",
+     "genre": "Rollenspiele",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.aigrind.warspear",
+     "name": "Warspear Online (MMORPG, RPG)",
+     "icon": "https://play-lh.googleusercontent.com/vbMAVzWycDuPUYKUWv_UNH86zR3-8mUkFUcqdLwu24BMJd1Sx7B3bAVffm-68NgISeg3UvqQ_v_D9M0OiLWE=s256",
+     "genre": "Rollenspiele",
+     "score": 3.9
     },
     {
      "pkg": "com.namcobandaigames.spmoja010E",
@@ -1586,11 +1593,11 @@
      "score": 4.2
     },
     {
-     "pkg": "com.featherweightgames.fx",
-     "name": "Botworld Adventure",
-     "icon": "https://play-lh.googleusercontent.com/ZE6An2olX6T1OfEeFzaPBfmdGfBViWsjq9carmtQuXLbNR46UnkNOiRLxc5II-0NT-GwMMpcoqr6FxHqtKMMDA=s256",
+     "pkg": "com.asobimo.toramonline",
+     "name": "RPG Toram Online - MMORPG",
+     "icon": "https://play-lh.googleusercontent.com/DsLFbYlkQeah-R6gWYdstbgmy6PwQjVDCvNFfLnV2d2Ki6vYq0ZET2IwSq9PS-rK7aHlvXpPBcSKlSaoH45LHAc=s256",
      "genre": "Rollenspiele",
-     "score": 4.5
+     "score": 4.4
     }
    ]
   },
@@ -1599,25 +1606,11 @@
    "en": "Action RPG & souls-like",
    "games": [
     {
-     "pkg": "com.netmarble.sololv",
-     "name": "Solo Leveling:Arise",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
-     "genre": "Action",
-     "score": 3.9
-    },
-    {
      "pkg": "com.netmarble.mherosgb",
      "name": "MARVEL Future Fight",
      "icon": "https://play-lh.googleusercontent.com/3GARrhpwzq94GwLMJXEKHkDli240kCGRlf0JidALZ-JQakTkA_m-HpujF4ABppHB7Fosl0-8q48QMEO3gBVbng=s256",
      "genre": "Rollenspiele",
      "score": 4.2
-    },
-    {
-     "pkg": "com.ChillyRoom.DungeonShooter",
-     "name": "Soul Knight",
-     "icon": "https://play-lh.googleusercontent.com/TdrboDoMaYLBSq0JssD72M0moyump0kDp8yFlgvWpyVZRUyG_XnpY_R99UPChDo4qg1-PZvVJhs7lXar8cBJ_dU=s256",
-     "genre": "Action",
-     "score": 4.7
     },
     {
      "pkg": "com.plarium.raidlegends",
@@ -1627,13 +1620,6 @@
      "score": 4.6
     },
     {
-     "pkg": "com.blizzard.diablo.immortal",
-     "name": "Diablo Immortal",
-     "icon": "https://play-lh.googleusercontent.com/jC3xodZqgzg7tbfY7cTcv22a435MMKC6qMXJesy7nqJmWUe0XMJKC9h9hegwybBRQqHlxAV5_PVS9rNLyBTYC54=s256",
-     "genre": "Rollenspiele",
-     "score": 4.7
-    },
-    {
      "pkg": "com.asanteegames.magicrampage",
      "name": "Magic Rampage",
      "icon": "https://play-lh.googleusercontent.com/wK5Tiosj8-MSkY-pPEo8GGX49qzeqsaP2s78vbenNcc_BW2ldHIEv_vCWvhjEhy1F8aiOp4IfLTYBzzFmwDI-A=s256",
@@ -1641,39 +1627,25 @@
      "score": 4.7
     },
     {
-     "pkg": "hitzone.anima.spirit.guardians",
-     "name": "Invokers: Titan Legacy",
-     "icon": "https://play-lh.googleusercontent.com/KDktut_NByIwOyaJg7KdOZqRoUfRHYBXn5X9aSiU-1AW84iTFcyxZ1dBPWwUMbyxMR0EQhAGIuttzJ04NhcfSQ=s256",
-     "genre": "Rollenspiele",
-     "score": 4.6
+     "pkg": "com.netmarble.sololv",
+     "name": "Solo Leveling:Arise",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphagEdEi2TTHit81EUiobxYPVqA-xISIZwJu0wFCPmJBeydTe_6QpkmvquxHyuL4x2JZFSvhKWKANb25Aybe6csXZIXUxv4=s256",
+     "genre": "Action",
+     "score": 3.9
     },
     {
-     "pkg": "game.rpg.action.cyber",
-     "name": "Cyberika: Action-Cyberpunk-RPG",
-     "icon": "https://play-lh.googleusercontent.com/ZA3O9Ivn1qX97RQwdantfj1ATRc6KQFos0AkSucw0yPaUTI7ikLwidBnuYXiIsnPJGsvOzMhFuNaNVVY4INH=s256",
-     "genre": "Rollenspiele",
-     "score": 4.5
-    },
-    {
-     "pkg": "fantasy.survival.game.rpg",
-     "name": "Grim Soul: Dark Survival RPG",
-     "icon": "https://play-lh.googleusercontent.com/N4VMTJ0nJAcXIhcOrlVLLx3JvZJqFouzSxVJDMXyBwfhVuh9D-I4-xHYakZeb7-IR7D8NHtOMPzyp-joEg4R=s256",
-     "genre": "Rollenspiele",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.proximabeta.nikke",
-     "name": "GODDESS OF VICTORY: NIKKE",
-     "icon": "https://play-lh.googleusercontent.com/JK5mejs0bVT_9613gCxNfCjRw_m3JiQ4wC8B8Kt471yu7ThFQazVkCLTfPZ81hnenft7ilaE-qSwVGpQT6sEFcY=s256",
-     "genre": "Rollenspiele",
+     "pkg": "com.ChillyRoom.DungeonShooter",
+     "name": "Soul Knight",
+     "icon": "https://play-lh.googleusercontent.com/TdrboDoMaYLBSq0JssD72M0moyump0kDp8yFlgvWpyVZRUyG_XnpY_R99UPChDo4qg1-PZvVJhs7lXar8cBJ_dU=s256",
+     "genre": "Action",
      "score": 4.7
     },
     {
-     "pkg": "com.gameloft.android.ANMP.Gloft5DHM",
-     "name": "Dungeon Hunter 5:  Action RPG",
-     "icon": "https://play-lh.googleusercontent.com/gmrHAdSmgsRvKR54kVcb3EBZ74ujamQL9hFy1IbYMGC7VlJl9GayI1Git8s-c-LynBcBV19OmuQpRQacnPjmiUs=s256",
+     "pkg": "com.blizzard.diablo.immortal",
+     "name": "Diablo Immortal",
+     "icon": "https://play-lh.googleusercontent.com/jC3xodZqgzg7tbfY7cTcv22a435MMKC6qMXJesy7nqJmWUe0XMJKC9h9hegwybBRQqHlxAV5_PVS9rNLyBTYC54=s256",
      "genre": "Rollenspiele",
-     "score": 4.0
+     "score": 4.7
     },
     {
      "pkg": "com.chillyroom.zhmr.gp",
@@ -1690,18 +1662,11 @@
      "score": 4.7
     },
     {
-     "pkg": "com.chillyroom.soulknightprequel",
-     "name": "Soul Knight Prequel",
-     "icon": "https://play-lh.googleusercontent.com/_ZtLnt3bAE63qWeARsu9G76nbVzFKEIt1LrbNKCrtLsCNYmmFTMfNxvDGEajAIGo0cttX-lXzC9y8IBxOgPqYw=s256",
+     "pkg": "com.proximabeta.nikke",
+     "name": "GODDESS OF VICTORY: NIKKE",
+     "icon": "https://play-lh.googleusercontent.com/JK5mejs0bVT_9613gCxNfCjRw_m3JiQ4wC8B8Kt471yu7ThFQazVkCLTfPZ81hnenft7ilaE-qSwVGpQT6sEFcY=s256",
      "genre": "Rollenspiele",
-     "score": 3.0
-    },
-    {
-     "pkg": "com.habby.souls",
-     "name": "SOULS",
-     "icon": "https://play-lh.googleusercontent.com/dHpH6YOhdUl_rBiEcpSZ-qfg_y_6eGLacJQaM4u74mdJA5lEQ_kkhwfey9sZFdsKdRl9Q7r2dcvnJHFISrcF=s256",
-     "genre": "Rollenspiele",
-     "score": 4.2
+     "score": 4.7
     },
     {
      "pkg": "com.goatgames.dhs.gb.gp",
@@ -1711,18 +1676,46 @@
      "score": 4.3
     },
     {
-     "pkg": "com.eapublishing.dhsw.paid",
-     "name": "Shadow Hunter: Offline Premium",
-     "icon": "https://play-lh.googleusercontent.com/-32RAQJYWTdHdGFv3G8517GVPD7rqF6Nf-E4CEAe8gZoZVMf8Dg4P6HqddY1PNiVRiJS-7cb3xX-Q2ILKD_tb7I=s256",
-     "genre": "Action",
+     "pkg": "com.Roika.Darkrise",
+     "name": "Darkrise - Pixel Action RPG",
+     "icon": "https://play-lh.googleusercontent.com/_gHoFeGegGK0wRUsKIoGVy8zxD_Fw73mZFPPU6kqCp3yhsSg3EHLXqhUDt_RbjOLrgbPs6vdky0E5xbWNkaw=s256",
+     "genre": "Rollenspiele",
      "score": 4.6
     },
     {
-     "pkg": "com.direlight.grimvalor",
-     "name": "Grimvalor",
-     "icon": "https://play-lh.googleusercontent.com/tmqYYlC24al1w_26rbKLfTS--DcpRJxsJqJOuyHtH2ju_VyC9qZFdl5I-aM9smzLWNfEScCjxybWTOOJxJsULkg=s256",
+     "pkg": "com.nspgames.dungeonslasher",
+     "name": "Dungeon Slasher: Action RPG",
+     "icon": "https://play-lh.googleusercontent.com/gitXWJacp-Ca6TVG4p-qbbDub8BQADhd15r408ApFcM0kbAUqpcz-zqsnR4CZkDN_F-BB1VFwh1q-UM4V5ig=s256",
      "genre": "Action",
-     "score": 4.6
+     "score": 4.4
+    },
+    {
+     "pkg": "grid.crawler.free.offline.rpg.games.dungeon.ward",
+     "name": "Dungeon Ward - offline RPG",
+     "icon": "https://play-lh.googleusercontent.com/1mlFyCFrCzSjUHrclwbhwLvbCqAdsvWHCVQdlal49QNO71THCHvi3175by_LZQJ3UiqNuoCxvg1a9sBpehko=s256",
+     "genre": "Rollenspiele",
+     "score": 4.5
+    },
+    {
+     "pkg": "fantasy.survival.game.rpg",
+     "name": "Grim Soul: Dark Survival RPG",
+     "icon": "https://play-lh.googleusercontent.com/N4VMTJ0nJAcXIhcOrlVLLx3JvZJqFouzSxVJDMXyBwfhVuh9D-I4-xHYakZeb7-IR7D8NHtOMPzyp-joEg4R=s256",
+     "genre": "Rollenspiele",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.ANU.TitanSouls",
+     "name": "Titan Soul: Action RPG Offline",
+     "icon": "https://play-lh.googleusercontent.com/1gowbJwDO8Y23HWegvSIeoXPqJHIWuwShC7ihyyqqs_lEkmHVzoT-a2uUPuEyqozkqmwavTnpoeUMmZ_54D43w=s256",
+     "genre": "Rollenspiele",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.chillyroom.soulknightprequel",
+     "name": "Soul Knight Prequel",
+     "icon": "https://play-lh.googleusercontent.com/_ZtLnt3bAE63qWeARsu9G76nbVzFKEIt1LrbNKCrtLsCNYmmFTMfNxvDGEajAIGo0cttX-lXzC9y8IBxOgPqYw=s256",
+     "genre": "Rollenspiele",
+     "score": 3.0
     },
     {
      "pkg": "com.Redeev.Oniro",
@@ -1732,11 +1725,25 @@
      "score": 4.3
     },
     {
-     "pkg": "com.Roika.Darkrise",
-     "name": "Darkrise - Pixel Action RPG",
-     "icon": "https://play-lh.googleusercontent.com/_gHoFeGegGK0wRUsKIoGVy8zxD_Fw73mZFPPU6kqCp3yhsSg3EHLXqhUDt_RbjOLrgbPs6vdky0E5xbWNkaw=s256",
+     "pkg": "game.rpg.action.cyber",
+     "name": "Cyberika: Action-Cyberpunk-RPG",
+     "icon": "https://play-lh.googleusercontent.com/ZA3O9Ivn1qX97RQwdantfj1ATRc6KQFos0AkSucw0yPaUTI7ikLwidBnuYXiIsnPJGsvOzMhFuNaNVVY4INH=s256",
      "genre": "Rollenspiele",
-     "score": 4.6
+     "score": 4.5
+    },
+    {
+     "pkg": "com.gameloft.android.ANMP.Gloft5DHM",
+     "name": "Dungeon Hunter 5:  Action RPG",
+     "icon": "https://play-lh.googleusercontent.com/gmrHAdSmgsRvKR54kVcb3EBZ74ujamQL9hFy1IbYMGC7VlJl9GayI1Git8s-c-LynBcBV19OmuQpRQacnPjmiUs=s256",
+     "genre": "Rollenspiele",
+     "score": 4.0
+    },
+    {
+     "pkg": "com.habby.souls",
+     "name": "SOULS",
+     "icon": "https://play-lh.googleusercontent.com/dHpH6YOhdUl_rBiEcpSZ-qfg_y_6eGLacJQaM4u74mdJA5lEQ_kkhwfey9sZFdsKdRl9Q7r2dcvnJHFISrcF=s256",
+     "genre": "Rollenspiele",
+     "score": 4.2
     }
    ]
   },
@@ -1752,13 +1759,6 @@
      "score": 4.1
     },
     {
-     "pkg": "com.bandainamcogames.dbzdokkanww",
-     "name": "DRAGON BALL Z DOKKAN BATTLE",
-     "icon": "https://play-lh.googleusercontent.com/Ocriolf6VBkbevJE5xWma3bD3suVqdWQGjlbrITwutUtTxzQlBtbWko5qOBWR-tK6qEwXm9YKoQuE3A6dRZE=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
      "pkg": "com.arkgames.ggplay.tlonglobal",
      "name": "The Legend of Neverland",
      "icon": "https://play-lh.googleusercontent.com/cl9yr_Ez5fsQOYFUEE496zSV7QG7JmZbf7zYp4MxVxtF28Ncmmc7tLCyx1fpDi3opefMjp3jo6njeTRgEowQ3oY=s256",
@@ -1766,25 +1766,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.proximabeta.nikke",
-     "name": "GODDESS OF VICTORY: NIKKE",
-     "icon": "https://play-lh.googleusercontent.com/JK5mejs0bVT_9613gCxNfCjRw_m3JiQ4wC8B8Kt471yu7ThFQazVkCLTfPZ81hnenft7ilaE-qSwVGpQT6sEFcY=s256",
+     "pkg": "com.bilibilihk.jujutsuphanparagp",
+     "name": "Jujutsu Kaisen Phantom Parade",
+     "icon": "https://play-lh.googleusercontent.com/_3JFCRzaFgARkff2H4q_1FH4qusQsEyeBVo_uRUrK7gpPKFON8_VJqXc5IpJQ0ho57StJ4Z6AFqGsrlO7fnhIVw=s256",
      "genre": "Rollenspiele",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.klab.bleach",
-     "name": "Bleach:Brave Souls Anime Games",
-     "icon": "https://play-lh.googleusercontent.com/Jw-sV1r5FEu9y6_2fa_PaizDHHC3VlMlMeP0uTv8_q4hTnhe2_TAIJtBNp_9oHvoOZIGNWvrDSN5qIt8Xnjd=s256",
-     "genre": "Action",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.namcobandaigames.spmoja010E",
-     "name": "ONE PIECE TREASURE CRUISE-RPG",
-     "icon": "https://play-lh.googleusercontent.com/2CGeR8y9DKFm45pXMISlzGI0Jbteh6CbUjnD7yfnAt40cx2eE2JhQrNvMclanCnl-4TIejjDuz9Iq1l-y9NdhJI=s256",
-     "genre": "Rollenspiele",
-     "score": 4.2
+     "score": 3.0
     },
     {
      "pkg": "com.stove.epic7.google",
@@ -1794,25 +1780,11 @@
      "score": 4.3
     },
     {
-     "pkg": "com.nexon.bluearchive",
-     "name": "Blue Archive",
-     "icon": "https://play-lh.googleusercontent.com/vlVAv0UGD-knTIap84gJDkKZlnZjzhgYdAU3W6mRVkzIjc-rxtRcy5EHud3Om2haqzqW9-73AjYnYiuSluy39S4=s256",
+     "pkg": "com.proximabeta.nikke",
+     "name": "GODDESS OF VICTORY: NIKKE",
+     "icon": "https://play-lh.googleusercontent.com/JK5mejs0bVT_9613gCxNfCjRw_m3JiQ4wC8B8Kt471yu7ThFQazVkCLTfPZ81hnenft7ilaE-qSwVGpQT6sEFcY=s256",
      "genre": "Rollenspiele",
-     "score": 3.0
-    },
-    {
-     "pkg": "com.zloong.eu.dr.gp",
-     "name": "Dragon Raja: Anime MMORPG",
-     "icon": "https://play-lh.googleusercontent.com/izEO6LwfLaiVXk_ixqPGBOXc2v5p7R-sSoSk593eY59HjN0l1GQipYc7ayQO6o_u2CCa_lUfdZAlwsvgMHE0LDc=s256",
-     "genre": "Rollenspiele",
-     "score": 3.9
-    },
-    {
-     "pkg": "com.lunime.gachastoryvncreator",
-     "name": "Gacha Story - VN Creator",
-     "icon": "https://play-lh.googleusercontent.com/neDvPksBcLQInhWNDoF-feZdsvbPhY4W2Jwl4XD8mw6DK1DQQZ73Z-r5xy8bWBsNGET7y9gHE40VSYyiPq8PqA=s256",
-     "genre": "Rollenspiele",
-     "score": 4.0
+     "score": 4.7
     },
     {
      "pkg": "com.GacoGames.EC2",
@@ -1822,11 +1794,60 @@
      "score": 4.6
     },
     {
+     "pkg": "com.moonton.mobilehero",
+     "name": "Mobile Legends: Adventure",
+     "icon": "https://play-lh.googleusercontent.com/k7ofHD5tbpFP2UNGfkL_d6Wo2n2lkfVtvHDSH86MuR_SskXCaneVhYghDoMJSXuc35VGwTaqlIHCE5lE4KNy=s256",
+     "genre": "Rollenspiele",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.klab.bleach",
+     "name": "Bleach:Brave Souls Anime Games",
+     "icon": "https://play-lh.googleusercontent.com/Jw-sV1r5FEu9y6_2fa_PaizDHHC3VlMlMeP0uTv8_q4hTnhe2_TAIJtBNp_9oHvoOZIGNWvrDSN5qIt8Xnjd=s256",
+     "genre": "Action",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.nexon.bluearchive",
+     "name": "Blue Archive",
+     "icon": "https://play-lh.googleusercontent.com/vlVAv0UGD-knTIap84gJDkKZlnZjzhgYdAU3W6mRVkzIjc-rxtRcy5EHud3Om2haqzqW9-73AjYnYiuSluy39S4=s256",
+     "genre": "Rollenspiele",
+     "score": 3.0
+    },
+    {
+     "pkg": "com.namcobandaigames.spmoja010E",
+     "name": "ONE PIECE TREASURE CRUISE-RPG",
+     "icon": "https://play-lh.googleusercontent.com/2CGeR8y9DKFm45pXMISlzGI0Jbteh6CbUjnD7yfnAt40cx2eE2JhQrNvMclanCnl-4TIejjDuz9Iq1l-y9NdhJI=s256",
+     "genre": "Rollenspiele",
+     "score": 4.2
+    },
+    {
+     "pkg": "com.lunime.gachastoryvncreator",
+     "name": "Gacha Story - VN Creator",
+     "icon": "https://play-lh.googleusercontent.com/neDvPksBcLQInhWNDoF-feZdsvbPhY4W2Jwl4XD8mw6DK1DQQZ73Z-r5xy8bWBsNGET7y9gHE40VSYyiPq8PqA=s256",
+     "genre": "Rollenspiele",
+     "score": 4.0
+    },
+    {
      "pkg": "com.bandainamcoent.tensuramrkww",
      "name": "SLIME-ISEKAI Memories：TenSura",
      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaZt8Ev0gh0fYKmuVBpQ4KHV-tXpJhyRvzw1paavnSZteJyt4xC5QuBPlMjZfKDER-ax8y2W0cDaCFszLRf3ffsA24O37Fq=s256",
      "genre": "Rollenspiele",
      "score": 4.5
+    },
+    {
+     "pkg": "com.zloong.eu.dr.gp",
+     "name": "Dragon Raja: Anime MMORPG",
+     "icon": "https://play-lh.googleusercontent.com/izEO6LwfLaiVXk_ixqPGBOXc2v5p7R-sSoSk593eY59HjN0l1GQipYc7ayQO6o_u2CCa_lUfdZAlwsvgMHE0LDc=s256",
+     "genre": "Rollenspiele",
+     "score": 3.9
+    },
+    {
+     "pkg": "jp.goodsmile.grandsummonersglobal_android",
+     "name": "Grand Summoners - Anime RPG",
+     "icon": "https://play-lh.googleusercontent.com/8w0JgQF9mId2AqIY9H28o__SAVNDf9J0L6lg1a86cOUq0UQckU07LkGA0h3K7AHPmmyIvwB7GKTMkPBDYQt2rRk=s256",
+     "genre": "Rollenspiele",
+     "score": 4.0
     },
     {
      "pkg": "air.com.lunime.gachaworld",
@@ -1836,11 +1857,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.rayark.sdorica",
-     "name": "Sdorica: Gacha RPG",
-     "icon": "https://play-lh.googleusercontent.com/MUbNwxxeZC8avM1BEeCCy8mI5n_kB4d8Eu7ikWF_xj3xwn-LSC6-5rtZdqHcNr-MBY37gXWJZAT6XIUKHLguWQ=s256",
+     "pkg": "com.f5.battlezonesaga",
+     "name": "Battlezone Saga: Gacha Diva",
+     "icon": "https://play-lh.googleusercontent.com/GU7DnpY8NaYOgRq91bMSZupk2im54snc5MxWrilmExe2VCcdcQVjZuk2ucBDjVA9iCjbaoTqvB9LCdQ8ZOrpXCU=s256",
      "genre": "Rollenspiele",
-     "score": 4.5
+     "score": 0.0
     },
     {
      "pkg": "com.pchk.ht",
@@ -1850,16 +1871,16 @@
      "score": 0.0
     },
     {
+     "pkg": "com.rayark.sdorica",
+     "name": "Sdorica: Gacha RPG",
+     "icon": "https://play-lh.googleusercontent.com/MUbNwxxeZC8avM1BEeCCy8mI5n_kB4d8Eu7ikWF_xj3xwn-LSC6-5rtZdqHcNr-MBY37gXWJZAT6XIUKHLguWQ=s256",
+     "genre": "Rollenspiele",
+     "score": 4.5
+    },
+    {
      "pkg": "com.elraverse.black.seven.myth.gacha.isekai",
      "name": "Black Seven Waifu Gacha Isekai",
      "icon": "https://play-lh.googleusercontent.com/h5GbdmgJOAH03gTrW8Ii9e7p_ZHiqvdVEgFjuGVrCrwkpLtzhQLx-dYcUPA1msUrh4UlcErGL5-AYL44ZVb-Hg=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.f5.battlezonesaga",
-     "name": "Battlezone Saga: Gacha Diva",
-     "icon": "https://play-lh.googleusercontent.com/GU7DnpY8NaYOgRq91bMSZupk2im54snc5MxWrilmExe2VCcdcQVjZuk2ucBDjVA9iCjbaoTqvB9LCdQ8ZOrpXCU=s256",
      "genre": "Rollenspiele",
      "score": 0.0
     },
@@ -1869,20 +1890,6 @@
      "icon": "https://play-lh.googleusercontent.com/BFFbfb_ytnhGfL-CRyl6KuKU9XxN6eFL6h3XOqASO7JlXmK3wbDH95F_8pwdJKqpA0EYl3JUEs2NHltszo6UgA=s256",
      "genre": "Abenteuer",
      "score": 4.1
-    },
-    {
-     "pkg": "com.nicowavelab.gachaandgacha",
-     "name": "Gacha&Gacha",
-     "icon": "https://play-lh.googleusercontent.com/FYJUTj5vtBUS0bKoIw9zpYBjNEe8am1xpLn2bukAtLkUPWOvZIoGBm3-6h6aTHKuES5UmTKZ9f-nQbaDSpqi2bg=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.lanternband.game",
-     "name": "Lantern Legends: Helden-RPG",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZrVRIcevoJep0ZGe2QeIKRb3YB7D68BPYodtP0rs9B1YTt7Ms3yDlilSGyDnafewcRG_eu0uc68hVX2Xf9IyPGptC_Ir4=s256",
-     "genre": "Rollenspiele",
-     "score": 0.0
     }
    ]
   },
@@ -1891,20 +1898,6 @@
    "en": "Open world",
    "games": [
     {
-     "pkg": "com.miHoYo.GenshinImpact",
-     "name": "Genshin Impact",
-     "icon": "https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s256",
-     "genre": "Abenteuer",
-     "score": 3.4
-    },
-    {
-     "pkg": "com.gameloft.android.ANMP.GloftGGHM",
-     "name": "Gangstar Vegas - mafia game",
-     "icon": "https://play-lh.googleusercontent.com/Uh3nhzRkvG5TU7wHHzNDgA5v_joi2P3KK5B6DjMdM3XEEUBZ5sS04jDsof879aX8D4Ezhn1Gy2S00woqj8f1yw=s256",
-     "genre": "Action",
-     "score": 4.3
-    },
-    {
      "pkg": "com.x.aniimos",
      "name": "Aniimo",
      "icon": "https://play-lh.googleusercontent.com/QSRvkun9_MMFiAKzDu2IQAI0BKy-JTlqZk2_AWh5ywA4ioI9BsYZQ222NAFHZKluaJI3iIhqtUHqFwCrofzd=s256",
@@ -1912,18 +1905,11 @@
      "score": 4.8
     },
     {
-     "pkg": "com.hottagames.nte",
-     "name": "NTE: Neverness to Everness",
-     "icon": "https://play-lh.googleusercontent.com/TGl3DdDbi4hty6ooOhEvv_2s5tkpGLbL6derP8y5hK-_Bw--Ve375b08ba9HHQ9ueRpoQ9oye1T_T24BJriLUmw=s256",
-     "genre": "Rollenspiele",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.netease.yysls",
-     "name": "Where Winds Meet",
-     "icon": "https://play-lh.googleusercontent.com/374Q5GLONgIy3k91Ghtef8p-BGVg4naIDsmlTJ8eqYQIAEHhY2A15WUfq8oCpXbnfddedT_T64nIy2zLEQxk=s256",
-     "genre": "Action",
-     "score": 4.6
+     "pkg": "com.miHoYo.GenshinImpact",
+     "name": "Genshin Impact",
+     "icon": "https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s256",
+     "genre": "Abenteuer",
+     "score": 3.4
     },
     {
      "pkg": "com.kurogame.wutheringwaves.global",
@@ -1933,11 +1919,11 @@
      "score": 4.4
     },
     {
-     "pkg": "com.gameloft.android.ANMP.GloftOLHM",
-     "name": "Gangstar New Orleans",
-     "icon": "https://play-lh.googleusercontent.com/y45EIYtNPk-KN-LleOI9ZNvBoqzT3cnvx-1KPO0A6Ff88PZPfofb_icA1_PURsi1juNUfDE-DrVBh_NSG-gsXA=s256",
-     "genre": "Rollenspiele",
-     "score": 4.1
+     "pkg": "com.gameloft.android.ANMP.GloftGGHM",
+     "name": "Gangstar Vegas - mafia game",
+     "icon": "https://play-lh.googleusercontent.com/Uh3nhzRkvG5TU7wHHzNDgA5v_joi2P3KK5B6DjMdM3XEEUBZ5sS04jDsof879aX8D4Ezhn1Gy2S00woqj8f1yw=s256",
+     "genre": "Action",
+     "score": 4.3
     },
     {
      "pkg": "com.Grand.Napal",
@@ -1947,53 +1933,32 @@
      "score": 3.9
     },
     {
+     "pkg": "com.gameloft.android.ANMP.GloftOLHM",
+     "name": "Gangstar New Orleans",
+     "icon": "https://play-lh.googleusercontent.com/y45EIYtNPk-KN-LleOI9ZNvBoqzT3cnvx-1KPO0A6Ff88PZPfofb_icA1_PURsi1juNUfDE-DrVBh_NSG-gsXA=s256",
+     "genre": "Rollenspiele",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.netease.yysls",
+     "name": "Where Winds Meet",
+     "icon": "https://play-lh.googleusercontent.com/374Q5GLONgIy3k91Ghtef8p-BGVg4naIDsmlTJ8eqYQIAEHhY2A15WUfq8oCpXbnfddedT_T64nIy2zLEQxk=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.hottagames.nte",
+     "name": "NTE: Neverness to Everness",
+     "icon": "https://play-lh.googleusercontent.com/TGl3DdDbi4hty6ooOhEvv_2s5tkpGLbL6derP8y5hK-_Bw--Ve375b08ba9HHQ9ueRpoQ9oye1T_T24BJriLUmw=s256",
+     "genre": "Rollenspiele",
+     "score": 4.6
+    },
+    {
      "pkg": "com.albiononline",
      "name": "Albion Online",
      "icon": "https://play-lh.googleusercontent.com/aD5_k-I2kBPCp_rfpVgTComICbSXH6VBDjQFYek_JeZ_1jDgSAMSNn7Cow4ZsiZ1bEL_-nOOh62Oo_J9B4dMIoc=s256",
      "genre": "Rollenspiele",
      "score": 4.6
-    },
-    {
-     "pkg": "com.netmarble.raven2",
-     "name": "RAVEN2",
-     "icon": "https://play-lh.googleusercontent.com/hEsBJTaH7At6ftH03ozxXvBxaeIVN_lAdlBIFGZJj-Yhozr7lDJtw4CAPvckCrw1elZZ3dVxx3mVpc7L7uy5_XY=s256",
-     "genre": "Rollenspiele",
-     "score": 3.2
-    },
-    {
-     "pkg": "com.featherweightgames.fx",
-     "name": "Botworld Adventure",
-     "icon": "https://play-lh.googleusercontent.com/ZE6An2olX6T1OfEeFzaPBfmdGfBViWsjq9carmtQuXLbNR46UnkNOiRLxc5II-0NT-GwMMpcoqr6FxHqtKMMDA=s256",
-     "genre": "Rollenspiele",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.tencent.cosg",
-     "name": "Undawn",
-     "icon": "https://play-lh.googleusercontent.com/n1lmlKbq1lI8Oyi_T0TGAdbBYickrZQFmsnZaK21XGy9GAJqMUsgnz6nGZjeT5OgVh8TKksiFBhZLgrgaDIOLA=s256",
-     "genre": "Rollenspiele",
-     "score": 3.6
-    },
-    {
-     "pkg": "com.global.sea.slmmo",
-     "name": "Soul Land: Awakening World",
-     "icon": "https://play-lh.googleusercontent.com/kdvUad1pyAEOXrQiszZW5bRReq22bB-EIBcWCOq-3gGnrs4wS9XawlNreioCLfbjNxvKH7LkbIdTDccj_OzP=s256",
-     "genre": "Rollenspiele",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.jagex.oldscape.android",
-     "name": "Old School RuneScape",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYFGC-qUFbQGeky1FKDK_RNG_wlqrR-XqLx_rDV9bdRQnOm6gK_BNxKPgk-82J-axz7Z86gV5f2TA_vl4LwvPfhh236Xw=s256",
-     "genre": "Abenteuer",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.yoozoogames.fwgame",
-     "name": "Forsaken World: Gods&Demons",
-     "icon": "https://play-lh.googleusercontent.com/tYpfZON_LjEQN3ACSWV4UJikDQ5wvOZoRoSZofIiyAvX5gv-zLBBGNECkUhgLvsuvKuvZ2TrZ3LV-lr_gIfSdA=s256",
-     "genre": "Rollenspiele",
-     "score": 4.1
     },
     {
      "pkg": "com.rockstargames.gtasa",
@@ -2003,6 +1968,41 @@
      "score": 4.1
     },
     {
+     "pkg": "com.featherweightgames.fx",
+     "name": "Botworld Adventure",
+     "icon": "https://play-lh.googleusercontent.com/ZE6An2olX6T1OfEeFzaPBfmdGfBViWsjq9carmtQuXLbNR46UnkNOiRLxc5II-0NT-GwMMpcoqr6FxHqtKMMDA=s256",
+     "genre": "Rollenspiele",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.jagex.oldscape.android",
+     "name": "Old School RuneScape",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYFGC-qUFbQGeky1FKDK_RNG_wlqrR-XqLx_rDV9bdRQnOm6gK_BNxKPgk-82J-axz7Z86gV5f2TA_vl4LwvPfhh236Xw=s256",
+     "genre": "Abenteuer",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.kakaogames.gbod",
+     "name": "ODIN:VALHALLA RISING",
+     "icon": "https://play-lh.googleusercontent.com/h5wPvgrgG9YCC7XCIHtGVjBCl8JTKS9gTm9qOr3aKjjGGSV3pRqQMgSV2MsqhZS2eIfXPvnVnOSmaow6L4pmBg=s256",
+     "genre": "Rollenspiele",
+     "score": 3.7
+    },
+    {
+     "pkg": "com.global.sea.slmmo",
+     "name": "Soul Land: Awakening World",
+     "icon": "https://play-lh.googleusercontent.com/kdvUad1pyAEOXrQiszZW5bRReq22bB-EIBcWCOq-3gGnrs4wS9XawlNreioCLfbjNxvKH7LkbIdTDccj_OzP=s256",
+     "genre": "Rollenspiele",
+     "score": 4.7
+    },
+    {
+     "pkg": "com.netmarble.raven2",
+     "name": "RAVEN2",
+     "icon": "https://play-lh.googleusercontent.com/hEsBJTaH7At6ftH03ozxXvBxaeIVN_lAdlBIFGZJj-Yhozr7lDJtw4CAPvckCrw1elZZ3dVxx3mVpc7L7uy5_XY=s256",
+     "genre": "Rollenspiele",
+     "score": 3.2
+    },
+    {
      "pkg": "com.xxx.rpg.en.an",
      "name": "Echoes of Eternity",
      "icon": "https://play-lh.googleusercontent.com/Uw0dZHKuliGIBKSLGA6VfJrHbSebNV7o7zqv2SNI0sUWzF1B7h4lipg-soFmejOT50-MJ2SkkBNP2cnAjewbMg=s256",
@@ -2010,18 +2010,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.pwrd.pwm",
-     "name": "Perfect World Mobile",
-     "icon": "https://play-lh.googleusercontent.com/Ly2Rz6OkBMt7bwkNNbR7Hsh_TbrQHfkgYAt246iAjQTVisKqEyXfX9rMtaEZwOO3NeiaF6KAqq5ogh7O8lCjOA=s256",
+     "pkg": "com.tencent.cosg",
+     "name": "Undawn",
+     "icon": "https://play-lh.googleusercontent.com/n1lmlKbq1lI8Oyi_T0TGAdbBYickrZQFmsnZaK21XGy9GAJqMUsgnz6nGZjeT5OgVh8TKksiFBhZLgrgaDIOLA=s256",
      "genre": "Rollenspiele",
-     "score": 3.8
-    },
-    {
-     "pkg": "com.lnaz.jlsyen",
-     "name": "Divine W: Perfect Wonderland",
-     "icon": "https://play-lh.googleusercontent.com/_tVIgHAq5L7cZiL83i8mImzlBC388Ma_58AdwJ5ldespRVUsrhRy3E43M_BdlYnNI627qCtYVK2Jub9rnkAoYgY=s256",
-     "genre": "Rollenspiele",
-     "score": 4.4
+     "score": 3.6
     },
     {
      "pkg": "com.aigrind.skylore",
@@ -2029,6 +2022,20 @@
      "icon": "https://play-lh.googleusercontent.com/lBSA8OiPZ7rMEycCVWh7K3C_u0VQtQkKAdI8LxIuZQ5llsoFeMGOVWCi69IJmzw0g7A5J1kSMN-3OLE9Nwqq=s256",
      "genre": "Rollenspiele",
      "score": 4.6
+    },
+    {
+     "pkg": "com.yoozoogames.fwgame",
+     "name": "Forsaken World: Gods&Demons",
+     "icon": "https://play-lh.googleusercontent.com/tYpfZON_LjEQN3ACSWV4UJikDQ5wvOZoRoSZofIiyAvX5gv-zLBBGNECkUhgLvsuvKuvZ2TrZ3LV-lr_gIfSdA=s256",
+     "genre": "Rollenspiele",
+     "score": 4.1
+    },
+    {
+     "pkg": "com.pwrd.pwm",
+     "name": "Perfect World Mobile",
+     "icon": "https://play-lh.googleusercontent.com/Ly2Rz6OkBMt7bwkNNbR7Hsh_TbrQHfkgYAt246iAjQTVisKqEyXfX9rMtaEZwOO3NeiaF6KAqq5ogh7O8lCjOA=s256",
+     "genre": "Rollenspiele",
+     "score": 3.8
     }
    ]
   },
@@ -2044,13 +2051,6 @@
      "score": 4.6
     },
     {
-     "pkg": "com.nianticlabs.pokemongo",
-     "name": "Pokémon GO",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha52voW5L6gOvpBj6Ab_CAa_Z7rmRJ7deony0livs4LBmWbOInhTwkj69Mbsq0puv5lYWnwE-RqBuEQ3XaxSwZArJqE0kc=s256",
-     "genre": "Abenteuer",
-     "score": 3.6
-    },
-    {
      "pkg": "com.Earthkwak.Platformer",
      "name": "Super Bear Adventure",
      "icon": "https://play-lh.googleusercontent.com/e8EqoEJMdQpFVNmDSi5dSmf2EZx_93y66qayc3y5FxbiGOSp38Sww6wtvlI5oZyXD6hamJ9Vtw3pEb_SaWd8LIU=s256",
@@ -2058,11 +2058,39 @@
      "score": 4.4
     },
     {
+     "pkg": "com.nianticlabs.pokemongo",
+     "name": "Pokémon GO",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha52voW5L6gOvpBj6Ab_CAa_Z7rmRJ7deony0livs4LBmWbOInhTwkj69Mbsq0puv5lYWnwE-RqBuEQ3XaxSwZArJqE0kc=s256",
+     "genre": "Abenteuer",
+     "score": 3.6
+    },
+    {
      "pkg": "com.loltap.farmland",
      "name": "Ackerland",
      "icon": "https://play-lh.googleusercontent.com/HliP1AGnhYT04Rc9FGTS7ECp-6gdhqmBPk4xm7nkdL2h__T_NI8mIlYwthkUMcT0dv418QmzmZW7wiZCe5A4Yg=s256",
      "genre": "Abenteuer",
      "score": 4.6
+    },
+    {
+     "pkg": "com.RetrostyleGames.LastPirate.deadthieves",
+     "name": "Zombie Island: Survival-Spiel",
+     "icon": "https://play-lh.googleusercontent.com/yspbczfmh9xesXszYUz7TcF1EuiCQKKi822QEcbioFinZUg7kF2Ve8SEH8ur2V9Y_zIA5G2kwM02_41g-a79v74=s256",
+     "genre": "Abenteuer",
+     "score": 4.0
+    },
+    {
+     "pkg": "com.eyesthegame.eyes",
+     "name": "Eyes: Horror Spiele & Grusel",
+     "icon": "https://play-lh.googleusercontent.com/E1YAxY5YgAqI9kR5MAo8lzsfaSbgsS0tevynKQIaVxbCOKLeYi6d8NYaLQRlsGpAzfcU6Kgt1H2ntiY89Aow=s256",
+     "genre": "Abenteuer",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.tinybuildgames.helloneighbor",
+     "name": "Hello Neighbor",
+     "icon": "https://play-lh.googleusercontent.com/SnGtiGt0U1AlPyu61aVeScPb2E5gJL-i1lsjV4Y6APn_F_uq54r4kTFRgHmXuXR_j_6N1U-fmVhTZ9Okh894uw=s256",
+     "genre": "Abenteuer",
+     "score": 4.1
     },
     {
      "pkg": "com.miHoYo.GenshinImpact",
@@ -2086,67 +2114,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.playmini.miniworld",
-     "name": "Mini World: CREATA",
-     "icon": "https://play-lh.googleusercontent.com/2rO7wITGM8BOq2V0zIutLJ3jlHFn0nhCZAmJrCRwjHHk_0KDWXGgYtz8W8EG1ltk_pG9hXVRlLnrzjp9lXTz5g=s256",
-     "genre": "Abenteuer",
-     "score": 3.8
-    },
-    {
-     "pkg": "com.tinybuildgames.helloneighbor",
-     "name": "Hello Neighbor",
-     "icon": "https://play-lh.googleusercontent.com/SnGtiGt0U1AlPyu61aVeScPb2E5gJL-i1lsjV4Y6APn_F_uq54r4kTFRgHmXuXR_j_6N1U-fmVhTZ9Okh894uw=s256",
-     "genre": "Abenteuer",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.tinyco.potter",
-     "name": "Harry Potter: Hogwarts Mystery",
-     "icon": "https://play-lh.googleusercontent.com/gu4zMmc9ileuDptReKvtpOqk_nUwPpSwNp5FQEkEBLw20-bggdMvuM7XjCSZcji21Ah-rPvz6n8D0pZJhRg97w=s256",
-     "genre": "Abenteuer",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.eyesthegame.eyes",
-     "name": "Eyes: Horror Spiele & Grusel",
-     "icon": "https://play-lh.googleusercontent.com/E1YAxY5YgAqI9kR5MAo8lzsfaSbgsS0tevynKQIaVxbCOKLeYi6d8NYaLQRlsGpAzfcU6Kgt1H2ntiY89Aow=s256",
-     "genre": "Abenteuer",
-     "score": 4.6
-    },
-    {
-     "pkg": "com.innplaylabs.animalkingdomraid",
-     "name": "Animals & Coins Abenteuerspiel",
-     "icon": "https://play-lh.googleusercontent.com/hkBI676r8G05kQEhxXgzDuACsU3FG9QdAH-6po7D9Ev-UTW3cVmAai6U6GhZHSIE4iU_lX2_zFcJpCcOcxHr=s256",
-     "genre": "Abenteuer",
-     "score": 4.8
-    },
-    {
-     "pkg": "com.playrix.manormatters",
-     "name": "Manor Matters",
-     "icon": "https://play-lh.googleusercontent.com/pAwC6_PwTAWxLChp6qTLJnA8_jVtXpDmqBL9ro61b6YfH6wH3xnA4-uMUoXU-r_kLed9SO92GW1j2O0nZlIa94Y=s256",
-     "genre": "Abenteuer",
-     "score": 4.6
-    },
-    {
      "pkg": "ugo.com.play.free.farmington",
      "name": "Farmington – Bauernspiel",
      "icon": "https://play-lh.googleusercontent.com/WxmuX-u_YvbBnQBZ-aBoZvQlXvifohm0lrC8foFnvLU8KdTbTy-1vlZmgbruRo3BBvRHCCy9bHnLte_W_hHzdQ=s256",
      "genre": "Abenteuer",
      "score": 4.6
-    },
-    {
-     "pkg": "com.RetrostyleGames.LastPirate.deadthieves",
-     "name": "Zombie Island: Survival-Spiel",
-     "icon": "https://play-lh.googleusercontent.com/yspbczfmh9xesXszYUz7TcF1EuiCQKKi822QEcbioFinZUg7kF2Ve8SEH8ur2V9Y_zIA5G2kwM02_41g-a79v74=s256",
-     "genre": "Abenteuer",
-     "score": 4.0
-    },
-    {
-     "pkg": "com.budgestudios.googleplay.ThomasAndFriendsMagicalTracks",
-     "name": "Thomas & Freunde: Zaubergleise",
-     "icon": "https://play-lh.googleusercontent.com/gnWXyt5__mbXw8zDgle0ylRYeIWC-_1XQgDCcXMlC7yAOu5NyM4xhGnx-9cyNjBZf819JNj4QjeLrwVghvqA=s256",
-     "genre": "Abenteuer",
-     "score": 4.1
     },
     {
      "pkg": "com.cscmobi.cookingmarina",
@@ -2156,18 +2128,32 @@
      "score": 4.3
     },
     {
-     "pkg": "com.h73.jhqyna",
-     "name": "Once Human",
-     "icon": "https://play-lh.googleusercontent.com/0-94hjDsVyTjm0Jic6AP8wVbuSb4SCrrxcZnQDJ5YgNHukFjG-g6C1yMlGmuYDsJW3Pdva4Iqrp9ox5GPFpj-HU=s256",
+     "pkg": "com.tinyco.potter",
+     "name": "Harry Potter: Hogwarts Mystery",
+     "icon": "https://play-lh.googleusercontent.com/gu4zMmc9ileuDptReKvtpOqk_nUwPpSwNp5FQEkEBLw20-bggdMvuM7XjCSZcji21Ah-rPvz6n8D0pZJhRg97w=s256",
      "genre": "Abenteuer",
-     "score": 4.2
+     "score": 4.5
     },
     {
-     "pkg": "air.com.pixelfederation.diggy",
-     "name": "Diggy's Adventure: Labyrinth",
-     "icon": "https://play-lh.googleusercontent.com/-h_L-1xanrxvt1lZWfnc9BcF8ur71--1IsDdkz5R3vu285PQ4oiIT9mdwyhS5qeqdtaBG0-U9w_F3mpcOzHLiA=s256",
+     "pkg": "com.budgestudios.googleplay.ThomasAndFriendsMagicalTracks",
+     "name": "Thomas & Freunde: Zaubergleise",
+     "icon": "https://play-lh.googleusercontent.com/gnWXyt5__mbXw8zDgle0ylRYeIWC-_1XQgDCcXMlC7yAOu5NyM4xhGnx-9cyNjBZf819JNj4QjeLrwVghvqA=s256",
      "genre": "Abenteuer",
-     "score": 4.3
+     "score": 4.1
+    },
+    {
+     "pkg": "com.innplaylabs.animalkingdomraid",
+     "name": "Animals & Coins Abenteuerspiel",
+     "icon": "https://play-lh.googleusercontent.com/hkBI676r8G05kQEhxXgzDuACsU3FG9QdAH-6po7D9Ev-UTW3cVmAai6U6GhZHSIE4iU_lX2_zFcJpCcOcxHr=s256",
+     "genre": "Abenteuer",
+     "score": 4.8
+    },
+    {
+     "pkg": "com.bag.farm.day.village.farming.games",
+     "name": "Bauernhof spiele Dorfleben Hay",
+     "icon": "https://play-lh.googleusercontent.com/Ocmtls75xlEJpJqUS7KX96VxaMVvG5kj_AoOeOliPRSlrm8_QeztUK32p8vslnv-0TsXJZrt8AtraUe8F7z7OA=s256",
+     "genre": "Abenteuer",
+     "score": 4.2
     },
     {
      "pkg": "com.halfbrick.bluey",
@@ -2175,6 +2161,27 @@
      "icon": "https://play-lh.googleusercontent.com/UHxE983FW_Q5IUzSFgtmocti3OESsrmIDX11SYSuxsFdJxBQWnII_E8AN_tdrDfiB9NO64DXIi_i-pbIgx4rqA=s256",
      "genre": "Abenteuer",
      "score": 4.8
+    },
+    {
+     "pkg": "com.eg.horrortale2",
+     "name": "Horror Tale 2: Horrorspiel",
+     "icon": "https://play-lh.googleusercontent.com/WlDAtWnBE_oZ4h1R6apIX-xSub7GjNFD2KO1_z02VfxVk3Z-MQT0Hi_NdDvTZL88Fh8j-KeeIv0l9hWkjvFr=s256",
+     "genre": "Abenteuer",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.eg.horrortale",
+     "name": "Horror Tale 1: Entführer",
+     "icon": "https://play-lh.googleusercontent.com/Tz1zpYP9fUpYmpGnroIkq3cidilyNDFfaJBE3TGmeKpFAbPyCra95iBrUj9qLhawAmRZnAG8f_7r_SU4ShX3fw=s256",
+     "genre": "Abenteuer",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.riseuplabs.meenagame2",
+     "name": "Meena Game 2",
+     "icon": "https://play-lh.googleusercontent.com/jcgpMN0zBf3bPhsRhunxNrfmFDn8KufNEKW_9p7Gysvtdr_un2BFdXKkt1U6jNgpQ1JeQD3ElXVNCN7LHpqBepg=s256",
+     "genre": "Abenteuer",
+     "score": 0.0
     }
    ]
   },
@@ -2182,6 +2189,20 @@
    "de": "Kampfspiele",
    "en": "Fighting",
    "games": [
+    {
+     "pkg": "com.kabam.marvelbattle",
+     "name": "Marvel Sturm der Superhelden",
+     "icon": "https://play-lh.googleusercontent.com/Qu9lyWmuzXotmEhWMckhfk4gUamTPNSjbcZGfrwE0N_qzltBKTyHdDqbcD9-HgRPD9vJCPrTQNOdAjKXZmZxKSY=s256",
+     "genre": "Action",
+     "score": 4.0
+    },
+    {
+     "pkg": "com.mortal.battle.legend.fighter",
+     "name": "Legend Fighter: Mortal battle",
+     "icon": "https://play-lh.googleusercontent.com/WD4icHrQqdSeW97AEdYINdl9Xi3pO1V1wRKWfIArgGH1T5ot5J8V-bBdSUDKetoE6puUUhW2kXWHDqSAvPXxRw=s256",
+     "genre": "Action",
+     "score": 4.6
+    },
     {
      "pkg": "com.nekki.shadowfight",
      "name": "Shadow Fight 2",
@@ -2197,6 +2218,13 @@
      "score": 4.3
     },
     {
+     "pkg": "com.wb.goog.mkx",
+     "name": "MORTAL KOMBAT - Das Kampfspiel",
+     "icon": "https://play-lh.googleusercontent.com/eq6L2G3aWNK6mptbjF-N0Ybobfm7QB6K3rr8qrUSEiz-d_XfL85gaO7fBg274rqcZn_IJFnGCX4VpeUBXtgeYBM=s256",
+     "genre": "Action",
+     "score": 3.9
+    },
+    {
      "pkg": "com.gameloft.android.ANMP.GloftM5HM",
      "name": "Modern Combat 5: mobile FPS",
      "icon": "https://play-lh.googleusercontent.com/MedXjRImtdS3zHe5MrKuiSeEO5V2QDzlJT8FUblIOM_sIqFSMtqobLdnQwGpo5YRBmhNj4ckp6B9femCz-p9=s256",
@@ -2204,11 +2232,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.kabam.marvelbattle",
-     "name": "Marvel Sturm der Superhelden",
-     "icon": "https://play-lh.googleusercontent.com/Qu9lyWmuzXotmEhWMckhfk4gUamTPNSjbcZGfrwE0N_qzltBKTyHdDqbcD9-HgRPD9vJCPrTQNOdAjKXZmZxKSY=s256",
+     "pkg": "net.wargaming.wot.blitz",
+     "name": "World of Tanks Blitz™",
+     "icon": "https://play-lh.googleusercontent.com/9sInKEDpfr7PP1igQkNqtE1u1DShC6C22fCDqQFMcJ2eZh9Sjm5H_PQ8tyiaX5UzClwG7EjbOwzJCYKR5Iimyg0=s256",
      "genre": "Action",
-     "score": 4.0
+     "score": 4.2
     },
     {
      "pkg": "com.halfbrick.dantheman",
@@ -2218,25 +2246,32 @@
      "score": 4.7
     },
     {
-     "pkg": "com.wb.goog.mkx",
-     "name": "MORTAL KOMBAT - Das Kampfspiel",
-     "icon": "https://play-lh.googleusercontent.com/eq6L2G3aWNK6mptbjF-N0Ybobfm7QB6K3rr8qrUSEiz-d_XfL85gaO7fBg274rqcZn_IJFnGCX4VpeUBXtgeYBM=s256",
+     "pkg": "com.mob.volley",
+     "name": "Blast Busters: PVP Mob Battles",
+     "icon": "https://play-lh.googleusercontent.com/jkAXAbT0lnTFP1ufDHKl-DU1FJojHEpM-RJ-B3S_uA97TiowiSIm386qG3GaxPDCRVOwUXxN4a9iqIx97lpyZQ=s256",
      "genre": "Action",
-     "score": 3.9
+     "score": 4.1
+    },
+    {
+     "pkg": "com.wb.goog.injustice.brawler2017",
+     "name": "Injustice Mobile",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbq-pg98CpB1bOVIxh24p-M-psTKWutYFWXouDTHeaj8RHgqC8qSuHyP9Pl7ReonzzdD_3z6AE31CjHuCPUqjbBaeVDa4A=s256",
+     "genre": "Action",
+     "score": 4.2
     },
     {
      "pkg": "com.netease.yysls",
      "name": "Where Winds Meet",
      "icon": "https://play-lh.googleusercontent.com/374Q5GLONgIy3k91Ghtef8p-BGVg4naIDsmlTJ8eqYQIAEHhY2A15WUfq8oCpXbnfddedT_T64nIy2zLEQxk=s256",
      "genre": "Action",
-     "score": 4.6
+     "score": 4.4
     },
     {
-     "pkg": "com.mortal.battle.legend.fighter",
-     "name": "Legend Fighter: Mortal battle",
-     "icon": "https://play-lh.googleusercontent.com/WD4icHrQqdSeW97AEdYINdl9Xi3pO1V1wRKWfIArgGH1T5ot5J8V-bBdSUDKetoE6puUUhW2kXWHDqSAvPXxRw=s256",
+     "pkg": "com.darkcurry.darksteel",
+     "name": "Fight Legends: Kampfspiele PVE",
+     "icon": "https://play-lh.googleusercontent.com/kb5EM26KyPMSURutk9k_6LFV7vRAt4D7QA2NtlEo0j1fWi_tuIzltjwhPACUkwAIYT5Ne1ghIApGI8i82qxjYg=s256",
      "genre": "Action",
-     "score": 4.6
+     "score": 4.2
     },
     {
      "pkg": "air.com.ubisoft.brawl.halla.platform.fighting.action.pvp",
@@ -2253,18 +2288,11 @@
      "score": 4.1
     },
     {
-     "pkg": "com.wb.goog.injustice.brawler2017",
-     "name": "Injustice Mobile",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbq-pg98CpB1bOVIxh24p-M-psTKWutYFWXouDTHeaj8RHgqC8qSuHyP9Pl7ReonzzdD_3z6AE31CjHuCPUqjbBaeVDa4A=s256",
+     "pkg": "com.nekki.shadowfight2.paid",
+     "name": "Shadow Fight 2 Special Edition",
+     "icon": "https://play-lh.googleusercontent.com/aqpemoEhFAIOypXNxwHCGQUfpEOkkwGduKTrJF-lZw9c6DlMCoTe9AXkVHjht6gzBmBU5S4vL5xlfdSJXlEhddU=s256",
      "genre": "Action",
-     "score": 4.2
-    },
-    {
-     "pkg": "com.mob.volley",
-     "name": "Blast Busters: PVP Mob Battles",
-     "icon": "https://play-lh.googleusercontent.com/jkAXAbT0lnTFP1ufDHKl-DU1FJojHEpM-RJ-B3S_uA97TiowiSIm386qG3GaxPDCRVOwUXxN4a9iqIx97lpyZQ=s256",
-     "genre": "Action",
-     "score": 4.1
+     "score": 4.6
     },
     {
      "pkg": "com.linegames.sl",
@@ -2272,13 +2300,6 @@
      "icon": "https://play-lh.googleusercontent.com/19vte3LqedkQM9tKeSzBoifxhf9_-NMQzmTzzp7CjcM1-0dOd2KExEz_GG9NHd1vEfxXjNQwIXbHGBthkDfp=s256",
      "genre": "Action",
      "score": 4.3
-    },
-    {
-     "pkg": "com.darkcurry.darksteel",
-     "name": "Fight Legends: Kampfspiele PVE",
-     "icon": "https://play-lh.googleusercontent.com/kb5EM26KyPMSURutk9k_6LFV7vRAt4D7QA2NtlEo0j1fWi_tuIzltjwhPACUkwAIYT5Ne1ghIApGI8i82qxjYg=s256",
-     "genre": "Action",
-     "score": 4.2
     }
    ]
   },
@@ -2292,13 +2313,6 @@
      "icon": "https://play-lh.googleusercontent.com/SpS850TWD9-7h7fnYYI1lL4ir8ohGQ_NVyufayGvUfhKIjcurLcAYDqJFakXtlz82By3xWNNyo4MkmwfuIqGtA=s256",
      "genre": "Action",
      "score": 3.3
-    },
-    {
-     "pkg": "com.madfingergames.deadtrigger2",
-     "name": "Dead Trigger 2: Zombie Spiele",
-     "icon": "https://play-lh.googleusercontent.com/637QSvuzbSVTCm-lfG7IJuknUtklt3nxGlogVkfpk_SOp1HGDOEQqtRgsAoJUiXFIhlViOgoXL9XB2xUlET8Pg=s256",
-     "genre": "Action",
-     "score": 4.4
     },
     {
      "pkg": "com.eyesthegame.eyes",
@@ -2315,25 +2329,18 @@
      "score": 4.3
     },
     {
-     "pkg": "com.pikpok.dr2.play",
-     "name": "Into the Dead 2",
-     "icon": "https://play-lh.googleusercontent.com/yiYo46DSQffJotlCoi_BVKA-ckV42ZyBw4lZ61a4zrpRGVNiD3yBz4MUz7lx0JvuSN7r0ObqkEvCw01ejbkH=s256",
+     "pkg": "com.hundreddoorsgame.escapefrommentalhospital",
+     "name": "Flucht aus der Irrenanstalt",
+     "icon": "https://play-lh.googleusercontent.com/84QIpkUrbKDnazBIhW-58-gu5xrsEMFFPF3ezVp5Y0R_qdJimBZQPcOP-eP38x9yFUxwUiQU7zOFJeLj7s3YP2Y=s256",
+     "genre": "Geduldsspiele",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.madfingergames.deadtrigger2",
+     "name": "Dead Trigger 2: Zombie Spiele",
+     "icon": "https://play-lh.googleusercontent.com/637QSvuzbSVTCm-lfG7IJuknUtklt3nxGlogVkfpk_SOp1HGDOEQqtRgsAoJUiXFIhlViOgoXL9XB2xUlET8Pg=s256",
      "genre": "Action",
      "score": 4.4
-    },
-    {
-     "pkg": "com.devolverdigital.carrion",
-     "name": "Carrion",
-     "icon": "https://play-lh.googleusercontent.com/KF16PULN9ByE5278RIQgSc5TCkU-Z0k2xtL5t1CbNSdnxbRrqoabJBVmBXYK2KOFITkZRNvTfuTLuJdRC7m1-A=s256",
-     "genre": "Action",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.haiku.adventure.escape.game.mystery.stories",
-     "name": "Adventure Escape Mysteries",
-     "icon": "https://play-lh.googleusercontent.com/ShKS0XJmsfZ62S_o6pTMq-11Xn5ZknOBsvYcGE548NNEk9YJ4RmAM8qwr4ElJtkHlRzdHiyIPZBvLRroppexWg=s256",
-     "genre": "Abenteuer",
-     "score": 4.6
     },
     {
      "pkg": "com.MegaJoy.HorrorPuzzle68",
@@ -2343,6 +2350,34 @@
      "score": 4.7
     },
     {
+     "pkg": "com.pikpok.dr2.play",
+     "name": "Into the Dead 2",
+     "icon": "https://play-lh.googleusercontent.com/yiYo46DSQffJotlCoi_BVKA-ckV42ZyBw4lZ61a4zrpRGVNiD3yBz4MUz7lx0JvuSN7r0ObqkEvCw01ejbkH=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.haiku.adventure.escape.game.mystery.stories",
+     "name": "Adventure Escape Mysteries",
+     "icon": "https://play-lh.googleusercontent.com/ShKS0XJmsfZ62S_o6pTMq-11Xn5ZknOBsvYcGE548NNEk9YJ4RmAM8qwr4ElJtkHlRzdHiyIPZBvLRroppexWg=s256",
+     "genre": "Abenteuer",
+     "score": 4.6
+    },
+    {
+     "pkg": "com.Goblinz.TrueFear",
+     "name": "True Fear: Forsaken Souls 1",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZEjqLSIQpEiAciTWu6DjI47OzA2KBE6rtHyRHMvh7UCDsdZIXGtRWNy6ZhHb4xWsfIvK_EI-JBQhZJAU6-ObdZcPeU0IUp=s256",
+     "genre": "Abenteuer",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.devolverdigital.carrion",
+     "name": "Carrion",
+     "icon": "https://play-lh.googleusercontent.com/KF16PULN9ByE5278RIQgSc5TCkU-Z0k2xtL5t1CbNSdnxbRrqoabJBVmBXYK2KOFITkZRNvTfuTLuJdRC7m1-A=s256",
+     "genre": "Action",
+     "score": 4.5
+    },
+    {
      "pkg": "com.murder.hill",
      "name": "Murderhill",
      "icon": "https://play-lh.googleusercontent.com/bOqggEXmKZ2XtJftAH5ucX1wSI0vcOugcwTXdb8gByzCBkcWj9sSq8siLsGINCbiiM139O8mlpxNKcVbefKRAHQ=s256",
@@ -2350,18 +2385,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.Goblinz.TrueFear",
-     "name": "True Fear: Forsaken Souls 1",
-     "icon": "https://play-lh.googleusercontent.com/OjxZbFMJUsTMWqnIBywC9e7isnsOS1GuxT8zX-P3pbiLP5f5NfL-I7QwH18muauN6BjHkLTtqUPMLAhTlNaqOw=s256",
+     "pkg": "com.Goblinz.TrueFear3",
+     "name": "True Fear: Forsaken Souls 3",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphY-6cCipVS7trlnZDPbXwfJesaVM6mtpAKEZvgV9cbP5vUiDrt1O7YRn8FTZVQa7X5s3JTGfR35yqigSLa0tLDQsUPisajt=s256",
      "genre": "Abenteuer",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.game.tombbusters",
-     "name": "Tomb Busters",
-     "icon": "https://play-lh.googleusercontent.com/fLZ9Tx97Yrd7_JK-uPrqRCy8sV_6vTa7_69N3aFUEJHjKebGwNXm99A9YVvnIwz9s5TJvsfi03-sHQIMSi7Vkg=s256",
-     "genre": "Abenteuer",
-     "score": 0.0
+     "score": 4.9
     },
     {
      "pkg": "com.playdead.limbo.full",
@@ -2378,16 +2406,23 @@
      "score": 4.2
     },
     {
-     "pkg": "com.Goblinz.TrueFear3",
-     "name": "True Fear: Forsaken Souls 3",
-     "icon": "https://play-lh.googleusercontent.com/xzPkmxtMI4qiWqfSpYvvyQWzL8Rfu45E_YZ9AY5b9dbIk97mPwcVEH37F96Dq813WmScCNP2TC4PoDUjMivs=s256",
-     "genre": "Abenteuer",
-     "score": 4.9
-    },
-    {
      "pkg": "air.com.hfg.scarysneak",
      "name": "Horror Escape: Scary Sneak",
      "icon": "https://play-lh.googleusercontent.com/7vYe5_jvQ77y25XI_4mM0990q9XocATvKtwEELkR-Af23FtrMuAjpeBlSxIAwzMn74ifYoHU7m1EjE3OWSnU4BE=s256",
+     "genre": "Abenteuer",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.dominigames.mt10",
+     "name": "Mystery Tales: Echter Horror",
+     "icon": "https://play-lh.googleusercontent.com/Z0GUaj6PXjneZfDKo_fZH5VIbabhEerlka0fc9bk_gLq9ltuP9Q47T4FlpTDcoo6lcYzkDT8gB1On0BtIcLZVKY=s256",
+     "genre": "Geduldsspiele",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.game.tombbusters",
+     "name": "Tomb Busters",
+     "icon": "https://play-lh.googleusercontent.com/fLZ9Tx97Yrd7_JK-uPrqRCy8sV_6vTa7_69N3aFUEJHjKebGwNXm99A9YVvnIwz9s5TJvsfi03-sHQIMSi7Vkg=s256",
      "genre": "Abenteuer",
      "score": 0.0
     },
@@ -2399,11 +2434,11 @@
      "score": 4.4
     },
     {
-     "pkg": "com.dominigames.mt10",
-     "name": "Mystery Tales: Echter Horror",
-     "icon": "https://play-lh.googleusercontent.com/Z0GUaj6PXjneZfDKo_fZH5VIbabhEerlka0fc9bk_gLq9ltuP9Q47T4FlpTDcoo6lcYzkDT8gB1On0BtIcLZVKY=s256",
-     "genre": "Geduldsspiele",
-     "score": 4.5
+     "pkg": "com.ffsvideogames.mz5",
+     "name": "Maze: Sinister Play (Mystery)",
+     "icon": "https://play-lh.googleusercontent.com/uBUitSA_Hp2MgWNN1CmUkHY9e_S1BBgn52SiHPTT6wVf108ZH2E88pwSJiPRRMVoWV7kQAiSF-gAjCtWrvtwHw=s256",
+     "genre": "Abenteuer",
+     "score": 0.0
     },
     {
      "pkg": "com.jds.batim",
@@ -2411,20 +2446,6 @@
      "icon": "https://play-lh.googleusercontent.com/kX-kZV_NbPsgnhMVVcKlXEHcpFVo2xwyzU6bNuJKWKAANcu6IkfwOGb55WSPz5xsfrLXUJYE2GgBFqPelDFr=s256",
      "genre": "Abenteuer",
      "score": 4.7
-    },
-    {
-     "pkg": "com.agaming.mentalhospitaliv",
-     "name": "Mental Hospital IV Horror Game",
-     "icon": "https://play-lh.googleusercontent.com/QgtO79dTPio2Y-wgQr5VqIc46-n0azZzdMl4HSUm0wNov5LjGsV41ceV0g3al4JAdlf_5eXpk75Dq8EzEPwc=s256",
-     "genre": "Action",
-     "score": 4.8
-    },
-    {
-     "pkg": "com.eg.antarctica88pro",
-     "name": "Antarctica 88 PRO: Horror",
-     "icon": "https://play-lh.googleusercontent.com/fKQeKQ6BubUzGc4jQARrCpQ4-fCP9AoHiHbRqQ_8muV56xkAD2BAk2eCHX3l6qgJ4ekCJK73aB9-HYQKx3zVFow=s256",
-     "genre": "Abenteuer",
-     "score": 0.0
     }
    ]
   },
@@ -2440,32 +2461,18 @@
      "score": 3.4
     },
     {
-     "pkg": "com.mmircil.cnb2",
-     "name": "Crafting and Building",
-     "icon": "https://play-lh.googleusercontent.com/E5QiXAPA7QHapkST6ya0E6nE3-u0Mwh_BGPtg5X4_1LACAiO_WRxgT7024qGgAj0YxSMzhcAd7IBqMc829_P2Q=s256",
-     "genre": "Abenteuer",
-     "score": 4.0
+     "pkg": "com.catsbit.oxidesurvivalisland",
+     "name": "Oxide: Insel Überleben Spiele",
+     "icon": "https://play-lh.googleusercontent.com/angXGBMMY51cmjEacSarq1uV5Olbui9cCQr9BaRNpGcRNv1JrK0Y0JRRq5KqD1pT7jjgWYO1p6BFNlgmME-O=s256",
+     "genre": "Simulation",
+     "score": 4.2
     },
     {
-     "pkg": "com.tellurionmobile.realmcraft",
-     "name": "RealmCraft 3D Mine Block World",
-     "icon": "https://play-lh.googleusercontent.com/3XBogkqFWPvGqMAXjggBk8Ozj3RVPBixElIf7iuj5KUG4jS6F9wcQmITJBk8mjdyIG02sLMOzhEsoUfKZi5H5ZA=s256",
-     "genre": "Abenteuer",
-     "score": 4.0
-    },
-    {
-     "pkg": "zombie.survival.craft.z",
-     "name": "Last Day on Earth: Überleben",
-     "icon": "https://play-lh.googleusercontent.com/_dEeRX2npkXJsq4iZZer_WAHFSLCdybkMdYkDB3ltLBAtK6RxKovMPB238LP0u6k0CcM1whYeZsTbyWoY2W-=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.dxx.firenow",
-     "name": "Survivor.io",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaUHaI6oyT7meC48z1827bhQ1Gns2OY_7kmbEWudb_N215wRAztC8xT4wMOmJDqo6OMUoPu9oK3T_cCEvta8XVjOpYB1CA=s256",
-     "genre": "Abenteuer",
-     "score": 4.6
+     "pkg": "com.barkahmaps.brawlstars",
+     "name": "World Block Mini Craft 3D",
+     "icon": "https://play-lh.googleusercontent.com/I8MM7AGNiS_VdhhiZOm3gvF4gs4miTqAHCQNfSjM17TmBGhVuzbOsPY3CWXo9q9NQMn2T_5vaAifU6Knti1at0s=s256",
+     "genre": "Simulation",
+     "score": 0.0
     },
     {
      "pkg": "com.education.game.builder.good.building.pro.craft",
@@ -2475,25 +2482,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.madfingergames.deadtrigger2",
-     "name": "Dead Trigger 2: Zombie Spiele",
-     "icon": "https://play-lh.googleusercontent.com/637QSvuzbSVTCm-lfG7IJuknUtklt3nxGlogVkfpk_SOp1HGDOEQqtRgsAoJUiXFIhlViOgoXL9XB2xUlET8Pg=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.movile.playkids.voxel",
-     "name": "Crafty Lands: Blöcke bauen",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYT4Kr_0jOiXGMw2dZR_PndUwrGR7sVzOeoBi56cQ6BxpgwvDBY-zP2eOwhrzEeoLuJfX9jcLkXDNhSPUAQQ6gRHhpFh8g=s256",
-     "genre": "Simulation",
-     "score": 3.4
-    },
-    {
-     "pkg": "com.hsyecheng.blockworldcraft",
-     "name": "World Building Craft",
-     "icon": "https://play-lh.googleusercontent.com/W-yW-98xc8_A283VrnLLz0eLJrXk3JYdgDq5NLDkEhXgTM8YRV6guC5Ysbik3ngzXnDnfIYyLL1npxFl1U-lGA=s256",
-     "genre": "Simulation",
-     "score": 4.1
+     "pkg": "com.mmircil.cnb2",
+     "name": "Crafting and Building",
+     "icon": "https://play-lh.googleusercontent.com/E5QiXAPA7QHapkST6ya0E6nE3-u0Mwh_BGPtg5X4_1LACAiO_WRxgT7024qGgAj0YxSMzhcAd7IBqMc829_P2Q=s256",
+     "genre": "Abenteuer",
+     "score": 4.0
     },
     {
      "pkg": "com.craftland.sandboxworld",
@@ -2503,11 +2496,11 @@
      "score": 3.0
     },
     {
-     "pkg": "com.studiowildcard.arkuse",
-     "name": "ARK: Ultimate Mobile Edition",
-     "icon": "https://play-lh.googleusercontent.com/hoS4NgL4r4wCORiQzxaLuBxMx_P4BaowFhLYaO0ChMSCWwVa9AjQjLtrPiEH-NqqWPNCFKNw1j8QpFIfNL3iHA=s256",
-     "genre": "Abenteuer",
-     "score": 3.6
+     "pkg": "com.block.craft.world.sandbox.survival.simulator.crafting.building",
+     "name": "Building Craft & Survival",
+     "icon": "https://play-lh.googleusercontent.com/5kx7BvUi-zf13zn7wZs7fd4Mspe5mB0DNhvzRhJeuUB_9cjyvli1DS-_hPd2PL6g-drRs---Tawf_ll5R4wiDf8=s256",
+     "genre": "Simulation",
+     "score": 4.2
     },
     {
      "pkg": "com.madfingergames.deadtrigger",
@@ -2517,32 +2510,39 @@
      "score": 4.3
     },
     {
-     "pkg": "com.mega_play_games.ocean.raft.shark.craft.survival_games.crafting.building.last_day.survive.fishing.hungry",
-     "name": "Survival on Raft: Multiplayer",
-     "icon": "https://play-lh.googleusercontent.com/C9a0d98ge3XfMcmQk2zYoS3C53dYznR41afU5w8Mm-SynclJYhyzL8lGR71NUEya6rD7DbVBHbJ9I9Ib3GbjBA=s256",
-     "genre": "Simulation",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.bethsoft.falloutshelter",
-     "name": "Fallout Shelter",
-     "icon": "https://play-lh.googleusercontent.com/6Eah-WMS-gWRHwhwD-0KthWASV-TzWxe0sr9Thavbu5B4UFTX6ETPJvXpBwQ5XklG0GB7i4pfPOv8KAeh3Oeqlg=s256",
-     "genre": "Simulation",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.pikpok.dr2.play",
-     "name": "Into the Dead 2",
-     "icon": "https://play-lh.googleusercontent.com/yiYo46DSQffJotlCoi_BVKA-ckV42ZyBw4lZ61a4zrpRGVNiD3yBz4MUz7lx0JvuSN7r0ObqkEvCw01ejbkH=s256",
-     "genre": "Action",
-     "score": 4.4
-    },
-    {
      "pkg": "com.sheltercraft.survive.wild",
      "name": "Block Land 3D: Craft & Build",
      "icon": "https://play-lh.googleusercontent.com/qK3FrHNzYnkyVJXkQGEgaNKZeaAjbufhgzEvPdIv4VrDRCSZ5tcz0lHUdyzTD2Lqmf4yX2oEzMlGU4ktOziAJA=s256",
      "genre": "Simulation",
      "score": 0.0
+    },
+    {
+     "pkg": "com.studiowildcard.arkuse",
+     "name": "ARK: Ultimate Mobile Edition",
+     "icon": "https://play-lh.googleusercontent.com/hoS4NgL4r4wCORiQzxaLuBxMx_P4BaowFhLYaO0ChMSCWwVa9AjQjLtrPiEH-NqqWPNCFKNw1j8QpFIfNL3iHA=s256",
+     "genre": "Abenteuer",
+     "score": 3.6
+    },
+    {
+     "pkg": "com.tellurionmobile.realmcraft",
+     "name": "RealmCraft 3D Mine Block World",
+     "icon": "https://play-lh.googleusercontent.com/3XBogkqFWPvGqMAXjggBk8Ozj3RVPBixElIf7iuj5KUG4jS6F9wcQmITJBk8mjdyIG02sLMOzhEsoUfKZi5H5ZA=s256",
+     "genre": "Abenteuer",
+     "score": 4.0
+    },
+    {
+     "pkg": "com.madfingergames.deadtrigger2",
+     "name": "Dead Trigger 2: Zombie Spiele",
+     "icon": "https://play-lh.googleusercontent.com/637QSvuzbSVTCm-lfG7IJuknUtklt3nxGlogVkfpk_SOp1HGDOEQqtRgsAoJUiXFIhlViOgoXL9XB2xUlET8Pg=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "zombie.survival.craft.z",
+     "name": "Last Day on Earth: Überleben",
+     "icon": "https://play-lh.googleusercontent.com/_dEeRX2npkXJsq4iZZer_WAHFSLCdybkMdYkDB3ltLBAtK6RxKovMPB238LP0u6k0CcM1whYeZsTbyWoY2W-=s256",
+     "genre": "Action",
+     "score": 4.4
     },
     {
      "pkg": "com.heliogames.westland",
@@ -2552,25 +2552,46 @@
      "score": 4.2
     },
     {
-     "pkg": "com.block.craft.world.sandbox.survival.simulator.crafting.building",
-     "name": "Building Craft & Survival",
-     "icon": "https://play-lh.googleusercontent.com/5kx7BvUi-zf13zn7wZs7fd4Mspe5mB0DNhvzRhJeuUB_9cjyvli1DS-_hPd2PL6g-drRs---Tawf_ll5R4wiDf8=s256",
+     "pkg": "com.hsyecheng.blockworldcraft",
+     "name": "World Building Craft",
+     "icon": "https://play-lh.googleusercontent.com/W-yW-98xc8_A283VrnLLz0eLJrXk3JYdgDq5NLDkEhXgTM8YRV6guC5Ysbik3ngzXnDnfIYyLL1npxFl1U-lGA=s256",
      "genre": "Simulation",
-     "score": 4.2
+     "score": 4.1
     },
     {
-     "pkg": "com.h73.jhqyna",
-     "name": "Once Human",
-     "icon": "https://play-lh.googleusercontent.com/0-94hjDsVyTjm0Jic6AP8wVbuSb4SCrrxcZnQDJ5YgNHukFjG-g6C1yMlGmuYDsJW3Pdva4Iqrp9ox5GPFpj-HU=s256",
-     "genre": "Abenteuer",
-     "score": 4.2
+     "pkg": "com.mega_play_games.ocean.raft.shark.craft.survival_games.crafting.building.last_day.survive.fishing.hungry",
+     "name": "Survival on Raft: Multiplayer",
+     "icon": "https://play-lh.googleusercontent.com/C9a0d98ge3XfMcmQk2zYoS3C53dYznR41afU5w8Mm-SynclJYhyzL8lGR71NUEya6rD7DbVBHbJ9I9Ib3GbjBA=s256",
+     "genre": "Simulation",
+     "score": 4.1
     },
     {
-     "pkg": "com.catsbit.oxidesurvivalisland",
-     "name": "Oxide: Insel Überleben Spiele",
-     "icon": "https://play-lh.googleusercontent.com/angXGBMMY51cmjEacSarq1uV5Olbui9cCQr9BaRNpGcRNv1JrK0Y0JRRq5KqD1pT7jjgWYO1p6BFNlgmME-O=s256",
+     "pkg": "com.SimpleSandbox2",
+     "name": "Simple Sandbox 2: Sandbox",
+     "icon": "https://play-lh.googleusercontent.com/GphlzdpmKrJGMhYZk6AO-9O9WBMrAE_23nVIymbJdJRSa6Ke4APM7RD14MgxM2K1ufjODrQ89rrLFvKYD14L=s256",
      "genre": "Simulation",
-     "score": 4.2
+     "score": 4.3
+    },
+    {
+     "pkg": "com.pikpok.dr2.play",
+     "name": "Into the Dead 2",
+     "icon": "https://play-lh.googleusercontent.com/yiYo46DSQffJotlCoi_BVKA-ckV42ZyBw4lZ61a4zrpRGVNiD3yBz4MUz7lx0JvuSN7r0ObqkEvCw01ejbkH=s256",
+     "genre": "Action",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.bethsoft.falloutshelter",
+     "name": "Fallout Shelter",
+     "icon": "https://play-lh.googleusercontent.com/6Eah-WMS-gWRHwhwD-0KthWASV-TzWxe0sr9Thavbu5B4UFTX6ETPJvXpBwQ5XklG0GB7i4pfPOv8KAeh3Oeqlg=s256",
+     "genre": "Simulation",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.swell.melon.craft",
+     "name": "Melon Craft: Ragdoll Sandbox",
+     "icon": "https://play-lh.googleusercontent.com/lQ7oeNaMotRQmeYaykgAdUFYA83u3SajpXsFM2VW497Rjcq_R0dpJ3tW00f9MiWo7iCW-d-Ave7mc2MOfpE7=s256",
+     "genre": "Simulation",
+     "score": 0.0
     }
    ]
   },
@@ -2579,13 +2600,6 @@
    "en": "Platformers",
    "games": [
     {
-     "pkg": "com.kitkagames.fallbuddies",
-     "name": "Stumble Guys",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb8VKz3TsRg60OlXZrIrdQXuxk9vTph9rITBW7d1tzmD1akca6xLsBrkxUovLzrtZdfl8c2bX3A2CfYdYa40l_qkG0eYG4=s256",
-     "genre": "Action",
-     "score": 4.6
-    },
-    {
      "pkg": "com.robtopx.geometryjumplite",
      "name": "Geometry Dash Lite",
      "icon": "https://play-lh.googleusercontent.com/StEbdIF-rV4EoYfIdaP07zClA50KSs-i9o12kceyecfw8R0nwYfzqV64h3UlEzh_fCqxyNCj7Bb7ro86pfYDsSU=s256",
@@ -2593,18 +2607,18 @@
      "score": 4.3
     },
     {
+     "pkg": "com.kitkagames.fallbuddies",
+     "name": "Stumble Guys",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb8VKz3TsRg60OlXZrIrdQXuxk9vTph9rITBW7d1tzmD1akca6xLsBrkxUovLzrtZdfl8c2bX3A2CfYdYa40l_qkG0eYG4=s256",
+     "genre": "Action",
+     "score": 4.6
+    },
+    {
      "pkg": "com.sega.sonicdash",
      "name": "Sonic Dash Run",
      "icon": "https://play-lh.googleusercontent.com/md4-yvFzx3x2znVr7afQIHSLwDvaYFAeGcapuOGGgVZGqITy06ewUt0VUzZQ7PIXMCaPLHhAPkUYNs8Hbwesgg=s256",
      "genre": "Arcade",
-     "score": 0.0
-    },
-    {
-     "pkg": "com.nintendo.zara",
-     "name": "Super Mario Run",
-     "icon": "https://play-lh.googleusercontent.com/rv4of9JJ1nr34oD7MBqeTK3HHE56XTs4_F0IUBr4RaVSojSqfWe60r2JxnXe6rdIHshWQy3-72mV-8XWVDTFLg=s256",
-     "genre": "Action",
-     "score": 3.7
+     "score": 4.6
     },
     {
      "pkg": "com.FDGEntertainment.redball4.gp",
@@ -2614,18 +2628,11 @@
      "score": 4.5
     },
     {
-     "pkg": "com.crazylabs.lady.bug",
-     "name": "Miraculous Ladybug & Cat Noir",
-     "icon": "https://play-lh.googleusercontent.com/tMuWgpLpmNpNV7TJ_HdNA42_FJffbcQmi2p27xMOBuSOj2MyIg_jkUmZuEugP44mIqC9pG9Cgg2hAw8cqc0B=s256",
+     "pkg": "com.nintendo.zara",
+     "name": "Super Mario Run",
+     "icon": "https://play-lh.googleusercontent.com/rv4of9JJ1nr34oD7MBqeTK3HHE56XTs4_F0IUBr4RaVSojSqfWe60r2JxnXe6rdIHshWQy3-72mV-8XWVDTFLg=s256",
      "genre": "Action",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.sega.sprint",
-     "name": "Sonic Forces: PvP-Rennen",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYKAiSOd-JrQ_ZOAVLko8jzdCrhFzE2dWhPLBMWwKqX85F-rH4rAcY5km0F7e-YhWsoxKs9rd1gTk2f8XJ4IscZ3K8SlKY=s256",
-     "genre": "Abenteuer",
-     "score": 4.4
+     "score": 3.7
     },
     {
      "pkg": "com.fdgentertainment.bananakong",
@@ -2633,6 +2640,13 @@
      "icon": "https://play-lh.googleusercontent.com/ClJ4MVOM_LXdyFakzjwiwd2biyhgiHzpjVRwBb2wrGmbg-DLbNTAxyoQeqN8l6hOkgcrzsp_0qyC6216Me3-KA=s256",
      "genre": "Action",
      "score": 4.6
+    },
+    {
+     "pkg": "com.sega.sprint",
+     "name": "Sonic Forces: PvP-Rennen",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYKAiSOd-JrQ_ZOAVLko8jzdCrhFzE2dWhPLBMWwKqX85F-rH4rAcY5km0F7e-YhWsoxKs9rd1gTk2f8XJ4IscZ3K8SlKY=s256",
+     "genre": "Abenteuer",
+     "score": 4.4
     },
     {
      "pkg": "com.yodo1.crossyroad",
@@ -2677,6 +2691,13 @@
      "score": 4.6
     },
     {
+     "pkg": "com.playdigious.deadcells.mobile",
+     "name": "Dead Cells",
+     "icon": "https://play-lh.googleusercontent.com/n0bJeYsKsrAD7hByDv0OmdHuoYQ23kXFsu91iGSLwhVXwlb65xe47TKwdeRGu7vw5IZ25_SoN24wOrZOzrtt_QA=s256",
+     "genre": "Action",
+     "score": 4.7
+    },
+    {
      "pkg": "com.fourfats.blackmoor2",
      "name": "Blackmoor 2: Action Platformer",
      "icon": "https://play-lh.googleusercontent.com/2dsYMWbGUHOWOejCxy94ajv7imiBJ6w8lRWxEX8lSUTZsHPtZ52rv4WSN-Zgws2XP6Ffutf2G400ulMZhX-07g=s256",
@@ -2698,24 +2719,24 @@
      "score": 0.0
     },
     {
-     "pkg": "com.orube.supermomboquest",
-     "name": "Super Mombo Quest",
-     "icon": "https://play-lh.googleusercontent.com/arABF8PNmSiTilTKt36vojDyEf2vmB7LUIZn8hNehJV5SoEoG1OGClbYOPJV3A3OJpeuW-Rp0Hif5ENPshgZTKA=s256",
-     "genre": "Abenteuer",
-     "score": 4.8
+     "pkg": "jp.co.capcom.rxdoff",
+     "name": "MEGA MAN X DiVE Offline",
+     "icon": "https://play-lh.googleusercontent.com/Ql_FwHbAx9U8YXBbRA_vm1FLGSAZ5uUZkfueYoEQWxAgFC08cX2VSrefbuNK-3oEkmTC6Afp71FSPS-Fv3j8TQ=s256",
+     "genre": "Action",
+     "score": 0.0
     },
     {
-     "pkg": "com.playdigious.deadcells.mobile",
-     "name": "Dead Cells",
-     "icon": "https://play-lh.googleusercontent.com/n0bJeYsKsrAD7hByDv0OmdHuoYQ23kXFsu91iGSLwhVXwlb65xe47TKwdeRGu7vw5IZ25_SoN24wOrZOzrtt_QA=s256",
+     "pkg": "no.hypergames.eggggg",
+     "name": "Eggggg - Das Puke-and-Run",
+     "icon": "https://play-lh.googleusercontent.com/pXYgheGA0nZ4Rn7SuxpZrs7zUzmHHoyE8uY5oy2RXyrfD13c4HEOwrSr9K_mlJWfT6TjOqihNq3Kjav9cXaU=s256",
      "genre": "Action",
-     "score": 4.7
+     "score": 0.0
     },
     {
-     "pkg": "com.lanternfall.dark.platformer",
-     "name": "Lanternfall: Dark Platformer",
-     "icon": "https://play-lh.googleusercontent.com/FMgspGKigx5CIYTrUMrhc5PXVP00StYxaFI4lAcqfMmBHHFwlyyawAagHMcAuU2Lk2Fp5Jen6-jh86VMfaRL1bs=s256",
-     "genre": "Action",
+     "pkg": "com.Chorrus.SuperOscarRemastered",
+     "name": "Super Oscar: 2D Platformer",
+     "icon": "https://play-lh.googleusercontent.com/Jg-mc7CLLeBPT2efnqjyUoecyAzBMSJcm5Ma8FZZK1nhIB4989pfte8Pvq5ZDPsVsb74lLmx4WcWexwh6Aml8g=s256",
+     "genre": "Arcade",
      "score": 0.0
     }
    ]
@@ -2724,13 +2745,6 @@
    "de": "Arcade & Retro",
    "en": "Arcade & retro",
    "games": [
-    {
-     "pkg": "io.supercent.linkedcubic",
-     "name": "Snake Clash",
-     "icon": "https://play-lh.googleusercontent.com/Fn91f9AaIOMqiUGloLfSpA384sfuFdp8ZKF4fAte4T5KSXC-07GMFSriOorIyvkOvy0v2uB_8xIb4ozawiKh=s256",
-     "genre": "Arcade",
-     "score": 4.5
-    },
     {
      "pkg": "com.fungames.blockcraft",
      "name": "Block Craft 3D：Simulator Spiel",
@@ -2753,11 +2767,11 @@
      "score": 4.3
     },
     {
-     "pkg": "com.master.hotelmaster",
-     "name": "My Perfect Hotel",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphacErNZ0KHAnimeY_GDmXNkAUDXLp3OIQJnHXY4lSY-KW_FFFKcdVy2CQoaWC2H8RYrv4mkHmAldubEa8EsNKgZv2eQmgU=s256",
+     "pkg": "io.supercent.linkedcubic",
+     "name": "Snake Clash",
+     "icon": "https://play-lh.googleusercontent.com/Fn91f9AaIOMqiUGloLfSpA384sfuFdp8ZKF4fAte4T5KSXC-07GMFSriOorIyvkOvy0v2uB_8xIb4ozawiKh=s256",
      "genre": "Arcade",
-     "score": 4.4
+     "score": 4.5
     },
     {
      "pkg": "com.fgol.HungrySharkEvolution",
@@ -2767,25 +2781,11 @@
      "score": 4.3
     },
     {
-     "pkg": "com.JindoBlu.TwoPlayerGamesChallenge",
-     "name": "2 Player games : the Challenge",
-     "icon": "https://play-lh.googleusercontent.com/XwU0XoMDOrKlC9Ur-qsi9ZBaqtPoZUicf_UX2QHx2hqNQd4V7ggI6lZZOB6yFmt2stbtegP2-6gfcZARDZ9uIA=s256",
+     "pkg": "com.JindoBlu.FourPlayers",
+     "name": "1 2 3 4 Player Games - Offline",
+     "icon": "https://play-lh.googleusercontent.com/Lr8T5qU3EaYfBVHdd9jcaRnauzs-oJN7GSw8GGe0kgNkhWvwQym5iNwG9A9sSIKe2Iwo37IirPJRxqlK3Icr8Q=s256",
      "genre": "Arcade",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.halfbrick.fruitninjafree",
-     "name": "Fruit Ninja®",
-     "icon": "https://play-lh.googleusercontent.com/fznhdrBfXgOQx6CBMYServVpkwRBbJUke9-S6-QfeCnI0ZmipdfO7dvD5K-ae7Fb-8l9O3uIYYR3XXEl8ot1=s256",
-     "genre": "Arcade",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.sega.sonicdash",
-     "name": "Sonic Dash Run",
-     "icon": "https://play-lh.googleusercontent.com/md4-yvFzx3x2znVr7afQIHSLwDvaYFAeGcapuOGGgVZGqITy06ewUt0VUzZQ7PIXMCaPLHhAPkUYNs8Hbwesgg=s256",
-     "genre": "Arcade",
-     "score": 0.0
+     "score": 4.6
     },
     {
      "pkg": "com.os.airforce",
@@ -2795,18 +2795,25 @@
      "score": 4.7
     },
     {
+     "pkg": "com.JindoBlu.TwoPlayerGamesChallenge",
+     "name": "2 Player games : the Challenge",
+     "icon": "https://play-lh.googleusercontent.com/XwU0XoMDOrKlC9Ur-qsi9ZBaqtPoZUicf_UX2QHx2hqNQd4V7ggI6lZZOB6yFmt2stbtegP2-6gfcZARDZ9uIA=s256",
+     "genre": "Arcade",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.mojang.minecraftpe",
+     "name": "Minecraft",
+     "icon": "https://play-lh.googleusercontent.com/tI4StRSPVhpGJH5R013naszLUawOjao1ya8FvyaNO7XY_cJFHFqo1EFaEJv_7zz3rRJ5lEpLiw14ZqQLCOYc=s256",
+     "genre": "Arcade",
+     "score": 4.4
+    },
+    {
      "pkg": "com.LinkedSquad.SchoolBoyRunaway",
      "name": "SCHOOLBOY RUNAWAY - STEALTH",
      "icon": "https://play-lh.googleusercontent.com/SaA75OE5ZMtn9y4nYkX4AOZB0W3VlYzBOuPJYqBGzi1lz_aRbDCln49TSMi-ggx3ZH3qA9GowOfYtwIxUzV_Bw=s256",
      "genre": "Arcade",
      "score": 4.0
-    },
-    {
-     "pkg": "com.JindoBlu.FourPlayers",
-     "name": "1 2 3 4 Player Games - Offline",
-     "icon": "https://play-lh.googleusercontent.com/Lr8T5qU3EaYfBVHdd9jcaRnauzs-oJN7GSw8GGe0kgNkhWvwQym5iNwG9A9sSIKe2Iwo37IirPJRxqlK3Icr8Q=s256",
-     "genre": "Arcade",
-     "score": 4.6
     },
     {
      "pkg": "com.biglime.cookingmadness",
@@ -2816,32 +2823,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.game.space.shooter2",
-     "name": "Space shooter - Galaxy attack",
-     "icon": "https://play-lh.googleusercontent.com/jhi3GmRRUJEfwl0O0_jrvJwgoiQLBmYJ1T0BRYawJ9MM4iqV1LbVasSbQ0TzSdN_ksrdT25-Ro1RvABtbMpMY28=s256",
-     "genre": "Arcade",
-     "score": 4.7
-    },
-    {
-     "pkg": "games.vaveda.militaryoverturn",
-     "name": "Tower War - Strategiespiel",
-     "icon": "https://play-lh.googleusercontent.com/swDn_qXROSs8TXzo_hi1gVod61shlQxFNSJ5CPVr6h9Q1OYhteaWIo8_VHS-2CPxTtmy70B9OhMcRiUcUYHlsds=s256",
-     "genre": "Arcade",
-     "score": 3.8
-    },
-    {
-     "pkg": "com.playgendary.sportmasters",
-     "name": "Bouncemasters: Pinguin Spiele",
-     "icon": "https://play-lh.googleusercontent.com/mLlIm14kJJafFvWlD6g8GKonbwNLTqjW_OV0CL-2ZbtxIQv2xqCRjGF-bhdTq6ix9sMs0lqn12snF4OJrCXFFzc=s256",
+     "pkg": "com.master.hotelmaster",
+     "name": "My Perfect Hotel",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphacErNZ0KHAnimeY_GDmXNkAUDXLp3OIQJnHXY4lSY-KW_FFFKcdVy2CQoaWC2H8RYrv4mkHmAldubEa8EsNKgZv2eQmgU=s256",
      "genre": "Arcade",
      "score": 4.4
-    },
-    {
-     "pkg": "com.matryoshka.royal.cooking.kitchen.madness",
-     "name": "Royal Cooking: Kochspiele",
-     "icon": "https://play-lh.googleusercontent.com/CmmDmcIQ2A-pl1vmjzpC3r_cTEOhctrHlmptW7T4tqnaX9ix8L242d8rstJGXxAMAyXcVIrDfMKcaQeaEJBg=s256",
-     "genre": "Arcade",
-     "score": 4.5
     },
     {
      "pkg": "at.ner.lepsWorld2",
@@ -2851,6 +2837,41 @@
      "score": 4.8
     },
     {
+     "pkg": "com.sega.sonicdash",
+     "name": "Sonic Dash Run",
+     "icon": "https://play-lh.googleusercontent.com/md4-yvFzx3x2znVr7afQIHSLwDvaYFAeGcapuOGGgVZGqITy06ewUt0VUzZQ7PIXMCaPLHhAPkUYNs8Hbwesgg=s256",
+     "genre": "Arcade",
+     "score": 4.6
+    },
+    {
+     "pkg": "games.vaveda.militaryoverturn",
+     "name": "Tower War - Strategiespiel",
+     "icon": "https://play-lh.googleusercontent.com/swDn_qXROSs8TXzo_hi1gVod61shlQxFNSJ5CPVr6h9Q1OYhteaWIo8_VHS-2CPxTtmy70B9OhMcRiUcUYHlsds=s256",
+     "genre": "Arcade",
+     "score": 3.8
+    },
+    {
+     "pkg": "com.FDGEntertainment.redball4.gp",
+     "name": "Red Ball 4",
+     "icon": "https://play-lh.googleusercontent.com/iOK2SVhQXgojw4o8U_fZ2slzT0JiftJ4vU55meg0APcMOTJfZjfIp6cbz88RAp5C7RN8zPP0KIgeQw-OYnNt7Q=s256",
+     "genre": "Arcade",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.matryoshka.royal.cooking.kitchen.madness",
+     "name": "Royal Cooking: Kochspiele",
+     "icon": "https://play-lh.googleusercontent.com/CmmDmcIQ2A-pl1vmjzpC3r_cTEOhctrHlmptW7T4tqnaX9ix8L242d8rstJGXxAMAyXcVIrDfMKcaQeaEJBg=s256",
+     "genre": "Arcade",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.matryoshka.cooking.vibes",
+     "name": "Wir kochen: Restaurantspiele",
+     "icon": "https://play-lh.googleusercontent.com/nQv8ksROXMYYIS8Vf4dRCCghX5sc3jV9LICqaFEycWlZProdjuEj7GPXvOCDagLgmU4ZBJtIptD5STBI25tx=s256",
+     "genre": "Arcade",
+     "score": 4.7
+    },
+    {
      "pkg": "com.os.space.force.galaxy.alien",
      "name": "Galaxiga: Galaxy Arcade Game",
      "icon": "https://play-lh.googleusercontent.com/HxGHoHy6_j3TaIiDGEFByJwvUyuFD8PZNAqP_KcbCPWQHyg2LyPbtA_3XN7TJ3gnyPYZqdpT3my4CWBji2jN_sg=s256",
@@ -2858,11 +2879,11 @@
      "score": 4.6
     },
     {
-     "pkg": "com.halfbrick.dantheman",
-     "name": "Dan the Man: Retro-Prügelspiel",
-     "icon": "https://play-lh.googleusercontent.com/UZOlyfb43PPDa2u6xY7OKFWUwdC3i9jf94U8JVzmynkCRz_-cfKe1snSOrMSCWptEmZS3ohHlvaSZxwwYDzLbr4=s256",
+     "pkg": "at.ner.lepsWorld3Plus",
+     "name": "Lep's World 3",
+     "icon": "https://play-lh.googleusercontent.com/wwdguxjSBdFYnEqF25R-L5V3oDPArjyEQ1CGTOS3vrMe6bo9a7qcDvhcXGuJELtB_VC1kZ1CFYNWd2rzvpp52XE=s256",
      "genre": "Arcade",
-     "score": 4.7
+     "score": 4.6
     }
    ]
   },
@@ -2871,18 +2892,18 @@
    "en": "Strategy",
    "games": [
     {
-     "pkg": "com.supercell.clashofclans",
-     "name": "Clash of Clans",
-     "icon": "https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s256",
+     "pkg": "com.maxgames.stickwarlegacy",
+     "name": "Stick War: Legacy",
+     "icon": "https://play-lh.googleusercontent.com/bTbNEd9ss0lqbNBWO0me6kJNnfvu0CNd2nNHdiYGym5pZvxCFMy2nPYTBsR_4mVcXgEBN2C6yvksSBMq1wmyyA=s256",
      "genre": "Strategie",
-     "score": 4.5
+     "score": 4.8
     },
     {
-     "pkg": "com.supercell.clashroyale",
-     "name": "Clash Royale",
-     "icon": "https://play-lh.googleusercontent.com/z0rspJKftanEI7MA4WOdypbaaHfeKy4UjoawRGKf4Ys3v6LrrcleZWOfms7XK-J33Oqyfm3DlFd4Z_eKWafVFg=s256",
+     "pkg": "com.QuestLab.DraftWar",
+     "name": "Draft Showdown",
+     "icon": "https://play-lh.googleusercontent.com/CNPyT4Oq5uo_CCffV6LMBXcfMS8TheFICmoUqRFGVmQnR-EJe6jvuRxElmRlcJsXg56V5gQPvkNlB-uTZ9IY=s256",
      "genre": "Strategie",
-     "score": 4.3
+     "score": 4.1
     },
     {
      "pkg": "com.igg.android.lordsmobile",
@@ -2892,60 +2913,11 @@
      "score": 4.4
     },
     {
-     "pkg": "com.ea.game.pvzfree_row",
-     "name": "Plants vs. Zombies™",
-     "icon": "https://play-lh.googleusercontent.com/FGB00L2-aGHPAiRJPxbC3Th_KEaGvVroVF-tPSf_1Unh9kzzY-al4mp1yJT16I16FuLK6oJ-3H-KrVgTrg3ABFc=s256",
-     "genre": "Strategie",
-     "score": 3.4
-    },
-    {
-     "pkg": "com.fun.lastwar.gp",
-     "name": "Last War:Survival Game",
-     "icon": "https://play-lh.googleusercontent.com/pugw09Lkr4dsuVQWRFVp82xe9YXD1ST5wPJRS-aj2Msr5oq297sR0KESQUHLgwR-e5IyHwnqTe_f00FAokXlGMc=s256",
-     "genre": "Strategie",
-     "score": 4.7
-    },
-    {
-     "pkg": "com.maxgames.stickwarlegacy",
-     "name": "Stick War: Legacy",
-     "icon": "https://play-lh.googleusercontent.com/bTbNEd9ss0lqbNBWO0me6kJNnfvu0CNd2nNHdiYGym5pZvxCFMy2nPYTBsR_4mVcXgEBN2C6yvksSBMq1wmyyA=s256",
-     "genre": "Strategie",
-     "score": 4.8
-    },
-    {
-     "pkg": "com.mobilechess.gp",
-     "name": "Magic Chess: Go Go",
-     "icon": "https://play-lh.googleusercontent.com/zBZFC5bBo8gb9FvOzYuX-DkbYq6Pvu6wE1ZRg-LfAPGNF-8rved7az02rHsStrU_dq-zsmkq6iIyIJzh3iciSg=s256",
-     "genre": "Strategie",
-     "score": 2.9
-    },
-    {
-     "pkg": "com.gof.global",
-     "name": "Whiteout Survival",
-     "icon": "https://play-lh.googleusercontent.com/tNMaMiJ4wTQy_TeZSWHdSlP5qH0PGig9g9sDJu2QFvCHdnrbo2u17pX55W4i6KITo56v_ZyICkqLgA2svH9ycQ=s256",
-     "genre": "Strategie",
-     "score": 3.9
-    },
-    {
-     "pkg": "com.topgamesinc.evony",
-     "name": "Evony -Die Rückkehr des Königs",
-     "icon": "https://play-lh.googleusercontent.com/O_2KnfGM5WwoQrZVXoyHJEv-NyyZf3Nv6zYe3uQCtAFHzx8v4PT4Sb9oaSRoJDQ9Z8RDAYfHZh-_23TkBRSGRQ=s256",
+     "pkg": "com.totalbattle",
+     "name": "Total Battle: Strategiespiele",
+     "icon": "https://play-lh.googleusercontent.com/8stjVfGQtgSFq8Qv9kexyIyAmYwwzI7lq2GkTyqVv4hbXCc91A3N55RwqiuvAexi6dqV3vQSL7adjIntCRHUEA=s256",
      "genre": "Strategie",
      "score": 4.0
-    },
-    {
-     "pkg": "com.igg.android.doomsdaylastsurvivors",
-     "name": "Doomsday: LS x Dune: Part 3",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbW0pSUV3ZG1KHGgJuS61KBiNBlnnBg-8tCQC7R-7MbndOMnV0Usnuig9n7e1nesOhPWhSSVtKV0fErPrDHwoGcdfHBHjA=s256",
-     "genre": "Strategie",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.riotgames.league.wildrift",
-     "name": "League of Legends: Wild Rift",
-     "icon": "https://play-lh.googleusercontent.com/7-kbcpgrCOE1mleJ9g0d61sJeoqKcQRIj4iFvJ8DjPlRIfocOWfOQsXzKWw2I5oHySVdbjR2fvzfCCz1FYQ-RQ=s256",
-     "genre": "Strategie",
-     "score": 3.1
     },
     {
      "pkg": "com.topwar.gp",
@@ -2955,6 +2927,55 @@
      "score": 4.6
     },
     {
+     "pkg": "com.supercell.clashroyale",
+     "name": "Clash Royale",
+     "icon": "https://play-lh.googleusercontent.com/z0rspJKftanEI7MA4WOdypbaaHfeKy4UjoawRGKf4Ys3v6LrrcleZWOfms7XK-J33Oqyfm3DlFd4Z_eKWafVFg=s256",
+     "genre": "Strategie",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.ea.game.pvzfree_row",
+     "name": "Plants vs. Zombies™",
+     "icon": "https://play-lh.googleusercontent.com/FGB00L2-aGHPAiRJPxbC3Th_KEaGvVroVF-tPSf_1Unh9kzzY-al4mp1yJT16I16FuLK6oJ-3H-KrVgTrg3ABFc=s256",
+     "genre": "Strategie",
+     "score": 3.4
+    },
+    {
+     "pkg": "com.igg.android.doomsdaylastsurvivors",
+     "name": "Doomsday: LS x Dune: Part 3",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbW0pSUV3ZG1KHGgJuS61KBiNBlnnBg-8tCQC7R-7MbndOMnV0Usnuig9n7e1nesOhPWhSSVtKV0fErPrDHwoGcdfHBHjA=s256",
+     "genre": "Strategie",
+     "score": 4.4
+    },
+    {
+     "pkg": "com.gof.global",
+     "name": "Whiteout Survival",
+     "icon": "https://play-lh.googleusercontent.com/tNMaMiJ4wTQy_TeZSWHdSlP5qH0PGig9g9sDJu2QFvCHdnrbo2u17pX55W4i6KITo56v_ZyICkqLgA2svH9ycQ=s256",
+     "genre": "Strategie",
+     "score": 3.9
+    },
+    {
+     "pkg": "com.supercell.clashofclans",
+     "name": "Clash of Clans",
+     "icon": "https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE=s256",
+     "genre": "Strategie",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.mobilechess.gp",
+     "name": "Magic Chess: Go Go",
+     "icon": "https://play-lh.googleusercontent.com/zBZFC5bBo8gb9FvOzYuX-DkbYq6Pvu6wE1ZRg-LfAPGNF-8rved7az02rHsStrU_dq-zsmkq6iIyIJzh3iciSg=s256",
+     "genre": "Strategie",
+     "score": 2.9
+    },
+    {
+     "pkg": "com.lavalabs.horderush",
+     "name": "Horde Rush",
+     "icon": "https://play-lh.googleusercontent.com/khVrwiVsh8__1enCIUHDrDUO_PyknfTmSqVR221ZvU89aWoFh3lElF0dhrJ75sDxoVwoNmyWo3qxQSNFeQPA=s256",
+     "genre": "Strategie",
+     "score": 3.6
+    },
+    {
      "pkg": "com.lilithgame.roc.gp",
      "name": "Rise of Kingdoms: Lost Crusade",
      "icon": "https://play-lh.googleusercontent.com/HD0DeTH3uY8-4xKW54eH4yViYQtdLMtGKv_EYdAnH75a2-SdRLKZVZOJgxS1BfAug4eqVsVgDs3eoL3YfMU9lg=s256",
@@ -2962,25 +2983,46 @@
      "score": 4.4
     },
     {
-     "pkg": "com.my.defense",
-     "name": "Rush Royale: Tower Defense TD",
-     "icon": "https://play-lh.googleusercontent.com/C0r1telG26W6Z5RYhh4c4gkIfZ-deuXSj9r5zNior2HxxPjqnnbKNUyH2vByJaSrjvmWSZgGYluzXLIAqKfBYMI=s256",
+     "pkg": "com.geargames.aow",
+     "name": "Art of War 3: RTS Strategie",
+     "icon": "https://play-lh.googleusercontent.com/kElKUMhAeEeMwjcgaSBRu1S75PnN_E0EZyMIuqr4ixB0DZGMlaef5iwk1ZERVazkkiE13ezna70ADTbEE0IVUg=s256",
      "genre": "Strategie",
-     "score": 4.2
+     "score": 4.8
     },
     {
-     "pkg": "com.totalbattle",
-     "name": "Total Battle: Strategiespiele",
-     "icon": "https://play-lh.googleusercontent.com/8stjVfGQtgSFq8Qv9kexyIyAmYwwzI7lq2GkTyqVv4hbXCc91A3N55RwqiuvAexi6dqV3vQSL7adjIntCRHUEA=s256",
+     "pkg": "com.riotgames.league.wildrift",
+     "name": "League of Legends: Wild Rift",
+     "icon": "https://play-lh.googleusercontent.com/7-kbcpgrCOE1mleJ9g0d61sJeoqKcQRIj4iFvJ8DjPlRIfocOWfOQsXzKWw2I5oHySVdbjR2fvzfCCz1FYQ-RQ=s256",
      "genre": "Strategie",
-     "score": 4.0
+     "score": 3.1
     },
     {
-     "pkg": "com.machinezone.gow",
-     "name": "Game of War - Fire Age",
-     "icon": "https://play-lh.googleusercontent.com/rDr4_FEhh5z1f6Pc2rvOqmUKqNh-tIJpizXJIrPa67Kp-FbmDn-K676SplcY2UiFQphdYS98uPtMt2iyWdfF_tc=s256",
+     "pkg": "com.wireless.defenseland",
+     "name": "Raid Rush: Turmverteidigung TD",
+     "icon": "https://play-lh.googleusercontent.com/yuHQfFdjz8fLxnGIqKYFaCSgnFQ7yf8qfUmd7W2dOABzXIafDmUacNM7edkT1GPVLq38B1LDQuupEtyfgZTcsQ=s256",
      "genre": "Strategie",
-     "score": 2.8
+     "score": 3.7
+    },
+    {
+     "pkg": "com.fun.lastwar.gp",
+     "name": "Last War:Survival Game",
+     "icon": "https://play-lh.googleusercontent.com/pugw09Lkr4dsuVQWRFVp82xe9YXD1ST5wPJRS-aj2Msr5oq297sR0KESQUHLgwR-e5IyHwnqTe_f00FAokXlGMc=s256",
+     "genre": "Strategie",
+     "score": 4.7
+    },
+    {
+     "pkg": "com.bytro.supremacy1914",
+     "name": "Supremacy 1914",
+     "icon": "https://play-lh.googleusercontent.com/ORzk_2u_6jMcZIeYh13wpPgj8as7dqULxY4Yjt0JcgPnPmjk96Xgyxv2Reo4bmrzvltttZywM_PA98t_Os068Q=s256",
+     "genre": "Strategie",
+     "score": 4.4
+    },
+    {
+     "pkg": "azurgames.idle.war",
+     "name": "Kingdom Clash – Taktikspiele",
+     "icon": "https://play-lh.googleusercontent.com/WwZKzsn-XUx-MUx7BjPwAUF6st_WgeXX1CVfxZgQGXc5w0wnua-chOLnlueV-Rp1rTSpAA2LBgevcMzHnbwIkw=s256",
+     "genre": "Strategie",
+     "score": 4.6
     },
     {
      "pkg": "com.proximabeta.aoemobile",
@@ -2988,27 +3030,6 @@
      "icon": "https://play-lh.googleusercontent.com/FsrJ4G5spS_npOfZQK6Y-lggN4mxUVpSgqZt15v3Cb4MHukPsQes4e75ruMrIbldET-J4tHJqTmjdSmOl3ldQQ=s256",
      "genre": "Strategie",
      "score": 4.2
-    },
-    {
-     "pkg": "com.strategygame.gameofwarriors",
-     "name": "Game of Warriors",
-     "icon": "https://play-lh.googleusercontent.com/jz88i4RVbsRKlOTn7yAGeXgvxpTMozbjoXAwQbJ-wiQ69aRgByc4PYIc_qQlXrELyei_9SBeI6t-6HHtbAQ2=s256",
-     "genre": "Strategie",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.longtech.lastwars.gp",
-     "name": "Last Empire - War Z: Strategie",
-     "icon": "https://play-lh.googleusercontent.com/U9v1BHAu6_zH5BhLRmj1QCAT_K0ZDsbT3Fbqy84esmESQp4sOMrhNN_QJH03BgUyXsjMm-7dOpBPjUOsWXstZQ=s256",
-     "genre": "Strategie",
-     "score": 3.9
-    },
-    {
-     "pkg": "com.geargames.aow",
-     "name": "Art of War 3: RTS Strategie",
-     "icon": "https://play-lh.googleusercontent.com/kElKUMhAeEeMwjcgaSBRu1S75PnN_E0EZyMIuqr4ixB0DZGMlaef5iwk1ZERVazkkiE13ezna70ADTbEE0IVUg=s256",
-     "genre": "Strategie",
-     "score": 4.8
     }
    ]
   },
@@ -3017,23 +3038,37 @@
    "en": "Simulation",
    "games": [
     {
-     "pkg": "com.paradyme.solarsmash",
-     "name": "Solar Smash",
-     "icon": "https://play-lh.googleusercontent.com/HaveelKE4sE8wHW3_t8iOOeoG5Ec7r-DBQKEsTIF8BRtnOfghvXNByGwHtEr72EO8EIB2WC8O3DHh4Gfdbh8dQ=s256",
+     "pkg": "com.maleo.bussimulatorid",
+     "name": "Bus Simulator Indonesia",
+     "icon": "https://play-lh.googleusercontent.com/LfdrSSQioww3knCgypAnz9E0S1iDxBsLam8kW3UjnDjUfuAbR0WJ0eEih7V065fvRO0twziFp5LiVyRt64rwIA=s256",
      "genre": "Simulation",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.zuuks.bus.simulator.ultimate",
-     "name": "Bus Simulator : Ultimate",
-     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZv7hhdX4cwXFXGNDXH17D1am2XdyBGkOBOMPOJSRO9PxGsg6Bx1U5f8jMtGwjAh_W2pZNf6WGeQ_07QHxxE8dOssOQEy9W=s256",
-     "genre": "Simulation",
-     "score": 4.5
+     "score": 4.2
     },
     {
      "pkg": "com.studio27.MelonPlayground",
      "name": "Melon Sandbox",
      "icon": "https://play-lh.googleusercontent.com/9KgS1cF6vWMF9Fl25S36bKr8zDh0ddkTOeN7WpBcQAE-pKfahG2DjUxbQ8sespNoe3KW3qbcaVD8H6DfNys6=s256",
+     "genre": "Simulation",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.fetaone.hirtsimulator",
+     "name": "Hırt Simulator",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZh5tV0JXvTX8za59xGf_MqtwjOuGpiRF2KaKrre8feoQdUcij3Jft_UpSVxreiTq6_szQDWpb75b9H2W3P1ugJpmQ179Hf=s256",
+     "genre": "Simulation",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.olzhas.carparking.multyplayer",
+     "name": "Car Parking Multiplayer",
+     "icon": "https://play-lh.googleusercontent.com/V0ZbjwNZPHG7uPaLmKF7Jpj3PpffKj6-jn1T_Ro0xRgR37xX8ylGxjajBWOzb_DoGq4Ik4Or2U0WG-W2OWNwhA=s256",
+     "genre": "Simulation",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.paradyme.solarsmash",
+     "name": "Solar Smash",
+     "icon": "https://play-lh.googleusercontent.com/HaveelKE4sE8wHW3_t8iOOeoG5Ec7r-DBQKEsTIF8BRtnOfghvXNByGwHtEr72EO8EIB2WC8O3DHh4Gfdbh8dQ=s256",
      "genre": "Simulation",
      "score": 4.5
     },
@@ -3045,18 +3080,60 @@
      "score": 4.0
     },
     {
-     "pkg": "com.maleo.bussimulatorid",
-     "name": "Bus Simulator Indonesia",
-     "icon": "https://play-lh.googleusercontent.com/LfdrSSQioww3knCgypAnz9E0S1iDxBsLam8kW3UjnDjUfuAbR0WJ0eEih7V065fvRO0twziFp5LiVyRt64rwIA=s256",
+     "pkg": "com.zuuks.bus.simulator.ultimate",
+     "name": "Bus Simulator : Ultimate",
+     "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZv7hhdX4cwXFXGNDXH17D1am2XdyBGkOBOMPOJSRO9PxGsg6Bx1U5f8jMtGwjAh_W2pZNf6WGeQ_07QHxxE8dOssOQEy9W=s256",
+     "genre": "Simulation",
+     "score": 4.5
+    },
+    {
+     "pkg": "com.catsbit.oxidesurvivalisland",
+     "name": "Oxide: Insel Überleben Spiele",
+     "icon": "https://play-lh.googleusercontent.com/angXGBMMY51cmjEacSarq1uV5Olbui9cCQr9BaRNpGcRNv1JrK0Y0JRRq5KqD1pT7jjgWYO1p6BFNlgmME-O=s256",
      "genre": "Simulation",
      "score": 4.2
     },
     {
-     "pkg": "com.olzhas.carparking.multyplayer",
-     "name": "Car Parking Multiplayer",
-     "icon": "https://play-lh.googleusercontent.com/V0ZbjwNZPHG7uPaLmKF7Jpj3PpffKj6-jn1T_Ro0xRgR37xX8ylGxjajBWOzb_DoGq4Ik4Or2U0WG-W2OWNwhA=s256",
+     "pkg": "com.racinggames_city.car.racing_Free",
+     "name": "Auto Parkplatz Fahrschule",
+     "icon": "https://play-lh.googleusercontent.com/CeqxEmXqhtQWig0ziB7Gx6YSbdmiSvlwfLm0edngQ3M0NPe1ybCg7vTC1J_6xEfSMN9U45XRwAaNzh6sFcvcHg=s256",
      "genre": "Simulation",
      "score": 4.5
+    },
+    {
+     "pkg": "com.hwqgrhhjfd.idlefastfood",
+     "name": "Eatventure",
+     "icon": "https://play-lh.googleusercontent.com/--n8OAOiZMZGhWzTqskfQSBZK3BLMPJfMlfYOudC4xFXLsUl4zmmVWvFhcSB9YCGA9UsRpGbtFEIgoo74mDBIg=s256",
+     "genre": "Simulation",
+     "score": 4.8
+    },
+    {
+     "pkg": "com.shimmergames.tenants.gp",
+     "name": "Rent Please! Vermieter-Sim",
+     "icon": "https://play-lh.googleusercontent.com/rKHHQzWwydNiEaDflN0xziIN2AvfDiWtjS90uPtEwRJB_QbB6mjsrYS4Sf7595BugsK2INkIjUwIPb_tikOD5rY=s256",
+     "genre": "Simulation",
+     "score": 4.5
+    },
+    {
+     "pkg": "adventure.party.real.life",
+     "name": "Sunday City",
+     "icon": "https://play-lh.googleusercontent.com/NLweqBTw-ZOqfrIysgCK6373GLaJc0MhfE7LzITkIvRZML8n7BDCPlc8v-mdL0HGuY0kQvXJz47RsEfbPNmL=s256",
+     "genre": "Simulation",
+     "score": 4.3
+    },
+    {
+     "pkg": "com.breakpointgames.manifesto",
+     "name": "MANIFESTO Capitalism Roguelike",
+     "icon": "https://play-lh.googleusercontent.com/Avagp4U6boyFug15gj4Sdy4ytTTWN9sOwoeMrv-Zh0xikyiRYNXtMycbTCLrhqvq6yK4OY4eDTyeg-XfcTUDKw=s256",
+     "genre": "Simulation",
+     "score": 0.0
+    },
+    {
+     "pkg": "com.vizorapps.klondike",
+     "name": "Klondike Adventures: Bauernhof",
+     "icon": "https://play-lh.googleusercontent.com/A_4bEGgDVtqWI4FnhVjBth8IxyV8ANJmraiPhdhas9R07ZU-mmW4JEeTio-BYWh3iGcRMzNIhnr8lQX5FIm2Xg=s256",
+     "genre": "Simulation",
+     "score": 4.3
     },
     {
      "pkg": "com.playstrom.my.sticker.room",
@@ -3073,37 +3150,9 @@
      "score": 4.7
     },
     {
-     "pkg": "com.budgestudios.googleplay.BarbieDreamhouse",
-     "name": "Barbie Dreamhouse Adventures",
-     "icon": "https://play-lh.googleusercontent.com/dzY4JBIhOzPf4zaoNpYcu-5Hyi45aTmg8ZIEGoVX1DaXxjLcUD2Mdvoc1mVeKz_oyb-3JWG9ncJH6zsD0OlM=s256",
-     "genre": "Simulation",
-     "score": 4.1
-    },
-    {
-     "pkg": "com.turborocketgames.wildcraft",
-     "name": "WildCraft: 3D Tiersimulation",
-     "icon": "https://play-lh.googleusercontent.com/24FZvWw0W2rMGpTAcVlYV5RkOTj-12IHT0E_5J3erD9_MNyP-ayP5dzzrvLU5svblouI4-hlic8fRrAvvGd_WQ=s256",
-     "genre": "Simulation",
-     "score": 4.5
-    },
-    {
-     "pkg": "com.ea.games.simsfreeplay_row",
-     "name": "Die Sims™  FreePlay",
-     "icon": "https://play-lh.googleusercontent.com/k6O4kn3AZFxmzCeW4X7cHokiKkQDt9IMDbe346qVt3f31AVSeb50WeMrZ4p95CXQQOaXU5iMJVL4gWF_7rhZ=s256",
-     "genre": "Simulation",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.vizorapps.klondike",
-     "name": "Klondike Adventures: Bauernhof",
-     "icon": "https://play-lh.googleusercontent.com/A_4bEGgDVtqWI4FnhVjBth8IxyV8ANJmraiPhdhas9R07ZU-mmW4JEeTio-BYWh3iGcRMzNIhnr8lQX5FIm2Xg=s256",
-     "genre": "Simulation",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.ea.game.simcitymobile_row",
-     "name": "SimCity BuildIt",
-     "icon": "https://play-lh.googleusercontent.com/WHXeuAGEnnmiBjAzXvwZHlXWF4FSIzEuEx8tQI_MueCS7EyCM5HPLm571SICY--Z1pRugvvoutot7wtqBDK6gw=s256",
+     "pkg": "com.candywriter.bitlife",
+     "name": "BitLife – Lebenssimulation",
+     "icon": "https://play-lh.googleusercontent.com/0D-AXMVTIpwN_Oz-OZcmnvYfm4VHK-eBZ3fSrbCFp5e-WcxCxURFGqYWLhCdx4MkxSRK7RlYKBgOsgZTpSFtUw=s256",
      "genre": "Simulation",
      "score": 4.1
     },
@@ -3115,11 +3164,11 @@
      "score": 4.2
     },
     {
-     "pkg": "com.hwqgrhhjfd.idlefastfood",
-     "name": "Eatventure",
-     "icon": "https://play-lh.googleusercontent.com/--n8OAOiZMZGhWzTqskfQSBZK3BLMPJfMlfYOudC4xFXLsUl4zmmVWvFhcSB9YCGA9UsRpGbtFEIgoo74mDBIg=s256",
+     "pkg": "com.dualcarbonstudios.trucksimulatorbigrig",
+     "name": "Truck Simulator Big Rigs",
+     "icon": "https://play-lh.googleusercontent.com/ZYoKUAQEaWNYkcBlQt4SlOh1KrndTddJr_gUvsiBTz8qo7OumH0KIJywJFO6elj-v07ym1Do-7GimFrUE1FASBA=s256",
      "genre": "Simulation",
-     "score": 4.8
+     "score": 3.8
     },
     {
      "pkg": "cat.game.liftapp",
@@ -3127,34 +3176,6 @@
      "icon": "https://play-lh.googleusercontent.com/WQHI6fkMfjAgDOq2c8buE5fWNKcQJPUqly38HDvF5WAdEuk_j-SW2czK5wOMlfXB3OTo3UFUHT8W6e9fQeXp=s256",
      "genre": "Simulation",
      "score": 4.4
-    },
-    {
-     "pkg": "com.HoYoverse.Planet",
-     "name": "Petit Planet",
-     "icon": "https://play-lh.googleusercontent.com/9FI3Ynto6pCldvXRHps-U_IcrKaVUlUZ6H-OsLANOr7-pshvIeN6DdmgMMXyStbE3wQl5qE57EhVDiii9YseHQ=s256",
-     "genre": "Simulation",
-     "score": 4.4
-    },
-    {
-     "pkg": "com.breakpointgames.manifesto",
-     "name": "MANIFESTO Capitalism Roguelike",
-     "icon": "https://play-lh.googleusercontent.com/Avagp4U6boyFug15gj4Sdy4ytTTWN9sOwoeMrv-Zh0xikyiRYNXtMycbTCLrhqvq6yK4OY4eDTyeg-XfcTUDKw=s256",
-     "genre": "Simulation",
-     "score": 0.0
-    },
-    {
-     "pkg": "adventure.party.real.life",
-     "name": "Sunday City",
-     "icon": "https://play-lh.googleusercontent.com/NLweqBTw-ZOqfrIysgCK6373GLaJc0MhfE7LzITkIvRZML8n7BDCPlc8v-mdL0HGuY0kQvXJz47RsEfbPNmL=s256",
-     "genre": "Simulation",
-     "score": 4.3
-    },
-    {
-     "pkg": "com.candywriter.bitlife",
-     "name": "BitLife – Lebenssimulation",
-     "icon": "https://play-lh.googleusercontent.com/0D-AXMVTIpwN_Oz-OZcmnvYfm4VHK-eBZ3fSrbCFp5e-WcxCxURFGqYWLhCdx4MkxSRK7RlYKBgOsgZTpSFtUw=s256",
-     "genre": "Simulation",
-     "score": 4.1
     }
    ]
   }
