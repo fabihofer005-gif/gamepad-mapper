@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19 06:18",
+ "updated": "2026-12-19 18:11",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -165,9 +165,9 @@
    ]
   },
   "com.maleo.bussimulatorid": {
-   "v": "4.7.1",
-   "date": "2026-11-21",
-   "text": "4.7.1\n- Underglow lights accessory\n- Fix recent lag case\n- Various bug fixes",
+   "v": "4.8",
+   "date": "2026-12-19",
+   "text": "4.8\n- Air Suspension\n- 9 Toll Roads Added\n- Random Challenge In Career\n- Singkarak Lake Remake\n- Various bug fixes",
    "yt": "DCaUu-UI53I",
    "hero": "https://play-lh.googleusercontent.com/krDvXtlLK_VjnzmHEqrrhrivF59HmMqQb2a2ETyKY3QThkchNz8WiMC7j7b3_fx2R6W7EVcWCqf0PgqNkkUiWY4",
    "sum": "Bussimulatorspiel mit äußerst realistischer indonesischer 3D-Umgebung und Bussen!",
@@ -363,9 +363,9 @@
    ]
   },
   "com.fetaone.hirtsimulator": {
-   "v": "1.0.7",
-   "date": "2026-12-13",
-   "text": "🧥 FİYAKA Giyim açıldı: mont, deri ceket, şapka, gözlük, ayakkabı. Kabinde dene, beğenirsen al!\n🏁 Motor yarışı: Hüsam arayınca katıl, 5 rakibe karşı 2 tur at. Sonuçların Defter'de.\n🐕 Kara borsada Kör Rüstem yenilendi, köpeği artık koşup havlıyor.\n📶 İnternet yokken yaptığın işin parası sıraya girer, bağlantı gelince kesinleşir.\n☁️ Google girişi yoğunsa oyun sana haber verir.\n🐛 Kamyon, tek teker ve soygun hataları düzeltildi.",
+   "v": "1.0.8",
+   "date": "2026-12-18",
+   "text": "- Şahin daha rahat dönüyor, savrulmuyor; kaldırıma her açıdan çıkıyor.\n- Devrilen araba kendiliğinden ya da sağ/sol ile doğruluyor.\n- Şahin'le Hüsam'ın garajına girip modifiyeyi içeride yap.\n- Araçta şapka çıkıyor; yolcular hep oturuyor.\n- Silah kutusu ve mermi sayısı sağ üstte; şarjör kendiliğinden değişiyor, tabanca sesi güçlendi.\n- Yerdeki NPC'ler vurulabiliyor; Kargalar silah sesine tepki veriyor, zabıta geç geliyor.\n- Ece sahnelerindeki hatalar düzeltildi.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZUE1HXVzofpOiqDXLy_MPFrAmRY6H6EqsxMeivsalZeG0plm-mWHi0Bj09Hl9j0LhBDmLJMmrf9fA-5yUMiG1iCcvT-ShM",
    "sum": "Fahre mit deinem Motorrad auf einem Rad, drifte, jage der Arbeit in der Nachbarschaft hinterher, bezahle deinen Kredithai zurück!",
@@ -579,9 +579,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.31",
-   "date": "2026-12-18",
-   "text": "• Blutung: 1 HP pro Sekunde, hört nach 20 Sekunden von selbst auf\n• Medkit heilt 70 HP, stoppt aber keine Blutung mehr: Verband, Aderpresse oder Chirurgie-Set nutzen\n• Jeder dritte Scav trägt jetzt einen Verband\n• Auto-Zielen erfasst zuerst eine Hexe, wenn sie am nächsten ist, und einen Läufer aus nächster Nähe\n• Balance und Fehlerbehebungen",
+   "v": "0.1.34",
+   "date": "2026-12-19",
+   "text": "• 7 neue Waffen bei den Händlern: AKS-74M, AKU-74, AKM-19, BR-92S, MC-11, MS-500, SK-61 – mit Skins\n• Waffenbalance: Schaden, Preise und Händlerstufen; einheitliche Kaliber\n• Scav-Rüstung hält jetzt Kugeln ab\n• Die Feuerrate sinkt bei niedrigen FPS nicht mehr\n• Koop: Eine Kiste durchsucht nur ein Spieler; bei Verbindungsabbruch spielt der Host den Raid zu Ende\n• Weniger Speicher, flüssigere Raids, sicherere Spielstände, Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -1785,9 +1785,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.08",
-   "date": "2026-12-18",
-   "text": "You can now see each hero's strengths and skill details on the info screen. We also fixed some skill effects, Skull's appearance, bush and wall behavior, and polished the screens in many languages.",
+   "v": "1.50.09",
+   "date": "2026-12-19",
+   "text": "Hero descriptions now display clearly on tall phone screens. Attacking while moving feels smoother, and several screens respond more quickly.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
@@ -1821,8 +1821,8 @@
    ]
   },
   "com.indiecode.aos": {
-   "v": "1.6.022",
-   "date": "2026-12-17",
+   "v": "1.6.023",
+   "date": "2026-12-19",
    "text": "Spieloptimierung",
    "yt": "orwor7yyfD4",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
@@ -3441,9 +3441,9 @@
    ]
   },
   "com.GacoGames.EC2": {
-   "v": "3.2.2",
-   "date": "2026-12-04",
-   "text": "- Chamber of Trial update\n- Louisa skill buff and rework",
+   "v": "3.2.3",
+   "date": "2026-12-19",
+   "text": "- much better account save and sign in process",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/vhN85P2FnLuGBaJcntPJfRXt4zKDwSMwBXn0-kERURKtQ6gZ_N2Gh0UKAY7zdjThqVkf3er9hgw1kbfcjwcLKg",
    "sum": "Anime-Action-RPG mit soliden Kämpfen und toller Story! (2)",
@@ -4017,9 +4017,9 @@
    ]
   },
   "com.RetrostyleGames.LastPirate.deadthieves": {
-   "v": "1.14.341",
-   "date": "2026-12-18",
-   "text": "v1.14.341 🏴‍☠️\n🌐 No more false \"no connection\" on slow or restricted networks\n📖 Journal fixes: tutorial stone, quest requirements and the Adventures badge\n🎁 Daily and timed rewards open reliably\n💾 Safer saving when the game is minimized, lighter on 2–3 GB phones",
+   "v": "1.14.351",
+   "date": "2026-12-19",
+   "text": "Update 1.14\n• Sicherere Spielstände: Dein Fortschritt geht nicht mehr verloren. Weicht der Fortschritt auf Gerät und in der Cloud ab, wählst du selbst, welchen du behältst\n• Weniger Pop-up-Angebote, neue Oberfläche und Meldungen\n• Ausdauerbonus nach dem Schlafen funktioniert\n• Kein Einfrieren beim Start wegen der Google-Play-Anmeldung mehr\n• Neues Hauptmenü und Pausenbildschirm, schnellere Oberfläche\n• Waffen, Hinweise, Übersetzungen und weitere Fehler korrigiert",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/CycnfPoHiZsSY91uYnmP0M5NxzUBXVO5QG0TqDLpgVpXDmm6Jbatz6Rs6C1yx32oV-DkRefGupwK14PLaGqU",
    "sum": "Angeln ohne Internet: Waffen herstellen, Schiff bauen. Gegen Monster kämpfen.",
@@ -4036,7 +4036,7 @@
   },
   "com.eyesthegame.eyes": {
    "v": "8.5.0",
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "text": "„Alptraum“ ist dir zu leicht? Willkommen in der Hölle.\n- „Hölle“ ist der neue höchste Schwierigkeitsgrad in Eyes. Wer eine Augenrune benutzt, ruft das Monster herbei. Manche Gänge sind versperrt und die Warnung „LAUF!“ bleibt aus.\n- Verschiedene Fehlerbehebungen und Verbesserungen.\nViel Glück. Du wirst es brauchen.",
    "yt": "-ltP5gATpY8",
    "hero": "https://play-lh.googleusercontent.com/u28B7jwNX91ZwFIq4m6DOskvQObj5vXwMbEGZE_1Ws2_n65-tanqhmYR-IYpZxKP24raA85hxIFXF3BBKdTX_7c",
@@ -4306,7 +4306,7 @@
   },
   "com.mortal.battle.legend.fighter": {
    "v": "1.99.1",
-   "date": "2026-12-12",
+   "date": "2026-12-19",
    "text": "- Fixed minor bugs\n- Added multilingual support\n- Improved performance and stability",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/5LCuxmhkdtLIFbEU0hEWwGLYOwoFzuwP09o4LvRDBvKLb_CnBT87PaqkbDDEeQPdDc7i4UQmseEk6vsAWZJ7H0g",
@@ -4575,9 +4575,9 @@
    ]
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.59",
-   "date": "2026-12-14",
-   "text": "- Zeitlich begrenzte Weihnachts- und Neujahrspakete kommen bald!\n- Flüssigerer Spielstart.\n- Grafikfehler in einigen Leveln behoben.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
+   "v": "1.60",
+   "date": "2026-12-19",
+   "text": "- Neue Level hinzugefügt, darunter weihnachtliche Level.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY6viBEqMKcHpctGW5bsOZ__LkYvCfgv1mQ_N5X0XKJGGQPOpWPdLsUDRp_Vkw7yA8A3chsJ0G0MFV8WYkBovTxv080hjw",
    "sum": "Betritt Übernatürliche Geschichte, ein gruseliges Horror-Puzzle",
@@ -5655,9 +5655,9 @@
    ]
   },
   "com.matryoshka.cooking.vibes": {
-   "v": "0.20.1.2",
+   "v": "0.21.0.54",
    "date": "2026-12-16",
-   "text": "In der Küche wird immer etwas Leckeres gezaubert!\n\nFreu dich auf die neuesten Verbesserungen und einen flüssigeren Spielablauf in allen Restaurants.\nNimm an Themen-Events teil und meistere Herausforderungen.\n\nAktualisiere das Spiel und serviere weiterhin köstliche Gerichte!",
+   "text": "In der Küche gibt es immer etwas, das Spaß macht!\n\nWas steht Neues auf der Speisekarte?\n\nEin paar Verbesserungen kommen frisch aus dem Ofen.\nDie Vorbereitungen für weitere kulinarische Abenteuer laufen auf Hochtouren.\n\nAktualisiere das Spiel und koche weiter!",
    "yt": "XJc_YQNcjUU",
    "hero": "https://play-lh.googleusercontent.com/HRpdlmrTQJQrqtWHPuBq73LZ2Op209PKx6efbERWXRV4Ktu74igI4vB2fOtyWHQiQvKZu37hhsPkD2ZQ50j4zA",
    "sum": "Koche leckere Gerichte in diesem Restaurantspiel und werde zum Meisterkoch!",
