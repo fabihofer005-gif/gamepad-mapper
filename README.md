@@ -1,19 +1,84 @@
 # PadMapper
 
-Controller-Tasten auf die Touch-Steuerung von Android-Spielen legen.
+**A console-style launcher and touch mapper for Android – play any mobile game with a controller.**
 
-**PadMapper basiert auf [Key Mapper](https://github.com/keymapperorg/KeyMapper)** von sds100 und
-den Key-Mapper-Mitwirkenden. Key Mapper steht unter der GNU General Public License v3 –
-PadMapper ebenfalls (siehe `LICENSE.md`). Änderungen gegenüber dem Original:
+PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a PS5-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
 
-- App-Name „PadMapper“, eigene App-ID (`at.osirislabs.padmapper.km`), eigener Signaturschlüssel
-- Eigener Bauauftrag für GitHub Actions (`.github/workflows/build.yml`)
-- Gamepad-Modus (`base/src/main/java/io/github/sds100/keymapper/base/padmapper/`):
-  Schwebeknopf in Spielen, Editor über dem Spiel, Tasten und Sticks (Joystick/Kamera)
-  auf die Touch-Steuerung legen. Eingehängt in `BaseAccessibilityService` und
-  `BaseAccessibilityServiceController`.
+> **Beta.** So far PadMapper has only been tested on a Samsung Galaxy Fold with a Razer Kishi V3. Feedback from other phones and controllers is very welcome – see [Report a bug](#feedback).
 
-Die frühere, eigenständige PadMapper-Version liegt im Zweig `padmapper-v1`.
+<p align="center">
+  <img src="docs/screenshots/games.jpg" width="49%" alt="Games">
+  <img src="docs/screenshots/game-card.jpg" width="49%" alt="Game card in the store">
+</p>
+<p align="center">
+  <img src="docs/screenshots/store.jpg" width="32%" alt="Store">
+  <img src="docs/screenshots/controller.jpg" width="32%" alt="Controller settings">
+  <img src="docs/screenshots/start.jpg" width="32%" alt="Start screen">
+</p>
 
-## APK herunterladen
-Unter **Releases** liegt immer die neueste `PadMapper.apk`.
+## Features
+
+**Touch mapping**
+- Map buttons, triggers and both sticks to the on-screen controls of any game – no root, no PC, no Shizuku
+- Left stick as a movement joystick, right stick as camera, with dead zone, curves and sensitivity per game (X/Y separately)
+- Up to 10 simultaneous touches, button modes (normal, hold 0.5 s, MOBA-style)
+- Several profiles per game, copy profiles, mouse mode (press L3 + R3)
+- Works on Android 14+ without an extra keyboard; older versions use the included PadMapper keyboard
+
+**In-game quick menu** (Home button on the controller)
+- Mapping editor on top of the game, profile switch, volume, brightness, performance overlay, screenshots, quick switch between recent games
+- Battery and temperature warnings
+
+**Console-style launcher**
+- Big game art backgrounds, smooth animations, controller navigation everywhere (L1/R1 tabs, L2/R2 sections)
+- Game hub per game: playtime, sessions, last 14 days, what's new, news
+- Control center, trophies, screenshot gallery, standby clock while charging
+- Ambient menu music, start sound, rumble feedback
+- Adapts to any screen size, from phones to foldables and tablets
+
+**Store & news**
+- Curated catalog of controller-friendly games by category (updated daily), trailers and game cards with screenshots
+- "What's new" from the Play Store for your games, gaming news and creator videos
+
+**Emulator library**
+- Point PadMapper at your ROM folder: games are sorted by console, get cover art and launch directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar and more)
+- PadMapper does **not** include or download any games or BIOS files – use backups of games you own
+
+## Install
+
+1. Download the latest `PadMapper.apk` from [Releases](../../releases/latest)
+2. Install it (allow installing from your browser/file manager if Android asks)
+3. Open PadMapper – the setup walks you through enabling the accessibility service
+
+Updates show up in the app (bell icon) as soon as a new release is out.
+
+**Android 13+:** If the accessibility switch is greyed out ("restricted setting"), open *App info → ⋮ → Allow restricted settings* first. The setup screen has a button for this.
+
+## Why the accessibility service?
+
+Android only lets apps create touches on screen through an accessibility service. PadMapper uses it to
+
+- turn controller input into touches in the game you are playing,
+- read controller buttons and sticks,
+- notice which app is in the foreground (so the right profile loads),
+- take screenshots when you ask for one.
+
+PadMapper does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check).
+
+## Feedback
+
+Found a bug or tested PadMapper on another device? Open an [issue](../../issues/new/choose) – or use *Settings → Other → Report a bug* in the app, which fills in your phone model, Android version and controller for you.
+
+## Credits & license
+
+PadMapper is based on **[Key Mapper](https://github.com/keymapperorg/KeyMapper)** by sds100 and contributors, licensed under the GNU General Public License v3. PadMapper is licensed under GPL-3.0 as well – see [`LICENSE.md`](LICENSE.md).
+
+PadMapper was developed with a lot of help from AI (Claude by Anthropic).
+
+Game names, icons, artwork and trailers belong to their respective owners and are loaded from public sources (Google Play, YouTube) at runtime. PadMapper is not affiliated with Sony, Microsoft, Razer, Google or any game publisher.
+
+---
+
+### Deutsch (kurz)
+
+PadMapper macht aus Handy und Controller einen Handheld: Konsolen-Oberfläche wie bei der PS5, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.

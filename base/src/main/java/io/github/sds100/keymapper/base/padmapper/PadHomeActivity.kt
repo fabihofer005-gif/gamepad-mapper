@@ -99,6 +99,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
+import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Newspaper
@@ -1152,28 +1153,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ),
             SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
             SRow(
-                RowKind.SWITCH,
-                tr("Standby beim Laden", "Standby while charging"),
-                Icons.Rounded.BatteryChargingFull,
-                subtitle = tr("Am Ladekabel: Bildschirm bleibt an, nach einer Weile große Uhr mit Spielbildern", "On the charger: screen stays on, after a while a big clock with game art"),
-                checked = standbyOn,
-                onA = {
-                    standbyOn = !standbyOn
-                    Standby.set(ctx, standbyOn, standbyMin)
-                },
-            ),
-            SRow(
-                RowKind.CHOICE,
-                tr("Standby nach", "Standby after"),
-                Icons.Rounded.Timer,
-                choices = Standby.STEPS.map { "$it Min" },
-                choice = Standby.STEPS.indexOf(standbyMin).coerceAtLeast(0),
-                onChoose = {
-                    standbyMin = Standby.STEPS[it]
-                    Standby.set(ctx, standbyOn, standbyMin)
-                },
-            ),
-            SRow(
                 RowKind.CHOICE,
                 tr("Akzentfarbe", "Accent colour"),
                 Icons.Rounded.Palette,
@@ -1211,6 +1190,28 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onChoose = {
                     Lang.set(ctx, it == 1)
                     checks = systemChecks(ctx)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Standby beim Laden", "Standby while charging"),
+                Icons.Rounded.BatteryChargingFull,
+                subtitle = tr("Am Ladekabel: Bildschirm bleibt an, nach einer Weile große Uhr mit Spielbildern", "On the charger: screen stays on, after a while a big clock with game art"),
+                checked = standbyOn,
+                onA = {
+                    standbyOn = !standbyOn
+                    Standby.set(ctx, standbyOn, standbyMin)
+                },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Standby nach", "Standby after"),
+                Icons.Rounded.Timer,
+                choices = Standby.STEPS.map { "$it Min" },
+                choice = Standby.STEPS.indexOf(standbyMin).coerceAtLeast(0),
+                onChoose = {
+                    standbyMin = Standby.STEPS[it]
+                    Standby.set(ctx, standbyOn, standbyMin)
                 },
             ),
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
@@ -1281,6 +1282,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     diagOn = !diagOn
                     GameLibrary.setDiag(ctx, diagOn)
                 },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Fehler melden", "Report a bug"),
+                Icons.Rounded.Feedback,
+                subtitle = tr("Öffnet GitHub – Handy, Android-Version und Controller sind schon eingetragen", "Opens GitHub – phone, Android version and controller are filled in"),
+                onA = { actions.openUrl(bugReportUrl(ctx)) },
             ),
         )
     }
@@ -3300,6 +3308,19 @@ private fun netKind(ctx: Context): Int = try {
     }
 } catch (_: Exception) {
     0
+}
+
+/** Link zu einer neuen Fehlermeldung auf GitHub – nur Gerätedaten, nichts Persönliches */
+private fun bugReportUrl(ctx: Context): String {
+    fun enc(v: String) = java.net.URLEncoder.encode(v, "UTF-8")
+    val pad = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
+        .firstOrNull { it.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD && !it.isVirtual }?.name ?: ""
+    val ver = UpdateCheck.currentNumber(ctx).let { if (it > 0) "km-$it" else "" }
+    return NetGuard.ISSUES_NEW + "?template=bug_report.yml" +
+        "&device=" + enc("${Build.MANUFACTURER} ${Build.MODEL}") +
+        "&android=" + enc("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})") +
+        "&controller=" + enc(pad) +
+        "&version=" + enc(ver)
 }
 
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())

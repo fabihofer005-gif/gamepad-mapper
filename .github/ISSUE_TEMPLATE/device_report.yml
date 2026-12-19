@@ -1,0 +1,26 @@
+name: Works on my device / Läuft bei mir
+description: Tell us PadMapper works (or partly works) on your phone and controller
+labels: ["device report"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Phone / Handy
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: Controller
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Games tested and notes / Getestete Spiele und Anmerkungen

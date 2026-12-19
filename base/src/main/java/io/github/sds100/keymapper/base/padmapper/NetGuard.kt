@@ -18,6 +18,8 @@ object NetGuard {
 
     /** Eigene Releases (Update-Hinweis): nur dieses Repository */
     const val RELEASE_PREFIX = "https://github.com/fabihofer005-gif/gamepad-mapper/releases/"
+    /** Neue Fehlermeldung (Issue-Formular) im PadMapper-Repo */
+    const val ISSUES_NEW = "https://github.com/fabihofer005-gif/gamepad-mapper/issues/new"
     const val LATEST_RELEASE_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases/latest"
 
     /** Bilder: Google Play, YouTube und die Bild-Server der News-Seiten. */
@@ -58,7 +60,8 @@ object NetGuard {
     fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS) ||
         (url.startsWith(THUMBS_PREFIX) && !url.contains("..") && !url.contains('@'))
     fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS) ||
-        (url.startsWith(RELEASE_PREFIX) && !url.contains("..") && !url.contains('@'))
+        (url.startsWith(RELEASE_PREFIX) && !url.contains("..") && !url.contains('@')) ||
+        (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
         url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS)
