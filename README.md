@@ -4,7 +4,7 @@
 
 PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a PS5-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
 
-**Languages:** English and German – follows your phone's language, switchable in the settings.
+**Languages:** English (default) and German – switch in the settings.
 
 > **Beta.** So far PadMapper has only been tested on a Samsung Galaxy Fold with a Razer Kishi V3. Feedback from other phones and controllers is very welcome – see [Report a bug](#feedback).
 
@@ -87,4 +87,4 @@ Game names, icons, artwork and trailers belong to their respective owners and ar
 
 ### Deutsch (kurz)
 
-PadMapper macht aus Handy und Controller einen Handheld (Deutsch oder Englisch – richtet sich nach der Handysprache, umschaltbar in den Einstellungen): Konsolen-Oberfläche wie bei der PS5, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.
+PadMapper macht aus Handy und Controller einen Handheld (Englisch als Standard, Deutsch in den Einstellungen wählbar): Konsolen-Oberfläche wie bei der PS5, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.
