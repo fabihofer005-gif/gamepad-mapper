@@ -732,11 +732,12 @@ private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
 
 private const val TAB_GAMES = 0
 private const val TAB_STORE = 1
-private const val TAB_NEWS = 2
-private const val TAB_CONTROLLER = 3
-private const val TAB_SETTINGS = 4
-private const val TOP_BELL = 5
-private const val TOP_PROFILE = 6
+private const val TAB_MEDIA = 2
+private const val TAB_NEWS = 3
+private const val TAB_CONTROLLER = 4
+private const val TAB_SETTINGS = 5
+private const val TOP_BELL = 6
+private const val TOP_PROFILE = 7
 
 @Composable
 private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
@@ -838,7 +839,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     // Glocke: eigene Meldungen + Neuerscheinungen im Store, neueste zuerst
     val update by UpdateCheck.available
     var autoOpen by remember { mutableStateOf(GameLibrary.autoOpen(ctx)) }
-    val news = remember(newsManual, hubReleases, Lang.en, update) {
+    val updData = GameUpdates.data.value
+    val news = remember(newsManual, games, updData, Lang.en, update) {
         listOfNotNull(
             update?.let { u ->
                 NewsItem(
@@ -852,14 +854,27 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 )
             },
         ) + (
-            newsManual + hubReleases.map { r ->
+            // Updates deiner installierten Spiele (letzte 30 Tage)
+            newsManual + games.mapNotNull { g ->
+                val i = GameUpdates.infoFor(g.pkg) ?: return@mapNotNull null
+                val d = i.date
+                if (d.length < 10) return@mapNotNull null
+                val age = try {
+                    (System.currentTimeMillis() - java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(d.take(10))!!.time) / 86_400_000L
+                } catch (_: Exception) {
+                    999L
+                }
+                if (age > 30) return@mapNotNull null
+                val ver = if (i.version.isNotBlank() && i.version.length <= 16) " · v${i.version}" else ""
+                val txt = i.text.take(140).let { if (i.text.length > 140) "$it …" else it }
                 NewsItem(
-                    "rel-" + r.pkg,
-                    r.date,
-                    "Neu im Store: ${r.name}",
-                    "Kategorie ${r.section()} – im Store-Reiter ansehen.",
-                    "New in store: ${r.name}",
-                    "Category ${r.section()} – see the Store tab.",
+                    "gupd-${g.pkg}-${i.version}",
+                    d,
+                    "Update: ${g.label}$ver",
+                    txt.ifBlank { "Neue Version im Play Store." },
+                    "Update: ${g.label}$ver",
+                    txt.ifBlank { "New version on Google Play." },
+                    link = storeUrl(g.pkg),
                 )
             }
             ).sortedByDescending { it.date }
@@ -998,6 +1013,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         booting -> BootBlue
         tab == TAB_GAMES && SubTabs.games == 1 -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
+        tab == TAB_MEDIA -> Color(0xFF14202A)
         tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
         tab == TAB_SETTINGS -> Color(0xFF1B1D24)
@@ -1637,10 +1653,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         ControlCenter.CLOSE -> ccOpen = false
                         ControlCenter.OPEN_MEDIA -> {
                             ccOpen = false
-                            shots = Media.list(ctx)
-                            mediaNav.sel = 0
-                            mediaNav.viewing = false
-                            mediaOpen = true
+                            MEDIA_NAV.folder = null
+                            MEDIA_NAV.version++
+                            switchTab(TAB_MEDIA)
                         }
                         ControlCenter.OPEN_TROPHIES -> {
                             ccOpen = false
@@ -1781,6 +1796,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     return@onPreviewKeyEvent true
                 }
                 // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
+                if (tab == TAB_MEDIA && MediaTabKeys.onKey(ctx, MEDIA_NAV, code)) {
+                    return@onPreviewKeyEvent true
+                }
                 if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) }) { emuStoreOpen(it) }) {
                     return@onPreviewKeyEvent true
                 }
@@ -3121,6 +3139,8 @@ private fun HomeScreen(
                 Spacer(Modifier.width(tabGap))
                 TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent, tabFont) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(tabGap))
+                TabLabel(tr("Medien", "Media"), tab == TAB_MEDIA, topFocus == TAB_MEDIA, accent, tabFont) { onTab(TAB_MEDIA) }
+                Spacer(Modifier.width(tabGap))
                 TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
                 Spacer(Modifier.width(tabGap))
                 TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent, tabFont) { onTab(TAB_CONTROLLER) }
@@ -3213,6 +3233,7 @@ private fun HomeScreen(
                         }
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
+                    TAB_MEDIA -> MediaTab(MEDIA_NAV, accent, remember(games) { games.associate { it.pkg to it.icon } })
                     TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
@@ -3246,6 +3267,11 @@ private fun HomeScreen(
                         tr("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
                     }
                     TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_MEDIA -> if (MEDIA_NAV.folder == null) {
+                        tr("A Öffnen   L1/R1 Reiter", "A Open   L1/R1 Tabs")
+                    } else {
+                        tr("A Ansehen   X Teilen   B Zurück   L1/R1 Reiter", "A View   X Share   B Back   L1/R1 Tabs")
+                    }
                     TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }

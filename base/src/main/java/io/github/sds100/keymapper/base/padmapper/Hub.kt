@@ -840,3 +840,226 @@ private fun Overlay(onClose: () -> Unit, content: @Composable () -> Unit) {
 private fun Hint(text: String) {
     Text(text, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
 }
+
+// =====================================================================
+//  Medien-Reiter: Ordner pro Spiel → Screenshots → Großansicht
+// =====================================================================
+
+class MediaTabNav {
+    /** null = Ordner-Übersicht, "" = alle, sonst Paketname */
+    var folder by mutableStateOf<String?>(null)
+    var folderSel by mutableIntStateOf(0)
+    var sel by mutableIntStateOf(0)
+    var viewing by mutableStateOf(false)
+    var version by mutableIntStateOf(0)
+}
+
+val MEDIA_NAV = MediaTabNav()
+
+/** Ordner: "" (alle) zuerst, dann Spiele nach neuestem Bild */
+fun mediaFolders(shots: List<Media.Shot>): List<Pair<String, List<Media.Shot>>> {
+    if (shots.isEmpty()) return emptyList()
+    val byGame = shots.groupBy { it.pkg }.toList().sortedByDescending { (_, l) -> l.maxOf { it.time } }
+    return listOf("" to shots) + byGame
+}
+
+object MediaTabKeys {
+    /** true = Taste verarbeitet */
+    fun onKey(ctx: Context, nav: MediaTabNav, code: Int): Boolean {
+        val shots = Media.list(ctx)
+        val folders = mediaFolders(shots)
+        val cur = nav.folder
+        if (cur == null) {
+            val n = folders.size
+            val cols = MEDIA_COLS
+            when (code) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> if (nav.folderSel % cols > 0) move { nav.folderSel-- }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> if (nav.folderSel % cols < cols - 1 && nav.folderSel < n - 1) move { nav.folderSel++ }
+                KeyEvent.KEYCODE_DPAD_UP -> if (nav.folderSel >= cols) move { nav.folderSel -= cols }
+                KeyEvent.KEYCODE_DPAD_DOWN -> if (nav.folderSel + cols < n) move { nav.folderSel += cols }
+                KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> folders.getOrNull(nav.folderSel)?.let {
+                    SoundFx.confirm()
+                    nav.folder = it.first
+                    nav.sel = 0
+                    nav.viewing = false
+                }
+                KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y -> {}
+                else -> return false
+            }
+            return true
+        }
+        val list = folders.firstOrNull { it.first == cur }?.second ?: emptyList()
+        if (code == KeyEvent.KEYCODE_BUTTON_B) {
+            SoundFx.back()
+            if (nav.viewing) nav.viewing = false else nav.folder = null
+            return true
+        }
+        // gleiche Steuerung wie die Galerie
+        val tmp = MediaNav()
+        tmp.sel = nav.sel
+        tmp.viewing = nav.viewing
+        MediaKeys.onKey(ctx, tmp, list, code)
+        nav.sel = tmp.sel
+        nav.viewing = tmp.viewing
+        return code in setOf(
+            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y,
+        )
+    }
+
+    private inline fun move(f: () -> Unit) {
+        f()
+        SoundFx.move()
+    }
+}
+
+@Composable
+fun MediaTab(nav: MediaTabNav, accent: Color, icons: Map<String, ImageBitmap>) {
+    val ctx = LocalContext.current
+    val shots = remember(nav.version, nav.folder, nav.viewing) { Media.list(ctx) }
+    val folders = mediaFolders(shots)
+    if (shots.isEmpty()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Rounded.Photo, contentDescription = null, tint = accent, modifier = Modifier.size(56.dp))
+                Spacer(Modifier.height(14.dp))
+                Text(tr("Noch keine Screenshots", "No screenshots yet"), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(6.dp))
+                Text(tr("Im Spiel: Home-Taste → Screenshot", "In a game: Home button → Screenshot"), color = Color.White.copy(alpha = 0.55f), fontSize = 15.sp)
+            }
+        }
+        return
+    }
+    val cur = nav.folder
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        MEDIA_COLS = (maxWidth / 230.dp).toInt().coerceIn(2, 5)
+        if (cur == null) {
+            // Ordner pro Spiel
+            val gs = rememberLazyGridState()
+            LaunchedEffect(nav.folderSel) {
+                try {
+                    gs.animateScrollToItem(max(0, nav.folderSel - MEDIA_COLS))
+                } catch (_: Exception) {
+                }
+            }
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(MEDIA_COLS),
+                state = gs,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+                contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 90.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                itemsIndexed(folders, key = { _, f -> f.first }) { i, (pkg, list) ->
+                    val sel = i == nav.folderSel
+                    val cover = list.first()
+                    val th by produceState<ImageBitmap?>(null, cover.uri) { value = withContext(Dispatchers.IO) { Media.thumb(ctx, cover, 480) } }
+                    val sc by animateFloatAsState(if (sel) 1.05f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "folder")
+                    Column(
+                        Modifier
+                            .graphicsLayer {
+                                scaleX = sc
+                                scaleY = sc
+                            }
+                            .clickable {
+                                nav.folderSel = i
+                                nav.folder = pkg
+                                nav.sel = 0
+                            },
+                    ) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(16f / 9f)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(Color.White.copy(alpha = 0.06f))
+                                .border(if (sel) 3.dp else 0.dp, if (sel) accent else Color.Transparent, RoundedCornerShape(16.dp)),
+                        ) {
+                            th?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.6f)))))
+                            Row(
+                                Modifier
+                                    .align(Alignment.BottomStart)
+                                    .padding(10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                val ic = icons[pkg]
+                                if (ic != null) {
+                                    Image(ic, contentDescription = null, modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)))
+                                    Spacer(Modifier.width(8.dp))
+                                }
+                                Text("${list.size}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            }
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            if (pkg.isEmpty()) tr("Alle", "All") else label(ctx, pkg),
+                            color = if (sel) Color.White else Color.White.copy(alpha = 0.8f),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        } else {
+            val list = folders.firstOrNull { it.first == cur }?.second ?: emptyList()
+            Column(Modifier.fillMaxSize()) {
+                Text(
+                    (if (cur.isEmpty()) tr("Alle", "All") else label(ctx, cur)) + "  ·  ${list.size}",
+                    color = Color.White,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(12.dp))
+                if (nav.viewing) {
+                    val s = list.getOrNull(nav.sel)
+                    val img by produceState<ImageBitmap?>(null, s?.uri) { value = if (s == null) null else withContext(Dispatchers.IO) { Media.full(ctx, s) } }
+                    Box(Modifier.weight(1f).fillMaxWidth().padding(bottom = 60.dp), contentAlignment = Alignment.Center) {
+                        img?.let { Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp))) }
+                    }
+                } else {
+                    val gs = rememberLazyGridState()
+                    LaunchedEffect(nav.sel) {
+                        try {
+                            gs.animateScrollToItem(max(0, nav.sel - MEDIA_COLS))
+                        } catch (_: Exception) {
+                        }
+                    }
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(MEDIA_COLS),
+                        state = gs,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 90.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        itemsIndexed(list, key = { _, s -> s.uri.toString() }) { i, s ->
+                            val sel = i == nav.sel
+                            val th by produceState<ImageBitmap?>(null, s.uri) { value = withContext(Dispatchers.IO) { Media.thumb(ctx, s, 480) } }
+                            val sc by animateFloatAsState(if (sel) 1.05f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "shotTab")
+                            Box(
+                                Modifier
+                                    .aspectRatio(16f / 9f)
+                                    .graphicsLayer {
+                                        scaleX = sc
+                                        scaleY = sc
+                                    }
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color.White.copy(alpha = 0.06f))
+                                    .border(if (sel) 3.dp else 0.dp, if (sel) accent else Color.Transparent, RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        nav.sel = i
+                                        nav.viewing = true
+                                    },
+                            ) {
+                                th?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
