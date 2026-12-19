@@ -2901,9 +2901,17 @@ private fun ControllerWait(accent: Color, pulse: Float, onSkip: () -> Unit) {
                     val plugLen = 18f * u
                     val plugTip = phL - 28f * u + 28f * u * ins
                     val plugStart = plugTip - plugLen
+                    // Kabel kommt oben in der Mitte aus dem Controller (wie ein USB-Anschluss)
+                    val padTop = cy + 6f * u - 45f * u * 0.85f
+                    drawRoundRect(
+                        white,
+                        Offset(padX - 6f * u, padTop - 7f * u),
+                        androidx.compose.ui.geometry.Size(12f * u, 8f * u),
+                        androidx.compose.ui.geometry.CornerRadius(2f * u),
+                    )
                     val cable = androidx.compose.ui.graphics.Path().apply {
-                        moveTo(padX + 30f * u, cy - 42f * u)
-                        cubicTo(padX + 70f * u, cy - 90f * u, plugStart - 50f * u, cy + 50f * u, plugStart, cy)
+                        moveTo(padX, padTop - 7f * u)
+                        cubicTo(padX, cy - 85f * u, plugStart - 70f * u, cy - 55f * u, plugStart, cy)
                     }
                     drawPath(cable, white, style = Stroke(3f * u))
                     drawRoundRect(white, Offset(plugStart, cy - 7f * u), androidx.compose.ui.geometry.Size(plugLen, 14f * u), androidx.compose.ui.geometry.CornerRadius(3f * u))
