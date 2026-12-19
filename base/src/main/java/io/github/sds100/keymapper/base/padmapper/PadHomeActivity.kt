@@ -1129,7 +1129,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 RowKind.SWITCH,
                 tr("Menümusik", "Menu music"),
                 Icons.Rounded.MusicNote,
-                subtitle = tr("Nach dem Startklang spielt leise Musik weiter – wie bei der PS5", "After the startup sound, quiet music keeps playing – like on PS5"),
                 checked = ambientOn,
                 onA = {
                     ambientOn = !ambientOn
@@ -1287,7 +1286,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 RowKind.ACTION,
                 tr("Fehler melden", "Report a bug"),
                 Icons.Rounded.Feedback,
-                subtitle = tr("Öffnet GitHub – Handy, Android-Version und Controller sind schon eingetragen", "Opens GitHub – phone, Android version and controller are filled in"),
                 onA = { actions.openUrl(bugReportUrl(ctx)) },
             ),
         )
@@ -1400,7 +1398,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 RowKind.ACTION,
                 tr("Controller testen", "Test controller"),
                 Icons.Rounded.SportsEsports,
-                subtitle = tr("Tasten, Trigger und Sticks live – zeigt auch Stick-Drift", "Buttons, triggers and sticks live – also shows stick drift"),
                 onA = {
                     PadInput.open()
                     testerOpen = true
@@ -4363,7 +4360,8 @@ private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: (
             }
             Column(Modifier.weight(1f)) {
                 Text(r.title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                if (r.subtitle.isNotEmpty()) {
+                // Wie auf einer Konsole: keine Erklärtexte bei Schaltern/Reglern, nur Status bei Einträgen
+                if (r.subtitle.isNotEmpty() && r.kind == RowKind.ACTION) {
                     Text(r.subtitle, color = Color.White.copy(alpha = 0.62f), fontSize = 13.sp)
                 }
             }
