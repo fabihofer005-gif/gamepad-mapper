@@ -4,6 +4,8 @@
 
 PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a PS5-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
 
+**Languages:** English and German – follows your phone's language, switchable in the settings.
+
 > **Beta.** So far PadMapper has only been tested on a Samsung Galaxy Fold with a Razer Kishi V3. Feedback from other phones and controllers is very welcome – see [Report a bug](#feedback).
 
 <p align="center">
@@ -12,8 +14,12 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 </p>
 <p align="center">
   <img src="docs/screenshots/store.jpg" width="32%" alt="Store">
+  <img src="docs/screenshots/news.jpg" width="32%" alt="News">
   <img src="docs/screenshots/controller.jpg" width="32%" alt="Controller settings">
+</p>
+<p align="center">
   <img src="docs/screenshots/start.jpg" width="32%" alt="Start screen">
+  <img src="docs/screenshots/settings.jpg" width="32%" alt="Settings">
 </p>
 
 ## Features
@@ -81,4 +87,4 @@ Game names, icons, artwork and trailers belong to their respective owners and ar
 
 ### Deutsch (kurz)
 
-PadMapper macht aus Handy und Controller einen Handheld: Konsolen-Oberfläche wie bei der PS5, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.
+PadMapper macht aus Handy und Controller einen Handheld (Deutsch oder Englisch – richtet sich nach der Handysprache, umschaltbar in den Einstellungen): Konsolen-Oberfläche wie bei der PS5, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.

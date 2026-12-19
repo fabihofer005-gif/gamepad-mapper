@@ -10,7 +10,9 @@ object Lang {
     var en by mutableStateOf(false)
 
     fun init(ctx: Context) {
-        en = prefs(ctx).getString("lang", "de") == "en"
+        // Noch nichts gewählt: Sprache des Handys (Deutsch, sonst Englisch)
+        val saved = prefs(ctx).getString("lang", null)
+        en = if (saved != null) saved == "en" else java.util.Locale.getDefault().language != "de"
     }
 
     fun set(ctx: Context, english: Boolean) {
