@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:26:38Z",
+ "updated": "2026-12-20T19:22:01Z",
  "videos": [
   {
    "kind": "video",
@@ -44,7 +44,7 @@
   {
    "kind": "video",
    "source": "Bobby Plays",
-   "title": "The truth about Aim Assist in CODM (It's not what you think)",
+   "title": "You've been wrong about Aim Assist all along",
    "url": "https://www.youtube.com/watch?v=E2lw5iFYUdM",
    "image": "https://i.ytimg.com/vi/E2lw5iFYUdM/hqdefault.jpg",
    "date": "2026-12-19T01:21:02+00:00"
@@ -133,6 +133,14 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Fisch Rods (December 2026): All 291 and How to Get Each",
+   "url": "https://mobilegaminghub.com/fisch-rods/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/fisch-rods-cover.jpg?w=480",
+   "date": "2026-12-20T14:00:00Z"
+  },
+  {
+   "kind": "article",
    "source": "TechRadar Mobile Gaming",
    "title": "8BitDo Ultimate 3E review: A capable and customizable gamepad with a high price",
    "url": "https://www.techradar.com/gaming/gaming-accessories/8bitdo-ultimate-3e-review",
@@ -202,14 +210,6 @@
    "url": "https://mobilegaminghub.com/escape-room-the-grand-escape-hotel-space-station-walkthrough-roblox/",
    "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/grand-escape-hotel-space-station-00-cover.jpg?w=480",
    "date": "2026-12-19T13:51:12Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "The Grand Escape Hotel Haunted Manor Walkthrough (Roblox)",
-   "url": "https://mobilegaminghub.com/escape-room-the-grand-escape-hotel-haunted-manor-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/grand-escape-hotel-haunted-manor-00-cover.jpg?w=480",
-   "date": "2026-12-19T13:50:47Z"
   },
   {
    "kind": "article",
