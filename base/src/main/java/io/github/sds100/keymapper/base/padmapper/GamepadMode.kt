@@ -273,6 +273,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         closeQuickMenu()
         removeHud()
         removeBright()
+        GameMode.release(ctx, wm)
         Trophies.overlay = null
         PlayTime.onForeground(ctx, null)
         try {
@@ -670,6 +671,10 @@ class GamepadMode(private val svc: AccessibilityService) {
             ProfileStore.adoptGlobalSens(p)
             ProfileStore.profiles.add(p)
             profile = p
+            if (Presets.seedNew(ctx, p)) {
+                ProfileStore.save()
+                showPill(tr("Vorlage für dieses Spiel geladen – Positionen prüfen", "Template for this game loaded – check the positions"))
+            }
         }
         setMouse(false)
         releaseAll()
@@ -915,6 +920,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun updateHud() {
         updateBright()
+        GameMode.update(ctx, wm, started && playingPkg() != null && screenOn) { overlayLp(1, 1) }
         val show = started && hudOn() && playingPkg() != null && screenOn
         if (!show) {
             removeHud()

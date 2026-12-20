@@ -140,6 +140,11 @@ import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.RocketLaunch
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Brightness6
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wallpaper
@@ -798,6 +803,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
     var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
     var testerOpen by remember { mutableStateOf(false) }
+    var tourOpen by remember { mutableStateOf(!Tour.done(ctx)) }
     var restricted by remember { mutableStateOf(false) }
     var statsOpen by remember { mutableStateOf(false) }
     var launching by remember { mutableStateOf<GameEntry?>(null) }
@@ -840,6 +846,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     // Glocke: eigene Meldungen + Neuerscheinungen im Store, neueste zuerst
     val update by UpdateCheck.available
     var autoOpen by remember { mutableStateOf(GameLibrary.autoOpen(ctx)) }
+    var gmOn by remember { mutableStateOf(GameMode.enabled(ctx)) }
+    var gmDnd by remember { mutableStateOf(GameMode.dnd(ctx)) }
+    var gmAwake by remember { mutableStateOf(GameMode.awake(ctx)) }
+    var gmBright by remember { mutableIntStateOf(GameMode.brightness(ctx)) }
     val updData = GameUpdates.data.value
     val news = remember(newsManual, games, updData, Lang.en, update) {
         listOfNotNull(
@@ -1059,6 +1069,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 ok = ime.ok,
                 onA = { actions.openKeyboards() },
             ),
+            SRow(
+                RowKind.ACTION,
+                tr("Einrichtung erneut zeigen", "Show setup again"),
+                Icons.Rounded.School,
+                onA = { tourOpen = true },
+            ),
             SRow(RowKind.HEADER, tr("Töne", "Sounds")),
             SRow(
                 RowKind.SLIDER,
@@ -1230,6 +1246,62 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     Standby.set(ctx, standbyOn, standbyMin)
                 },
             ),
+            SRow(RowKind.HEADER, tr("Spiel-Modus", "Game mode")),
+            SRow(
+                RowKind.SWITCH,
+                tr("Spiel-Modus", "Game mode"),
+                Icons.Rounded.RocketLaunch,
+                checked = gmOn,
+                onA = {
+                    gmOn = !gmOn
+                    GameMode.setEnabled(ctx, gmOn)
+                },
+            ),
+            if (GameMode.dndAllowed(ctx)) {
+                SRow(
+                    RowKind.SWITCH,
+                    tr("Nicht stören im Spiel", "Do not disturb in game"),
+                    Icons.Rounded.DoNotDisturbOn,
+                    checked = gmDnd,
+                    onA = {
+                        gmDnd = !gmDnd
+                        GameMode.setDnd(ctx, gmDnd)
+                    },
+                )
+            } else {
+                SRow(
+                    RowKind.ACTION,
+                    tr("Nicht stören im Spiel", "Do not disturb in game"),
+                    Icons.Rounded.DoNotDisturbOn,
+                    subtitle = tr("Erlaubnis fehlt – zum Erteilen öffnen", "Permission missing – open to grant"),
+                    ok = false,
+                    onA = { GameMode.openDndPermission(ctx) },
+                )
+            },
+            SRow(
+                RowKind.SWITCH,
+                tr("Bildschirm bleibt an", "Keep screen on"),
+                Icons.Rounded.Smartphone,
+                checked = gmAwake,
+                onA = {
+                    gmAwake = !gmAwake
+                    GameMode.setAwake(ctx, gmAwake)
+                },
+            ),
+            run {
+                val steps = listOf(-1, 30, 50, 70, 100)
+                SRow(
+                    RowKind.CHOICE,
+                    tr("Feste Helligkeit im Spiel", "Fixed brightness in game"),
+                    Icons.Rounded.Brightness6,
+                    choices = steps.map { if (it < 0) tr("Auto", "Auto") else "$it %" },
+                    choice = steps.indexOf(gmBright).coerceAtLeast(0),
+                    onChoose = {
+                        gmBright = steps[it]
+                        GameMode.setBrightness(ctx, gmBright)
+                    },
+                )
+            },
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
             run {
                 val st = storageInfo()
@@ -1556,7 +1628,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
     }
 
-    BackHandler(enabled = !booting && (ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
             ccOpen -> ccOpen = false
@@ -1569,6 +1641,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 testerOpen = false
             }
             newCollectionFor != null -> newCollectionFor = null
+            tourOpen -> {
+                tourOpen = false
+                Tour.setDone(ctx)
+            }
             optFor != null -> optFor = null
             nameEdit -> nameEdit = false
             newsOpen -> newsOpen = false
@@ -1734,7 +1810,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent false
                 }
-                if (picker || removeAsk != null || nameEdit || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
+                if (tourOpen || picker || removeAsk != null || nameEdit || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
                     when (code) {
                         // Pfeile links/rechts bewegen oben nichts mehr – dafür L1/R1
@@ -2105,6 +2181,24 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onClose = {
                         SoundFx.back()
                         picker = false
+                    },
+                )
+            }
+        }
+
+        if (tourOpen && !booting) {
+            PopIn {
+                SetupTour(
+                    accOk = checks.getOrNull(0)?.ok == true,
+                    imeNeeded = keyboardNeeded,
+                    imeOk = checks.getOrNull(1)?.ok == true,
+                    padName = controllerName(),
+                    accent = accent,
+                    onOpenAccessibility = { actions.openAccessibility() },
+                    onOpenKeyboards = { actions.openKeyboards() },
+                    onDone = {
+                        tourOpen = false
+                        Tour.setDone(ctx)
                     },
                 )
             }

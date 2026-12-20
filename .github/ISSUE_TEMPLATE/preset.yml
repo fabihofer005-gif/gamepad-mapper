@@ -1,0 +1,34 @@
+name: Share a mapping template / Vorlage teilen
+description: Share your button layout for a game so others can start from it / Teile deine Belegung für ein Spiel
+labels: ["preset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PadMapper copied your mapping to the clipboard. Paste it into the field below.
+        PadMapper hat deine Belegung kopiert – einfach unten einfügen.
+  - type: input
+    id: game
+    attributes:
+      label: Game / Spiel
+      placeholder: Call of Duty Mobile (com.activision.callofduty.shooter)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone / Handy
+      placeholder: Samsung Galaxy Z Fold8 Ultra
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Mapping / Belegung
+      description: Paste here / Hier einfügen
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Hinweise
+      placeholder: In-game HUD layout, sensitivity, anything special / HUD-Layout im Spiel, Sensi, Besonderheiten

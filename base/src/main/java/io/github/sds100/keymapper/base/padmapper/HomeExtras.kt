@@ -28,6 +28,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -276,10 +280,56 @@ fun GameOptions(
     val fav = GameLibrary.isFav(ctx, pkg)
     val current = GameLibrary.collectionOf(ctx, pkg)
     val cols = GameLibrary.collections(ctx)
+    // Vorlagen-Liste: false = Hauptliste, true = Vorlagen
+    var presetMode by remember { mutableStateOf(false) }
+    var confirmId by remember { mutableStateOf<String?>(null) }
+    var msg by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { Presets.refresh(ctx) }
+    val hasMapping = ProfileStore.forPackage(pkg)?.elements?.isNotEmpty() == true
 
-    class Opt(val text: String, val active: Boolean, val run: () -> Unit)
+    class Opt(val text: String, val active: Boolean, val note: String = "", val run: () -> Unit)
 
-    val opts = buildList {
+    val opts = if (presetMode) {
+        Presets.all(ctx, pkg).map { pr ->
+            val ask = confirmId == pr.id
+            Opt(
+                if (ask) tr("Nochmal A: ersetzt deine Belegung", "Press A again: replaces your mapping") else pr.name + if (pr.pkg.isNotEmpty()) "  ★" else "",
+                false,
+                if (pr.author.isNotEmpty() && pr.pkg.isNotEmpty()) pr.note + "  · " + pr.author else pr.note,
+            ) {
+                if (hasMapping && confirmId != pr.id) {
+                    confirmId = pr.id
+                } else {
+                    Presets.apply(ctx, pkg, label, pr)
+                    confirmId = null
+                    presetMode = false
+                    msg = tr(
+                        "Vorlage geladen – im Spiel mit der Home-Taste → Belegung an dein Spiel anpassen.",
+                        "Template loaded – in game, press Home → Mapping to fit it to your game.",
+                    )
+                    ver++
+                }
+            }
+        }
+    } else buildList {
+        add(
+            Opt(tr("Vorlage für die Belegung laden …", "Load a mapping template …"), false) {
+                presetMode = true
+                confirmId = null
+                msg = null
+            },
+        )
+        if (hasMapping) {
+            add(
+                Opt(tr("Belegung als Vorlage teilen", "Share mapping as template"), false) {
+                    msg = if (Presets.share(ctx, pkg, label)) {
+                        tr("Belegung kopiert – im Formular einfügen und absenden.", "Mapping copied – paste it into the form and submit.")
+                    } else {
+                        tr("Teilen hat nicht geklappt.", "Sharing didn't work.")
+                    }
+                },
+            )
+        }
         add(
             Opt(if (fav) tr("★ Favorit (an)", "★ Favourite (on)") else tr("☆ Als Favorit markieren", "☆ Mark as favourite"), fav) {
                 GameLibrary.setFav(ctx, pkg, !fav)
@@ -319,22 +369,32 @@ fun GameOptions(
                 when (ev.nativeKeyEvent.keyCode) {
                     KeyEvent.KEYCODE_DPAD_UP -> {
                         sel = (sel - 1 + opts.size) % opts.size
+                        confirmId = null
                         SoundFx.move()
                         true
                     }
                     KeyEvent.KEYCODE_DPAD_DOWN -> {
                         sel = (sel + 1) % opts.size
+                        confirmId = null
                         SoundFx.move()
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
                         SoundFx.confirm()
+                        val wasPreset = presetMode
                         opts.getOrNull(sel)?.run?.invoke()
+                        if (wasPreset != presetMode) sel = 0
                         true
                     }
                     KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_X -> {
                         SoundFx.back()
-                        onClose()
+                        if (presetMode) {
+                            presetMode = false
+                            confirmId = null
+                            sel = 0
+                        } else {
+                            onClose()
+                        }
                         true
                     }
                     else -> false
@@ -355,24 +415,48 @@ fun GameOptions(
                 Spacer(Modifier.width(14.dp))
                 Text(label, color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Medium)
             }
+            if (presetMode) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    tr(
+                        "Vorlagen sind ein Startpunkt – danach im Spiel die Positionen anpassen. ★ = für dieses Spiel.",
+                        "Templates are a starting point – adjust the positions in game afterwards. ★ = for this game.",
+                    ),
+                    color = Color.White.copy(alpha = 0.55f),
+                    fontSize = 12.sp,
+                )
+            }
             Spacer(Modifier.height(14.dp))
-            opts.forEachIndexed { i, o ->
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (i == sel) accent.copy(alpha = 0.3f) else Color.Transparent)
-                        .clickable {
-                            sel = i
-                            SoundFx.confirm()
-                            o.run()
+            Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+                opts.forEachIndexed { i, o ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (i == sel) accent.copy(alpha = 0.3f) else Color.Transparent)
+                            .clickable {
+                                sel = i
+                                SoundFx.confirm()
+                                val wasPreset = presetMode
+                                o.run()
+                                if (wasPreset != presetMode) sel = 0
+                            }
+                            .padding(horizontal = 14.dp, vertical = 11.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(o.text, color = Color.White, fontSize = 15.sp)
+                            if (o.note.isNotEmpty() && (i == sel || !presetMode)) {
+                                Text(o.note, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+                            }
                         }
-                        .padding(horizontal = 14.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(o.text, color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
-                    if (o.active) Text("✓", color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        if (o.active) Text("✓", color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
+            }
+            msg?.let {
+                Spacer(Modifier.height(10.dp))
+                Text(it, color = accent, fontSize = 13.sp)
             }
         }
     }
