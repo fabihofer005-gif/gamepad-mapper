@@ -399,6 +399,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         engine.reset()
         currentPkg = pkg
         currentIsGame = pkg != null && isGame(pkg)
+        blockUnmapped = pkg != null && GameLibrary.blockUnmapped(ctx, pkg)
         val np = ProfileStore.forPackage(pkg)
         if (np != null && np !== profile && np.elements.isNotEmpty()) {
             showPill("🎮  P${np.slot + 1}  ·  ${np.name}")
@@ -460,10 +461,16 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** im Spiel ohne Belegung zählt nur, ob es ein Spiel ist */
     private fun inGame(): Boolean = currentPkg != null && (currentIsGame || profile != null)
 
+    /** Unbelegte Controller-Tasten in diesem Spiel schlucken (Schalter pro Spiel) */
+    private var blockUnmapped = false
+
+    private fun isPadKey(code: Int) = KeyEvent.isGamepadButton(code) || code in Keys.DPADS
+
     /** Braucht PadMapper gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
     private fun wantSticks(): Boolean {
         if (!started) return false
         if (qam != null || mouseOn) return true
+        if (blockUnmapped && mappingOn) return true
         val p = profile
         return p != null && mappingOn && p.elements.isNotEmpty()
     }
@@ -1054,8 +1061,10 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
         }
         if (mouseOn) return mouseKey(code, down)
-        if (p == null) return false
-        if (!isMapped(p, code)) return false
+        if (p == null || !isMapped(p, code)) {
+            // Spiel kann mit der Taste nichts anfangen (z. B. grüner Fokus-Rahmen bei Unreal-Spielen)
+            return blockUnmapped && isPadKey(code)
+        }
         val was = code in pressed
         if (down == was) return true
         if (down) pressed.add(code) else pressed.remove(code)

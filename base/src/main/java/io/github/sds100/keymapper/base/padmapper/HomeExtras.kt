@@ -337,6 +337,21 @@ fun GameOptions(
                 onChanged()
             },
         )
+        val block = GameLibrary.blockUnmapped(ctx, pkg)
+        add(
+            Opt(
+                tr("Unbelegte Tasten blockieren", "Block unmapped buttons"),
+                block,
+                tr(
+                    "Für Spiele ohne eigene Controller-Steuerung – verhindert z. B. den grünen Rahmen.",
+                    "For games without their own controller support – prevents e.g. the green frame.",
+                ),
+            ) {
+                GameLibrary.setBlockUnmapped(ctx, pkg, !block)
+                ver++
+                onChanged()
+            },
+        )
         add(
             Opt(tr("Sammlung: keine", "Collection: none"), current == null) {
                 GameLibrary.setCollection(ctx, pkg, null)
