@@ -405,9 +405,13 @@ object ControlCenter {
 
     fun activate(ctx: Context, i: Int): Int {
         when (i) {
-            CC_VOLUME -> stepVolume(ctx, 1)
-            CC_BRIGHT -> stepBright(ctx, 1)
-            CC_MUSIC -> Ambient.set(ctx, !Ambient.on, Ambient.volume)
+            // Lautstärke/Helligkeit: ▲▼ oder die Knöpfe − / + auf der Kachel
+            CC_VOLUME, CC_BRIGHT -> {}
+            CC_MUSIC -> {
+                Ambient.set(ctx, !Ambient.on, Ambient.volume)
+                // Ambient.on ist kein Compose-Zustand: Kachel sofort neu zeichnen
+                volTick.intValue++
+            }
             CC_WIFI -> open(ctx, if (Build.VERSION.SDK_INT >= 29) Settings.Panel.ACTION_WIFI else Settings.ACTION_WIFI_SETTINGS)
             CC_BT -> open(ctx, Settings.ACTION_BLUETOOTH_SETTINGS)
             CC_MEDIA -> return OPEN_MEDIA
@@ -508,7 +512,31 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                             Icon(ic, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
                             Spacer(Modifier.height(6.dp))
                             Text(label, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (value.isNotEmpty()) Text(value, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
+                            if (i == CC_VOLUME || i == CC_BRIGHT) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    for (d in intArrayOf(-1, 0, 1)) {
+                                        if (d == 0) {
+                                            Text(value, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp))
+                                        } else {
+                                            Text(
+                                                if (d < 0) "−" else "+",
+                                                color = Color.White,
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier
+                                                    .clip(CircleShape)
+                                                    .clickable {
+                                                        nav.sel = i
+                                                        if (i == CC_VOLUME) ControlCenter.stepVolume(ctx, d) else ControlCenter.stepBright(ctx, d)
+                                                    }
+                                                    .padding(horizontal = 8.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                            } else if (value.isNotEmpty()) {
+                                Text(value, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1)
+                            }
                         }
                     }
                 }
