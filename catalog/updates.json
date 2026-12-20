@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-20 06:18",
+ "updated": "2026-12-20 18:28",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -597,9 +597,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.34",
-   "date": "2026-12-19",
-   "text": "• 7 neue Waffen bei den Händlern: AKS-74M, AKU-74, AKM-19, BR-92S, MC-11, MS-500, SK-61 – mit Skins\n• Waffenbalance: Schaden, Preise und Händlerstufen; einheitliche Kaliber\n• Scav-Rüstung hält jetzt Kugeln ab\n• Die Feuerrate sinkt bei niedrigen FPS nicht mehr\n• Koop: Eine Kiste durchsucht nur ein Spieler; bei Verbindungsabbruch spielt der Host den Raid zu Ende\n• Weniger Speicher, flüssigere Raids, sicherere Spielstände, Fehlerbehebungen",
+   "v": "0.1.35",
+   "date": "2026-12-20",
+   "text": "• Starterpaket: 3 Schlüssel für Militärkisten, +10 Lagerplätze und der exklusive Skin „Vanguard“ für alle Waffen\n• Angebot zum ersten Kauf: 10 Schlüssel zum halben Preis, einmalig\n• Neuer Waffenskin: Vanguard\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -1785,9 +1785,9 @@
    ]
   },
   "com.hantro.blockblastmaster": {
-   "v": "2.1.5",
-   "date": "2026-12-16",
-   "text": "• 10 neue Champions: Jetzt sind es 50. Sieben davon können zwei Rollen spielen und sind auch in neuen Online-Ligen dabei.\n• Neue Pokalzeremonie: Stemme den Pokal mit deinem Team auf einer 3D-Bühne vor Tausenden Fans und teile das Teamfoto.\n• Mit der Karte Belagerung räumt dein Team jetzt zuerst die gegnerische Welle ab, bevor es zum Turm zieht.\n• Fehlerbehebungen und Verbesserungen.",
+   "v": "2.1.6",
+   "date": "2026-12-19",
+   "text": "• Meister geworden? Stell dich einer neuen Herausforderung: Erhöhe die Schwierigkeit oder übernimm das schwächste Team der Liga.\n• Jedes neue Jahr bringt den Patch-Tag: Eine Championklasse wird gebufft, eine andere generft.\n• Tritt unseren Discord- und Reddit-Communitys direkt aus dem Spiel bei.\n• Absturz am Matchende in manchen langen Karrieren behoben, durch den der Sieg nicht gespeichert wurde.\n• Fehlerbehebungen und Verbesserungen.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/o9iJ3652etKC7t7dYEe-U-oUnNUhaWneaImVXlMCa7Jb5eekA9Sx6HEMILAjpj8IJZ2fyAHH330fT299Sokmy50",
    "sum": "Esport-Managerspiel: Bau dein MOBA-Team, gewinn den Draft, erlebe Matches in 3D.",
@@ -1857,9 +1857,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.09",
-   "date": "2026-12-19",
-   "text": "Hero descriptions now display clearly on tall phone screens. Attacking while moving feels smoother, and several screens respond more quickly.",
+   "v": "1.50.11",
+   "date": "2026-12-20",
+   "text": "Improved screen responsiveness when claiming hero access or waiting for the shop to respond.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
@@ -1893,9 +1893,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.77-unity",
+   "v": "0.51.78-unity",
    "date": "2026-12-20",
-   "text": "0.51.77\n- Fixed Google Play update installation issue with on-demand content delivery\n- Reduced match CPU and shadow rendering load for cooler phone temperatures and steadier FPS\n- Pre-warmed combat spell and projectile effects to eliminate mid-fight hitches\n- Reduced HUD GPU buffer reallocations during matches",
+   "text": "Performance and memory update: significantly reduced match loading memory usage to improve stability on 4 GB devices, fixed arrow projectile frame hitches, and halved HUD draw calls during teamfights.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -5817,7 +5817,7 @@
    ]
   },
   "com.topwar.gp": {
-   "v": "1.689.0",
+   "v": "Varies with device",
    "date": "2026-12-16",
    "text": "Update Ankündigung\n1. Andere Behebungen und Optimierungen",
    "yt": "",
