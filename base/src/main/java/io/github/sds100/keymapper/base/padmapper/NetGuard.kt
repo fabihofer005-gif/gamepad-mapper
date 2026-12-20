@@ -57,21 +57,11 @@ object NetGuard {
     /** Cover für die Emulator-Bibliothek (libretro-thumbnails auf GitHub) */
     private const val THUMBS_PREFIX = "https://raw.githubusercontent.com/libretro-thumbnails/"
 
-    /** Steam-Cover für die PC-Bibliothek (nur Bilder der Steam-CDN) */
-    const val STEAM_ART_NEW = "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/"
-    const val STEAM_ART_OLD = "https://cdn.cloudflare.steamstatic.com/steam/apps/"
-
-    /** DroidDeck-Downloads (offizielles GitHub-Repository) */
-    private const val DROIDDECK_PREFIX = "https://github.com/Droid-Deck/DroidDeck/releases"
-
-    private fun prefixOk(url: String, prefix: String) = url.startsWith(prefix) && !url.contains("..") && !url.contains('@')
-
-    fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS) || prefixOk(url, THUMBS_PREFIX) ||
-        prefixOk(url, STEAM_ART_NEW) || prefixOk(url, STEAM_ART_OLD)
+    fun isImageOk(url: String) = hostOk(url, IMAGE_HOSTS) ||
+        (url.startsWith(THUMBS_PREFIX) && !url.contains("..") && !url.contains('@'))
     fun isLinkOk(url: String) = hostOk(url, LINK_HOSTS) ||
         (url.startsWith(RELEASE_PREFIX) && !url.contains("..") && !url.contains('@')) ||
-        (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@')) ||
-        prefixOk(url, DROIDDECK_PREFIX)
+        (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
         url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS)

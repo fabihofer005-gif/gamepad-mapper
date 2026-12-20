@@ -521,8 +521,6 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
 // =====================================================================
 
 object SubTabs {
-    /** Spiele: 0 = Play Store, 1 = Emulator, 2 = PC (DroidDeck) */
-    const val GAMES_COUNT = 3
     var games by mutableIntStateOf(0)
     var store by mutableIntStateOf(0)
 
@@ -536,11 +534,8 @@ object SubTabs {
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                KeyChip("L2")
-                SubLabel(tr("Play Store", "Play Store"), sub == 0, accent) { onSelect(0) }
-                SubLabel(tr("Emulator", "Emulator"), sub == 1, accent) { onSelect(1) }
-                SubLabel("PC", sub == 2, accent) { onSelect(2) }
-                KeyChip("R2")
+                SubLabel("L2", tr("Play Store", "Play Store"), sub == 0, accent) { onSelect(0) }
+                SubLabel("R2", tr("Emulator", "Emulator"), sub == 1, accent) { onSelect(1) }
             }
             Spacer(Modifier.height(14.dp))
             AnimatedContent(
@@ -557,22 +552,7 @@ object SubTabs {
     }
 
     @Composable
-    private fun KeyChip(key: String) {
-        Text(
-            key,
-            color = Color.White.copy(alpha = 0.6f),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(horizontal = 8.dp)
-                .clip(RoundedCornerShape(5.dp))
-                .background(Color.White.copy(alpha = 0.15f))
-                .padding(horizontal = 5.dp, vertical = 1.dp),
-        )
-    }
-
-    @Composable
-    private fun SubLabel(text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
+    private fun SubLabel(key: String, text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
         val bg by animateFloatAsState(if (active) 1f else 0f, tween(220), label = "subBg")
         Row(
             Modifier
@@ -582,6 +562,17 @@ object SubTabs {
                 .padding(horizontal = 16.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            Text(
+                key,
+                color = Color.White.copy(alpha = if (active) 0.9f else 0.45f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(5.dp))
+                    .background(Color.White.copy(alpha = 0.15f))
+                    .padding(horizontal = 5.dp, vertical = 1.dp),
+            )
+            Spacer(Modifier.width(8.dp))
             Text(text, color = Color.White.copy(alpha = if (active) 1f else 0.6f), fontSize = 15.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
         }
     }

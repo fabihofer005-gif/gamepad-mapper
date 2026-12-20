@@ -139,14 +139,6 @@
         <package android:name="com.fastemulator.gba" />
         <package android:name="io.recompiled.redream" />
         <package android:name="com.flycast.emulator" />
-        <!-- DroidDeck (PC-Spiele) und seine Varianten mit anderen Paketnamen -->
-        <package android:name="com.droiddeck.launcher" />
-        <package android:name="com.tencent.ig" />
-        <package android:name="com.antutu.benchmark.full" />
-        <package android:name="com.ludashi.benchmark" />
-        <intent>
-            <action android:name="com.droiddeck.launcher.LAUNCH_GAME" />
-        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
