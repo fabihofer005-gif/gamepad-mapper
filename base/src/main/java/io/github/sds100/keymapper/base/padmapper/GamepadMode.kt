@@ -340,6 +340,9 @@ class GamepadMode(private val svc: AccessibilityService) {
             return
         }
         if (pkg == "com.android.systemui" || pkg == "android" || pkg == currentImePkg()) return
+        // Einblendungen über dem Spiel (Samsung Game Booster, Spiele-Tools) sind kein App-Wechsel
+        if (pkg in OVERLAY_PKGS) return
+        if (mouseOn && pkg != currentPkg) Diag.note = "Maus aus durch Fenster: $pkg/$cls"
         // Spiele und Apps mit Belegung: jede Meldung zählt (auch der Startbildschirm/Splash beim Starten).
         // Bei allen anderen Apps nur ganze Bildschirme – Dialoge und Popups sind kein App-Wechsel.
         val known = pkg == currentPkg || isGame(pkg) || ProfileStore.forPackage(pkg) != null
@@ -350,6 +353,14 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         switchTo(pkg)
     }
+
+    private val OVERLAY_PKGS = setOf(
+        "com.samsung.android.game.gametools",
+        "com.samsung.android.game.gos",
+        "com.samsung.android.game.gamehome",
+        "com.samsung.android.app.cocktailbarservice",
+        "com.samsung.android.app.edgelighting",
+    )
 
     private val activityCache = HashMap<String, Boolean>()
 
