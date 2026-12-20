@@ -221,6 +221,14 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    /** Ordner mit DroidDecks Frontend-Dateien */
+    private val pcFolder = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            PcLibrary.setFolder(this, uri)
+            lifecycleScope.launch { PcLibrary.scan(this@PadHomeActivity) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -239,6 +247,13 @@ class PadHomeActivity : ComponentActivity() {
         EmuLibrary.picker = {
             try {
                 romFolder.launch(null)
+            } catch (_: Exception) {
+            }
+        }
+        PcLibrary.init(this)
+        PcLibrary.picker = {
+            try {
+                pcFolder.launch(null)
             } catch (_: Exception) {
             }
         }
@@ -1011,6 +1026,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val current = games.getOrNull(selected)
     val bgColor = when {
         booting -> BootBlue
+        tab == TAB_GAMES && SubTabs.games == 2 -> Color(0xFF13202E)
         tab == TAB_GAMES && SubTabs.games == 1 -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
         tab == TAB_MEDIA -> Color(0xFF14202A)
@@ -1781,9 +1797,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent true
                 }
-                // L2/R2: Unterbereich wechseln (Play Store ↔ Emulator) in Spiele und Store
+                // L2/R2: Unterbereich wechseln (Play Store ↔ Emulator ↔ PC) in Spiele
                 if (code == KeyEvent.KEYCODE_BUTTON_L2 || code == KeyEvent.KEYCODE_BUTTON_R2) {
-                    val to = if (code == KeyEvent.KEYCODE_BUTTON_L2) 0 else 1
+                    val to = (SubTabs.games + if (code == KeyEvent.KEYCODE_BUTTON_L2) -1 else 1).coerceIn(0, SubTabs.GAMES_COUNT - 1)
                     when (tab) {
                         TAB_GAMES -> if (SubTabs.games != to) {
                             SubTabs.games = to
@@ -1797,6 +1813,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
                 // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
                 if (tab == TAB_MEDIA && MediaTabKeys.onKey(ctx, MEDIA_NAV, code)) {
+                    return@onPreviewKeyEvent true
+                }
+                if (tab == TAB_GAMES && SubTabs.games == 2 && PC_NAV.onKey(ctx, code, { PcLibrary.picker?.invoke() }, { actions.openUrl(it) })) {
                     return@onPreviewKeyEvent true
                 }
                 if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) }) { emuStoreOpen(it) }) {
@@ -2033,6 +2052,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
                 onStoreTileRect = { storeTileRect = it },
                 onEmuStore = { emuStoreOpen(it) },
+                onOpenUrl = { actions.openUrl(it) },
                 newsRow = newsRow,
                 newsSel = newsSel,
                 onNewsItem = { row, i ->
@@ -3096,6 +3116,7 @@ private fun HomeScreen(
     onStore: (Int, Int) -> Unit,
     onStoreTileRect: (androidx.compose.ui.geometry.Rect) -> Unit,
     onEmuStore: (StoreEmu) -> Unit,
+    onOpenUrl: (String) -> Unit,
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
@@ -3224,12 +3245,12 @@ private fun HomeScreen(
             ) { t ->
                 when (t) {
                     TAB_GAMES -> SubTabs.Pane(SubTabs.games, accent, { SubTabs.games = it }) { sub ->
-                        if (sub == 0) {
-                            GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
+                        when (sub) {
+                            0 -> GamesTab(games, selected, checks, accent, onSelect, onLongPress, onPlay, onAdd, onLink, filter, onFilter) {
                                 onTab(TAB_SETTINGS)
                             }
-                        } else {
-                            EmuTab(EMU_NAV, accent, onPickFolder = { EmuLibrary.picker?.invoke() }, onOpenStore = onEmuStore)
+                            1 -> EmuTab(EMU_NAV, accent, onPickFolder = { EmuLibrary.picker?.invoke() }, onOpenStore = onEmuStore)
+                            else -> PcTab(PC_NAV, accent, onPickFolder = { PcLibrary.picker?.invoke() }, onOpenUrl = onOpenUrl)
                         }
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
@@ -3261,7 +3282,9 @@ private fun HomeScreen(
             contentAlignment = Alignment.CenterEnd,
         ) {
                 val hint = when (tab) {
-                    TAB_GAMES -> if (SubTabs.games == 1) {
+                    TAB_GAMES -> if (SubTabs.games == 2) {
+                        tr("A Spielen   X DroidDeck   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X DroidDeck   Y Folder   Start Rescan   L2/R2 Section")
+                    } else if (SubTabs.games == 1) {
                         tr("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
                         tr("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
