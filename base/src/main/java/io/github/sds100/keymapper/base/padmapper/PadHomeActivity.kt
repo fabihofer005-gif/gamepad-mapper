@@ -169,6 +169,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -1016,7 +1017,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         tab == TAB_MEDIA -> Color(0xFF14202A)
         tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
-        tab == TAB_SETTINGS -> Color(0xFF1B1D24)
+        tab == TAB_SETTINGS -> Color(0xFF161A26)
         else -> current?.color ?: Color(0xFF1A1A19)
     }
     val unreadNews = news.isNotEmpty() && news.first().id != ui.lastNews
@@ -1341,7 +1342,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     RowKind.ACTION,
                     h.title,
                     rows.firstOrNull { it.icon != null }?.icon,
-                    subtitle = rows.take(3).joinToString(" · ") { it.title } + if (rows.size > 3) " …" else "",
                     ok = if (rows.any { it.ok == false }) false else null,
                     onA = {
                         SoundFx.confirm()
@@ -1935,6 +1935,27 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             },
     ) {
         LivingBackground(bgColor, ui.bgStyle)
+        // Einstellungen/Controller: weiches Licht von oben links wie bei einem Konsolenmenü
+        AnimatedVisibility(
+            visible = !booting && (tab == TAB_SETTINGS || tab == TAB_CONTROLLER),
+            enter = fadeIn(tween(500)),
+            exit = fadeOut(tween(300)),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .drawBehind {
+                        drawRect(
+                            Brush.radialGradient(
+                                listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.05f), Color.Transparent),
+                                center = Offset(size.width * 0.12f, -size.height * 0.05f),
+                                radius = size.maxDimension * 0.62f,
+                            ),
+                        )
+                        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.35f))))
+                    },
+            )
+        }
         // PS5: großes Spielbild des ausgewählten Spiels
         AnimatedVisibility(
             visible = !booting && tab == TAB_GAMES && SubTabs.games == 0 && current != null,
@@ -4291,34 +4312,54 @@ private fun RowsPage(
     val opened = remember { System.currentTimeMillis() }
     LaunchedEffect(sel) {
         try {
-            st.animateScrollToItem(max(0, sel - 2))
+            st.animateScrollToItem(max(0, sel - 3))
         } catch (_: Exception) {
         }
     }
-    LazyColumn(
-        state = st,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(bottom = 80.dp),
-        modifier = Modifier
-            .fillMaxSize()
-            .widthIn(max = 760.dp),
-    ) {
-        itemsIndexed(rows) { i, r ->
-            StaggerIn(i, opened) {
-                if (r.kind == RowKind.HEADER) {
-                    Text(
-                        r.title,
-                        color = Color.White.copy(alpha = 0.6f),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(top = if (i == 0) 0.dp else 14.dp, bottom = 2.dp, start = 4.dp),
-                    )
-                } else {
-                    SettingRowView(r, i == sel, accent, onClick = { onClick(i) }, onFocus = { onFocus(i) })
+    val title = rows.firstOrNull()?.takeIf { it.kind == RowKind.HEADER }
+    val list = if (title != null) rows.drop(1) else rows
+    val off = if (title != null) 1 else 0
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Breite Bildschirme: Liste eingerückt wie ein Konsolenmenü, schmale ganz nutzen
+        val indent = if (maxWidth > 700.dp) maxWidth * 0.12f else 0.dp
+        Column(Modifier.fillMaxSize()) {
+            if (title != null) {
+                Text(
+                    title.title,
+                    color = Color.White.copy(alpha = 0.92f),
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Light,
+                    modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 18.dp),
+                )
+            }
+            LazyColumn(
+                state = st,
+                contentPadding = PaddingValues(bottom = 80.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(start = indent)
+                    .widthIn(max = 880.dp),
+            ) {
+                itemsIndexed(list) { j, r ->
+                    val i = j + off
+                    StaggerIn(j, opened) {
+                        if (r.kind == RowKind.HEADER) {
+                            Text(
+                                r.title,
+                                color = Color.White.copy(alpha = 0.5f),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(top = 22.dp, bottom = 6.dp, start = 16.dp),
+                            )
+                        } else {
+                            val nextSel = i + 1 == sel
+                            SettingRowView(r, i == sel, divider = !nextSel && j < list.size - 1, accent, onClick = { onClick(i) }, onFocus = { onFocus(i) })
+                        }
+                    }
                 }
+                if (footer != null) item { footer() }
             }
         }
-        if (footer != null) item { footer() }
     }
 }
 
@@ -4358,34 +4399,43 @@ fun PopIn(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun SettingRowView(r: SRow, selected: Boolean, accent: Color, onClick: () -> Unit, onFocus: () -> Unit) {
-    val bgA by animateFloatAsState(if (selected) 0.2f else 0.08f, tween(220), label = "rowBg")
-    val bw by animateDpAsState(if (selected) 2.dp else 0.dp, tween(220), label = "rowBorder")
-    val sc by animateFloatAsState(
-        if (selected) 1.015f else 1f,
-        spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow),
-        label = "rowScale",
-    )
+private fun SettingRowView(r: SRow, selected: Boolean, divider: Boolean, accent: Color, onClick: () -> Unit, onFocus: () -> Unit) {
+    val selA by animateFloatAsState(if (selected) 1f else 0f, tween(200), label = "rowSel")
+    val shape = RoundedCornerShape(6.dp)
     Column(
         Modifier
             .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = sc
-                scaleY = sc
+            .drawBehind {
+                // dünne Trennlinie unter der Zeile (nicht neben der Auswahl)
+                if (divider && selA < 0.5f) {
+                    val x = 56.dp.toPx()
+                    drawLine(
+                        Color.White.copy(alpha = 0.10f * (1f - selA * 2f)),
+                        Offset(x, size.height - 0.5f),
+                        Offset(size.width - 8.dp.toPx(), size.height - 0.5f),
+                        strokeWidth = 1.dp.toPx(),
+                    )
+                }
             }
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = bgA))
-            .border(bw, accent.copy(alpha = if (bw > 0.dp) 0.9f else 0f), RoundedCornerShape(18.dp))
+            .clip(shape)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color.White.copy(alpha = 0.10f * selA), Color.White.copy(alpha = 0.04f * selA)),
+                ),
+            )
+            .border(1.5.dp, Color.White.copy(alpha = 0.7f * selA), shape)
             .clickable(enabled = r.kind == RowKind.ACTION || r.kind == RowKind.SWITCH || r.kind == RowKind.SLIDER_INFO, onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 15.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (r.icon != null) {
-                Icon(r.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
-                Spacer(Modifier.width(16.dp))
+                Icon(r.icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(18.dp))
+            } else {
+                Spacer(Modifier.width(40.dp))
             }
             Column(Modifier.weight(1f)) {
-                Text(r.title, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Text(r.title, color = Color.White.copy(alpha = if (selected) 1f else 0.88f), fontSize = 17.sp, fontWeight = FontWeight.Normal)
                 // Wie auf einer Konsole: keine Erklärtexte bei Schaltern/Reglern, nur Status bei Einträgen
                 if (r.subtitle.isNotEmpty() && r.kind == RowKind.ACTION) {
                     Text(r.subtitle, color = Color.White.copy(alpha = 0.62f), fontSize = 13.sp)
