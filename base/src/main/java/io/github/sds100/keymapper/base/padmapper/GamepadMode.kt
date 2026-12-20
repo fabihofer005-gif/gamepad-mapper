@@ -116,6 +116,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var thumbR = false
     /** Nach dem Umschalten die losgelassenen L3/R3 nicht ans Spiel geben */
     private var swallowThumbs = false
+    private var lastMouseToggle = 0L
     private var mouseOn = false
     private var mouseX = 0f
     private var mouseY = 0f
@@ -1034,10 +1035,17 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (!mappingOn || editor != null || code == 0) return false
         // L3 + R3 gleichzeitig = Maus an/aus
         if (code == KeyEvent.KEYCODE_BUTTON_THUMBL || code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
+            // Gehaltene Tasten melden sich wiederholt – nur der echte Druck zählt,
+            // sonst schaltet die Maus beim Halten mehrmals an und aus
+            val was = if (code == KeyEvent.KEYCODE_BUTTON_THUMBL) thumbL else thumbR
             if (code == KeyEvent.KEYCODE_BUTTON_THUMBL) thumbL = down else thumbR = down
-            if (down && thumbL && thumbR) {
+            if (down && !was && thumbL && thumbR) {
                 swallowThumbs = true
-                toggleMouse()
+                val now = SystemClock.uptimeMillis()
+                if (now - lastMouseToggle > 500) {
+                    lastMouseToggle = now
+                    toggleMouse()
+                }
                 return true
             }
             if (swallowThumbs) {
