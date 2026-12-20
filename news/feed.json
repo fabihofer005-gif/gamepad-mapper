@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:17:41Z",
+ "updated": "2026-12-20T01:29:04Z",
  "videos": [
   {
    "kind": "video",
@@ -28,7 +28,7 @@
   {
    "kind": "video",
    "source": "Bobby Plays",
-   "title": "You've been wrong about Aim Assist all along",
+   "title": "The truth about Aim Assist in CODM (It's not what you think)",
    "url": "https://www.youtube.com/watch?v=E2lw5iFYUdM",
    "image": "https://i.ytimg.com/vi/E2lw5iFYUdM/hqdefault.jpg",
    "date": "2026-12-19T01:21:02+00:00"
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Square Enix Confirms Tifa Joins Dissidia Duellum Final Fantasy on December 22",
+   "url": "https://gamerant.com/square-enix-confirms-tifa-joins-dissidia-duellum-final-fantasy/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/square-enix-confirms-tifa-joins-dissidia-duellum-final-fantasy-on-december-22.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-19T22:06:17Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -258,14 +266,6 @@
    "url": "https://gamerant.com/cookie-run-kingdom-codes/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/08/cookie-run-kingdom-codes.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-09T15:31:25Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Top 4 Free Open-World RPGs With Creature Companions",
-   "url": "https://gamerant.com/free-open-world-rpgs-creature-companions-ranked/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/4-best-free-open-world-rpgs-with-creature-companions-ranked.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-08T20:33:19Z"
   },
   {
    "kind": "article",
