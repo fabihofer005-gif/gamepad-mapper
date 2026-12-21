@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.elementagames.silverpalace.google",
+   "name": "Silver Palace",
+   "icon": "https://play-lh.googleusercontent.com/MtgEUppacG78tdQOmd8BfkKCNmK0XsMjO1BNU-cD4hfbbBU1vnfK0Iqieblr8n6eHoG4Ipmls4pUrL1_rQFxYw=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-21"
+  },
+  {
    "pkg": "com.dynoracer.game",
    "name": "DynoRacer: Racing & Car Tuning",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbmpYTQLkmthpzmzPGCyxREtkW3X1irRMAYIqUQJYZpNdSZAbO_Lp8ngBQFH2I5c0Mm2PE5hcXbUX1oLiKmst7GTBTn667Q=s256",
@@ -308,14 +316,6 @@
    "pkg": "com.BoBeeToons.JungleRushAdventure",
    "name": "Adventure Runner: Jungle Games",
    "icon": "https://play-lh.googleusercontent.com/R3R3xuq-MM7TTapqdhyOHUg_cvqzCiFstyLyPJJyyihryJTOCfUeTMaykXEp4fbtBWlDS4XVglaaraAnfNPQK3k=s256",
-   "section_de": "Abenteuer",
-   "section_en": "Adventure",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.rockstar.gta3",
-   "name": "Grand Theft Auto III",
-   "icon": "https://play-lh.googleusercontent.com/Pn5l06VAjzIu47TlBYpVNubkgkwt6DBivr-0PzIQVnGJ7kkuWzBzzFWiszXHbsB9-Q1PtVmfBodQ_49tgO2Q8AI=s256",
    "section_de": "Abenteuer",
    "section_en": "Adventure",
    "date": "2026-12-14"
