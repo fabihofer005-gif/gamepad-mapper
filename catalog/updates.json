@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21 06:44",
+ "updated": "2026-12-21 18:22",
  "games": {
   "com.dts.freefireth": {
    "v": "1.135.1",
@@ -507,9 +507,9 @@
    ]
   },
   "dev.savassi.hoopscareer": {
-   "v": "1.9.3",
-   "date": "2026-12-14",
-   "text": "BallSZN 1.9.3: a brand new plaza\n- New court designs, pro arena hoops and LED boards that call the big plays\n- Win 5 in a row and your court catches fire\n- Court status on the floor: OPEN, who's next, the live score\n- Watch any plaza game with the full box score, and live RANKED games\n- Online 5V5: inbounds, out of bounds, one colour per team\n- New rank shields; leaderboards update every few minutes\n- Shots spin like the real thing\n- Smoother on older phones, plus fixes",
+   "v": "1.9.6",
+   "date": "2026-12-21",
+   "text": "BallSZN 1.9.6:\n- Leichtere Lobs: PASS halten\n- Schlankeres Scoreboard auf den Plaza-Courts\n- Saison-Pass zeigt nach jedem Online-Spiel den Fortschritt, Gratis-Belohnung auf Stufe 1\n- Sag GUTES SPIEL! nach Online-Spielen\n- Schnellerer Start ins Online-Spiel\n- Time deinen Sprung zum Blocken\n- Karriere-Schwierigkeit im Pausemenü\n- Fixes\n- Die Karriere bleibt offline",
    "yt": "cuwhhAK0-dc",
    "hero": "https://play-lh.googleusercontent.com/SaBWiWr_zqYK9ofZlbZqFt9rQY910-bvr-V-LKB31wNzQkAi1EsGDwgTRYD_EKFfyJGJxW4jG5ftFuKQcq2L5iY",
    "sum": "Basketball Spiel ohne Internet: Karriere von der Highschool zur Liga, GM-Modus.",
@@ -615,9 +615,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.35",
-   "date": "2026-12-20",
-   "text": "• Starterpaket: 3 Schlüssel für Militärkisten, +10 Lagerplätze und der exklusive Skin „Vanguard“ für alle Waffen\n• Angebot zum ersten Kauf: 10 Schlüssel zum halben Preis, einmalig\n• Neuer Waffenskin: Vanguard\n• Fehlerbehebungen",
+   "v": "0.1.36",
+   "date": "2026-12-21",
+   "text": "• Der Shop im neuen Look: neue Bilder, animierte Karten und Leuchteffekte\n• Neu gestaltete Karte des Gründerpakets auf dem Startbildschirm\n• Der Shop öffnet sich beim ersten Mal flüssiger\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -669,7 +669,7 @@
    ]
   },
   "air.com.taern.BrokenRanks": {
-   "v": "13_66_2_02_PROD AIR_51_3_3_1",
+   "v": "13_66_2_05_PROD AIR_51_3_3_1",
    "date": "2026-12-19",
    "text": "",
    "yt": "hRJ3dSw4xLo",
@@ -1102,7 +1102,7 @@
   },
   "com.edkongames.mobs": {
    "v": "10.20",
-   "date": "2026-12-15",
+   "date": "2026-12-21",
    "text": "Bug fixes and optimization",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/efEjrn0xFDWbWcfC2d73BnN6pN8C7Sfj29H_w_-OAVOYdaiZg5GgZXXhqebh2OKDEnAOWlUj1g89hDFSGk4lBw",
@@ -1425,7 +1425,7 @@
    ]
   },
   "com.starform.metalstorm": {
-   "v": "1.0.105.596790038",
+   "v": "1.0.106.597286054",
    "date": "2026-12-15",
    "text": "NEU:\n- Der Ranglisten-Modus ist da!\n- Neue Karte: Colossus\n- Das Schwarzmarkt-Event kehrt am 23. Dezember zurück\n\nSYSTEM:\n- Verbesserungen bei der Flugzeug-Meisterschaft\n- Neu gestalteter Flugpass\n- Fortschritt bei Flugzeug-Verbesserungen neu ausbalanciert",
    "yt": "PqUGCWcTNwA",
@@ -1515,9 +1515,9 @@
    ]
   },
   "com.panzerdog.tacticool": {
-   "v": "2.20.1",
-   "date": "2026-12-09",
-   "text": "FESTLICHE PRÜGELEI\n\nDer letzte Kampf des Jahres startet am 12. Dezember! Spiele SNOWDOWN, nutze einzigartige Spezialwaffen und beschere deinen Gegnern einen Albtraum im Schnee. Verbessere deine saisonale Spezialwaffe in der Werkstatt für einen Vorteil! Hauptpreis im Event-Pass: Operator LAZARUS!\n\nTACTIUP\n\nVerbessere Operatoren und entfalte ihr taktisches Potenzial neu! Erhöhe kostenlos ihre Seltenheit für einen neuen Look, Fähigkeiten und mehr Gesundheit. TactiUp findest du unter AUSRÜSTUNG.",
+   "v": "2.20.10",
+   "date": "2026-12-17",
+   "text": "TANZ-GEFECHT\n\nSchnapp dir den Ghettoblaster und bring ihn zu deiner Basis, bevor Gegner dich stoppen. Tanze, nutze Spott und mach jeden Kampf zur Show! Die Modusregeln wurden geändert und die Karte FRONTIER dem Kartenpool hinzugefügt. Im Event-Pass gibt's eine besondere Belohnung: die DERRINGER-Pistole. Ab dem 3. Januar wartet die Tanzfläche!\n\nNEUE TROPHÄE: CHEAT-MODUL\n\n8-Bit ist zurück! Die Trophäe füllt ein leeres Magazin sofort teilweise auf, statt wie üblich nachzuladen.",
    "yt": "MyH3a8AUAa4",
    "hero": "https://play-lh.googleusercontent.com/BwoROJBgZDJ91YLr7lOIfVqWeOCGmTG_3f0GxCPUR0k1mOCDEIPtznmGl5T6c0W-iOb0f1RGYZnJmxa5j71_xA",
    "sum": "PVP action shooter. Baller spiele mit controller. Online spiele mit freunden!",
@@ -1839,9 +1839,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.83-unity",
+   "v": "0.51.84-unity",
    "date": "2026-12-21",
-   "text": "Performance & battery fixes: smoother depth effects and tile-memory checks. Hollis's W is now Summon Wolf: call 1 wolf (2 at higher ranks) to hunt down and bite your target, slowing it.",
+   "text": "Fixed Home screen UI artifacts after loading screens. Reduced menu memory usage when entering matches to prevent low-memory closes on 3-4 GB devices. Increased Hollis's Summon Wolf chase speed so enemies can't outrun it.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -2091,8 +2091,8 @@
    ]
   },
   "com.gameloft.android.ANMP.GloftA9HM": {
-   "v": "54.0.5a",
-   "date": "2026-12-03",
+   "v": "54.1.0a",
+   "date": "2026-12-16",
    "text": "Unser festlichstes Update enthält zwei neue Saisons: \"\"Shell and Snow\"\" und \"\"First Lap\"\"!\n\nNeue Wagen\nAcht neue Wagen kommen hinzu, darunter der neue Koenigsegg Sadair’s Spear und der Ford GT MK IV TMNT ED.\n\nTeenage Mutant Ninja Turtles Spotlight\nCowabunga, Leute! Diese Helden mögen zwar einen Panzer haben, aber sie geben Vollgas!\n\nIMSA Spotlight\nIMSA kehrt für eine weitere Runde zurück, diesmal mit dem Porsche 963 und neuen Unterstützungswagen!",
    "yt": "AKUZutYy6pA",
    "hero": "https://play-lh.googleusercontent.com/OX4MBiF0vOa6O6aHeT-XIO1YPvDC4K9gKbUvpznY6gx7tfSP16g3BLrE3CfEaf4cK1-fAK50WYvGE9_Msy2B",
@@ -2110,8 +2110,8 @@
   },
   "com.tiramisu.driftmax2": {
    "v": "Varies with device",
-   "date": "2026-11-23",
-   "text": "Time to get spooky! Play Halloween Season Now!\nGet ready to spook everyone with 2 epic cars and thrilling modifications! Don’t miss Drift Max Pro drift racing experience with these 2 new exclusive cars, 30 decals, 7 rims and 7 spoilers!",
+   "date": "2026-12-21",
+   "text": "Die Weihnachtszeit ist da! Hol dir das schickste Rennauto der Welt! Ob brav oder frech – diese festliche Saison ist für dich da! Mit den festlichsten Modifikationen wirst du sogar besser fahren als der Weihnachtsmann! Entdecke jetzt 26 exklusive Aufkleber, 8 Felgen und 9 Spoiler!",
    "yt": "aEOPtw3YWws",
    "hero": "https://play-lh.googleusercontent.com/XsQITeca8w7_uYO6o1zPu7gkPvpIFasFaJMGw-eDoZrsJOOU5fCgGOObpghdwFmM-6odDSYYXfFrshrhN3Byd-s",
    "sum": "Modifizieren Sie Ihr Drift-Auto für Karriere - oder Mehrspieler-Drift-Rennen!",
@@ -2595,9 +2595,9 @@
    ]
   },
   "com.koalitygame.hoopland": {
-   "v": "1.20.2",
-   "date": "2026-12-13",
-   "text": "- Added back orange window for the Timing shot style\n- Arcade game style now plays more like the old version of Hoop Land\n- Improved gameplay for Simulation mode\n- Fixed broadcast camera height position on closer zooms\n- Fixed inadvertent shooting when using icon passing\n- Fixed roll man failing to roll after the pick\n- Fixed stuck inbounder when retrieving the ball behind the hoop\n- Fixed stuck inbounder after an instant replay\n- Fixed incorrect uniforms in replay mode",
+   "v": "1.20.3",
+   "date": "2026-12-21",
+   "text": "- Added new Shot Bar Size gameplay setting\n- Added new Shot Bar Handle gameplay setting\n- Added new Shot Accuracy Window gameplay setting\n- Added new Mistimed Shot Penalty gameplay setting\n- Added new coach settings for defensive matchup and zone target and color\n- Added ability to save up to five shot bar preset configurations\n- Removed Premium requirement for total games, playoffs teams and length, and fantasy draft",
    "yt": "MJ-lHiZYcoE",
    "hero": "https://play-lh.googleusercontent.com/WWmTzF_mEW6Q7CuB-Q-pVC3EOX4UOwRVmsyt9zvf4ioMGTam3Q0XW96IRflK-PPIIGEXMfKuSzwqFoU4OPb6KLE",
    "sum": "Retro-Basketball-Simulation",
@@ -3153,8 +3153,8 @@
    ]
   },
   "fantasy.survival.game.rpg": {
-   "v": "8.8.1",
-   "date": "2026-12-16",
+   "v": "8.8.2",
+   "date": "2026-12-19",
    "text": "– Weihnachten in Lubenia: Sammle Weihnachtskränze und tausche sie gegen wertvolle Belohnungen ein.\n– Ereignisfestival: Du wählst die Ereignisse aus, an denen du teilnehmen möchtest.\n– Dekoriere den Weihnachtsbaum im Lager von Kommandant Klaus und verdiene Booster für Feiertagsereignisse.\n– Neues Weihnachts-Kartenspiel mit neuen Belohnungen, aber denselben alten Regeln.\n– Neue Begleiter: ein Weihnachts-Wolfswelpe und eine epische Katze.\n– Neue Eiswaffen und Formeln für die Elementarschmiede.",
    "yt": "k8T4x6pNyUk",
    "hero": "https://play-lh.googleusercontent.com/2CVgAOx2sRYi6HSPdMkfCGQFU5TBC1rybs6Oi0dU-qI87fVZ-xC1i4_cuVFjoO36oHPlrJS7fMZqTepViFkyjQc",
@@ -3207,7 +3207,7 @@
    ]
   },
   "com.nspgames.dungeonslasher": {
-   "v": "0.779.3",
+   "v": "0.779.4",
    "date": "2026-12-18",
    "text": "",
    "yt": "U4Y1pGZuNF8",
@@ -3387,9 +3387,9 @@
    ]
   },
   "com.ProjectZima.RogueSlasher": {
-   "v": "0.8.7",
-   "date": "2026-12-12",
-   "text": "• Brandneue Engine, optimiert für ein flüssigeres, stabileres Spielerlebnis\n• Zwei neue Gebiete: Dungeon und Wald mit neuen Gegnern und Bossen\n• Schatzarena\n• Wolfswelpe: ein Begleiter, der an deiner Seite kämpft\n• Legendäre Waffen, Alchemiekammer und Altar\n• Cloud-Speicherstand, Händler im Run, neue Perks und Erfolge\n• Viele Korrekturen\n• 0.8.1: Abstürze beim Start auf einigen Handys behoben",
+   "v": "0.9.1",
+   "date": "2026-12-21",
+   "text": "Das Winterfest beginnt am 22. Dezember!\n\n- Schnee bedeckt das Lager und alle Regionen.\n- Sammle Schneeflocken in Runs und in der Arena.\n- Jede Woche neues Aussehen für Held, Begleiter und Waffen im Wintershop.\n- Neu: die Schneebombe, ein tägliches Wintergeschenk und das Winterpaket.\n\nDas Fest endet am 11. Januar.",
    "yt": "FE0PoZkTnwM",
    "hero": "https://play-lh.googleusercontent.com/rirBWIGNLsF9qkqCeC-coCR4sSFg0LuNi5_u_P7hSRm_0aJI-TS_tjp3sB1FLc6HAeEIXig4vkxWUIrk1bT7UrQ",
    "sum": "Roguelike-Action-RPG: Hack & Slay durch Dungeons voller Loot – komplett offline",
@@ -3783,8 +3783,8 @@
    ]
   },
   "com.gameloft.android.ANMP.GloftGGHM": {
-   "v": "9.8.0f",
-   "date": "2026-06-30",
+   "v": "9.8.1a",
+   "date": "2026-12-18",
    "text": "Eine Stadt im Lockdown. Ein Pakt mit dem Teufel, der nur darauf wartet, unterzeichnet zu werden. Stürz dich in Update 98 und jage den Gangland-Ruhm durch einen mehrstufigen Battle Pass voller Belohnungen bei jedem Schritt. Schlag aus Luxus-Karossen zu, entfessle das Chaos aus neuen Hubschraubern und dominiere im Nahkampf mit brandneuen Sturmgewehren und Nahkampfwaffen. Verfolge jeden Meilenstein mit den neuen Google Play Achievements. Die Straßen gehören dir — rüste auf und nimm den Thron.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/sMPp8g3jmwAw4kVNxnqK3y82fS8ovHYmbNs-T44jocyVOV6Si9lv3oDZIQ0v4de5KzMkhCM-osO9c698GxbtBhA",
@@ -3873,9 +3873,9 @@
    ]
   },
   "com.asia.arrival": {
-   "v": "1.8.141",
+   "v": "1.8.147",
    "date": "2026-12-18",
-   "text": "《星球：重啟》是一款科幻生存開放世界MMO遊戲。\n\n新版本「全面進化」和三週年慶典來襲，同步開啟「仡佬毛龍節」非遺聯動！倖存者可進化解鎖新天賦、大幅提升戰力、抉擇陣營並探索新地圖，還可參與活動領Ultra獵星等福利！此外，首個飛龍載具、超限型武器、全新北極星至臻秘鑰等內容也降臨星球！\n\n遊戲以大世界生存為核心體驗，與科幻天王共創世界觀，開放了戰甲作戰、組隊捉寵、多元建造和自由社交等玩法，讓每個玩家都有活可玩！\n\n「※本遊戲內容涉及暴力、性，依遊戲軟體分級管理辦法分類為輔導15歲級，十五歲以上之人始得使用。\n※本遊戲為免費遊戲，但遊戲內另提供購買虛擬遊戲幣、物品等付費服務，請依個人興趣及能力進行適度消費。\n※請注意遊戲時間，避免沉迷，長時間進行遊戲，容易影響作息，宜適度休息及運動。\n※本遊戲由艾瑞爾網路股份有限公司代理，如有疑問，請以本遊戲客服管道聯繫。」",
+   "text": "《星球：重啟》是一款科幻生存開放世界MMO遊戲。\n\n遊戲設定在2112年外星降臨的末世，以開放世界生存為核心體驗，實現了行業創新升級：顛覆同行的“畫質革命”、科幻天王共創世界觀、戰甲作戰、多元建造和社交，讓每個玩家都能有活可玩！\n\n全新版本！全域開戰\n進化之域開放，抉擇陣營、探索對抗\n\n突破界限！全面進化\n解鎖新等級新天賦！大量養成系統一鍵升滿\n\n武器進化！超限火力\n全新超限型武器來襲！\n\n新服直升99級，S級戰甲全送\n開局就爽玩，回歸還享歷史儲值返還福利\n\n未來開放世界\n上天入地！異星探索\n\n「※本遊戲內容涉及暴力、性，依遊戲軟體分級管理辦法分類為輔導15歲級，十五歲以上之人始得使用。\n※本遊戲為免費遊戲，但遊戲內另提供購買虛擬遊戲幣、物品等付費服務，請依個人興趣及能力進行適度消費。\n※請注意遊戲時間，避免沉迷，長時間進行遊戲，容易影響作息，宜適度休息及運動。\n※本遊戲由艾瑞爾網路股份有限公司代理，如有疑問，請以本遊戲客服管道聯繫。」",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/CN4jx9hy1ZX0S9cR1akjgZKf9yjKU2wh7gQK2066AG01l6zNJ_61bFwtXsrG2bY1oEPCvA8WPU3MeaaM4nuSgA",
    "sum": "Drei Jahre Sternenreise, eine vollständige Evolution",
@@ -3909,9 +3909,9 @@
    ]
   },
   "com.aigrind.skylore": {
-   "v": "2.10.2",
-   "date": "2026-12-01",
-   "text": "Helden, das Update 2.10 von Skylore ist da!\n\nEndlich ist Angelzeit! Werft eure Angel aus, zieht euren Fang an Land und tauscht eure Fische gegen tolle Belohnungen wie ein Reittier, ein Artefakt, ein exklusives Outfit und viele andere ein.\n\nMondleopard: Fangt seltene Fische, um dieses exklusive Reittier zu erhalten!",
+   "v": "2.11.0",
+   "date": "2026-12-16",
+   "text": "Helden, das Update 2.11 von Skylore ist da!\n\n– Angelsaison 2: Werft eure Angel durch ein Eisloch aus und zieht brandneue Belohnungen an Land!\n– Neues Reittier: Sattelt den Grausbären! Diese mächtige gepanzerte Bestie schwächt Gegner, verursacht verheerenden Schaden und verstärkt ihren Reiter.\n– Abgrundsaison 4: Wagt euch in schneebedeckte Hallen und stellt euer Können mit drei neuen Verzerrungen auf die Probe! Die frühen Kreise sind jetzt einfacher abzuschließen.",
    "yt": "vzjUjGXLrw4",
    "hero": "https://play-lh.googleusercontent.com/uYjciT0vUVOy_xYNdlRF_yJ9OVGPjv9lR-Nrd1Afxr7TX0J3zMn-FsSoeDdGv-qIE-AiuRtfZBv5QWdj1w0Wzqk",
    "sum": "Epische Quests, eine offene Welt und Online Multiplayer Kämpfe im RPG!",
@@ -4359,8 +4359,8 @@
    ]
   },
   "com.gameloft.android.ANMP.GloftM5HM": {
-   "v": "6.0.12a",
-   "date": "2026-10-09",
+   "v": "6.0.13a",
+   "date": "2026-12-18",
    "text": "Hotfix: Wir haben einige bekannte Fehler und Probleme behoben und die allgemeine Stabilität und Leistung verbessert. Lasst uns spielen!",
    "yt": "Bmuzjul8wS4",
    "hero": "https://play-lh.googleusercontent.com/6zjVEPGiVEAtE_jJpEbA2mMYt0Sm2dSD9KSYHBGyhjhIPkmmNa8SU2qsyQMGKSd4vRWvab4TXtVS_ruz36oj",
@@ -4989,8 +4989,8 @@
    ]
   },
   "com.education.game.builder.good.building.pro.craft": {
-   "v": "6105",
-   "date": "2026-08-28",
+   "v": "6107",
+   "date": "2026-12-21",
    "text": "",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iGL81h8qkEAsSNMWf7sQDg8JUa99ovzpCBZue5NHUpJXraAgMI7kWZYtpROW7ltD0Kb5u1aTG7VmlqVWUNnz",
@@ -5439,9 +5439,9 @@
    ]
   },
   "com.JindoBlu.FourPlayers": {
-   "v": "3.5.1",
+   "v": "3.6.1",
    "date": "2026-12-18",
-   "text": "• New game: Reflex Race\n• New game: Charades\n• New game: 5 Fruits\n• Bug fixes and improvements",
+   "text": "• New game: Barrier\n• New game: 5 in a Row\n• New game: Goose\n• Bug fixes and improvements",
    "yt": "AP1FzPenOn0",
    "hero": "https://play-lh.googleusercontent.com/OluzR89ONbfMYtc1Tch2QR21WMfeQVKMMN1lFgpJ5fTCpz4ekfU-_pWinIzR5GXxZZgifTW03S2tidwh-aZ6",
    "sum": "Lustige Multiplayer-Spiele auf einem Gerät! Zwei, drei, vier Spieler!",
@@ -5458,7 +5458,7 @@
   },
   "io.supercent.linkedcubic": {
    "v": "79.2.0",
-   "date": "2026-12-03",
+   "date": "2026-12-21",
    "text": "-Kleinere Fehler wurden behoben.",
    "yt": "jmgOnqRPCQg",
    "hero": "https://play-lh.googleusercontent.com/-TtAYkr6_Ubt3ZFzeLI-mtsoou-ircJcB6km5CJY4JZJF5u7ORjFF8sJdGhoMfOA_nwzscteS7uN2db2tIot4rc",
@@ -5621,7 +5621,7 @@
   "com.os.space.force.galaxy.alien": {
    "v": "Varies with device",
    "date": "2026-12-16",
-   "text": "- Hymn Of Winter event is back with a brand-new squad!\n- Fixed some visual effect issues.",
+   "text": "- Siege War is now open: guilds face off in strategic battles!\n- Super Saturday event is here!",
    "yt": "Ocd4Diwa7wo",
    "hero": "https://play-lh.googleusercontent.com/vb-hTMQo9ZzUiwOuP_XQXzuKZVwiZsuvj5QHje4zuXgySVlytLkEew8KVoQAK4UMMAYNTFPd6uR9DRyUTF6nUg",
    "sum": "Klassisches Weltraum-Arcade-Spiel! Verteidige die Galaxie vor Invasoren",
@@ -5674,8 +5674,8 @@
   },
   "com.run.tower.defense": {
    "v": "Varies with device",
-   "date": "2026-11-13",
-   "text": "[Optimierungen & Anpassungen]\n1. Fischerturnier: Der Seetang-Leitfaden wurde hinzugefügt und wird automatisch freigeschaltet, sobald die Anforderungen erfüllt sind. Erhöhe deinen Sammlungsfortschritt, um eine limitierte Chat-Verkleidung zu erhalten. Sobald der angegebene Fortschritt erreicht ist, wird bei Kraft-Besetzung eine 10x-Option hinzugefügt und das anfängliche Fischer-Kit startet für mehr Effizienz auf Max Level.",
+   "date": "2026-12-17",
+   "text": "[Neue Inhalte]\n1. Neue Funktion: Ruhmeshalle. Sobald dein Stadtzentrum Lv. 15 erreicht, kannst du in der Ruhmeshalle all deine dauerhaften Verkleidungen ansehen und anderen Gouverneuren deine Sammlung präsentieren! Sammle dauerhafte Verkleidungen, um Galeriepunkte zu erhalten. Sobald du genügend Punkte gesammelt hast, steigt dein Galerie-Level und du kannst Levelbelohnungen beanspruchen! Erreiche Galeriepunkte-Meilensteine, um Medaillons zu erhalten, die deine Kampfwerte erhöhen.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/DnGRN1DORz-ufSd8yvQv2i9aNFsVrzTEA4XgJZDmteorjBEYXsYb3jFyxWsqX_Rv_ITizboFPRmo_UlJuOdL",
    "sum": "Das ultimative mittelalterliche Strategiespiel für zwischendurch!",
@@ -5782,11 +5782,11 @@
   },
   "com.gof.global": {
    "v": "Varies with device",
-   "date": "2026-10-28",
-   "text": "[Optimierungen und Anpassungen]\n\n1. Mehrere Fehler wurden behoben, um die Stabilität des Spiels zu verbessern und ein reibungsloses Erlebnis zu gewährleisten.",
+   "date": "2026-12-15",
+   "text": "[Neue Inhalte]\n1. Erweiterung „Zeitalter des Feuerkristalls“ – Phase 2.\n2. Neue „Gesamte Anmeldebelohnungen“: Für jeweils 365 Tage, an denen du dich anmeldest, besucht ein Eisbär mit Geschenken deine Siedlung. Interagiere mit dem Bären und erlebe eine Kurzgeschichte, um eine Belohnungstruhe zu öffnen und deine Zeit in der Siedlung zu feiern!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/p1Xi2t8q9BBGBtrpuoKE41izAa1uynOfyA2OUcpl_pqEfefqh7tbpPKx--LQlEkcKuPjBhX_l8AuiyTTJWD_",
-   "sum": "Das originale winterliche Mobile-Game! Über 400 Mio. Spieler!",
+   "sum": "Das originale winterliche Mobile-Game! Über 600 Mio. Spieler!",
    "dev": "Century Games PTE. LTD.",
    "inst": "100.000.000+",
    "age": "PEGI 16",
@@ -5835,9 +5835,9 @@
    ]
   },
   "com.geargames.aow": {
-   "v": "6.12.3",
+   "v": "6.12.11",
    "date": "2026-12-18",
-   "text": "Fehler behoben:\n- Der Eroberungskreis von Containern und Kontrollpunkten verschwand im Kriegsnebel\n- Der private Chat öffnete sich ohne Nachrichtenverlauf und Eingabefeld\n- Die Turnierplatzierung im Profil wurde erst nach einem erneuten Einloggen aktualisiert\n- Fehlerhafte Texte und Fraktionszuordnung von Waren im Shop\n- Container und Kontrollpunkte werden kurz vor ihrem Erscheinen als Hologramme angezeigt",
+   "text": "Folgende Fehler wurden behoben:\n- Bei beschädigten Ressourcen war kein Kampfbeitritt möglich.\n- Beim ersten Betreten des Scharmützels war der Belohnungsbereich verschoben oder gestreckt.\n- Im Belohnungsfenster mit Kommandanten-Fähigkeitskarten war \"Du wirst haben\" falsch.\n- In den Wettbewerbsergebnissen war die Rundennummer abgeschnitten.\n- Hintergrundbilder und Symbole der Benutzeroberfläche verschwanden.\n- Sprachausgaben verbündeter Einheiten und Helden im Kampf waren fehlerhaft.",
    "yt": "zSeph8Jzopc",
    "hero": "https://play-lh.googleusercontent.com/dSgA3Kk5flAcBGcYsBYSwZ2zfQpMYfZ5X_OeZ86HizfYzmZRAPHsFU6dzt6CULXNnaf5f2AWWHnVkSGz4NYAjQ",
    "sum": "Bauen Sie Ihre Basis auf, erfinden Sie Ihre siegreiche Taktik und kämpfen online",
@@ -5907,9 +5907,9 @@
    ]
   },
   "azurgames.idle.war": {
-   "v": "3.4.1",
+   "v": "3.5.0",
    "date": "2026-12-17",
-   "text": "Players will be able to earn status rewards: avatar frames that showcase their achievements.\nWe’re also continuing to squash bugs and optimize performance for a smoother, more stable gameplay experience.",
+   "text": "Quality of life. In this update, players can declutter their Barracks: unnecessary units can now be moved to the Archive.\nWe’ve rebalanced the Shai Khlaud fight. Ranged units now take their positions on the battlefield without randomness. \nWe also keep fixing bugs and improving performance for a more stable gaming experience.",
    "yt": "lHeht0gkV38",
    "hero": "https://play-lh.googleusercontent.com/AMFK9G6XCMyBqE2lniJgbtCAgYDWZ9h4NOh-bVsna2VCX6lX62ohD-1_hUZkvoyOw_3wQMHnXjKtrhisuxmTQw",
    "sum": "Setze deine Streitlegionen im Kriegsgebiet der epischen Kampfsimulation ein!",
@@ -6106,7 +6106,7 @@
   },
   "com.vizorapps.klondike": {
    "v": "2.154.1",
-   "date": "2026-12-17",
+   "date": "2026-12-21",
    "text": "Fest-Update in Klondike!\nRENNSTRECKE\n- Die Aufregung des Wettbewerbs, dröhnende Motoren und ganz viel Wissenschaft ... Hilf Sir Chaney beim Organisieren des perfekten Rennens!\nPOSTTOUR\n- Wohin führt ein sehr wichtiger Brief Kate und Stiller Schatten?\nWUNDERBÜRO\n- Jessie und Mike suchen den verschwundenen Weihnachtsmann!\nDORF DER MEISTER\n- Wie kommt man in Feststimmung? Erfahre das Geheimnis mit Journalistin Marianne.",
    "yt": "iO6wwqq_Y7k",
    "hero": "https://play-lh.googleusercontent.com/HB3jwnI1s4qEuDePX7HQKn51mC_6olMAWhlB4dMF9pjB8iswr6SSj1pH9hSiZack3vdEsv43h47tTilEwk4ILw",
@@ -6123,9 +6123,9 @@
    ]
   },
   "adventure.party.real.life": {
-   "v": "1.15.1",
-   "date": "2026-12-09",
-   "text": "Das \"Dream Island\"-Update ist da!\n\n• Klubs mit bis zu 30 Mitgliedern und neuen sozialen Mechaniken\n• Klub-Event: Lucky Catch\n• Automatische Übersetzung von Nachrichten\n• Neuer Standort: Klubinsel\n• Neue Events: Power Up! und Sticker Book\n• Meowpatra's Tales überarbeitet\n• Cozy Shop überarbeitet: keine Timer und mehr Möbel\n• Heimeligkeitssystem mit Belohnungen für die Bewahrung des Ambientes\n• Drei neue Skins, ein neues Haustier und Winterdekor",
+   "v": "1.16",
+   "date": "2026-12-18",
+   "text": "Lucky in Love ist bald da \nNeue Saisonpässe, ein Album, Autos, Haustiere und Skins werden früh im Jahr 2027 auf euch zukommen! Lasst uns fürs Erste jedoch zusammen jenes genießen, was wir in Sunday City bereits haben. Entspannt euch, spielt, feiert und verbringt Zeit mit euren Liebsten. Neue Funktionen werden euch im Spiel erwarten, wenn ihr nach den Feiertagen zurückkehrt. Wir wünschen euch eine fantastische Auszeit! Fühlt euch von unserem Team gedrückt!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/QN7Am07XHRud4ADLIwp5j3pgTlFGY1B4tnzrHkYkglD6eMl_0Uz4TeiSZnZOZsrvWz70fBipKueMAPA_lTclpw",
    "sum": "Verwirkliche deine Träume im Lebenssimulator Sunday City!",
