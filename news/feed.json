@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:22:01Z",
+ "updated": "2026-12-21T01:59:55Z",
  "videos": [
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "How Silvally and Type: Null Will Work in Pokemon GO",
+   "url": "https://gamerant.com/silvally-type-null-pokemon-go/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/wm/2026/12/how-silvally-and-type-null-will-work-in-pokemon-go-gamerant.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-20T21:27:15Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -266,14 +274,6 @@
    "url": "https://gamerant.com/game-of-thrones-aegons-conquest-last-storm-event-rewards/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/1_gtnbsgr665t0_yfwsxwkmw-1.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-09T21:59:58Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Codes for Cookie Run Kingdom",
-   "url": "https://gamerant.com/cookie-run-kingdom-codes/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/08/cookie-run-kingdom-codes.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-09T15:31:25Z"
   },
   {
    "kind": "article",
