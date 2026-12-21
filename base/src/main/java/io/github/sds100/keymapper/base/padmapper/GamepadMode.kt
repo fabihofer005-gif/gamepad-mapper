@@ -1459,7 +1459,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         val maxY = if (el.camFull) screenH - margin else cy + hh
         if (st == null) {
             val (lx0, ly0) = landingPoint(el, p, v[0], v[1])
-            cams[el.id] = CamState(engine.down(lx0, ly0), lx0, ly0)
+            cams[el.id] = CamState(engine.down(lx0, ly0, soft = true), lx0, ly0)
             return true
         }
         st.idle = 0f
@@ -1474,7 +1474,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             // (alles in einer Nachricht – so geht kein Bild verloren)
             engine.up(st.finger)
             val (lx1, ly1) = landingPoint(el, p, v[0], v[1])
-            val nf = engine.down(lx1, ly1)
+            val nf = engine.down(lx1, ly1, soft = true)
             val tx = (lx1 + dx).coerceIn(minX, maxX)
             val ty = (ly1 + dy).coerceIn(minY, maxY)
             engine.move(nf, tx, ty)

@@ -34,6 +34,8 @@ class TouchEngine(private val svc: AccessibilityService) {
         val homeX: Float,
         val homeY: Float,
         val restartAtHome: Boolean,
+        /** Kurz Abheben stört nicht (Joystick, Kamera) – im Gegensatz zu gehaltenen Knöpfen wie Zielen */
+        val soft: Boolean,
     ) {
         var lastX = x
         var lastY = y
@@ -78,11 +80,11 @@ class TouchEngine(private val svc: AccessibilityService) {
     }
 
     /** restartAtHome: nach einem Neuaufsetzen wieder hier beginnen (z. B. Mitte des Joysticks). */
-    fun down(x: Float, y: Float, restartAtHome: Boolean = false): Int {
+    fun down(x: Float, y: Float, restartAtHome: Boolean = false, soft: Boolean = restartAtHome): Int {
         val id = nextId++
         // Mehr Finger als Android pro Nachricht erlaubt -> diesen ignorieren (ID bleibt gültig)
         if (fingers.size >= maxStrokes) return id
-        fingers[id] = Finger(cx(x), cy(y), cx(x), cy(y), restartAtHome)
+        fingers[id] = Finger(cx(x), cy(y), cx(x), cy(y), restartAtHome, soft)
         kick()
         return id
     }
@@ -179,6 +181,13 @@ class TouchEngine(private val svc: AccessibilityService) {
         val newStrokes = fingers.values.count { it.stroke == null && !it.wantUp }
         val held = fingers.values.count { it.stroke != null }
         if (newStrokes > 0 && held > 0 && idsUsed + newStrokes > ID_LIMIT) {
+            refreshAll()
+            return
+        }
+        // Lieber früh neu aufsetzen, solange nur Joystick/Kamera gehalten werden (merkt man kaum),
+        // statt später mitten im Zielen: dann würde das Spiel das Loslassen des Ziel-Knopfs sehen.
+        val hardHeld = fingers.values.any { it.stroke != null && !it.wantUp && !it.soft }
+        if (newStrokes > 0 && held > 0 && !hardHeld && idsUsed + newStrokes > ID_LIMIT - RESERVE) {
             refreshAll()
             return
         }
@@ -328,6 +337,9 @@ class TouchEngine(private val svc: AccessibilityService) {
 
         /** Android vergibt nur die Finger-Nummern 0–9 */
         const val ID_LIMIT = 10
+
+        /** So viele Nummern bleiben frei, wenn früh neu aufgesetzt wird (für Tipps beim Zielen) */
+        const val RESERVE = 4
 
         /** Notfall-Neustart, wenn Android so lange nicht antwortet */
         const val WATCHDOG_MS = 1000L
