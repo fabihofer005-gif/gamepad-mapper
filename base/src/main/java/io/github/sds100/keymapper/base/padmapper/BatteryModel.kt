@@ -118,6 +118,22 @@ object BatteryModel {
         p.edit().putFloat("q_$key", q.toFloat()).putFloat("t_$key", t.toFloat()).apply()
     }
 
+    class Drain(val pkg: String, val percentPerHour: Float)
+
+    /** Gelernter Verbrauch pro Spiel in Prozent des vollen Akkus, hungrigste zuerst */
+    fun drains(ctx: Context): List<Drain> {
+        val q = charge(ctx) ?: return emptyList()
+        val pct = DeviceStatus.battery(ctx)?.percent?.coerceAtLeast(1) ?: return emptyList()
+        // Volle Ladung aus dem jetzigen Stand hochgerechnet (im Prozent-Ersatz ist das einfach 100)
+        val full = q / pct * 100
+        val p = prefs(ctx)
+        return p.all.keys.filter { it.startsWith("t_") && it != "t_$ALL" }.mapNotNull { k ->
+            val pkg = k.removePrefix("t_")
+            val t = p.getFloat(k, 0f)
+            if (t < MIN_H || full <= 0) null else Drain(pkg, (p.getFloat("q_$pkg", 0f) / t / full * 100).toFloat())
+        }.sortedByDescending { it.percentPerHour }
+    }
+
     /** Geschätzte Restminuten für [game]; null = noch zu wenig gelernt oder am Ladekabel */
     fun minutes(ctx: Context, game: String): Int? {
         if (DeviceStatus.plugged(ctx)) return null

@@ -11,8 +11,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
-import android.os.Environment
-import android.os.StatFs
 import android.provider.Settings
 import android.os.SystemClock
 import android.view.InputDevice
@@ -23,6 +21,10 @@ import android.view.MotionEvent
 import android.widget.Toast
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.BatteryStd
+import androidx.compose.material.icons.rounded.Bluetooth
+import androidx.compose.material.icons.rounded.PhoneAndroid
 import io.github.sds100.keymapper.base.R
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -285,6 +287,7 @@ class PadHomeActivity : ComponentActivity() {
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
                     openStorage = { openSettings(Settings.ACTION_INTERNAL_STORAGE_SETTINGS) },
+                    openSystem = { openSettings(it) },
                     openUrl = { url -> openUrl(url) },
                 ),
             )
@@ -500,6 +503,8 @@ class HomeActions(
     val openKeyboards: () -> Unit,
     val openStore: (String) -> Unit,
     val openStorage: () -> Unit,
+    /** Seite der Android-Einstellungen */
+    val openSystem: (String) -> Unit,
     val openUrl: (String) -> Unit,
 )
 
@@ -737,17 +742,7 @@ private fun storeUrl(pkg: String) =
 
 // ======================= Einstellungs-Zeilen (Einstellungen & Controller) =======================
 
-private enum class RowKind { HEADER, ACTION, SWITCH, SLIDER, CHOICE, SLIDER_INFO }
-
-/** Freier und gesamter interner Speicher in Bytes */
-private fun storageInfo(): Pair<Long, Long> = try {
-    val sf = StatFs(Environment.getDataDirectory().path)
-    Pair(sf.availableBytes, sf.totalBytes)
-} catch (_: Exception) {
-    Pair(0L, 0L)
-}
-
-private fun fmtGb(b: Long): String = String.format(Locale.GERMAN, "%.1f GB", b / 1_000_000_000.0)
+private enum class RowKind { HEADER, INFO, ACTION, SWITCH, SLIDER, CHOICE, SLIDER_INFO }
 
 private class SRow(
     val kind: RowKind,
@@ -767,7 +762,7 @@ private class SRow(
     val onChoose: (Int) -> Unit = {},
     val preview: (@Composable () -> Unit)? = null,
 ) {
-    val selectable get() = kind != RowKind.HEADER
+    val selectable get() = kind != RowKind.HEADER && kind != RowKind.INFO
 }
 
 /**
@@ -1529,28 +1524,28 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             liveSwitch(LivePrefs.PRIVATE, tr("Außerhalb des Spiels schwarzes Bild senden", "Send a black picture outside the game"), Icons.Rounded.Lock),
             liveSwitch(LivePrefs.PILL, tr("LIVE-Anzeige mit Zeit und Zuschauern", "LIVE badge with time and viewers"), Icons.Rounded.Timer),
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
-            run {
-                val st = storageInfo()
-                SRow(
-                    RowKind.SLIDER_INFO,
-                    tr("Speicher", "Storage"),
-                    Icons.Rounded.Storage,
-                    subtitle = tr(
-                        "${fmtGb(st.first)} frei von ${fmtGb(st.second)}",
-                        "${fmtGb(st.first)} free of ${fmtGb(st.second)}",
-                    ),
-                    value = if (st.second > 0) 1f - st.first.toFloat() / st.second else 0f,
-                    valueText = if (st.second > 0) "${((1f - st.first.toFloat() / st.second) * 100).roundToInt()} %" else "",
-                    ok = st.second > 0 && st.first.toFloat() / st.second > 0.1f,
-                    onA = { actions.openStorage() },
-                )
-            },
+            SRow(RowKind.INFO, "", Icons.Rounded.PhoneAndroid, preview = { DeviceOverview(accent) }),
             SRow(
                 RowKind.ACTION,
                 tr("Spiele aufräumen", "Clean up games"),
                 Icons.Rounded.DeleteSweep,
                 onA = { Panels.open(CleanupPanel(ctx)) },
             ),
+            SRow(
+                RowKind.ACTION,
+                tr("Controller testen", "Test controller"),
+                Icons.Rounded.SportsEsports,
+                onA = {
+                    PadInput.open()
+                    testerOpen = true
+                },
+            ),
+            SRow(RowKind.ACTION, tr("Speicher-Einstellungen", "Storage settings"), Icons.Rounded.Storage, onA = { actions.openStorage() }),
+            SRow(RowKind.ACTION, tr("Anzeige-Einstellungen", "Display settings"), Icons.Rounded.Smartphone, onA = { actions.openSystem(Settings.ACTION_DISPLAY_SETTINGS) }),
+            SRow(RowKind.ACTION, tr("Ton-Einstellungen", "Sound settings"), Icons.AutoMirrored.Rounded.VolumeUp, onA = { actions.openSystem(Settings.ACTION_SOUND_SETTINGS) }),
+            SRow(RowKind.ACTION, tr("WLAN", "Wi-Fi"), Icons.Rounded.Wifi, onA = { actions.openSystem(Settings.ACTION_WIFI_SETTINGS) }),
+            SRow(RowKind.ACTION, "Bluetooth", Icons.Rounded.Bluetooth, onA = { actions.openSystem(Settings.ACTION_BLUETOOTH_SETTINGS) }),
+            SRow(RowKind.ACTION, tr("Akku", "Battery"), Icons.Rounded.BatteryStd, onA = { actions.openSystem(Intent.ACTION_POWER_USAGE_SUMMARY) }),
             SRow(RowKind.HEADER, tr("Sichern", "Backup")),
             SRow(
                 RowKind.ACTION,
@@ -1697,7 +1692,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onA = {
                         SoundFx.confirm()
                         settingsCat = i
-                        settingSel = 1
+                        settingSel = 1 + rows.indexOfFirst { it.selectable }.coerceAtLeast(0)
                     },
                 )
             }
@@ -1947,7 +1942,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         val store = sections.flatMap { it.games }.distinctBy { it.pkg }.filter { it.pkg !in have && ok(it.name) }.sortedBy { rank(it.name) }.take(12)
         val roms = EmuLibrary.systemsWithGames().flatMap { sy -> EmuLibrary.romsOf(sy.id).filter { ok(it.title) }.map { sy to it } }.take(12)
         val sets = settingsSections.flatMapIndexed { c, (h, rows) -> rows.mapIndexed { i, row -> Triple(c, i, row) to h.title } }
-            .filter { (t, h) -> ok(t.third.title) || ok(h) }.take(10)
+            .filter { (t, h) -> t.third.selectable && (ok(t.third.title) || ok(h)) }.take(10)
         return own(mine) +
             roms.map { (sy, rom) ->
                 Hit(rom.title, sy.name, EmuLibrary.coverOf(rom)) {
@@ -3738,10 +3733,17 @@ private fun HomeScreen(
             // Kopfzeile
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Reiter bekommen den restlichen Platz (notfalls verschiebbar) – rechts bleibt alles in voller Größe
+                val tabScroll = rememberScrollState()
+                // Reicht der Platz nicht, den aktiven Reiter ganz ins Bild schieben
+                LaunchedEffect(tab, tabScroll.maxValue) {
+                    if (tabScroll.maxValue in 1 until Int.MAX_VALUE) {
+                        tabScroll.animateScrollTo(tabScroll.maxValue * tab.coerceAtMost(TAB_SETTINGS) / TAB_SETTINGS)
+                    }
+                }
                 Row(
                     Modifier
                         .weight(1f)
-                        .horizontalScroll(rememberScrollState()),
+                        .horizontalScroll(tabScroll),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                 TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent, tabFont) { onTab(TAB_GAMES) }
@@ -3787,14 +3789,14 @@ private fun HomeScreen(
                         )
                     }
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(if (InputMode.touch && compactBar) 4.dp else 12.dp))
                 // Antippen öffnet das Kontrollzentrum (Lautstärke, Helligkeit, WLAN …)
                 Row(
                     Modifier
                         .clip(CircleShape)
                         .background(if (InputMode.touch) Color.White.copy(alpha = 0.12f) else Color.Transparent)
                         .clickable(onClick = onControl)
-                        .padding(horizontal = if (InputMode.touch) 12.dp else 0.dp, vertical = 9.dp),
+                        .padding(horizontal = if (!InputMode.touch) 0.dp else if (compactBar) 9.dp else 12.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     StatusIcons(clock, compact = compactBar)
@@ -3826,7 +3828,8 @@ private fun HomeScreen(
                             Icon(Icons.Rounded.Person, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
                         }
                     }
-                    if (wide && ui.name.isNotEmpty()) {
+                    // Bei Touch braucht die Kapsel mit Akku und Uhr den Platz – das Bild reicht dann
+                    if (wide && ui.name.isNotEmpty() && !(InputMode.touch && compactBar)) {
                         Spacer(Modifier.width(8.dp))
                         Text(ui.name, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 140.dp))
                     }
@@ -4986,7 +4989,9 @@ private fun RowsPage(
                 itemsIndexed(list) { j, r ->
                     val i = j + off
                     StaggerIn(j, opened) {
-                        if (r.kind == RowKind.HEADER) {
+                        if (r.kind == RowKind.INFO) {
+                            r.preview?.invoke()
+                        } else if (r.kind == RowKind.HEADER) {
                             Text(
                                 r.title,
                                 color = Color.White.copy(alpha = 0.5f),

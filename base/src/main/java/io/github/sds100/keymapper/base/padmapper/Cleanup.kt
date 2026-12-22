@@ -1,12 +1,8 @@
 package io.github.sds100.keymapper.base.padmapper
 
-import android.app.AppOpsManager
-import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Process
-import android.os.storage.StorageManager
 import android.provider.Settings
 import android.view.KeyEvent
 import androidx.compose.foundation.Image
@@ -37,55 +33,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.Locale
 
 /** Spiele nach Speicherplatz: große, lange nicht gespielte Spiele finden und deinstallieren (Android fragt nach) */
 class CleanupPanel(private val ctx: Context) : Panel() {
-    private class Row(val pkg: String, val label: String, val icon: ImageBitmap, val size: Long, val exact: Boolean, val last: Long)
-
-    private var rows by mutableStateOf<List<Row>?>(null)
+    private var rows by mutableStateOf<List<GameSizes.Entry>?>(null)
     private var sel by mutableIntStateOf(0)
     private var ver by mutableIntStateOf(0)
-    private var allowed by mutableStateOf(access())
-
-    /** Genaue Größen gibt Android nur mit dem Recht "Nutzungsdatenzugriff" heraus */
-    private fun access(): Boolean = try {
-        val ops = ctx.getSystemService(AppOpsManager::class.java)
-        @Suppress("DEPRECATION")
-        ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName) == AppOpsManager.MODE_ALLOWED
-    } catch (_: Exception) {
-        false
-    }
-
-    private fun load(): List<Row> {
-        val pm = ctx.packageManager
-        val stats = ctx.getSystemService(StorageStatsManager::class.java)
-        return GameLibrary.games(ctx).mapNotNull { pkg ->
-            try {
-                val ai = pm.getApplicationInfo(pkg, 0)
-                val exact = try {
-                    if (!allowed) null else stats.queryStatsForPackage(StorageManager.UUID_DEFAULT, pkg, Process.myUserHandle()).let { it.appBytes + it.dataBytes }
-                } catch (_: Exception) {
-                    null
-                }
-                val apk = (listOf(ai.sourceDir) + (ai.splitSourceDirs?.toList() ?: emptyList())).sumOf { File(it).length() }
-                Row(pkg, pm.getApplicationLabel(ai).toString(), pm.getApplicationIcon(ai).toBitmap(128, 128).asImageBitmap(), exact ?: apk, exact != null, PlayTime.lastPlayed(ctx, pkg))
-            } catch (_: Exception) {
-                null
-            }
-        }.sortedByDescending { it.size }
-    }
-
-    private fun gb(b: Long) = if (b >= 1_000_000_000L) String.format(Locale.GERMAN, "%.1f GB", b / 1e9) else "${b / 1_000_000L} MB"
+    private var allowed by mutableStateOf(GameSizes.access(ctx))
 
     private fun ago(t: Long): String {
         if (t <= 0) return tr("mit PadDeck noch nie gespielt", "never played with PadDeck")
@@ -120,7 +79,7 @@ class CleanupPanel(private val ctx: Context) : Panel() {
     }
 
     override fun resumed() {
-        allowed = access()
+        allowed = GameSizes.access(ctx)
         ver++
     }
 
@@ -145,7 +104,7 @@ class CleanupPanel(private val ctx: Context) : Panel() {
     @Composable
     override fun Content(accent: Color) {
         LaunchedEffect(ver) {
-            rows = withContext(Dispatchers.IO) { load() }
+            rows = withContext(Dispatchers.IO) { GameSizes.load(ctx) }
             sel = sel.coerceIn(0, ((rows?.size ?: 1) - 1).coerceAtLeast(0))
         }
         val st = rememberLazyListState()
@@ -171,7 +130,7 @@ class CleanupPanel(private val ctx: Context) : Panel() {
             if (list == null) {
                 Text(tr("Wird berechnet …", "Calculating …"), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
             } else {
-                Text(tr("Zusammen ", "Total ") + gb(list.sumOf { it.size }), color = accent, fontSize = 14.sp, modifier = Modifier.padding(bottom = 10.dp))
+                Text(tr("Zusammen ", "Total ") + GameSizes.fmt(list.sumOf { it.size }), color = accent, fontSize = 14.sp, modifier = Modifier.padding(bottom = 10.dp))
                 LazyColumn(state = st, verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.heightIn(max = 380.dp)) {
                     itemsIndexed(list, key = { _, r -> r.pkg }) { i, r ->
                         Row(
@@ -190,7 +149,7 @@ class CleanupPanel(private val ctx: Context) : Panel() {
                                 Text(r.label, color = Color.White, fontSize = 15.sp, maxLines = 1)
                                 Text(ago(r.last), color = Color.White.copy(alpha = 0.55f), fontSize = 12.sp, maxLines = 1)
                             }
-                            Text((if (r.exact) "" else tr("mind. ", "min. ")) + gb(r.size), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                            Text((if (r.exact) "" else tr("mind. ", "min. ")) + GameSizes.fmt(r.size), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                             Text("✕", color = Color.White.copy(alpha = 0.6f), fontSize = 16.sp, modifier = Modifier.clickable { remove(i) }.padding(horizontal = 12.dp, vertical = 6.dp))
                         }
                     }
