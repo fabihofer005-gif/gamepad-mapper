@@ -210,6 +210,14 @@ object Music {
         if (playing) t.pause() else t.play()
     }
 
+    /** Playlist unsichtbar in der laufenden Musik-App starten; false = sie bietet das nicht an */
+    fun playUri(pkg: String, uri: android.net.Uri): Boolean {
+        val c = ctl?.takeIf { it.packageName == pkg } ?: return false
+        if ((c.playbackState?.actions ?: 0L) and PlaybackState.ACTION_PLAY_FROM_URI == 0L) return false
+        c.transportControls.playFromUri(uri, null)
+        return true
+    }
+
     /** Kein Player offen: Android weckt den zuletzt benutzten */
     fun resume() {
         val a = app?.getSystemService(AudioManager::class.java) ?: return
@@ -273,6 +281,7 @@ object Music {
 
     /** Tasten im Musik-Reiter; true = verarbeitet */
     fun onKey(ctx: Context, code: Int): Boolean {
+        if (allowed(ctx) && Playlists.onKey(ctx, code)) return true
         when (code) {
             KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
                 SoundFx.confirm()
@@ -286,8 +295,6 @@ object Music {
                 SoundFx.move()
                 skip(if (code == KeyEvent.KEYCODE_DPAD_LEFT) -1 else 1)
             }
-            KeyEvent.KEYCODE_DPAD_UP -> ControlCenter.stepVolume(ctx, 1)
-            KeyEvent.KEYCODE_DPAD_DOWN -> ControlCenter.stepVolume(ctx, -1)
             else -> return false
         }
         return true
@@ -408,6 +415,7 @@ fun MusicTab(accent: Color) {
                     }
                 }
             }
+            PlaylistGrid(accent)
             if (Music.queue.isNotEmpty()) {
                 Text(tr("Als Nächstes", "Up next"), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, modifier = Modifier.padding(top = 26.dp, bottom = 6.dp))
                 Music.queue.take(6).forEach { q ->

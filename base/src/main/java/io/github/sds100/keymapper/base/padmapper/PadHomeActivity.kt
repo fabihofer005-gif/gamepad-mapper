@@ -3928,7 +3928,7 @@ private fun HomeScreen(
                     }
                     TAB_STORE -> trk("A Im Play Store öffnen   Y Merken   B Zurück   R3 Suche   L1/R1 Reiter", "A Open in Play Store   Y Wishlist   B Back   R3 Search   L1/R1 Tabs")
                     TAB_MEDIA -> if (SubTabs.media == 1) {
-                        trk("A Abspielen/Pause   ◀▶ Titel   ▲▼ Lautstärke   X App öffnen   L2/R2 Bereich", "A Play/Pause   ◀▶ Track   ▲▼ Volume   X Open app   L2/R2 Section")
+                        if (Playlists.focus >= 0) trk("A Abspielen   Y Entfernen   B Zurück   X App öffnen   L2/R2 Bereich", "A Play   Y Remove   B Back   X Open app   L2/R2 Section") else trk("A Abspielen/Pause   ◀▶ Titel   ▼ Playlists   X App öffnen   L2/R2 Bereich", "A Play/Pause   ◀▶ Track   ▼ Playlists   X Open app   L2/R2 Section")
                     } else if (MEDIA_NAV.folder == null) {
                         trk("A Öffnen   L2/R2 Bereich   L1/R1 Reiter", "A Open   L2/R2 Section   L1/R1 Tabs")
                     } else {

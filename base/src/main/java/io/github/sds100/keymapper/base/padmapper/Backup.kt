@@ -10,7 +10,7 @@ import org.json.JSONObject
  * Spielereihe, Aussehen) als eine JSON-Datei.
  */
 object Backup {
-    private val FILES = listOf("profiles", "controller", "library")
+    private val FILES = listOf("profiles", "controller", "library", "music")
 
     fun export(ctx: Context, uri: Uri): Boolean = try {
         ProfileStore.save()

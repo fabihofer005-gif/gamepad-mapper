@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(6, "Deine Playlists", "Your playlists", "In Spotify oder YouTube Music auf „Teilen“ tippen und PadDeck wählen: Die Playlist liegt dann mit Bild unter Medien → Musik.", "Tap \"Share\" in Spotify or YouTube Music and choose PadDeck: the playlist shows up with its cover under Media → Music."),
         Note(5, "Musik steuern", "Control your music", "Spotify, YouTube Music und Co. unter Medien → Musik, im Kontrollzentrum und im Spiel über die Home-Taste.", "Spotify, YouTube Music and more under Media → Music, in the control centre and in game via the Home button."),
         Note(5, "Geräte-Übersicht", "Device overview", "Akku, Temperatur, Speicher und Verbrauch pro Spiel: Einstellungen → Gerät.", "Battery, temperature, storage and battery use per game: Settings → Device."),
         Note(4, "Touch-Bedienung", "Touch controls", "Mit dem Finger erscheinen richtige Knöpfe statt der Tastenhinweise, mit dem Controller wieder die Tasten. Fest einstellen: Einstellungen → Bedienung.", "Use your finger and you get real buttons instead of key hints; use the controller and the hints return. To fix one: Settings → Controls."),

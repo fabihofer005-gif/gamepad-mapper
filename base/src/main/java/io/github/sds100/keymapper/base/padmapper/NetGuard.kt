@@ -27,6 +27,7 @@ object NetGuard {
         "googleusercontent.com", "ytimg.com", "gamerantimages.com", "futurecdn.net",
         "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com", "wp.com",
         "static-cdn.jtvnw.net", "clips-media-assets.twitch.tv", "clips-media-assets2.twitch.tv",
+        "scdn.co", "spotifycdn.com",
     )
 
     /** Links, die per Tippen geöffnet werden dürfen. */
@@ -37,6 +38,10 @@ object NetGuard {
 
     /** Play-Store-Seiten nur zum Auslesen der Bildadresse */
     private val PAGE_HOSTS = listOf("play.google.com")
+
+    /** Öffentliche Link-Vorschau (Name und Bild) für gespeicherte Playlists, ohne Anmeldung */
+    const val SPOTIFY_PREVIEW = "https://open.spotify.com/oembed?url="
+    const val YOUTUBE_PREVIEW = "https://www.youtube.com/oembed?format=json&url="
 
     const val MAX_DATA = 3_000_000
     const val MAX_IMAGE = 5_000_000
@@ -65,7 +70,8 @@ object NetGuard {
         (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
-        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS)
+        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS) ||
+            url.startsWith(SPOTIFY_PREVIEW) || url.startsWith(YOUTUBE_PREVIEW)
 
     /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
     fun open(url: String, userAgent: String? = null): HttpsURLConnection {
