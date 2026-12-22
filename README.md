@@ -42,6 +42,10 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 - Game hub per game: playtime, sessions, last 14 days, what's new, news
 - Control center, trophies, screenshot gallery, standby clock while charging
 - Ambient menu music, start sound, rumble feedback
+- Themes (Neon, Retro, Minimal, Forest, Sunset) with matching sounds and music, your own icon and background per game
+- Controller keyboard for every app: type with both sticks and L2/R2, with word suggestions (English and German, fully offline)
+- Search across games, store, ROMs and settings; "What should I play?"; monthly recap to share
+- Battery time per game learned from your own sessions, summary after playing, clean-up list by storage
 - Adapts to any screen size, from phones to foldables and tablets
 
 **Store & news**
@@ -61,7 +65,7 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 2. Install it (allow installing from your browser/file manager if Android asks)
 3. Open PadDeck – the setup walks you through enabling the accessibility service
 
-Updates show up in the app (bell icon) as soon as a new release is out.
+Updates show up in the app (bell icon) as soon as a new release is out and install right from there.
 
 **Android 13+:** If the accessibility switch is greyed out ("restricted setting"), open *App info → ⋮ → Allow restricted settings* first. The setup screen has a button for this.
 
@@ -72,9 +76,10 @@ Android only lets apps create touches on screen through an accessibility service
 - turn controller input into touches in the game you are playing,
 - read controller buttons and sticks,
 - notice which app is in the foreground (so the right profile loads),
-- take screenshots when you ask for one.
+- take screenshots when you ask for one,
+- switch to the controller keyboard when a controller is connected (if you enabled it).
 
-PadDeck does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
+PadDeck does **not** read the content of other apps' screens, does not store or send what you type (also not with the controller keyboard), and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
 
 ## Fair play
 
