@@ -79,6 +79,8 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 
 Updates show up in the app (bell icon) as soon as a new release is out and install right from there.
 
+**Stable or test:** [Latest](../../releases/latest) is the stable version. Newer builds marked *Pre-release* are test versions with the newest features – to get them in the app, turn on *Settings → Other → Test versions*.
+
 **Android 13+:** If the accessibility switch is greyed out ("restricted setting"), open *App info → ⋮ → Allow restricted settings* first. The setup screen has a button for this.
 
 ## Why the accessibility service?

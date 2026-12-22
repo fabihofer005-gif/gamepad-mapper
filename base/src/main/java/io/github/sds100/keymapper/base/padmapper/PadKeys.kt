@@ -256,7 +256,28 @@ class PadKeysView(ctx: Context, private val target: TypeTarget) : View(ctx) {
     // ------------------------------------------------------------------ Controller
 
     /** true = von der Tastatur verarbeitet */
-    fun onPad(code: Int, repeat: Int): Boolean {
+    private var dirCode = 0
+    private var dirAt = 0L
+    private var dirHat = false
+
+    /** Manche Controller melden das Steuerkreuz als Taste und als Achse – jeder Druck zählt nur einmal */
+    private fun doubled(code: Int, repeat: Int, hat: Boolean): Boolean {
+        if (code != KeyEvent.KEYCODE_DPAD_UP && code != KeyEvent.KEYCODE_DPAD_DOWN &&
+            code != KeyEvent.KEYCODE_DPAD_LEFT && code != KeyEvent.KEYCODE_DPAD_RIGHT
+        ) {
+            return false
+        }
+        if (repeat > 0) return !hat && (hatX != 0 || hatY != 0)
+        val now = SystemClock.uptimeMillis()
+        if (code == dirCode && hat != dirHat && now - dirAt < 40) return true
+        dirCode = code
+        dirAt = now
+        dirHat = hat
+        return false
+    }
+
+    fun onPad(code: Int, repeat: Int, hat: Boolean = false): Boolean {
+        if (doubled(code, repeat, hat)) return true
         val first = repeat == 0
         when (code) {
             KeyEvent.KEYCODE_DPAD_UP -> {
@@ -368,30 +389,46 @@ class PadKeysView(ctx: Context, private val target: TypeTarget) : View(ctx) {
             rtDown = false
         }
         // Steuerkreuz als Achse
-        val hx = e.getAxisValue(MotionEvent.AXIS_HAT_X).roundToInt()
-        val hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y).roundToInt()
-        if (hx != hatX) {
-            hatX = hx
-            if (hx != 0) hold(if (hx < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT) { hatX == hx }
+        // Bei schnellem Tippen kann Android mehrere Zwischenstände in einer Meldung bündeln: alle ansehen
+        for (h in 0 until e.historySize) {
+            hat(e.getHistoricalAxisValue(MotionEvent.AXIS_HAT_X, h).roundToInt(), e.getHistoricalAxisValue(MotionEvent.AXIS_HAT_Y, h).roundToInt())
         }
-        if (hy != hatY) {
-            hatY = hy
-            if (hy != 0) hold(if (hy < 0) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN) { hatY == hy }
-        }
+        hat(e.getAxisValue(MotionEvent.AXIS_HAT_X).roundToInt(), e.getAxisValue(MotionEvent.AXIS_HAT_Y).roundToInt())
         return true
     }
 
-    private fun hold(code: Int, still: () -> Boolean) {
-        onPad(code, 0)
+    private fun hat(hx: Int, hy: Int) {
+        if (hx != hatX) {
+            hatX = hx
+            holdX = hold(holdX, if (hx < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT, hx != 0)
+        }
+        if (hy != hatY) {
+            hatY = hy
+            holdY = hold(holdY, if (hy < 0) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN, hy != 0)
+        }
+    }
+
+    private var holdX: Runnable? = null
+    private var holdY: Runnable? = null
+
+    /**
+     * Drücken und bei Gedrückthalten wiederholen. Die Wiederholung des vorigen Drucks wird immer beendet –
+     * sonst springt die Auswahl bei schnellem Tippen doppelt.
+     */
+    private fun hold(old: Runnable?, code: Int, pressed: Boolean): Runnable? {
+        old?.let { main.removeCallbacks(it) }
+        if (!pressed) return null
+        onPad(code, 0, hat = true)
         val step = object : Runnable {
             private var n = 1
             override fun run() {
-                if (!still() || !isAttachedToWindow) return
-                onPad(code, n++)
+                if (!isAttachedToWindow) return
+                onPad(code, n++, hat = true)
                 main.postDelayed(this, 90)
             }
         }
         main.postDelayed(step, 380)
+        return step
     }
 
     /**

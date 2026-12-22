@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -11,7 +12,7 @@ import org.json.JSONObject
  * Es werden nur Versionsnummer und Prüfsumme gelesen – heruntergeladen wird nichts von selbst (siehe [Updater]).
  */
 object UpdateCheck {
-    class Update(val number: Int, val date: String, val sha256: String = "") {
+    class Update(val number: Int, val date: String, val sha256: String = "", val test: Boolean = false) {
         val url get() = NetGuard.RELEASE_PREFIX + "download/km-$number/PadDeck.apk"
     }
 
@@ -31,6 +32,31 @@ object UpdateCheck {
         0
     }
 
+    /** Kanal: nur stabile Versionen (Standard) oder auch Testversionen (auf GitHub als „Pre-release“) */
+    fun testChannel(ctx: Context) = ctx.getSharedPreferences("ui", Context.MODE_PRIVATE).getBoolean("update_test", false)
+
+    fun setTestChannel(ctx: Context, on: Boolean) {
+        ctx.getSharedPreferences("ui", Context.MODE_PRIVATE).edit().putBoolean("update_test", on).apply()
+        available.value = null
+        lastCheck = 0L
+    }
+
+    /** Die passende Veröffentlichung des Kanals */
+    private fun newest(test: Boolean): JSONObject? {
+        if (!test) return JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadDeck")).takeIf { !it.optBoolean("prerelease") }
+        val a = JSONArray(NetGuard.getText(NetGuard.RELEASES_API, userAgent = "PadDeck"))
+        return (0 until a.length()).mapNotNull { a.optJSONObject(it) }
+            .filter { number(it) > 0 && !it.optBoolean("draft") && apk(it) != null }
+            .maxByOrNull { number(it) }
+    }
+
+    private fun number(o: JSONObject) = Regex("^km-(\\d+)$").find(o.optString("tag_name"))?.groupValues?.get(1)?.toIntOrNull() ?: 0
+
+    private fun apk(o: JSONObject): JSONObject? {
+        val files = o.optJSONArray("assets") ?: return null
+        return (0 until files.length()).mapNotNull { files.optJSONObject(it) }.firstOrNull { it.optString("name") == "PadDeck.apk" }
+    }
+
     suspend fun check(ctx: Context) = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()
         if (running || now - lastCheck < 10 * 60 * 1000L) return@withContext
@@ -41,16 +67,17 @@ object UpdateCheck {
             return@withContext
         }
         try {
-            val o = JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadDeck"))
-            val tag = o.optString("tag_name")
-            val n = Regex("^km-(\\d+)$").find(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return@withContext
-            if (o.optBoolean("draft") || o.optBoolean("prerelease")) return@withContext
-            if (n > current) {
-                val date = o.optString("published_at").take(10)
-                val files = o.optJSONArray("assets")
-                val sha = (0 until (files?.length() ?: 0)).mapNotNull { files?.optJSONObject(it) }
-                    .firstOrNull { it.optString("name") == "PadDeck.apk" }?.optString("digest").orEmpty()
-                available.value = Update(n, date, sha.removePrefix("sha256:").takeIf { Regex("[0-9a-f]{64}").matches(it) }.orEmpty())
+            val test = testChannel(ctx)
+            val o = newest(test) ?: return@withContext
+            val n = number(o)
+            if (n <= 0 || o.optBoolean("draft")) return@withContext
+            // Kanal während der Abfrage gewechselt: Ergebnis verwerfen
+            if (test != testChannel(ctx)) return@withContext
+            available.value = if (n > current) {
+                val sha = apk(o)?.optString("digest").orEmpty().removePrefix("sha256:").takeIf { Regex("[0-9a-f]{64}").matches(it) }.orEmpty()
+                Update(n, o.optString("published_at").take(10), sha, o.optBoolean("prerelease"))
+            } else {
+                null
             }
             lastCheck = now
         } catch (_: Exception) {

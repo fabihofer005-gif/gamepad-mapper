@@ -866,6 +866,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
     var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
     var testerOpen by remember { mutableStateOf(false) }
+    var testBuilds by remember { mutableStateOf(UpdateCheck.testChannel(ctx)) }
     var guided by remember { mutableStateOf(false) }
     var tourOpen by remember { mutableStateOf(!Tour.done(ctx)) }
     var restricted by remember { mutableStateOf(false) }
@@ -1624,6 +1625,18 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onA = { u?.let { n -> Panels.open(UpdatePanel(n, ctx) { actions.openUrl(it) }) } },
                 )
             },
+            SRow(
+                RowKind.SWITCH,
+                tr("Testversionen", "Test versions"),
+                Icons.Rounded.BugReport,
+                subtitle = tr("Neues zuerst ausprobieren, kann Fehler haben. Aus = nur stabile Versionen.", "Try new things first, may have bugs. Off = stable versions only."),
+                checked = testBuilds,
+                onA = {
+                    testBuilds = !testBuilds
+                    UpdateCheck.setTestChannel(ctx, testBuilds)
+                    scope.launch { UpdateCheck.check(ctx) }
+                },
+            ),
             SRow(
                 RowKind.SWITCH,
                 tr("Benachrichtigung bei Updates und News", "Notify about updates and news"),

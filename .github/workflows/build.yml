@@ -10,6 +10,8 @@ on:
       - ".github/workflows/catalog.yml"
       - ".github/workflows/news.yml"
       - ".github/workflows/updates.yml"
+      - ".github/workflows/stable.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:
@@ -101,13 +103,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: km-${{ github.run_number }}
-          name: PadDeck Beta km-${{ github.run_number }}
+          name: PadDeck Test km-${{ github.run_number }}
           body: |
-            **PadDeck Beta** (formerly PadMapper) – download `PadDeck.apk` below and install it.
+            **Test build** – newest features, may be unstable. For everyday use take the [stable version](https://github.com/${{ github.repository }}/releases/latest).
+            Download `PadDeck.apk` below and install it over your current version.
             `PadMapper.apk` is the same file, kept so that older versions can still update themselves.
             So far only tested on a Galaxy Fold with a Razer Kishi V3. Please report problems as an issue (or in the app: Settings → Help & bug reports → Report a bug).
           files: |
             PadDeck.apk
             PadMapper.apk
-          prerelease: false
-          make_latest: true
+          # Jeder Build ist erst eine Testversion; stabil wird er über "Als stabil freigeben"
+          prerelease: true
+          make_latest: false

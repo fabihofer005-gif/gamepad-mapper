@@ -1,0 +1,31 @@
+name: Als stabil freigeben
+
+# Macht aus einer Testversion (km-N) die stabile Version für alle
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: "Nummer der Version, z. B. 155"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Freigeben
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ inputs.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          [[ "$N" =~ ^[0-9]+$ ]] || { echo "::error::Bitte nur die Nummer angeben"; exit 1; }
+          cat > notes.md <<'EOF'
+          **PadDeck (stable)** – download `PadDeck.apk` below and install it.
+          `PadMapper.apk` is the same file, kept so that older versions can still update themselves.
+          Please report problems as an issue (or in the app: Settings → Help & bug reports → Report a bug).
+          EOF
+          gh release edit "km-$N" --repo "$REPO" --title "PadDeck km-$N" --notes-file notes.md --prerelease=false --latest

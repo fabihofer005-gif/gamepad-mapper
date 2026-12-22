@@ -239,7 +239,7 @@ class UpdatePanel(private val u: UpdateCheck.Update, private val ctx: Context, p
             tr("PadDeck-Update", "PadDeck update"),
             trk("A Installieren   X Im Browser laden   B Später", "A Install   X Download in browser   B Later"),
         ) {
-            Text("KM-${UpdateCheck.currentNumber(local)}  →  KM-${u.number}", color = accent, fontSize = 18.sp)
+            Text("KM-${UpdateCheck.currentNumber(local)}  →  KM-${u.number}" + if (u.test) tr("  (Test)", "  (test)") else "", color = accent, fontSize = 18.sp)
             Text(
                 when (st) {
                     Updater.State.IDLE -> tr("Belegungen und Einstellungen bleiben erhalten.", "Your mappings and settings stay.")
