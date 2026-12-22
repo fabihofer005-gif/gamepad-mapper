@@ -75,7 +75,7 @@ object Playlists {
     const val YT_MUSIC = "com.google.android.apps.youtube.music"
 
     /** kind: playlist, album, artist … bei Spotify; list bei YouTube; short = Kurzlink, noch nicht aufgelöst */
-    data class Item(val pkg: String, val kind: String, val id: String, val title: String) {
+    data class Item(val pkg: String, val kind: String, val id: String, val title: String, val img: String = "") {
         val key get() = "$kind-$id"
         val web: String
             get() = when {
@@ -91,8 +91,14 @@ object Playlists {
     private const val MAX = 60
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    var items by mutableStateOf<List<Item>>(emptyList())
-        private set
+    /** Per „Teilen“ gespeichert */
+    private var saved by mutableStateOf<List<Item>>(emptyList())
+
+    /** Aus dem angemeldeten Spotify-Konto */
+    private var account by mutableStateOf<List<Item>>(emptyList())
+    val accountSize get() = account.size
+    val items: List<Item> get() = saved + account.filter { a -> saved.none { it.key == a.key } }
+    fun removable(i: Item) = saved.any { it.key == i.key }
     val covers = mutableStateMapOf<String, ImageBitmap>()
 
     /** Mit dem Controller markierte Kachel; -1 = oben beim Player, items.size = Hinzufügen */
@@ -122,7 +128,7 @@ object Playlists {
     }
 
     fun load(ctx: Context) {
-        items = try {
+        saved = try {
             val a = JSONArray(prefs(ctx).getString("playlists", "[]"))
             (0 until a.length()).mapNotNull { n ->
                 val o = a.getJSONObject(n)
@@ -136,7 +142,7 @@ object Playlists {
 
     private fun save(ctx: Context) {
         val a = JSONArray()
-        items.forEach { a.put(JSONObject().put("u", it.web).put("t", it.title)) }
+        saved.forEach { a.put(JSONObject().put("u", it.web).put("t", it.title)) }
         prefs(ctx).edit().putString("playlists", a.toString()).apply()
     }
 
@@ -145,25 +151,57 @@ object Playlists {
         val c = ctx.applicationContext
         load(c)
         val i = parse(text)?.copy(title = title.trim().take(120)) ?: return false
-        val old = items.firstOrNull { it.key == i.key }
-        items = (listOf(old ?: i) + items.filter { it.key != i.key }).take(MAX)
+        val old = saved.firstOrNull { it.key == i.key }
+        saved = (listOf(old ?: i) + saved.filter { it.key != i.key }).take(MAX)
         save(c)
         fetch(c, old ?: i)
         return true
     }
 
     fun remove(ctx: Context, i: Item) {
-        items = items.filter { it.key != i.key }
-        covers.remove(i.key)
-        file(ctx, i).delete()
+        saved = saved.filter { it.key != i.key }
+        if (items.none { it.key == i.key }) {
+            covers.remove(i.key)
+            file(ctx, i).delete()
+        }
         save(ctx)
         focus = focus.coerceAtMost(items.size)
+    }
+
+    fun setAccount(ctx: Context, list: List<Item>) {
+        val c = ctx.applicationContext
+        // Bilder von Playlists, die es nicht mehr gibt, nicht liegen lassen
+        val keep = (saved + list).map { it.key }.toSet()
+        account.filter { it.key !in keep }.forEach {
+            covers.remove(it.key)
+            file(c, it).delete()
+        }
+        account = list
+        prefs(c).edit().putString("account", JSONArray().apply { list.forEach { put(JSONObject().put("i", it.id).put("t", it.title)) } }.toString()).apply()
+        focus = focus.coerceAtMost(items.size)
+        list.forEach { if (covers[it.key] == null) fetch(c, it) }
+    }
+
+    /** Letzter Stand des Kontos, damit die Liste sofort (auch offline) da ist */
+    fun loadAccount(ctx: Context) {
+        Spotify.init(ctx.applicationContext)
+        if (!Spotify.loggedIn || account.isNotEmpty()) return
+        account = try {
+            val a = JSONArray(prefs(ctx).getString("account", "[]"))
+            (0 until a.length()).map { a.getJSONObject(it) }
+                .filter { o -> o.optString("i").let { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() } } }
+                .map { Item(SPOTIFY, "playlist", it.getString("i"), it.optString("t").take(120)) }
+        } catch (_: Exception) {
+            emptyList()
+        }
     }
 
     /** Gespeicherte Bilder laden, fehlende nachholen */
     fun refresh(ctx: Context) {
         val c = ctx.applicationContext
         load(c)
+        loadAccount(c)
+        Spotify.load(c)
         items.forEach { if (covers[it.key] == null) fetch(c, it) }
     }
 
@@ -179,15 +217,29 @@ object Playlists {
         scope.launch {
             try {
                 var i = start
-                val saved = withContext(Dispatchers.IO) {
+                val stored = withContext(Dispatchers.IO) {
                     try {
                         file(c, i).takeIf { it.exists() }?.readBytes()?.let { decode(it) }
                     } catch (_: Exception) {
                         null
                     }
                 }
-                if (saved != null) covers[i.key] = saved
-                if (saved != null && i.title.isNotEmpty() && i.kind != SHORT) return@launch
+                if (stored != null) covers[i.key] = stored
+                if (stored == null && i.img.isNotEmpty()) {
+                    val img = withContext(Dispatchers.IO) {
+                        try {
+                            val b = NetGuard.getImage(i.img)
+                            decode(b)?.also { file(c, i).writeBytes(b) }
+                        } catch (_: Exception) {
+                            null
+                        }
+                    }
+                    if (img != null) covers[i.key] = img
+                    return@launch
+                }
+                // Konto-Playlists bekommen Name und Bild vom Konto
+                if (saved.none { it.key == i.key }) return@launch
+                if (stored != null && i.title.isNotEmpty() && i.kind != SHORT) return@launch
                 val o = withContext(Dispatchers.IO) {
                     try {
                         JSONObject(NetGuard.getText(preview(i), 200_000))
@@ -198,10 +250,10 @@ object Playlists {
                 // Kurzlink: die echte Adresse steht in der Vorschau
                 val real = if (i.kind == SHORT) parse(o.optString("iframe_url")) ?: i else i
                 val named = real.copy(title = o.optString("title").take(120).ifEmpty { i.title })
-                items = items.map { if (it.key == i.key) named else it }.distinctBy { it.key }
+                saved = saved.map { if (it.key == i.key) named else it }.distinctBy { it.key }
                 save(c)
                 i = named
-                if (saved == null) {
+                if (stored == null) {
                     val url = o.optString("thumbnail_url")
                     val img = withContext(Dispatchers.IO) {
                         try {
@@ -246,7 +298,7 @@ object Playlists {
                     }
                     return false
                 }
-                if (Music.playUri(i.pkg, Uri.parse(i.uri)) && changed(2500)) return@launch
+                if (quiet(c, i) { changed(2500) }) return@launch
                 if (!openIn(ctx, i)) {
                     Toast.makeText(c, tr("${i.app} ist nicht installiert", "${i.app} is not installed"), Toast.LENGTH_LONG).show()
                     return@launch
@@ -260,6 +312,29 @@ object Playlists {
                 }
             } finally {
                 if (starting == i.key) starting = null
+            }
+        }
+    }
+
+    /** Ohne die Musik-App zu öffnen: über das Konto, sonst über die laufende App */
+    private suspend fun quiet(c: Context, i: Item, changed: suspend () -> Boolean): Boolean {
+        if (i.pkg == SPOTIFY && i.kind != SHORT && Spotify.play(c, i.uri)) return true
+        return Music.playUri(i.pkg, Uri.parse(i.uri)) && changed()
+    }
+
+    /** Im Spiel: nie eine andere App nach vorne holen */
+    fun playInGame(ctx: Context, i: Item, done: () -> Unit) {
+        val c = ctx.applicationContext
+        job?.cancel()
+        starting = i.key
+        job = scope.launch {
+            try {
+                if (!quiet(c, i) { true }) {
+                    Toast.makeText(c, tr("Spotify läuft nicht – einmal in PadDeck unter Medien starten", "Spotify isn't running – start it once in PadDeck under Media"), Toast.LENGTH_LONG).show()
+                }
+            } finally {
+                if (starting == i.key) starting = null
+                done()
             }
         }
     }
@@ -312,7 +387,7 @@ object Playlists {
                 return true
             }
             KeyEvent.KEYCODE_BUTTON_Y -> {
-                items.getOrNull(at)?.let {
+                items.getOrNull(at)?.takeIf { removable(it) }?.let {
                     SoundFx.confirm()
                     Panels.open(RemovePlaylistPanel(it))
                 }
@@ -421,7 +496,18 @@ fun PlaylistGrid(accent: Color) {
     }
     val items = Playlists.items
     Column(Modifier.fillMaxWidth().padding(top = 26.dp)) {
-        Text("Playlists", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, modifier = Modifier.padding(bottom = 10.dp))
+        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Playlists", color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, modifier = Modifier.weight(1f))
+            PanelButton(
+                when {
+                    Spotify.loading -> tr("Spotify lädt …", "Spotify loading …")
+                    Spotify.loggedIn -> tr("Spotify verbunden", "Spotify connected")
+                    else -> tr("Mit Spotify anmelden", "Sign in with Spotify")
+                },
+                false,
+            ) { Panels.open(SpotifyPanel()) }
+        }
+        Spotify.error?.let { Text(it, color = Color(0xFFFF9A8A), fontSize = 13.sp, modifier = Modifier.padding(bottom = 12.dp)) }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val cols = (maxWidth / 150.dp).toInt().coerceIn(2, 8)
             Playlists.columns = cols
@@ -436,7 +522,7 @@ fun PlaylistGrid(accent: Color) {
                                     PlaylistTile(null, Icons.Rounded.Add, tr("Hinzufügen", "Add"), "", focused, accent, { Panels.open(AddPlaylistPanel()) }, {})
                                 } else {
                                     val sub = if (Playlists.starting == i.key) tr("Startet …", "Starting …") else i.app
-                                    PlaylistTile(Playlists.covers[i.key], Icons.Rounded.MusicNote, i.title.ifEmpty { "Playlist" }, sub, focused, accent, { Playlists.play(ctx, i) }, { Panels.open(RemovePlaylistPanel(i)) })
+                                    PlaylistTile(Playlists.covers[i.key], Icons.Rounded.MusicNote, i.title.ifEmpty { "Playlist" }, sub, focused, accent, { Playlists.play(ctx, i) }, { if (Playlists.removable(i)) Panels.open(RemovePlaylistPanel(i)) })
                                 }
                             }
                         }

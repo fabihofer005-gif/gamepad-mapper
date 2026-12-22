@@ -277,6 +277,24 @@
             </intent-filter>
         </activity>
 
+        <!-- PadDeck: Rückkehr von der Spotify-Anmeldung im Browser -->
+        <activity
+            android:name="io.github.sds100.keymapper.base.padmapper.SpotifyLoginActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="callback"
+                    android:scheme="paddeck-spotify" />
+            </intent-filter>
+        </activity>
+
         <!-- PadDeck: laufende Musik steuern. Alle Benachrichtigungsarten sind abgeschaltet, der Dienst bekommt keine. -->
         <service
             android:name="io.github.sds100.keymapper.base.padmapper.MusicAccess"

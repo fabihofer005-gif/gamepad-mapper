@@ -120,6 +120,30 @@ object NetGuard {
         }
     }
 
+    /** Spotify-Anmeldung und -API: Status und Antwort; Token gehen nur an diese zwei Adressen. */
+    fun spotify(url: String, method: String, body: String? = null, token: String? = null): Pair<Int, String> {
+        val login = url == "https://accounts.spotify.com/api/token"
+        require(login || url.startsWith("https://api.spotify.com/v1/me/")) { "Adresse nicht erlaubt" }
+        val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IllegalArgumentException("kein https")
+        try {
+            c.connectTimeout = 8000
+            c.readTimeout = 10000
+            c.instanceFollowRedirects = false
+            c.requestMethod = method
+            if (token != null) c.setRequestProperty("Authorization", "Bearer $token")
+            if (body != null) {
+                c.doOutput = true
+                c.setRequestProperty("Content-Type", if (login) "application/x-www-form-urlencoded" else "application/json")
+                c.outputStream.use { it.write(body.toByteArray()) }
+            }
+            val s = c.responseCode
+            val stream = if (s < 400) c.inputStream else c.errorStream
+            return s to (stream?.use { readBytes(it, MAX_DATA) }?.toString(Charsets.UTF_8) ?: "")
+        } finally {
+            c.disconnect()
+        }
+    }
+
     fun readBytes(input: InputStream, max: Int): ByteArray {
         val out = ByteArrayOutputStream()
         val buf = ByteArray(16 * 1024)

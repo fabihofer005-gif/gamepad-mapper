@@ -33,18 +33,22 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
+    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, PLAYLIST, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
             when (it) {
                 Item.MUSIC -> Music.track != null
+                Item.PLAYLIST -> Playlists.items.isNotEmpty() && Music.allowed(ctx)
                 Item.MIC, Item.VIDEO -> Live.on
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
                 else -> true
             }
         }
+
+    /** Gewählte Playlist; A startet sie */
+    private var playlist = 0
 
     /** Twitch-Fenster wird gerade verschoben: Menü ist so lange ausgeblendet */
     private var moving = false
@@ -68,6 +72,8 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
 
     fun show(wm: WindowManager) {
         Music.init(ctx)
+        Playlists.load(ctx)
+        Playlists.loadAccount(ctx)
         Twitch.init(ctx)
         if (Twitch.loggedIn) Twitch.refresh(ctx)
         val dim = FrameLayout(ctx).apply {
@@ -259,6 +265,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 gm.setSlot(n)
                 SoundFx.move()
             }
+            Item.PLAYLIST -> {
+                val n = Playlists.items.size
+                if (n > 0) playlist = (playlist + d + n) % n
+            }
             Item.MUSIC -> {
                 Music.skip(d)
                 later()
@@ -298,6 +308,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
             }
             Item.MAPPER -> gm.toggleMapping()
             Item.PROFILE -> change(item, +1)
+            Item.PLAYLIST -> Playlists.items.getOrNull(playlist)?.let { p -> Playlists.playInGame(ctx, p) { later() } }
             Item.MUSIC -> {
                 Music.toggle()
                 later()
@@ -358,6 +369,14 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                     val t = Music.track
                     "♪  " + listOfNotNull(t?.title, t?.artist?.ifEmpty { null }).joinToString(" – ").let { if (it.length > 36) it.take(35) + "…" else it } to
                         if (Music.playing) "◀  ❚❚  ▶" else "◀  ▶❙  ▶"
+                }
+                Item.PLAYLIST -> {
+                    val p = Playlists.items.getOrNull(playlist)
+                    "Playlist" to if (p != null && Playlists.starting == p.key) {
+                        tr("Startet …", "Starting …")
+                    } else {
+                        "◀  " + (p?.title?.ifEmpty { p.app }.orEmpty()).let { if (it.length > 22) it.take(21) + "…" else it } + "  ▶"
+                    }
                 }
                 Item.VOLUME -> {
                     val a = audio

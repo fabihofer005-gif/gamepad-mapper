@@ -281,6 +281,11 @@ object Music {
 
     /** Tasten im Musik-Reiter; true = verarbeitet */
     fun onKey(ctx: Context, code: Int): Boolean {
+        if (code == KeyEvent.KEYCODE_BUTTON_START && allowed(ctx)) {
+            SoundFx.confirm()
+            Panels.open(SpotifyPanel())
+            return true
+        }
         if (allowed(ctx) && Playlists.onKey(ctx, code)) return true
         when (code) {
             KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
