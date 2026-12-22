@@ -277,6 +277,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.postDelayed(playFlush, 60_000L)
         handler.postDelayed(statusTick, 2000L)
         handler.postDelayed(keyboardSwitch, 3000L)
+        Music.init(ctx)
     }
 
     fun stop() {

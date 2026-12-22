@@ -29,6 +29,8 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(5, "Musik steuern", "Control your music", "Spotify, YouTube Music und Co. unter Medien → Musik, im Kontrollzentrum und im Spiel über die Home-Taste.", "Spotify, YouTube Music and more under Media → Music, in the control centre and in game via the Home button."),
+        Note(5, "Geräte-Übersicht", "Device overview", "Akku, Temperatur, Speicher und Verbrauch pro Spiel: Einstellungen → Gerät.", "Battery, temperature, storage and battery use per game: Settings → Device."),
         Note(4, "Touch-Bedienung", "Touch controls", "Mit dem Finger erscheinen richtige Knöpfe statt der Tastenhinweise, mit dem Controller wieder die Tasten. Fest einstellen: Einstellungen → Bedienung.", "Use your finger and you get real buttons instead of key hints; use the controller and the hints return. To fix one: Settings → Controls."),
         Note(3, "Themes", "Themes", "Neon, Retro, Minimal, Wald und Sonnenuntergang: Farben, Hintergrund, Klicks und Musik passen zusammen. Einstellungen → Aussehen.", "Neon, Retro, Minimal, Forest and Sunset: matching colours, background, clicks and music. Settings → Appearance."),
         Note(3, "Monatsrückblick", "Monthly recap", "Dein Monat als Bild zum Teilen: Profil öffnen und Y drücken.", "Your month as a picture to share: open your profile and press Y."),

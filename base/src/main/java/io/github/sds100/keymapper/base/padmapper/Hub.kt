@@ -373,6 +373,10 @@ object ControlCenter {
                 SoundFx.confirm()
                 return activate(ctx, nav.sel)
             }
+            // Laufende Musik (Leiste oben im Kontrollzentrum)
+            KeyEvent.KEYCODE_BUTTON_Y -> if (Music.track != null) Music.toggle()
+            KeyEvent.KEYCODE_BUTTON_L1 -> Music.skip(-1)
+            KeyEvent.KEYCODE_BUTTON_R1 -> Music.skip(1)
             KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_MODE -> {
                 SoundFx.back()
                 return CLOSE
@@ -478,11 +482,12 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                     KeyHints(trk("◀▶ wählen   ▲▼ ändern   A ok   B schließen", "◀▶ select   ▲▼ adjust   A ok   B close"), skip = setOf(KeyEvent.KEYCODE_BUTTON_A))
                 }
                 Spacer(Modifier.height(14.dp))
+                MusicStrip(accent)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val items: List<Triple<ImageVector, String, String>> = listOf(
                         Triple(Icons.Rounded.VolumeUp, tr("Lautstärke", "Volume"), "$volPct %"),
                         Triple(Icons.Rounded.BrightnessMedium, tr("Helligkeit", "Brightness"), if (ControlCenter.bright < 0) "Auto" else "${ControlCenter.bright} %"),
-                        Triple(if (Ambient.on) Icons.Rounded.MusicNote else Icons.Rounded.MusicOff, tr("Musik", "Music"), if (Ambient.on) tr("An", "On") else tr("Aus", "Off")),
+                        Triple(if (Ambient.on) Icons.Rounded.MusicNote else Icons.Rounded.MusicOff, tr("Menümusik", "Menu music"), if (Ambient.on) tr("An", "On") else tr("Aus", "Off")),
                         Triple(Icons.Rounded.Wifi, "WLAN", ""),
                         Triple(Icons.Rounded.Bluetooth, "Bluetooth", ""),
                         Triple(Icons.Rounded.Photo, tr("Medien", "Media"), "${Media.list(ctx).size}"),

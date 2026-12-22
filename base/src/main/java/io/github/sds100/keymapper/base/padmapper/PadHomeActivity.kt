@@ -384,6 +384,7 @@ class PadHomeActivity : ComponentActivity() {
         resumeTick++
         PadStyle.refresh(this)
         Updater.onResume(this)
+        Music.init(this)
         Panels.top?.resumed()
         EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
@@ -2114,6 +2115,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         ControlCenter.CLOSE -> ccOpen = false
                         ControlCenter.OPEN_MEDIA -> {
                             ccOpen = false
+                            SubTabs.media = 0
                             MEDIA_NAV.folder = null
                             MEDIA_NAV.version++
                             switchTab(TAB_MEDIA)
@@ -2279,6 +2281,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         } else {
                             Haptics.bump()
                         }
+                        TAB_MEDIA -> if (SubTabs.media != to) {
+                            SubTabs.media = to
+                            SoundFx.move()
+                            Haptics.tab()
+                        } else {
+                            Haptics.bump()
+                        }
                         TAB_NEWS -> if (SubTabs.social != to) {
                             SubTabs.social = to
                             SoundFx.move()
@@ -2293,7 +2302,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     return@onPreviewKeyEvent true
                 }
                 // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
-                if (tab == TAB_MEDIA && MediaTabKeys.onKey(ctx, MEDIA_NAV, code)) {
+                if (tab == TAB_MEDIA && (if (SubTabs.media == 1) Music.onKey(ctx, code) else MediaTabKeys.onKey(ctx, MEDIA_NAV, code))) {
                     return@onPreviewKeyEvent true
                 }
                 if (tab == TAB_GAMES && SubTabs.games == 1 && EMU_NAV.onKey(ctx, code, { EmuLibrary.picker?.invoke() }, { actions.openStore(it) }) { emuStoreOpen(it) }) {
@@ -3857,9 +3866,9 @@ private fun HomeScreen(
                 label = "tab",
                 modifier = Modifier.weight(1f).swipeX { d ->
                     when {
-                        tab == TAB_MEDIA && MEDIA_NAV.folder != null && MEDIA_NAV.viewing ->
+                        tab == TAB_MEDIA && SubTabs.media == 0 && MEDIA_NAV.folder != null && MEDIA_NAV.viewing ->
                             InputMode.press(if (d > 0) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT)
-                        d < 0 && ((tab == TAB_SETTINGS && settingsPage >= 0) || (tab == TAB_MEDIA && MEDIA_NAV.folder != null)) ->
+                        d < 0 && ((tab == TAB_SETTINGS && settingsPage >= 0) || (tab == TAB_MEDIA && SubTabs.media == 0 && MEDIA_NAV.folder != null)) ->
                             InputMode.press(KeyEvent.KEYCODE_BUTTON_B)
                         tab + d in TAB_GAMES..TAB_SETTINGS -> onTab(tab + d)
                     }
@@ -3876,7 +3885,9 @@ private fun HomeScreen(
                         }
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
-                    TAB_MEDIA -> MediaTab(MEDIA_NAV, accent, remember(games) { games.associate { it.pkg to it.icon } })
+                    TAB_MEDIA -> SubTabs.Pane(SubTabs.media, accent, { SubTabs.media = it }, "Screenshots", tr("Musik", "Music")) { sub ->
+                        if (sub == 0) MediaTab(MEDIA_NAV, accent, remember(games) { games.associate { it.pkg to it.icon } }) else MusicTab(accent)
+                    }
                     TAB_NEWS -> SubTabs.Pane(SubTabs.social, accent, { SubTabs.social = it }, "News", "Twitch") { sub ->
                         if (sub == 0) NewsTab(accent, newsRow, newsSel, onNewsItem) else TwitchTab(TWITCH_NAV, accent, onOpenUrl, onWatch)
                     }
@@ -3912,8 +3923,10 @@ private fun HomeScreen(
                         trk("A Spielen   ☰ Spiel-Hub   X Optionen   L3 Vorschlag   R3 Suche   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   L3 Suggest   R3 Search   L2/R2 Section")
                     }
                     TAB_STORE -> trk("A Im Play Store öffnen   Y Merken   B Zurück   R3 Suche   L1/R1 Reiter", "A Open in Play Store   Y Wishlist   B Back   R3 Search   L1/R1 Tabs")
-                    TAB_MEDIA -> if (MEDIA_NAV.folder == null) {
-                        trk("A Öffnen   L1/R1 Reiter", "A Open   L1/R1 Tabs")
+                    TAB_MEDIA -> if (SubTabs.media == 1) {
+                        trk("A Abspielen/Pause   ◀▶ Titel   ▲▼ Lautstärke   X App öffnen   L2/R2 Bereich", "A Play/Pause   ◀▶ Track   ▲▼ Volume   X Open app   L2/R2 Section")
+                    } else if (MEDIA_NAV.folder == null) {
+                        trk("A Öffnen   L2/R2 Bereich   L1/R1 Reiter", "A Open   L2/R2 Section   L1/R1 Tabs")
                     } else {
                         trk("A Ansehen   X Teilen   B Zurück   L1/R1 Reiter", "A View   X Share   B Back   L1/R1 Tabs")
                     }
@@ -3946,7 +3959,7 @@ private fun HomeScreen(
                                 )
                             }
                             TAB_MEDIA -> when {
-                                MEDIA_NAV.folder == null -> emptyList()
+                                SubTabs.media == 1 || MEDIA_NAV.folder == null -> emptyList()
                                 MEDIA_NAV.viewing -> listOf(back, KeyEvent.KEYCODE_BUTTON_X to tr("Teilen", "Share"))
                                 else -> listOf(back)
                             }

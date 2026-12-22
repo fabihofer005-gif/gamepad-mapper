@@ -261,6 +261,20 @@
                 android:resource="@xml/paddeck_keyboard" />
         </service>
 
+        <!-- PadDeck: laufende Musik steuern. Alle Benachrichtigungsarten sind abgeschaltet, der Dienst bekommt keine. -->
+        <service
+            android:name="io.github.sds100.keymapper.base.padmapper.MusicAccess"
+            android:exported="true"
+            android:label="@string/paddeck_music"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.notification.disabled_filter_types"
+                android:value="conversations|alerting|silent|ongoing" />
+        </service>
+
         <receiver
             android:name="io.github.sds100.keymapper.base.padmapper.UpdateReceiver"
             android:exported="false" />

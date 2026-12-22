@@ -72,7 +72,7 @@ object Ambient {
     }
 
     private fun level(): Float {
-        if (!on || ducked) return 0f
+        if (!on || ducked || other) return 0f
         val master = (SoundFx.volume / 100f).let { it * it }
         val v = volume / 100f
         return (v * v * master * 0.6f).coerceIn(0f, 1f)
@@ -119,6 +119,15 @@ object Ambient {
         wanted = false
         main.removeCallbacksAndMessages(null)
         fadeTo(0f, 500) { pause() }
+    }
+
+    /** Spotify & Co. laufen: Menümusik schweigt so lange */
+    private var other = false
+
+    fun otherMusic(playing: Boolean) {
+        if (other == playing) return
+        other = playing
+        if (wanted) fadeTo(level(), if (playing) 500 else 1800)
     }
 
     /** Trailer mit Ton läuft – Musik ganz leise */

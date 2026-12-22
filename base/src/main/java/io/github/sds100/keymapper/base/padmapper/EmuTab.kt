@@ -530,6 +530,9 @@ object SubTabs {
     var games by mutableIntStateOf(0)
     var store by mutableIntStateOf(0)
 
+    /** Medien: 0 = Screenshots, 1 = Musik */
+    var media by mutableIntStateOf(0)
+
     /** Social: 0 = News, 1 = Twitch */
     var social by mutableIntStateOf(0)
 

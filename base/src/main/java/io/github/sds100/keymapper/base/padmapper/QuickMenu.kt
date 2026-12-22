@@ -33,11 +33,12 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, MAPPER, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
+    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
             when (it) {
+                Item.MUSIC -> Music.track != null
                 Item.MIC, Item.VIDEO -> Live.on
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
@@ -66,6 +67,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val count get() = items.size + recent.size
 
     fun show(wm: WindowManager) {
+        Music.init(ctx)
         Twitch.init(ctx)
         if (Twitch.loggedIn) Twitch.refresh(ctx)
         val dim = FrameLayout(ctx).apply {
@@ -257,6 +259,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 gm.setSlot(n)
                 SoundFx.move()
             }
+            Item.MUSIC -> {
+                Music.skip(d)
+                later()
+            }
             Item.VOLUME -> {
                 val a = audio ?: return
                 val max = a.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
@@ -278,6 +284,11 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         }
     }
 
+    /** Die Musik-App braucht einen Moment, bis sie den neuen Titel meldet */
+    private fun later() {
+        for (ms in longArrayOf(250L, 900L)) list?.postDelayed({ refresh() }, ms)
+    }
+
     private fun activate(item: Item) {
         SoundFx.confirm()
         when (item) {
@@ -287,6 +298,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
             }
             Item.MAPPER -> gm.toggleMapping()
             Item.PROFILE -> change(item, +1)
+            Item.MUSIC -> {
+                Music.toggle()
+                later()
+            }
             Item.VOLUME -> change(item, +1)
             Item.BRIGHT -> change(item, +1)
             Item.HUD -> gm.setHud(!gm.hudOn())
@@ -339,6 +354,11 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 Item.MAPPING -> tr("Mapping bearbeiten", "Edit mapping") to ""
                 Item.MAPPER -> tr("Mapper in diesem Spiel", "Mapper in this game") to if (gm.mapperOn()) tr("An", "On") else tr("Aus", "Off")
                 Item.PROFILE -> tr("Profil", "Profile") to "◀  P${gm.activeSlot() + 1}  ▶"
+                Item.MUSIC -> {
+                    val t = Music.track
+                    "♪  " + listOfNotNull(t?.title, t?.artist?.ifEmpty { null }).joinToString(" – ").let { if (it.length > 36) it.take(35) + "…" else it } to
+                        if (Music.playing) "◀  ❚❚  ▶" else "◀  ▶❙  ▶"
+                }
                 Item.VOLUME -> {
                     val a = audio
                     val pct = if (a == null) 0 else {

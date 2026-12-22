@@ -41,6 +41,8 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 - Big game art backgrounds, smooth animations, controller navigation everywhere (L1/R1 tabs, L2/R2 sections)
 - Game hub per game: playtime, sessions, last 14 days, what's new, news
 - Control center, trophies, screenshot gallery, standby clock while charging
+- Music control for Spotify, YouTube Music and others – in the launcher, the control center and in game
+- Device overview: battery, temperature, memory, storage and battery use per game
 - Ambient menu music, start sound, rumble feedback
 - Themes (Neon, Retro, Minimal, Forest, Sunset) with matching sounds and music, your own icon and background per game
 - Controller keyboard for every app: type with both sticks and L2/R2, with word suggestions (English and German, fully offline)
@@ -79,7 +81,7 @@ Android only lets apps create touches on screen through an accessibility service
 - take screenshots when you ask for one,
 - switch to the controller keyboard when a controller is connected (if you enabled it).
 
-PadDeck does **not** read the content of other apps' screens, does not store or send what you type (also not with the controller keyboard), and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
+PadDeck does **not** read the content of other apps' screens, does not store or send what you type (also not with the controller keyboard), and has no ads, analytics or tracking. Notification access is optional and only used to see which music is playing: all notification types are switched off for PadDeck, so it receives none (Android 12+). Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
 
 ## Fair play
 
