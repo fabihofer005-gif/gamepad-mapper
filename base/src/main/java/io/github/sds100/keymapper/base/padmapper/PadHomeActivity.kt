@@ -151,6 +151,7 @@ import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.School
@@ -1509,6 +1510,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 choices = Live.QUALITIES.map { "${it.h}p${it.fps}" },
                 choice = LivePrefs.quality(ctx),
                 onChoose = { LivePrefs.setQuality(ctx, it) },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Stream-Titel", "Stream title"),
+                Icons.Rounded.Edit,
+                subtitle = LivePrefs.title(ctx, "", ""),
+                onA = { ctx.startActivity(Intent(ctx, LiveActivity::class.java).putExtra("title", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) },
             ),
             liveSwitch(LivePrefs.MIC, tr("Mikrofon beim Start an", "Microphone on at start"), Icons.Rounded.Mic),
             liveSwitch(LivePrefs.TEST, tr("Als Testlauf starten (niemand sieht zu)", "Start as test run (nobody can watch)"), Icons.Rounded.VisibilityOff),

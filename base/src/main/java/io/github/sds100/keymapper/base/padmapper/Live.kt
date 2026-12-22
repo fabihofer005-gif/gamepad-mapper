@@ -2,7 +2,6 @@ package io.github.sds100.keymapper.base.padmapper
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
@@ -19,9 +18,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
-import android.text.InputFilter
 import android.view.KeyEvent
-import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -47,7 +44,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +54,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -97,6 +102,21 @@ object LivePrefs {
         @Suppress("UNUSED_EXPRESSION")
         ver
         return p(ctx).getInt("quality", 0).coerceIn(0, Live.QUALITIES.size - 1)
+    }
+
+    /** Eigener Titel des Spiels, sonst der allgemeine (pkg leer), sonst ein Vorschlag */
+    fun title(ctx: Context, pkg: String, label: String): String {
+        @Suppress("UNUSED_EXPRESSION")
+        ver
+        fun auto(german: Boolean) = label.ifEmpty { "Mobile Gaming" } + if (german) " mit Controller am Handy" else " with a controller on mobile"
+        // Früher wurde auch der Vorschlag gespeichert; der zählt nicht als eigener Titel
+        val own = p(ctx).getString("title_$pkg", null)?.takeIf { it.isNotBlank() && it != auto(true) && it != auto(false) }
+        return own ?: p(ctx).getString("title_", null)?.takeIf { it.isNotBlank() } ?: auto(!Lang.en)
+    }
+
+    fun setTitle(ctx: Context, pkg: String, t: String) {
+        p(ctx).edit().apply { if (t.isBlank()) remove("title_$pkg") else putString("title_$pkg", t) }.apply()
+        ver++
     }
 
     fun setQuality(ctx: Context, i: Int) {
@@ -397,6 +417,14 @@ class LiveActivity : ComponentActivity() {
     private var label = ""
 
     private var title by mutableStateOf("")
+    private var opened = ""
+
+    /** Nur den Titel ändern, kein neuer Stream */
+    private var titleOnly = false
+    private var typing by mutableStateOf(false)
+    private val rootFocus = FocusRequester()
+    private val fieldFocus = FocusRequester()
+    private var showKeys: () -> Unit = {}
     private var quality by mutableIntStateOf(0)
     private var mic by mutableStateOf(true)
 
@@ -422,8 +450,9 @@ class LiveActivity : ComponentActivity() {
         } catch (_: Exception) {
             ""
         }
-        title = prefs.getString("title_$pkg", null)
-            ?: (label.ifEmpty { "Mobile Gaming" } + " " + tr("mit Controller am Handy", "with a controller on mobile"))
+        titleOnly = intent.getBooleanExtra("title", false)
+        title = LivePrefs.title(this, pkg, label)
+        opened = title
         quality = prefs.getInt("quality", 0).coerceIn(0, Live.QUALITIES.size - 1)
         mic = prefs.getBoolean("mic", true)
         test = prefs.getBoolean("test", true)
@@ -446,7 +475,8 @@ class LiveActivity : ComponentActivity() {
         if (busy || Live.on) return
         busy = true
         msg = null
-        prefs.edit().putString("title_$pkg", title).putInt("quality", quality).putBoolean("mic", mic).putBoolean("test", test).apply()
+        keepTitle()
+        prefs.edit().putInt("quality", quality).putBoolean("mic", mic).putBoolean("test", test).apply()
         lifecycleScope.launch {
             val k = Twitch.streamKey(this@LiveActivity)
             if (k == null) {
@@ -487,28 +517,55 @@ class LiveActivity : ComponentActivity() {
         }
     }
 
-    private fun editTitle() {
-        val input = EditText(this).apply {
-            setText(title)
-            setSelection(text.length)
-            filters = arrayOf(InputFilter.LengthFilter(140))
+    /** Nur der Titel: aus den Einstellungen oder während des Streams */
+    private fun saveTitle() {
+        if (busy) return
+        keepTitle()
+        if (!Live.on || Live.test) {
+            finish()
+            return
         }
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle(tr("Stream-Titel", "Stream title"))
-            .setView(input)
-            .setPositiveButton("OK") { _, _ -> input.text.toString().trim().takeIf { it.isNotEmpty() }?.let { title = it } }
-            .setNegativeButton(tr("Abbrechen", "Cancel"), null)
-            .show()
+        busy = true
+        msg = null
+        lifecycleScope.launch {
+            // Leere Kategorie = die laufende bleibt
+            val ok = Twitch.setChannel(this@LiveActivity, title.trim(), "")
+            busy = false
+            if (ok) {
+                GamepadMode.instance?.notice(tr("Stream-Titel geändert", "Stream title changed"))
+                finish()
+            } else {
+                msg = Twitch.error ?: tr("Twitch hat den Titel nicht angenommen", "Twitch didn't accept the title")
+            }
+        }
+    }
+
+    /** Nur selbst geschriebene Titel merken; leer = wieder der Vorschlag */
+    private fun keepTitle() {
+        title = title.trim()
+        if (title == opened) return
+        LivePrefs.setTitle(this, pkg, title)
+        if (title.isEmpty()) title = LivePrefs.title(this, pkg, label)
+        opened = title
+    }
+
+    private fun edit() {
+        GamepadMode.instance?.keyboardForTyping()
+        try {
+            fieldFocus.requestFocus()
+        } catch (_: Exception) {
+        }
+        showKeys()
     }
 
     private fun act(i: Int, d: Int) {
         if (busy) return
         when (i) {
-            0 -> if (d == 0) editTitle()
+            0 -> if (d == 0) edit()
             1 -> quality = (quality + (if (d < 0) Live.QUALITIES.size - 1 else 1)) % Live.QUALITIES.size
             2 -> mic = !mic
             3 -> test = !test
-            4 -> if (d == 0) start()
+            4 -> if (d == 0) if (titleOnly) saveTitle() else start()
         }
     }
 
@@ -519,9 +576,14 @@ class LiveActivity : ComponentActivity() {
             finish()
             return true
         }
-        if (!Twitch.canStream) {
+        if (!Twitch.canStream && !titleOnly) {
             if (confirm) Twitch.login(this, stream = true) { openTwitch(it) }
             return confirm
+        }
+        // Im Textfeld gehören ◀ ▶ dem Cursor; ▲ ▼ verlassen es
+        if (typing) {
+            if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) return false
+            if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) rootFocus.requestFocus()
         }
         when {
             confirm -> {
@@ -529,11 +591,11 @@ class LiveActivity : ComponentActivity() {
                 act(sel, 0)
             }
             code == KeyEvent.KEYCODE_DPAD_UP -> {
-                sel = (sel + 4) % 5
+                sel = if (titleOnly) 4 - sel else (sel + 4) % 5
                 SoundFx.move()
             }
             code == KeyEvent.KEYCODE_DPAD_DOWN -> {
-                sel = (sel + 1) % 5
+                sel = if (titleOnly) 4 - sel else (sel + 1) % 5
                 SoundFx.move()
             }
             code == KeyEvent.KEYCODE_DPAD_LEFT -> act(sel, -1)
@@ -545,7 +607,9 @@ class LiveActivity : ComponentActivity() {
 
     @Composable
     private fun Panel(accent: Color) {
-        val focus = remember { FocusRequester() }
+        val focus = rootFocus
+        val keys = LocalSoftwareKeyboardController.current
+        showKeys = { keys?.show() }
         LaunchedEffect(Unit) {
             try {
                 focus.requestFocus()
@@ -556,6 +620,7 @@ class LiveActivity : ComponentActivity() {
             Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = 0.72f))
+                .imePadding()
                 .focusRequester(focus)
                 .focusable()
                 .onPreviewKeyEvent { ev -> ev.type == KeyEventType.KeyDown && onKey(ev.nativeKeyEvent.keyCode) },
@@ -570,8 +635,23 @@ class LiveActivity : ComponentActivity() {
                     .verticalScroll(rememberScrollState())
                     .padding(22.dp),
             ) {
-                Text(tr("Live auf Twitch", "Go live on Twitch"), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+                Text(if (titleOnly) tr("Stream-Titel", "Stream title") else tr("Live auf Twitch", "Go live on Twitch"), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.height(6.dp))
+                if (titleOnly) {
+                    Text(
+                        when {
+                            Live.on && !Live.test -> tr("Gilt sofort für den laufenden Stream.", "Applies to the running stream right away.")
+                            pkg.isEmpty() -> tr("Gilt für alle Spiele ohne eigenen Titel. Leer lassen = PadDeck schlägt einen vor.", "Used for all games without their own title. Leave empty and PadDeck suggests one.")
+                            else -> tr("Wird beim nächsten Stream verwendet.", "Used for your next stream.")
+                        },
+                        color = Color.White.copy(alpha = 0.6f), fontSize = 13.sp,
+                    )
+                    TitleField(accent)
+                    Entry(4, if (busy) tr("Einen Moment …", "One moment …") else tr("Speichern", "Save"), "", accent, big = true)
+                    msg?.let { Text(it, color = WarnAmber, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
+                    if (InputMode.touch) CancelText()
+                    return@Column
+                }
                 if (!Twitch.canStream) {
                     LoginPart(accent)
                     return@Column
@@ -596,7 +676,13 @@ class LiveActivity : ComponentActivity() {
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-                Entry(0, tr("Titel", "Title"), title, accent)
+                TitleField(accent)
+                if (test) {
+                    Text(
+                        tr("Beim Testlauf bleibt der Titel auf Twitch unverändert.", "A test run doesn't change the title on Twitch."),
+                        color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 4.dp),
+                    )
+                }
                 Entry(1, tr("Qualität", "Quality"), "◀  " + Live.QUALITIES[quality].label + "  ▶", accent)
                 Entry(2, tr("Mikrofon", "Microphone"), "", accent, sw = mic)
                 Entry(3, tr("Testlauf (niemand sieht zu)", "Test run (nobody can watch)"), "", accent, sw = test)
@@ -611,12 +697,7 @@ class LiveActivity : ComponentActivity() {
                 )
                 msg?.let { Text(it, color = WarnAmber, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
                 if (InputMode.touch) {
-                    Text(
-                        tr("Abbrechen", "Cancel"),
-                        color = Color.White.copy(alpha = 0.8f),
-                        fontSize = 15.sp,
-                        modifier = Modifier.padding(top = 10.dp).clickable { finish() }.padding(horizontal = 14.dp, vertical = 10.dp),
-                    )
+                    CancelText()
                 } else {
                     Text(
                         trk("▲▼ wählen   ◀▶ ändern   A ok   B abbrechen", "▲▼ select   ◀▶ change   A ok   B cancel"),
@@ -627,6 +708,56 @@ class LiveActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    @Composable
+    private fun CancelText() {
+        Text(
+            tr("Abbrechen", "Cancel"),
+            color = Color.White.copy(alpha = 0.8f),
+            fontSize = 15.sp,
+            modifier = Modifier.padding(top = 10.dp).clickable { finish() }.padding(horizontal = 14.dp, vertical = 10.dp),
+        )
+    }
+
+    @Composable
+    private fun TitleField(accent: Color) {
+        val keys = LocalSoftwareKeyboardController.current
+        val on = sel == 0 && !InputMode.touch
+        OutlinedTextField(
+            value = title,
+            onValueChange = { title = it.replace('\n', ' ').take(140) },
+            enabled = !busy,
+            label = { Text(tr("Titel", "Title") + "  ${title.length}/140") },
+            maxLines = 3,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = {
+                keys?.hide()
+                rootFocus.requestFocus()
+                sel = 4
+            }),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                disabledTextColor = Color.White.copy(alpha = 0.6f),
+                focusedBorderColor = accent,
+                unfocusedBorderColor = Color.White.copy(alpha = if (on) 0.9f else 0.3f),
+                focusedLabelColor = Color.White.copy(alpha = 0.8f),
+                unfocusedLabelColor = Color.White.copy(alpha = 0.6f),
+                cursorColor = Color.White,
+            ),
+            modifier = Modifier
+                .padding(top = 6.dp)
+                .fillMaxWidth()
+                .focusRequester(fieldFocus)
+                .onFocusChanged {
+                    if (it.isFocused && !typing) {
+                        sel = 0
+                        GamepadMode.instance?.keyboardForTyping()
+                    }
+                    typing = it.isFocused
+                },
+        )
     }
 
     @Composable

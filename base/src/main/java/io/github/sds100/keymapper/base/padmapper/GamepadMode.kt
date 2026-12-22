@@ -1025,6 +1025,33 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
+    /** Titel ändern, während der Stream läuft */
+    fun editStreamTitle() {
+        releaseAll()
+        try {
+            ctx.startActivity(
+                Intent(ctx, LiveActivity::class.java).putExtra("pkg", currentPkg.orEmpty()).putExtra("title", true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Vor dem Tippen sicherstellen, dass nicht noch die stumme Spiel-Tastatur aktiv ist */
+    fun keyboardForTyping() {
+        if (Build.VERSION.SDK_INT < 30) return
+        KeyboardSwitch.apply(svc)
+        try {
+            val cur = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+            if (!isOurIme(cur)) return
+            val normal = ctx.getSharedPreferences("padmapper_ime", Context.MODE_PRIVATE).getString("normal", null)
+                ?: svc.getSystemService(InputMethodManager::class.java)
+                    ?.enabledInputMethodList?.firstOrNull { it.packageName != svc.packageName }?.id
+            if (normal != null) svc.softKeyboardController.switchToInputMethod(normal)
+        } catch (_: Exception) {
+        }
+    }
+
     /** Immer sichtbar, solange gestreamt wird – auch außerhalb des Spiels */
     private fun updateLive(show: Boolean) {
         val w = wm ?: return

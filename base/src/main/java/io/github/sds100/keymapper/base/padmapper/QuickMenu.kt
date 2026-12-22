@@ -33,7 +33,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, PLAYLIST, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
+    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, PLAYLIST, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, TITLE, MIC, VIDEO, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
@@ -41,6 +41,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 Item.MUSIC -> Music.track != null
                 Item.PLAYLIST -> Playlists.items.isNotEmpty() && Music.allowed(ctx)
                 Item.MIC, Item.VIDEO -> Live.on
+                Item.TITLE -> Live.on && !Live.test
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
                 else -> true
@@ -343,6 +344,10 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 }
                 else -> askEnd = true
             }
+            Item.TITLE -> {
+                onClose()
+                gm.editStreamTitle()
+            }
             Item.MIC -> Live.toggleMic()
             Item.VIDEO -> Live.toggleHidden(ctx, gm.inGameNow())
             Item.HOME -> {
@@ -404,6 +409,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                     askEnd -> (if (touch) tr("Nochmal tippen: Stream beenden", "Tap again: end stream") else trk("Nochmal A: Stream beenden", "Press A again: end stream")) to ""
                     else -> tr("Stream beenden", "End stream") to "🔴"
                 }
+                Item.TITLE -> tr("Stream-Titel ändern", "Change stream title") to "✎"
                 Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")
                 Item.VIDEO -> tr("Bild im Stream", "Video in stream") to if (Live.hidden) tr("Aus (Pause)", "Off (break)") else tr("An", "On")
                 Item.HOME -> tr("Zurück zu PadDeck", "Back to PadDeck") to ""
