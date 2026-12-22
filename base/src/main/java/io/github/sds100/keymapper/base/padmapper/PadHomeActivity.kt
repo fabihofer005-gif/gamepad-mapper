@@ -227,7 +227,13 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(Notify.EXTRA_BELL, false)) PadHomeBus.bell.value = true
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (savedInstanceState == null && intent.getBooleanExtra(Notify.EXTRA_BELL, false)) PadHomeBus.bell.value = true
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
@@ -335,6 +341,7 @@ class PadHomeActivity : ComponentActivity() {
         resumeTick++
         EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
+        lifecycleScope.launch { NewsFeed.refresh(this@PadHomeActivity) }
         lifecycleScope.launch { GameUpdates.refresh(this@PadHomeActivity) }
     }
 
@@ -859,43 +866,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var gmBright by remember { mutableIntStateOf(GameMode.brightness(ctx)) }
     val updData = GameUpdates.data.value
     val news = remember(newsManual, games, updData, Lang.en, update) {
-        listOfNotNull(
-            update?.let { u ->
-                NewsItem(
-                    "upd-km-${u.number}",
-                    u.date,
-                    "Update verfügbar: KM-${u.number}",
-                    "Neue PadMapper-Version. Mit A oder Tippen herunterladen und installieren.",
-                    "Update available: KM-${u.number}",
-                    "New PadMapper version. Press A or tap to download and install.",
-                    link = u.url,
-                )
-            },
-        ) + (
-            // Updates deiner installierten Spiele (letzte 30 Tage)
-            newsManual + games.mapNotNull { g ->
-                val i = GameUpdates.infoFor(g.pkg) ?: return@mapNotNull null
-                val d = i.date
-                if (d.length < 10) return@mapNotNull null
-                val age = try {
-                    (System.currentTimeMillis() - java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(d.take(10))!!.time) / 86_400_000L
-                } catch (_: Exception) {
-                    999L
-                }
-                if (age > 30) return@mapNotNull null
-                val ver = if (i.version.isNotBlank() && i.version.length <= 16) " · v${i.version}" else ""
-                val txt = i.text.take(140).let { if (i.text.length > 140) "$it …" else it }
-                NewsItem(
-                    "gupd-${g.pkg}-${i.version}",
-                    d,
-                    "Update: ${g.label}$ver",
-                    txt.ifBlank { "Neue Version im Play Store." },
-                    "Update: ${g.label}$ver",
-                    txt.ifBlank { "New version on Google Play." },
-                    link = storeUrl(g.pkg),
-                )
-            }
-            ).sortedByDescending { it.date }
+        Bell.items(update, newsManual, games.map { it.pkg to it.label })
     }
     val accent = ui.accentColor()
 
@@ -913,6 +884,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     updateUi(UiPrefs.load(ctx))
                 }
             }
+        }
+    }
+
+    var notifyOn by remember(tick) { mutableStateOf(Notify.enabled(ctx)) }
+    val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) {
+            Notify.setEnabled(ctx, true)
+            notifyOn = Notify.enabled(ctx)
+        } else {
+            // Schon früher abgelehnt: Android fragt nicht mehr, dann direkt die Einstellung öffnen
+            Notify.openSettings(ctx)
         }
     }
 
@@ -1365,6 +1347,23 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             },
             SRow(
                 RowKind.SWITCH,
+                tr("Benachrichtigung bei Updates und News", "Notify about updates and news"),
+                Icons.Rounded.Notifications,
+                checked = notifyOn,
+                onA = {
+                    when {
+                        notifyOn -> Notify.setEnabled(ctx, false)
+                        Notify.needsPermission(ctx) -> askNotify.launch("android.permission.POST_NOTIFICATIONS")
+                        else -> {
+                            Notify.setEnabled(ctx, true)
+                            if (!Notify.allowed(ctx)) Notify.openSettings(ctx)
+                        }
+                    }
+                    notifyOn = Notify.enabled(ctx)
+                },
+            ),
+            SRow(
+                RowKind.SWITCH,
                 tr("Öffnen, wenn Controller verbunden wird", "Open when a controller connects"),
                 Icons.Rounded.SportsEsports,
                 checked = autoOpen,
@@ -1637,7 +1636,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun openNews() {
         SoundFx.confirm()
         newsOpen = true
+        Notify.cancel(ctx)
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
+    }
+
+    // Auf eine Benachrichtigung getippt: Glocke öffnen, sobald das Menü da ist
+    LaunchedEffect(PadHomeBus.bell.value, booting) {
+        if (PadHomeBus.bell.value && !booting) {
+            PadHomeBus.bell.value = false
+            if (!newsOpen) openNews()
+        }
     }
 
     BackHandler(enabled = !booting && (TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {

@@ -179,7 +179,7 @@ class LiveService : Service(), ConnectChecker {
         getSystemService(NotificationManager::class.java)
             ?.createNotificationChannel(NotificationChannel(CHANNEL, "Live-Stream", NotificationManager.IMPORTANCE_LOW))
         val note = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(android.R.drawable.presence_video_online)
+            .setSmallIcon(io.github.sds100.keymapper.base.R.drawable.ic_padmapper_note)
             .setContentTitle(tr("PadMapper streamt auf Twitch", "PadMapper is streaming to Twitch"))
             .setOngoing(true)
             .build()

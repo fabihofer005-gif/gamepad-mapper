@@ -29,7 +29,8 @@ object NewsFeed {
         "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/main/news/news.json"
 
     val items = mutableStateOf<List<NewsItem>>(emptyList())
-    private var fetched = false
+    /** Die App läuft dauerhaft: höchstens stündlich neu laden statt nur einmal pro Start */
+    private var fetchedAt = 0L
 
     private fun cache(ctx: Context) = File(ctx.filesDir, "news.json")
 
@@ -56,14 +57,14 @@ object NewsFeed {
             if (f.exists() && items.value.isEmpty()) items.value = parse(f.readText())
         } catch (_: Exception) {
         }
-        if (fetched) return@withContext
+        if (System.currentTimeMillis() - fetchedAt < 3_600_000L) return@withContext
         try {
             val raw = NetGuard.getText(REMOTE)
             val list = parse(raw)
             if (list.isNotEmpty()) {
                 items.value = list
                 cache(ctx).writeText(raw)
-                fetched = true
+                fetchedAt = System.currentTimeMillis()
             }
         } catch (_: Exception) {
         }

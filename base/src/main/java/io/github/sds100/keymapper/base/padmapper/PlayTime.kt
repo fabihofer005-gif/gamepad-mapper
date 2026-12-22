@@ -283,6 +283,7 @@ object PlayTime {
 /** Ereignisse vom Dienst an die Oberfläche (Home-Taste im Menü → Kontrollzentrum) */
 object PadHomeBus {
     val home = androidx.compose.runtime.mutableIntStateOf(0)
+    val bell = androidx.compose.runtime.mutableStateOf(false)
 }
 
 object PadHomeVisible {

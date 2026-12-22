@@ -1,0 +1,203 @@
+package io.github.sds100.keymapper.base.padmapper
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.SystemClock
+import android.provider.Settings
+import androidx.core.app.NotificationCompat
+import io.github.sds100.keymapper.base.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Locale
+
+/** Einträge der Glocke: PadMapper-Update, eigene Meldungen, Updates installierter Spiele */
+object Bell {
+    private fun day(d: String): Long? = try {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(d.take(10))?.time
+    } catch (_: Exception) {
+        null
+    }
+
+    fun items(update: UpdateCheck.Update?, manual: List<NewsItem>, games: List<Pair<String, String>>): List<NewsItem> =
+        listOfNotNull(
+            update?.let { u ->
+                NewsItem(
+                    "upd-km-${u.number}",
+                    u.date,
+                    "Update verfügbar: KM-${u.number}",
+                    "Neue PadMapper-Version. Mit A oder Tippen herunterladen und installieren.",
+                    "Update available: KM-${u.number}",
+                    "New PadMapper version. Press A or tap to download and install.",
+                    link = u.url,
+                )
+            },
+        ) + (
+            // Updates deiner installierten Spiele (letzte 30 Tage)
+            manual + games.mapNotNull { (pkg, label) ->
+                val i = GameUpdates.infoFor(pkg) ?: return@mapNotNull null
+                val t = day(i.date) ?: return@mapNotNull null
+                if ((System.currentTimeMillis() - t) / 86_400_000L > 30) return@mapNotNull null
+                val ver = if (i.version.isNotBlank() && i.version.length <= 16) " · v${i.version}" else ""
+                val txt = i.text.take(140).let { if (i.text.length > 140) "$it …" else it }
+                NewsItem(
+                    "gupd-$pkg-${i.version}",
+                    i.date,
+                    "Update: $label$ver",
+                    txt.ifBlank { "Neue Version im Play Store." },
+                    "Update: $label$ver",
+                    txt.ifBlank { "New version on Google Play." },
+                    link = "https://play.google.com/store/apps/details?id=$pkg",
+                )
+            }
+            ).sortedByDescending { it.date }
+
+    /** Spiel wurde seit dem Erscheinen des Updates noch nicht aktualisiert */
+    fun pending(ctx: Context, pkg: String): Boolean {
+        val t = day(GameUpdates.infoFor(pkg)?.date ?: return false) ?: return false
+        return try {
+            ctx.packageManager.getPackageInfo(pkg, 0).lastUpdateTime < t
+        } catch (_: Exception) {
+            false
+        }
+    }
+}
+
+/**
+ * Android-Benachrichtigung, wenn in der Glocke etwas Neues steht. Geprüft wird alle paar Stunden,
+ * solange die Bedienungshilfe läuft; nie mitten im Spiel und nur einmal pro Eintrag.
+ */
+object Notify {
+    private const val CHANNEL = "padmapper_bell"
+    private const val ID = 7300
+    private const val EVERY = 3 * 3_600_000L
+    const val EXTRA_BELL = "bell"
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var next = 0L
+    private var busy = false
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("notify", Context.MODE_PRIVATE)
+    fun enabled(ctx: Context) = prefs(ctx).getBoolean("on", false) && allowed(ctx)
+
+    fun setEnabled(ctx: Context, on: Boolean) {
+        prefs(ctx).edit().putBoolean("on", on).apply()
+        // Beim Einschalten nur merken, was schon da ist – gemeldet wird erst, was danach kommt
+        if (on) {
+            prefs(ctx).edit().remove("seen").apply()
+            next = 0L
+        } else {
+            cancel(ctx)
+        }
+    }
+
+    fun needsPermission(ctx: Context) = Build.VERSION.SDK_INT >= 33 &&
+        ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+
+    fun allowed(ctx: Context) = try {
+        !needsPermission(ctx) && ctx.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+    } catch (_: Exception) {
+        false
+    }
+
+    fun openSettings(ctx: Context) {
+        try {
+            ctx.startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    fun cancel(ctx: Context) {
+        try {
+            ctx.getSystemService(NotificationManager::class.java)?.cancel(ID)
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Vom Dienst regelmäßig aufgerufen */
+    fun tick(ctx: Context, playing: Boolean) {
+        val now = SystemClock.elapsedRealtime()
+        if (playing || busy || now < next || !enabled(ctx)) return
+        busy = true
+        val app = ctx.applicationContext
+        scope.launch {
+            try {
+                check(app)
+                next = SystemClock.elapsedRealtime() + EVERY
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                next = SystemClock.elapsedRealtime() + EVERY / 6
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    private suspend fun check(ctx: Context) {
+        UpdateCheck.check(ctx)
+        NewsFeed.refresh(ctx)
+        GameUpdates.refresh(ctx)
+        val games = withContext(Dispatchers.Default) {
+            val pm = ctx.packageManager
+            GameLibrary.games(ctx).mapNotNull { pkg ->
+                try {
+                    pkg to pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+                } catch (_: Exception) {
+                    null
+                }
+            }
+        }
+        val all = Bell.items(UpdateCheck.available.value, NewsFeed.items.value, games)
+        val done = games.filter { !Bell.pending(ctx, it.first) }.map { "gupd-${it.first}-" }
+        val seen = prefs(ctx).getStringSet("seen", null)
+        // Alte Kennungen behalten, damit nichts doppelt kommt, wenn eine Quelle kurz fehlt
+        prefs(ctx).edit().putStringSet("seen", ((seen ?: emptySet()) + all.map { it.id }).toList().takeLast(400).toSet()).apply()
+        if (seen == null || PadHomeVisible.now) return
+        val fresh = all.filter { n -> n.id !in seen && done.none { n.id.startsWith(it) } }
+        if (fresh.isNotEmpty()) show(ctx, fresh)
+    }
+
+    private fun show(ctx: Context, items: List<NewsItem>) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL, tr("Neuigkeiten & Updates", "News & updates"), NotificationManager.IMPORTANCE_DEFAULT),
+        )
+        val open = PendingIntent.getActivity(
+            ctx, 1,
+            Intent(ctx, PadHomeActivity::class.java).putExtra(EXTRA_BELL, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val b = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.drawable.ic_padmapper_note)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+        if (items.size == 1) {
+            b.setContentTitle(items[0].title()).setContentText(items[0].text())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(items[0].text()))
+        } else {
+            val style = NotificationCompat.InboxStyle()
+            items.take(6).forEach { style.addLine(it.title()) }
+            b.setContentTitle(tr("${items.size} Neuigkeiten", "${items.size} new updates"))
+                .setContentText(items.joinToString(", ") { it.title() })
+                .setStyle(style)
+        }
+        try {
+            nm.notify(ID, b.build())
+        } catch (_: SecurityException) {
+        }
+    }
+}
