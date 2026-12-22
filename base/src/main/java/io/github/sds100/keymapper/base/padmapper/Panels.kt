@@ -41,6 +41,9 @@ abstract class Panel {
     /** Sticks und analoge Trigger; true = verarbeitet */
     open fun motion(e: MotionEvent): Boolean = false
 
+    /** Zurück aus einer anderen App (z. B. den Android-Einstellungen) */
+    open fun resumed() {}
+
     /** Beim Schließen (auch über die Zurück-Geste) */
     open fun closed() {}
 

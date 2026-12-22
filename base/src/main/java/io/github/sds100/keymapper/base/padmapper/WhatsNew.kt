@@ -29,6 +29,12 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(3, "Themes", "Themes", "Neon, Retro, Minimal, Wald und Sonnenuntergang: Farben, Hintergrund, Klicks und Musik passen zusammen. Einstellungen → Aussehen.", "Neon, Retro, Minimal, Forest and Sunset: matching colours, background, clicks and music. Settings → Appearance."),
+        Note(3, "Monatsrückblick", "Monthly recap", "Dein Monat als Bild zum Teilen: Profil öffnen und Y drücken.", "Your month as a picture to share: open your profile and press Y."),
+        Note(3, "Was soll ich spielen?", "What should I play?", "Linken Stick drücken (L3) und überraschen lassen.", "Press the left stick (L3) and be surprised."),
+        Note(3, "Wunschliste", "Wishlist", "Im Store Y drücken. Neuigkeiten zu diesen Spielen landen in der Glocke.", "Press Y in the store. News about these games shows up in the bell."),
+        Note(3, "Eigene Bilder", "Your own images", "Symbol und Hintergrund pro Spiel selbst wählen: X auf dem Spiel.", "Pick the icon and background for each game: press X on the game."),
+        Note(3, "Spiele aufräumen und Schlaf-Timer", "Clean up games and sleep timer", "Speicherfresser finden unter Gerät, Twitch und Musik automatisch ausschalten unter Töne.", "Find storage hogs under Device, stop Twitch and music automatically under Sounds."),
         Note(2, "Controller-Tastatur", "Controller keyboard", "Tippen mit beiden Sticks und L2/R2, mit Wortvorschlägen – in jeder App. Einmal aktivieren: Einstellungen → Einrichtung.", "Type with both sticks and L2/R2, with word suggestions – in any app. Enable once: Settings → Setup."),
         Note(2, "Suche über alles", "Search everything", "Rechten Stick drücken (R3) oder auf die Lupe tippen: Spiele, Store, ROMs und Einstellungen.", "Press the right stick (R3) or tap the magnifier: games, store, ROMs and settings."),
         Note(1, "Updates direkt in der App", "Updates inside the app", "Neue Versionen lädt und installiert PadDeck jetzt selbst – aus der Glocke oder den Einstellungen.", "PadDeck now downloads and installs new versions itself – from the bell or the settings."),

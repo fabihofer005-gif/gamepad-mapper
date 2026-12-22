@@ -97,6 +97,23 @@ object Media {
         }
     }
 
+    /** Selbst gezeichnetes Bild (Rückblick) in die Galerie legen; die Adresse lässt sich teilen */
+    fun savePicture(ctx: Context, bmp: Bitmap, title: String): Uri? {
+        val cr = ctx.contentResolver
+        val cv = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, title + " " + SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).format(Date()) + ".png")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PadMapper")
+        }
+        return try {
+            val uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: return null
+            cr.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            uri
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     private fun remember(ctx: Context, s: Shot) {
         val arr = try {
             JSONArray(prefs(ctx).getString("shots", "[]"))

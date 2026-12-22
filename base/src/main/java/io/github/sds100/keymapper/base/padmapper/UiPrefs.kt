@@ -16,6 +16,8 @@ data class UiPrefs(
     val lastNews: String = "",
     /** 0 = Querformat (Standard), 1 = Automatisch, 2 = Hochformat */
     val orientation: Int = 0,
+    /** Look aus [Themes] */
+    val theme: Int = 0,
 ) {
     fun orientationFlag(): Int = when (orientation) {
         1 -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
@@ -48,6 +50,8 @@ data class UiPrefs(
             "Lichtpunkte" to "Particles",
             "Ruhig" to "Calm",
             "Aus" to "Off",
+            "Neon-Gitter" to "Neon grid",
+            "Pixel" to "Pixels",
         )
 
         private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
@@ -65,6 +69,7 @@ data class UiPrefs(
                 avatarVersion = if (f.exists()) f.lastModified() else 0L,
                 lastNews = p.getString("lastNews", "") ?: "",
                 orientation = p.getInt("orientation", 0).coerceIn(0, 2),
+                theme = p.getInt("theme", 0),
             )
         }
 
@@ -75,6 +80,7 @@ data class UiPrefs(
                 .putString("name", u.name)
                 .putString("lastNews", u.lastNews)
                 .putInt("orientation", u.orientation)
+                .putInt("theme", u.theme)
                 .apply()
         }
 

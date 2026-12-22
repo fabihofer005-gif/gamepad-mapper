@@ -60,6 +60,33 @@ object GameLibrary {
         prefs(ctx).edit().putStringSet("mapper_off", if (off) s + pkg else s - pkg).apply()
     }
 
+    // ---------- Wunschliste (Store) ----------
+
+    /** Zum Neuzeichnen, wenn sich die Wunschliste ändert */
+    val wishVersion = androidx.compose.runtime.mutableIntStateOf(0)
+
+    fun wishes(ctx: Context): List<CatalogGame> = try {
+        val a = org.json.JSONArray(prefs(ctx).getString("wishes", "[]"))
+        (0 until a.length()).mapNotNull { i ->
+            val o = a.getJSONObject(i)
+            CatalogGame(o.getString("p"), o.optString("n"), o.optString("i"), o.optString("g")).takeIf { NetGuard.validPackage(it.pkg) }
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
+    /** true = steht jetzt drauf */
+    fun toggleWish(ctx: Context, g: CatalogGame): Boolean {
+        val old = wishes(ctx)
+        val on = old.none { it.pkg == g.pkg }
+        val new = if (on) listOf(g) + old else old.filter { it.pkg != g.pkg }
+        val a = org.json.JSONArray()
+        new.take(60).forEach { a.put(org.json.JSONObject().put("p", it.pkg).put("n", it.name).put("i", it.icon).put("g", it.genre)) }
+        prefs(ctx).edit().putString("wishes", a.toString()).apply()
+        wishVersion.intValue++
+        return on
+    }
+
     fun collectionOf(ctx: Context, pkg: String): String? = prefs(ctx).getString("col_$pkg", null)
 
     fun setCollection(ctx: Context, pkg: String, name: String?) {

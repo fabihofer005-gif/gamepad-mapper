@@ -261,6 +261,7 @@ fun GameOptions(
     icon: ImageBitmap,
     accent: Color,
     onNewCollection: () -> Unit,
+    onPickArt: (Boolean) -> Unit,
     onRemove: () -> Unit,
     onChanged: () -> Unit,
     onClose: () -> Unit,
@@ -383,6 +384,18 @@ fun GameOptions(
                 },
             )
         }
+        add(Opt(tr("Eigenes Symbol wählen …", "Choose your own icon …"), false) { onPickArt(false) })
+        add(Opt(tr("Eigenen Hintergrund wählen …", "Choose your own background …"), false) { onPickArt(true) })
+        if (CustomArt.has(ctx, pkg)) {
+            add(
+                Opt(tr("Eigene Bilder entfernen", "Remove your own images"), false) {
+                    CustomArt.reset(ctx, pkg)
+                    sel = 0
+                    ver++
+                    onChanged()
+                },
+            )
+        }
         add(Opt(tr("+ Neue Sammlung …", "+ New collection …"), false) { onNewCollection() })
         add(Opt(tr("Aus der Liste entfernen", "Remove from list"), false) { onRemove() })
     }
@@ -497,7 +510,7 @@ fun GameOptions(
 // =====================================================================
 
 @Composable
-fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onClose: () -> Unit) {
+fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onRecap: () -> Unit, onClose: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val week = remember { PlayTime.week(ctx) }
     val labels = remember {
@@ -531,6 +544,16 @@ fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onClose: 
                     fontSize = 16.sp,
                     modifier = Modifier.weight(1f),
                 )
+                Box(
+                    Modifier
+                        .padding(end = 8.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.15f))
+                        .clickable(onClick = onRecap)
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                ) {
+                    Text(trk("Y  Monatsrückblick", "Y  Monthly recap"), color = Color.White, fontSize = 13.sp)
+                }
                 Box(
                     Modifier
                         .clip(CircleShape)

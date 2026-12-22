@@ -40,6 +40,7 @@ object Ambient {
         val p = ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
         on = p.getBoolean("ambient", true)
         volume = p.getInt("ambientVol", 35)
+        tone = p.getInt("tone", 0)
         // im Hintergrund vorbereiten, damit es nach dem Startklang sofort da ist
         if (pcm == null) Thread { synchronized(this) { if (pcm == null) pcm = make() } }.start()
     }
@@ -51,6 +52,23 @@ object Ambient {
             .putBoolean("ambient", on).putInt("ambientVol", volume).apply()
         if (on && wanted) start(0) else if (!on) fadeTo(0f, 400) { pause() }
         if (on) fadeTo(level(), 300)
+    }
+
+    /** Klangwelt der Menümusik (siehe [Themes]) */
+    private var tone = 0
+
+    fun setTone(ctx: Context, t: Int) {
+        if (t == tone) return
+        tone = t
+        fadeTo(0f, 350) {
+            try {
+                track?.release()
+            } catch (_: Exception) {
+            }
+            track = null
+            synchronized(this) { pcm = null }
+            if (wanted) start(100L, 1800L)
+        }
     }
 
     private fun level(): Float {
@@ -168,12 +186,29 @@ object Ambient {
         val l = DoubleArray(n)
         val r = DoubleArray(n)
         // Erster Akkord = exakt der Akkord des Startklangs (A-Moll add9), damit er nahtlos weiterklingt
-        val chords = listOf(
+        val classic = listOf(
             listOf(110.0, 164.81, 220.0, 246.94, 329.63), // Am add9 (wie Startklang)
             listOf(87.31, 130.81, 164.81, 220.0, 329.63), // Fmaj7
             listOf(130.81, 196.0, 246.94, 329.63, 392.0), // Cmaj7
             listOf(98.0, 146.83, 246.94, 329.63, 293.66), // G6
         )
+        val chords = when (tone) {
+            Themes.TONE_NEON -> listOf(
+                listOf(87.31, 174.61, 207.65, 261.63, 349.23), // Fm
+                listOf(69.30, 138.59, 174.61, 207.65, 277.18), // Des
+                listOf(103.83, 155.56, 207.65, 261.63, 311.13), // As
+                listOf(77.78, 155.56, 196.0, 233.08, 311.13), // Es
+            )
+            Themes.TONE_SOFT -> listOf(
+                listOf(73.42, 146.83, 220.0, 277.18, 369.99), // Dmaj7
+                listOf(98.0, 146.83, 196.0, 246.94, 369.99), // Gmaj7
+                listOf(82.41, 164.81, 246.94, 293.66, 392.0), // Em7
+                listOf(110.0, 164.81, 220.0, 277.18, 329.63), // A
+            )
+            else -> classic
+        }
+        // Retro: die Fläche nur leise, dafür ein ruhiges Arpeggio obendrauf
+        val padGain = if (tone == Themes.TONE_RETRO) 0.35 else 1.0
         val segN = n / chords.size
         // Fenster cos² über ±1 Segment (gemeinsame Tabelle) – Summe der Akkorde bleibt gleich laut
         val win = DoubleArray(2 * segN) { j -> cos(PI * (j - segN).toDouble() / (2 * segN)).let { it * it } }
@@ -181,7 +216,7 @@ object Ambient {
             // Akkord ci hat seine Mitte bei ci * Segment → bei t = 0 klingt nur der Startakkord
             val center = ci * segN
             for ((vi, f0) in ch.withIndex()) {
-                val amp = if (vi == 0) 0.9 else 0.55 / (1 + vi * 0.15)
+                val amp = padGain * (if (vi == 0) 0.9 else 0.55 / (1 + vi * 0.15))
                 val voices = listOf(fit(f0 - 0.25) to 1.0, fit(f0 + 0.25) to 1.0, fit(f0 * 2) to 0.18)
                 for ((vf, va) in voices) {
                     val w = 2 * PI * vf / RATE
@@ -204,8 +239,34 @@ object Ambient {
                 }
             }
         }
+        if (tone == Themes.TONE_RETRO || tone == Themes.TONE_NEON) {
+            val steps = if (tone == Themes.TONE_RETRO) 12 else 8
+            val stepN = segN / steps
+            val order = intArrayOf(1, 2, 3, 4, 3, 2)
+            for (ci in chords.indices) for (s in 0 until steps) {
+                val f = if (tone == Themes.TONE_RETRO) fit(chords[ci][order[s % order.size]] * 2) else fit(chords[ci][0])
+                val len = if (tone == Themes.TONE_RETRO) 0.55 else 0.5
+                val pan = if (tone == Themes.TONE_NEON) 0.5 else if (s % 2 == 0) 0.38 else 0.62
+                val s0 = ci * segN + s * stepN
+                for (j in 0 until (RATE * len).toInt()) {
+                    val d = j.toDouble() / RATE
+                    val env = (d / 0.006).coerceAtMost(1.0) * exp(-d / (len / 4)) * (1 - d / len)
+                    val x = 2 * PI * f * d
+                    // weiche Dreieckswelle bzw. runder Bass
+                    val v = if (tone == Themes.TONE_RETRO) 0.5 * env * (sin(x) - sin(3 * x) / 9 + sin(5 * x) / 25) else 0.8 * env * (sin(x) + 0.3 * sin(2 * x))
+                    val i = (s0 + j) % n
+                    l[i] += v * (1 - pan) * 2
+                    r[i] += v * pan * 2
+                }
+            }
+        }
         // Glöckchen (Nachklang läuft über den Schleifenrand weiter)
-        val bells = listOf(3.4 to 659.25, 7.9 to 880.0, 12.4 to 783.99, 16.6 to 987.77)
+        val bells = when (tone) {
+            Themes.TONE_RETRO -> emptyList()
+            Themes.TONE_NEON -> listOf(3.4 to 523.25, 7.9 to 830.61, 12.4 to 622.25)
+            Themes.TONE_SOFT -> listOf(2.0 to 739.99, 5.2 to 880.0, 7.4 to 987.77, 11.0 to 783.99, 13.1 to 1174.66, 16.4 to 880.0)
+            else -> listOf(3.4 to 659.25, 7.9 to 880.0, 12.4 to 783.99, 16.6 to 987.77)
+        }
         val bellN = (RATE * 6.0).toInt()
         for ((at, f0) in bells) {
             val w = 2 * PI * fit(f0) / RATE

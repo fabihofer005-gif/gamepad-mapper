@@ -99,7 +99,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.NewReleases
@@ -351,6 +353,7 @@ class PadHomeActivity : ComponentActivity() {
         resumeTick++
         PadStyle.refresh(this)
         Updater.onResume(this)
+        Panels.top?.resumed()
         EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
         lifecycleScope.launch { NewsFeed.refresh(this@PadHomeActivity) }
@@ -612,7 +615,7 @@ private fun loadGames(ctx: Context, filter: String = ""): List<GameEntry> {
         try {
             val ai = pm.getApplicationInfo(pkg, 0)
             val label = pm.getApplicationLabel(ai).toString()
-            val bmp = pm.getApplicationIcon(pkg).toBitmap(192, 192)
+            val bmp = CustomArt.load(ctx, pkg, false) ?: pm.getApplicationIcon(pkg).toBitmap(192, 192)
             GameEntry(pkg, label, bmp.asImageBitmap(), dominantColor(bmp), GameLibrary.isFav(ctx, pkg))
         } catch (_: Exception) {
             null
@@ -868,7 +871,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var storeTileRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     var ctrlVer by remember { mutableIntStateOf(0) }
     var avatar by remember { mutableStateOf(loadAvatar(ctx)) }
-    val sections by StoreCatalog.sections
+    val catalog by StoreCatalog.sections
+    // Wunschliste steht als eigene Reihe ganz oben im Store
+    val wishVer = GameLibrary.wishVersion.intValue
+    val wishes = remember(wishVer) { GameLibrary.wishes(ctx) }
+    val sections = remember(catalog, wishes) {
+        (if (wishes.isEmpty()) emptyList() else listOf(CatalogSection("Wunschliste", "Wishlist", wishes))) + catalog
+    }
     val newsManual by NewsFeed.items
     val hubVideos by NewsHub.videos
     val hubArticles by NewsHub.articles
@@ -885,8 +894,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val updData = GameUpdates.data.value
     val bellGone = Bell.removed(ctx)
     val bellLive = Bell.live(ctx)
-    val news = remember(newsManual, games, updData, Lang.en, update, bellGone, bellLive.map { it.id + it.text() }) {
-        Bell.items(update, newsManual, games.map { it.pkg to it.label }, bellLive).filter { it.id !in bellGone }
+    val recapNews = remember(tick, Lang.en) { Recap.bell(ctx) }
+    val news = remember(newsManual, games, updData, Lang.en, update, bellGone, bellLive.map { it.id + it.text() }, wishes, hubArticles, hubVideos, recapNews) {
+        val wishOnly = wishes.filter { w -> games.none { it.pkg == w.pkg } }
+        Bell.items(
+            update,
+            newsManual + Bell.wishNews(wishOnly) + listOfNotNull(recapNews),
+            games.map { it.pkg to it.label } + wishOnly.map { it.pkg to it.name },
+            bellLive,
+        ).filter { it.id !in bellGone }
     }
     var bellSel by remember { mutableIntStateOf(0) }
     var bellAsk by remember { mutableStateOf(false) }
@@ -895,6 +911,25 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun updateUi(n: UiPrefs) {
         ui = n
         UiPrefs.save(ctx, n)
+    }
+
+    // Eigenes Symbol oder Hintergrund für ein Spiel
+    var suggestAsk by remember { mutableIntStateOf(0) }
+    var artFor by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
+    val pickArt = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val a = artFor
+        artFor = null
+        if (uri != null && a != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { CustomArt.save(ctx, a.first, a.second, uri) }
+                if (ok) {
+                    if (a.second) HeroArt.load(ctx, a.first)
+                    refresh++
+                } else {
+                    Toast.makeText(ctx, tr("Bild konnte nicht geladen werden", "Couldn't load the image"), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 
     val pickAvatar = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -1049,6 +1084,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         SessionStats.ready = null
     }
     LaunchedEffect(tick) { AutoBackup.runIfDue(ctx) }
+    // Wunschliste: Neuigkeiten aus dem Play Store holen (höchstens einmal am Tag pro Spiel)
+    LaunchedEffect(tick, wishes) { wishes.take(30).forEach { GameUpdates.ensure(ctx, it.pkg) } }
+    LaunchedEffect(SleepTimer.fired) { if (SleepTimer.fired > 0) actions.twitch.close(false) }
 
     // Einrichtung / Controller laufend prüfen (beim Start öfter)
     LaunchedEffect(booting) {
@@ -1061,7 +1099,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val addIndex = games.size // letzte Kachel = "Spiel hinzufügen"
     val current = games.getOrNull(selected)
     val bgColor = when {
-        booting -> BootBlue
+        booting -> Themes.boot(ui, BootBlue)
         tab == TAB_GAMES && SubTabs.games == 1 -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
         tab == TAB_MEDIA -> Color(0xFF14202A)
@@ -1107,6 +1145,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 Icons.Rounded.Photo,
                 subtitle = if (avatar != null) tr("Gesetzt – zum Ändern öffnen", "Set – open to change") else tr("Bild aus der Galerie wählen", "Pick an image from your gallery"),
                 onA = { pickAvatar.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Monatsrückblick", "Monthly recap"),
+                Icons.Rounded.Insights,
+                onA = { Panels.open(RecapPanel(ctx, ui.name)) },
             ),
             SRow(RowKind.HEADER, tr("Einrichtung", "Setup")),
             SRow(
@@ -1263,7 +1307,23 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     Ambient.set(ctx, ambientOn, ambientVol)
                 },
             ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Schlaf-Timer", "Sleep timer") + if (SleepTimer.minutes > 0) tr(" (noch ${SleepTimer.left()} Min)", " (${SleepTimer.left()} min left)") else "",
+                Icons.Rounded.Bedtime,
+                choices = SleepTimer.STEPS.map { if (it == 0) tr("Aus", "Off") else "$it Min" },
+                choice = SleepTimer.STEPS.indexOf(SleepTimer.minutes).coerceAtLeast(0),
+                onChoose = { SleepTimer.set(ctx, SleepTimer.STEPS[it]) },
+            ),
             SRow(RowKind.HEADER, tr("Aussehen", "Appearance")),
+            SRow(
+                RowKind.CHOICE,
+                "Theme",
+                Icons.Rounded.AutoAwesome,
+                choices = Themes.ALL.map { tr(it.de, it.en) },
+                choice = ui.theme.coerceIn(0, Themes.ALL.size - 1),
+                onChoose = { updateUi(Themes.apply(ctx, ui, it)) },
+            ),
             SRow(
                 RowKind.CHOICE,
                 tr("Akzentfarbe", "Accent colour"),
@@ -1455,6 +1515,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onA = { actions.openStorage() },
                 )
             },
+            SRow(
+                RowKind.ACTION,
+                tr("Spiele aufräumen", "Clean up games"),
+                Icons.Rounded.DeleteSweep,
+                onA = { Panels.open(CleanupPanel(ctx)) },
+            ),
             SRow(RowKind.HEADER, tr("Sichern", "Backup")),
             SRow(
                 RowKind.ACTION,
@@ -1802,6 +1868,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun openNewsLink(url: String) {
         SoundFx.confirm()
         newsOpen = false
+        if (url == Recap.LINK) {
+            Panels.open(RecapPanel(ctx, ui.name))
+            return
+        }
         update?.takeIf { it.url == url }?.let { u ->
             Panels.open(UpdatePanel(u, ctx) { actions.openUrl(it) })
             return
@@ -1823,7 +1893,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun find(q: String): List<Hit> {
         val gameKind = tr("Spiel", "Game")
         fun own(list: List<GameEntry>) = list.map { g -> Hit(g.label, gameKind, g.icon) { startGame(g) } }
-        if (q.isEmpty()) return own(games.take(8))
+        if (q.isEmpty()) return listOf(Hit(tr("Was soll ich spielen?", "What should I play?"), tr("Vorschlag", "Suggestion"), null) { suggestAsk++ }) + own(games.take(8))
         val parts = q.lowercase().split(' ').filter { it.isNotEmpty() }
         fun ok(t: String) = t.lowercase().let { l -> parts.all { it in l } }
         fun rank(t: String) = if (t.lowercase().startsWith(parts[0])) 0 else 1
@@ -1849,6 +1919,33 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
             }
     }
+
+    fun openSuggest() {
+        SoundFx.confirm()
+        Panels.open(
+            SuggestPanel(ctx, games.map { SuggestPanel.Game(it.pkg, it.label, it.icon) }) { pkg ->
+                games.firstOrNull { it.pkg == pkg }?.let { startGame(it) }
+            },
+        )
+    }
+
+    /** Y im Store: auf die Wunschliste und wieder herunter */
+    fun toggleWish() {
+        val g = sections.getOrNull(storeRow - 1)?.games?.getOrNull(storeSel) ?: return
+        val had = wishes.isNotEmpty()
+        val on = GameLibrary.toggleWish(ctx, g)
+        val has = GameLibrary.wishes(ctx).isNotEmpty()
+        val inWish = had && storeRow == 1
+        // Die Auswahl bleibt auf demselben Spiel, auch wenn die Reihe erscheint oder verschwindet
+        if (!had && has) storeRow++
+        if (had && !has && storeRow > 1) storeRow--
+        if (inWish) storeSel = if (has) storeSel.coerceAtMost(GameLibrary.wishes(ctx).size - 1) else 0
+        previewPkg = null
+        SoundFx.confirm()
+        Toast.makeText(ctx, if (on) tr("Auf der Wunschliste", "Added to your wishlist") else tr("Von der Wunschliste entfernt", "Removed from your wishlist"), Toast.LENGTH_SHORT).show()
+    }
+
+    LaunchedEffect(suggestAsk) { if (suggestAsk > 0) openSuggest() }
 
     fun openSearch() {
         SoundFx.confirm()
@@ -1913,6 +2010,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         if (c == KeyEvent.KEYCODE_BUTTON_B || c == KeyEvent.KEYCODE_BUTTON_A || c == KeyEvent.KEYCODE_DPAD_CENTER) {
                             SoundFx.back()
                             statsOpen = false
+                        } else if (c == KeyEvent.KEYCODE_BUTTON_Y) {
+                            SoundFx.confirm()
+                            statsOpen = false
+                            Panels.open(RecapPanel(ctx, ui.name))
                         } else if (c == KeyEvent.KEYCODE_BUTTON_X) {
                             SoundFx.confirm()
                             statsOpen = false
@@ -2113,6 +2214,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent true
                 }
+                // L3 (linken Stick drücken): Spiel vorschlagen
+                if (code == KeyEvent.KEYCODE_BUTTON_THUMBL) {
+                    openSuggest()
+                    return@onPreviewKeyEvent true
+                }
                 // R3 (rechten Stick drücken): Suche über alles
                 if (code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
                     openSearch()
@@ -2235,6 +2341,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         if (tab == TAB_GAMES && current != null) {
                             SoundFx.move()
                             removeAsk = current
+                        } else if (tab == TAB_STORE) {
+                            toggleWish()
                         }
                         true
                     }
@@ -2281,7 +2389,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
             },
     ) {
-        LivingBackground(bgColor, ui.bgStyle)
+        LivingBackground(if (booting) bgColor else Themes.tint(ui, bgColor), ui.bgStyle)
         // Einstellungen/Controller: weiches Licht von oben links wie bei einem Konsolenmenü
         AnimatedVisibility(
             visible = !booting && (tab == TAB_SETTINGS || tab == TAB_CONTROLLER),
@@ -2489,6 +2597,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         optFor = null
                         newCollectionFor = g
                     },
+                    onPickArt = { hero ->
+                        optFor = null
+                        artFor = g.pkg to hero
+                        pickArt.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
                     onRemove = {
                         optFor = null
                         removeAsk = g
@@ -2524,6 +2637,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 WeekReview(
                     accent = accent,
                     name = ui.name,
+                    onRecap = {
+                        SoundFx.confirm()
+                        statsOpen = false
+                        Panels.open(RecapPanel(ctx, ui.name))
+                    },
                     onEditProfile = {
                         SoundFx.confirm()
                         statsOpen = false
@@ -2750,6 +2868,14 @@ private fun LivingBackground(target: Color, style: Int) {
             ),
         )
         if (style == 3) return@Canvas
+        if (style == 4) {
+            neonGrid(drift)
+            return@Canvas
+        }
+        if (style == 5) {
+            pixelStars(drift)
+            return@Canvas
+        }
 
         val c1 = Offset(w * (0.22f + 0.08f * sin(phase)), h * (0.18f + 0.05f * sin(phase * 2f)))
         drawCircle(
@@ -3701,9 +3827,9 @@ private fun HomeScreen(
                     TAB_GAMES -> if (SubTabs.games == 1) {
                         trk("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
-                        trk("A Spielen   ☰ Spiel-Hub   X Optionen   R3 Suche   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   R3 Search   L2/R2 Section")
+                        trk("A Spielen   ☰ Spiel-Hub   X Optionen   L3 Vorschlag   R3 Suche   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   L3 Suggest   R3 Search   L2/R2 Section")
                     }
-                    TAB_STORE -> trk("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_STORE -> trk("A Im Play Store öffnen   Y Merken   B Zurück   R3 Suche   L1/R1 Reiter", "A Open in Play Store   Y Wishlist   B Back   R3 Search   L1/R1 Tabs")
                     TAB_MEDIA -> if (MEDIA_NAV.folder == null) {
                         trk("A Öffnen   L1/R1 Reiter", "A Open   L1/R1 Tabs")
                     } else {

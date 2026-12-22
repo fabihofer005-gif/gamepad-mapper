@@ -47,6 +47,7 @@ object SoundFx {
         val p = ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE)
         startupOn = p.getBoolean("sndStartup", true)
         clicksOn = p.getBoolean("sndClicks", true)
+        tone = p.getInt("tone", 0)
         if (ready) return
         try {
             val attrs = AudioAttributes.Builder()
@@ -72,9 +73,9 @@ object SoundFx {
                 return sp.load(f.absolutePath, 1)
             }
             startup = load("startup_v3", makeStartup())
-            move = load("move_v3", makeMove())
-            confirm = load("confirm_v3", makeTwoTone(1318.5, 1975.5))
-            back = load("back_v3", makeTwoTone(1975.5, 1318.5))
+            move = load("move_v4_$tone", makeMove())
+            confirm = load("confirm_v4_$tone", makeTwoTone(1318.5, 1975.5))
+            back = load("back_v4_$tone", makeTwoTone(1975.5, 1318.5))
             unlock = load("unlock_v3", makeUnlock())
             pool = sp
             ready = true
@@ -83,6 +84,33 @@ object SoundFx {
     }
 
     private fun applyVolume() {}
+
+    /** Klangwelt der Klicks (siehe [Themes]) */
+    private var tone = 0
+
+    fun setTone(ctx: Context, t: Int) {
+        ctx.applicationContext.getSharedPreferences("library", Context.MODE_PRIVATE).edit().putInt("tone", t).apply()
+        if (t == tone && ready) return
+        // Klänge neu berechnen dauert einen Moment – nicht auf dem Hauptthread
+        Thread {
+            synchronized(this) {
+                val old = pool
+                pool = null
+                ready = false
+                synchronized(loaded) { loaded.clear() }
+                old?.release()
+                init(ctx)
+            }
+        }.start()
+    }
+
+    /** Grundton der Klangwelt: Retro = Rechteckwelle wie an alten Konsolen, Neon = metallisch, Weich = nur Sinus */
+    private fun voice(f: Double, t: Double): Double = when (tone) {
+        Themes.TONE_RETRO -> if (tw(f / 2, t) >= 0) 0.5 else -0.5
+        Themes.TONE_NEON -> sin(2 * PI * f / 2 * t + 2.2 * tw(f * 1.5, t))
+        Themes.TONE_SOFT -> tw(f / 2, t)
+        else -> tw(f, t) + 0.25 * tw(f * 2, t)
+    }
 
     /** PCM in eine WAV-Datei verpacken (16 Bit, mono). */
     private fun wav(pcm: ShortArray): ByteArray {
@@ -230,6 +258,14 @@ object SoundFx {
 
     /** Heller, knackiger Klick (~30 ms): scharfer Anschlag + kurzer heller Ton. */
     private fun makeMove(): ShortArray {
+        if (tone != Themes.TONE_CLASSIC) {
+            val len = if (tone == Themes.TONE_SOFT) 0.05 else 0.035
+            val b = DoubleArray((RATE * len).toInt()) { i ->
+                val t = i.toDouble() / RATE
+                min(1.0, t / 0.0015) * exp(-t / (len / 4)) * voice(if (tone == Themes.TONE_RETRO) 1760.0 else 1568.0, t)
+            }
+            return toPcm(b, if (tone == Themes.TONE_RETRO) 0.32 else 0.5)
+        }
         val n = (RATE * 0.03).toInt()
         val buf = DoubleArray(n)
         var seed = 12345
@@ -250,14 +286,14 @@ object SoundFx {
         val buf = DoubleArray(n)
         for (i in 0 until n) {
             val t = i.toDouble() / RATE
-            var v = min(1.0, t / 0.001) * exp(-t / 0.025) * (tw(f1, t) + 0.25 * tw(f1 * 2, t))
+            var v = min(1.0, t / 0.001) * exp(-t / 0.025) * voice(f1, t)
             if (t > 0.045) {
                 val d = t - 0.045
-                v += min(1.0, d / 0.001) * exp(-d / 0.045) * (tw(f2, t) + 0.25 * tw(f2 * 2, t))
+                v += min(1.0, d / 0.001) * exp(-d / 0.045) * voice(f2, t)
             }
             buf[i] = v
         }
-        return toPcm(buf, 0.6)
+        return toPcm(buf, if (tone == Themes.TONE_RETRO) 0.36 else 0.6)
     }
 
     /** Kurzer Freischalt-Klang, wenn die Einrichtung fertig ist. */

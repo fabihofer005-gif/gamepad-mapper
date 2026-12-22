@@ -133,6 +133,17 @@ object Bell {
             }
             ).sortedByDescending { it.date }
 
+    /** Neuigkeiten zu Spielen auf der Wunschliste (letzte 14 Tage, höchstens eine pro Spiel) */
+    fun wishNews(wishes: List<CatalogGame>): List<NewsItem> = wishes.take(30).mapNotNull { w ->
+        val n = GameUpdates.newsFor(w.name, 1).firstOrNull() ?: return@mapNotNull null
+        val t = day(n.date) ?: return@mapNotNull null
+        if ((System.currentTimeMillis() - t) / 86_400_000L > 14) return@mapNotNull null
+        NewsItem(
+            "wish-${w.pkg}-${n.url.hashCode().toUInt()}", n.date.take(10),
+            "Wunschliste: ${w.name}", n.title + " (${n.source})", "Wishlist: ${w.name}", n.title + " (${n.source})", link = n.url,
+        )
+    }
+
     /** Spiel wurde seit dem Erscheinen des Updates noch nicht aktualisiert */
     fun pending(ctx: Context, pkg: String): Boolean {
         val t = day(GameUpdates.infoFor(pkg)?.date ?: return false) ?: return false
@@ -280,7 +291,8 @@ object Notify {
                 }
             }
         }
-        val all = Bell.items(UpdateCheck.available.value, NewsFeed.items.value, games)
+        val wishes = GameLibrary.wishes(ctx).filter { w -> games.none { it.first == w.pkg } }
+        val all = Bell.items(UpdateCheck.available.value, NewsFeed.items.value + Bell.wishNews(wishes) + listOfNotNull(Recap.bell(ctx)), games + wishes.map { it.pkg to it.name })
         val done = games.filter { !Bell.pending(ctx, it.first) }.map { "gupd-${it.first}-" }
         val seen = prefs(ctx).getStringSet("seen", null)
         // Alte Kennungen behalten, damit nichts doppelt kommt, wenn eine Quelle kurz fehlt

@@ -16,8 +16,19 @@ object HeroArt {
 
     private fun dir(ctx: Context) = File(ctx.cacheDir, "hero").apply { mkdirs() }
 
+    /** Eigenes Bild gesetzt oder entfernt: beim nächsten Mal neu laden */
+    fun forget(pkg: String) {
+        images.remove(pkg)
+        failed.remove(pkg)
+    }
+
     suspend fun load(ctx: Context, pkg: String) = withContext(Dispatchers.IO) {
-        if (images.containsKey(pkg) || pkg in failed) return@withContext
+        if (images.containsKey(pkg)) return@withContext
+        CustomArt.load(ctx, pkg, true)?.let {
+            images[pkg] = it.asImageBitmap()
+            return@withContext
+        }
+        if (pkg in failed) return@withContext
         val url = GameUpdates.heroFor(pkg) ?: return@withContext
         val f = File(dir(ctx), url.hashCode().toUInt().toString() + ".jpg")
         try {

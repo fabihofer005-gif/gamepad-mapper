@@ -221,6 +221,15 @@ object PlayTime {
         }
     }
 
+    /** Spielzeit pro Spiel in einem Monat ("yyyyMM") */
+    fun monthTotals(ctx: Context, ym: String): Map<String, Long> {
+        val out = HashMap<String, Long>()
+        for ((k, v) in prefs(ctx).all) {
+            if (k.startsWith("d_$ym") && v is Long) k.substringAfter('|').let { out[it] = (out[it] ?: 0L) + v }
+        }
+        return out
+    }
+
     /** Längste Serie aufeinanderfolgender Spieltage (bis heute) */
     fun streak(ctx: Context): Int {
         val days = daysPlayed(ctx)
