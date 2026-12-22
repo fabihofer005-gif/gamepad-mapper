@@ -337,6 +337,21 @@ fun GameOptions(
                 onChanged()
             },
         )
+        val off = GameLibrary.mapperOff(ctx, pkg)
+        add(
+            Opt(
+                if (off) tr("Mapper: aus", "Mapper: off") else tr("Mapper: an", "Mapper: on"),
+                !off,
+                tr(
+                    "Aus = der Controller geht direkt ans Spiel. Für Spiele mit eigener Controller-Steuerung.",
+                    "Off = the controller goes straight to the game. For games with their own controller support.",
+                ),
+            ) {
+                GameLibrary.setMapperOff(ctx, pkg, !off)
+                ver++
+                onChanged()
+            },
+        )
         val block = GameLibrary.blockUnmapped(ctx, pkg)
         add(
             Opt(

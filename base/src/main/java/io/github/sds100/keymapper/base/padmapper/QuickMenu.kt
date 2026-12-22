@@ -33,7 +33,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
+    private enum class Item { MAPPING, MAPPER, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
@@ -273,7 +273,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 gm.setBrightness(steps[(i + d).coerceIn(0, steps.size - 1)])
                 SoundFx.move()
             }
-            Item.HUD, Item.MIC, Item.VIDEO -> activate(item)
+            Item.MAPPER, Item.HUD, Item.MIC, Item.VIDEO -> activate(item)
             else -> {}
         }
     }
@@ -285,6 +285,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 onClose()
                 gm.openMappingEditor()
             }
+            Item.MAPPER -> gm.toggleMapping()
             Item.PROFILE -> change(item, +1)
             Item.VOLUME -> change(item, +1)
             Item.BRIGHT -> change(item, +1)
@@ -336,6 +337,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         items.forEachIndexed { i, item ->
             val (title, value) = when (item) {
                 Item.MAPPING -> tr("Mapping bearbeiten", "Edit mapping") to ""
+                Item.MAPPER -> tr("Mapper in diesem Spiel", "Mapper in this game") to if (gm.mapperOn()) tr("An", "On") else tr("Aus", "Off")
                 Item.PROFILE -> tr("Profil", "Profile") to "◀  P${gm.activeSlot() + 1}  ▶"
                 Item.VOLUME -> {
                     val a = audio

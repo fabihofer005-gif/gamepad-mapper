@@ -405,8 +405,9 @@ class GamepadMode(private val svc: AccessibilityService) {
         // Beim Verlassen des Spiels sofort, nicht erst beim nächsten Takt
         if (Live.on) handler.post { Live.updateVideo(ctx, inGameNow()) }
         blockUnmapped = pkg != null && GameLibrary.blockUnmapped(ctx, pkg)
+        mappingOn = pkg == null || !GameLibrary.mapperOff(ctx, pkg)
         val np = ProfileStore.forPackage(pkg)
-        if (np != null && np !== profile && np.elements.isNotEmpty()) {
+        if (mappingOn && np != null && np !== profile && np.elements.isNotEmpty()) {
             showPill("🎮  P${np.slot + 1}  ·  ${np.name}")
         }
         profile = np
@@ -663,21 +664,29 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun updateFab() {
         val f = fab ?: return
         fabHidden = clean()
-        val show = (profile != null || currentIsGame) && editor == null && !fabHidden
+        val show = (profile != null || currentIsGame) && editor == null && !fabHidden && mappingOn
         f.visibility = if (show) View.VISIBLE else View.GONE
         updateDiag(show && GameLibrary.diagEnabled(ctx))
-        f.alpha = if (mappingOn) 1f else 0.4f
     }
 
-    private fun toggleMapping() {
+    fun mapperOn() = mappingOn
+
+    /** Mapper für das laufende Spiel an/aus – wird pro Spiel gemerkt */
+    fun toggleMapping() {
+        val pkg = currentPkg ?: return
         mappingOn = !mappingOn
+        GameLibrary.setMapperOff(ctx, pkg, !mappingOn)
         setMouse(false)
         releaseAll()
         updateFab()
         applyKeyboard()
         Toast.makeText(
             ctx,
-            if (mappingOn) "Belegung an" else "Belegung aus – normale Tastatur aktiv",
+            if (mappingOn) {
+                tr("Mapper an", "Mapper on")
+            } else {
+                tr("Mapper aus für dieses Spiel – wieder an: Home-Taste", "Mapper off for this game – turn it back on with the Home button")
+            },
             Toast.LENGTH_SHORT,
         ).show()
     }
@@ -685,6 +694,8 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun openEditor() {
         val w = wm ?: return
         val pkg = currentPkg ?: return
+        // Wer die Belegung bearbeitet, will sie auch benutzen
+        if (!mappingOn) toggleMapping()
         var p = profile
         if (p == null) {
             // Erstes Mal in diesem Spiel: Profil automatisch anlegen

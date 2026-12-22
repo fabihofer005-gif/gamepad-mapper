@@ -52,6 +52,14 @@ object GameLibrary {
         prefs(ctx).edit().putStringSet("block", if (on) s + pkg else s - pkg).apply()
     }
 
+    /** PadMapper in diesem Spiel ganz aus: der Controller geht unverändert ans Spiel */
+    fun mapperOff(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "mapper_off")
+
+    fun setMapperOff(ctx: Context, pkg: String, off: Boolean) {
+        val s = set(ctx, "mapper_off")
+        prefs(ctx).edit().putStringSet("mapper_off", if (off) s + pkg else s - pkg).apply()
+    }
+
     fun collectionOf(ctx: Context, pkg: String): String? = prefs(ctx).getString("col_$pkg", null)
 
     fun setCollection(ctx: Context, pkg: String, name: String?) {
