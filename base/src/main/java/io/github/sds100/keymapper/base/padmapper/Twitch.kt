@@ -91,6 +91,9 @@ class TwItem(
     val image: String = "",
     val badge: String = "",
     val live: Boolean = false,
+    /** Nur LIVE: Kennung des laufenden Streams (jeder neue Stream hat eine eigene) und Beginn (UTC) */
+    val stream: String = "",
+    val started: String = "",
 ) {
     /** Offizielle Adresse zum Öffnen in der Twitch-App */
     val link: String
@@ -450,6 +453,20 @@ object Twitch {
         }
     }
 
+    /** Nur die gefolgten Live-Streams, ohne Ladeanzeige und Fehlermeldung (für die Glocke). true = geladen */
+    suspend fun loadLive(ctx: Context): Boolean {
+        if (!loggedIn || loading) return false
+        return try {
+            if (!validate(ctx)) return false
+            streams = parseStreams(api(ctx, "https://api.twitch.tv/helix/streams/followed?first=100&user_id=$userId") ?: return false)
+            true
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     private fun data(text: String?): List<JSONObject> {
         val a = text?.let { JSONObject(it).optJSONArray("data") } ?: return emptyList()
         return (0 until a.length()).mapNotNull { a.optJSONObject(it) }
@@ -464,6 +481,7 @@ object Twitch {
             // Vorschaubild ändert sich laufend: alle 5 Minuten neu laden
             o.optString("thumbnail_url").replace("{width}", "440").replace("{height}", "248") + "?t=" + System.currentTimeMillis() / 300_000L,
             count(o.optInt("viewer_count")) + " " + tr("Zuschauer", "viewers"), live = true,
+            stream = o.optString("id"), started = o.optString("started_at"),
         )
     }
 

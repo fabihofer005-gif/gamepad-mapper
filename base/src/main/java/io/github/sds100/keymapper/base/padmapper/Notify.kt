@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
 
 /** Einträge der Glocke: PadMapper-Update, eigene Meldungen, Updates installierter Spiele */
 object Bell {
@@ -32,9 +33,60 @@ object Bell {
         gone.value ?: (prefs(ctx).getStringSet("gone", null)?.toSet() ?: emptySet()).also { gone.value = it }
 
     fun remove(ctx: Context, ids: Collection<String>) {
-        val s = removed(ctx) + ids
+        val s = trim(removed(ctx) + ids)
         gone.value = s
         prefs(ctx).edit().putStringSet("gone", s).apply()
+    }
+
+    /** Schon angesehene Einträge; null = Glocke seit dieser Fassung noch nie geöffnet */
+    private val read = mutableStateOf<Set<String>?>(null)
+
+    fun seen(ctx: Context): Set<String>? =
+        read.value ?: prefs(ctx).getStringSet("read", null)?.toSet()?.also { read.value = it }
+
+    fun markSeen(ctx: Context, ids: Collection<String>) {
+        val old = seen(ctx)
+        if (old != null && old.containsAll(ids)) return
+        val s = trim((old ?: emptySet()) + ids)
+        read.value = s
+        prefs(ctx).edit().putStringSet("read", s).apply()
+    }
+
+    /** Von Streams (viele kurzlebige Kennungen) nur die neuesten merken – die Nummern steigen mit der Zeit */
+    private fun trim(s: Set<String>): Set<String> {
+        val live = s.filter { it.startsWith(LIVE) }
+        if (live.size <= 150) return s
+        return s - live.sortedBy { it.removePrefix(LIVE).toLongOrNull() ?: 0L }.dropLast(100).toSet()
+    }
+
+    private const val LIVE = "tw-"
+
+    /** Gefolgte Streamer, die gerade live sind; der zuletzt gestartete zuerst */
+    fun live(ctx: Context): List<NewsItem> {
+        if (!LivePrefs.flag(ctx, LivePrefs.FOLLOW)) return emptyList()
+        val out = removed(ctx)
+        return Twitch.streams.filter { it.stream.isNotEmpty() && LIVE + it.stream !in out }
+            .sortedByDescending { it.started }
+            .take(10)
+            .map { s ->
+                val at = clock(s.started)
+                NewsItem(
+                    LIVE + s.stream,
+                    tr("Twitch · LIVE", "Twitch · LIVE") + if (at.isEmpty()) "" else tr(" seit $at", " since $at"),
+                    "${s.name} ist live",
+                    listOf(s.sub, s.title.take(140)).filter { it.isNotBlank() }.joinToString(" · "),
+                    "${s.name} is live",
+                    listOf(s.sub, s.title.take(140)).filter { it.isNotBlank() }.joinToString(" · "),
+                    link = s.link,
+                )
+            }
+    }
+
+    private fun clock(utc: String): String = try {
+        val f = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        f.parse(utc.take(19))?.let { SimpleDateFormat("HH:mm", Locale.GERMAN).format(it) }.orEmpty()
+    } catch (_: Exception) {
+        ""
     }
 
     private fun day(d: String): Long? = try {
@@ -43,7 +95,12 @@ object Bell {
         null
     }
 
-    fun items(update: UpdateCheck.Update?, manual: List<NewsItem>, games: List<Pair<String, String>>): List<NewsItem> =
+    fun items(
+        update: UpdateCheck.Update?,
+        manual: List<NewsItem>,
+        games: List<Pair<String, String>>,
+        live: List<NewsItem> = emptyList(),
+    ): List<NewsItem> =
         listOfNotNull(
             update?.let { u ->
                 NewsItem(
@@ -56,7 +113,7 @@ object Bell {
                     link = u.url,
                 )
             },
-        ) + (
+        ) + live + (
             // Updates deiner installierten Spiele (letzte 30 Tage)
             manual + games.mapNotNull { (pkg, label) ->
                 val i = GameUpdates.infoFor(pkg) ?: return@mapNotNull null
@@ -95,11 +152,23 @@ object Notify {
     private const val CHANNEL = "padmapper_bell"
     private const val ID = 7300
     private const val EVERY = 3 * 3_600_000L
+    private const val LIVE_CHANNEL = "padmapper_twitch"
+    private const val LIVE_ID = 7301
+    private const val LIVE_EVERY = 5 * 60_000L
     const val EXTRA_BELL = "bell"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var next = 0L
     private var busy = false
+
+    private var nextLive = 0L
+    private var busyLive = false
+
+    /** Bereits bekannte Streams; null = erster Abruf, da wird nur gemerkt */
+    private var knownLive: Set<String>? = null
+
+    /** Streamer → letzte Meldung, damit ein kurzer Abbruch nicht gleich noch einmal meldet */
+    private val toldAt = HashMap<String, Long>()
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("notify", Context.MODE_PRIVATE)
     fun enabled(ctx: Context) = prefs(ctx).getBoolean("on", false) && allowed(ctx)
@@ -110,6 +179,8 @@ object Notify {
         if (on) {
             prefs(ctx).edit().remove("seen").apply()
             next = 0L
+            nextLive = 0L
+            knownLive = null
         } else {
             cancel(ctx)
         }
@@ -137,7 +208,10 @@ object Notify {
 
     fun cancel(ctx: Context) {
         try {
-            ctx.getSystemService(NotificationManager::class.java)?.cancel(ID)
+            ctx.getSystemService(NotificationManager::class.java)?.run {
+                cancel(ID)
+                cancel(LIVE_ID)
+            }
         } catch (_: Exception) {
         }
     }
@@ -145,6 +219,7 @@ object Notify {
     /** Vom Dienst regelmäßig aufgerufen */
     fun tick(ctx: Context, playing: Boolean) {
         val now = SystemClock.elapsedRealtime()
+        if (!playing) tickLive(ctx.applicationContext, now)
         if (playing || busy || now < next || !enabled(ctx)) return
         busy = true
         val app = ctx.applicationContext
@@ -160,6 +235,35 @@ object Notify {
                 busy = false
             }
         }
+    }
+
+    private fun tickLive(ctx: Context, now: Long) {
+        if (busyLive || now < nextLive || !enabled(ctx) || !LivePrefs.flag(ctx, LivePrefs.FOLLOW)) return
+        Twitch.init(ctx)
+        if (!Twitch.loggedIn) return
+        busyLive = true
+        nextLive = now + LIVE_EVERY
+        scope.launch {
+            try {
+                if (Twitch.loadLive(ctx)) checkLive(ctx)
+            } finally {
+                busyLive = false
+            }
+        }
+    }
+
+    private fun checkLive(ctx: Context) {
+        val all = Bell.live(ctx)
+        val known = knownLive
+        knownLive = (known ?: emptySet()) + Twitch.streams.map { "tw-" + it.stream }
+        if (known == null || PadHomeVisible.now) return
+        val now = SystemClock.elapsedRealtime()
+        val fresh = all.filter { n ->
+            n.id !in known && (toldAt[n.link.orEmpty()]?.let { now - it > 3_600_000L } ?: true)
+        }
+        if (fresh.isEmpty()) return
+        fresh.forEach { toldAt[it.link.orEmpty()] = now }
+        show(ctx, fresh, live = true)
     }
 
     private suspend fun check(ctx: Context) {
@@ -186,17 +290,22 @@ object Notify {
         if (fresh.isNotEmpty()) show(ctx, fresh)
     }
 
-    private fun show(ctx: Context, items: List<NewsItem>) {
+    private fun show(ctx: Context, items: List<NewsItem>, live: Boolean = false) {
+        val channel = if (live) LIVE_CHANNEL else CHANNEL
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, tr("Neuigkeiten & Updates", "News & updates"), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(
+                channel,
+                if (live) tr("Twitch: Streamer live", "Twitch: streamers live") else tr("Neuigkeiten & Updates", "News & updates"),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ),
         )
         val open = PendingIntent.getActivity(
             ctx, 1,
             Intent(ctx, PadHomeActivity::class.java).putExtra(EXTRA_BELL, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val b = NotificationCompat.Builder(ctx, CHANNEL)
+        val b = NotificationCompat.Builder(ctx, channel)
             .setSmallIcon(R.drawable.ic_padmapper_note)
             .setAutoCancel(true)
             .setContentIntent(open)
@@ -206,12 +315,18 @@ object Notify {
         } else {
             val style = NotificationCompat.InboxStyle()
             items.take(6).forEach { style.addLine(it.title()) }
-            b.setContentTitle(tr("${items.size} Neuigkeiten", "${items.size} new updates"))
+            b.setContentTitle(
+                if (live) {
+                    tr("${items.size} Streamer sind live", "${items.size} streamers are live")
+                } else {
+                    tr("${items.size} Neuigkeiten", "${items.size} new updates")
+                },
+            )
                 .setContentText(items.joinToString(", ") { it.title() })
                 .setStyle(style)
         }
         try {
-            nm.notify(ID, b.build())
+            nm.notify(if (live) LIVE_ID else ID, b.build())
         } catch (_: SecurityException) {
         }
     }

@@ -104,6 +104,8 @@ object LivePrefs {
         ver++
     }
 
+    /** Gefolgte Streamer in der Glocke melden, wenn sie live gehen */
+    const val FOLLOW = "follow_live"
     const val MIC = "mic"
     const val TEST = "test"
 

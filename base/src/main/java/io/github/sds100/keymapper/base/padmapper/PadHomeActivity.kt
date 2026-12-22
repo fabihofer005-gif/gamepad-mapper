@@ -873,8 +873,9 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var gmBright by remember { mutableIntStateOf(GameMode.brightness(ctx)) }
     val updData = GameUpdates.data.value
     val bellGone = Bell.removed(ctx)
-    val news = remember(newsManual, games, updData, Lang.en, update, bellGone) {
-        Bell.items(update, newsManual, games.map { it.pkg to it.label }).filter { it.id !in bellGone }
+    val bellLive = Bell.live(ctx)
+    val news = remember(newsManual, games, updData, Lang.en, update, bellGone, bellLive.map { it.id + it.text() }) {
+        Bell.items(update, newsManual, games.map { it.pkg to it.label }, bellLive).filter { it.id !in bellGone }
     }
     var bellSel by remember { mutableIntStateOf(0) }
     var bellAsk by remember { mutableStateOf(false) }
@@ -1034,10 +1035,21 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         tab == TAB_SETTINGS -> Color(0xFF161A26)
         else -> current?.color ?: Color(0xFF1A1A19)
     }
-    val unreadNews = news.isNotEmpty() && news.first().id != ui.lastNews
+    val unreadNews = Bell.seen(ctx)?.let { s -> news.any { it.id !in s } } ?: (news.isNotEmpty() && news.first().id != ui.lastNews)
 
     // ---------- Zeilen für Einstellungen ----------
-    LaunchedEffect(Unit) { Twitch.init(ctx) }
+    LaunchedEffect(Unit) {
+        Twitch.init(ctx)
+        // Für die Glocke: wer ist gerade live?
+        while (true) {
+            if (PadHomeVisible.now && TwitchHost.watching == null && LivePrefs.flag(ctx, LivePrefs.FOLLOW)) {
+                Twitch.loadLive(ctx.applicationContext)
+            }
+            delay(120_000)
+        }
+    }
+    // Was in der offenen Glocke steht, gilt als gesehen
+    LaunchedEffect(newsOpen, news) { if (newsOpen) Bell.markSeen(ctx, news.map { it.id }) }
     fun liveSwitch(key: String, title: String, icon: ImageVector) =
         SRow(RowKind.SWITCH, title, icon, checked = LivePrefs.flag(ctx, key), onA = { LivePrefs.toggle(ctx, key) })
 
@@ -1322,6 +1334,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     tab = TAB_NEWS
                 },
             ),
+            liveSwitch(LivePrefs.FOLLOW, tr("Gefolgte Streamer in der Glocke melden", "Show followed streamers in the bell"), Icons.Rounded.Notifications),
             SRow(
                 RowKind.CHOICE,
                 tr("Stream-Qualität", "Stream quality"),
@@ -1691,7 +1704,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         bellSel = 0
         bellAsk = false
         Notify.cancel(ctx)
-        news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
+    }
+
+    /** Streamer direkt in PadMapper ansehen, alles andere im Browser oder Play Store öffnen */
+    fun openNewsLink(url: String) {
+        SoundFx.confirm()
+        newsOpen = false
+        val s = Twitch.streams.firstOrNull { it.link == url }
+        if (s != null) actions.twitch.open(s) else actions.openUrl(url)
     }
 
     fun removeNews(ids: List<String>) {
@@ -1701,8 +1721,6 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         Bell.remove(ctx, ids)
         bellAsk = false
         bellSel = bellSel.coerceIn(0, maxOf(0, left.size - 1))
-        // Der nächste Eintrag rückt nach, ist aber nicht neu
-        updateUi(ui.copy(lastNews = left.firstOrNull()?.id ?: ""))
     }
 
     // Auf eine Benachrichtigung getippt: Glocke öffnen, sobald das Menü da ist
@@ -1888,7 +1906,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     if (code != KeyEvent.KEYCODE_BUTTON_Y) bellAsk = false
                     when (code) {
                         KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
-                            val to = bellSel + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
+                            val to = bellSel.coerceIn(0, maxOf(0, news.size - 1)) + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
                             if (to in news.indices) {
                                 bellSel = to
                                 SoundFx.move()
@@ -1905,11 +1923,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                                 SoundFx.move()
                             }
                         }
-                        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> cur?.link?.let {
-                            SoundFx.confirm()
-                            newsOpen = false
-                            actions.openUrl(it)
-                        }
+                        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> cur?.link?.let { openNewsLink(it) }
                         KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_SELECT -> {
                             SoundFx.back()
                             newsOpen = false
@@ -2494,16 +2508,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             PopIn {
                 NewsPanel(
                     news,
-                    sel = bellSel,
+                    sel = bellSel.coerceIn(0, maxOf(0, news.size - 1)),
                     askAll = bellAsk,
                     onRemove = { removeNews(listOf(it)) },
                     onRemoveAll = { if (bellAsk) removeNews(news.map { it.id }) else bellAsk = true },
                     accent = accent,
-                    onLink = { url ->
-                        SoundFx.confirm()
-                        newsOpen = false
-                        actions.openUrl(url)
-                    },
+                    onLink = { openNewsLink(it) },
                 ) {
                     SoundFx.back()
                     newsOpen = false

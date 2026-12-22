@@ -155,7 +155,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             updateHud()
             qam?.refresh()
             if (statusTicks % 15 == 0) checkWarnings()
-            if (statusTicks % 30 == 0) Notify.tick(ctx, playingPkg() != null)
+            if (statusTicks % 30 == 0 && screenOn) Notify.tick(ctx, playingPkg() != null)
             handler.postDelayed(this, 2000L)
         }
     }
