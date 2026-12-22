@@ -274,6 +274,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         closeQuickMenu()
         removeHud()
         updateLive(false)
+        TwitchPip.update(svc, wm, false, screenW, screenH) { w, h -> overlayLp(w, h) }
         removeBright()
         GameMode.release(ctx, wm)
         Trophies.overlay = null
@@ -994,8 +995,14 @@ class GamepadMode(private val svc: AccessibilityService) {
         v.text = Live.pill()
     }
 
+    /** Twitch-Fenster nur im Spiel; nicht, während man selbst streamt (sonst würde man es mit übertragen) */
+    fun updatePip() {
+        TwitchPip.update(svc, wm, started && playingPkg() != null && screenOn && !Live.on, screenW, screenH) { w, h -> overlayLp(w, h) }
+    }
+
     private fun updateHud() {
         updateLive(started && Live.on)
+        updatePip()
         updateBright()
         GameMode.update(ctx, wm, started && playingPkg() != null && screenOn) { overlayLp(1, 1) }
         val show = started && hudOn() && playingPkg() != null && screenOn

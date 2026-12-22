@@ -46,6 +46,7 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 - Curated catalog of controller-friendly games by category (updated daily), trailers and game cards with screenshots
 - "What's new" from the Play Store for your games, gaming news and creator videos
 - Twitch: connect your account, see which streamers you follow are live and watch streams (with chat), clips and past streams, or search for channels inside PadMapper
+- Watch a Twitch stream in a small movable window while you play, or just listen
 - Go live: stream your game to your own Twitch channel from the quick menu (with an invisible test run)
 
 **Emulator library**

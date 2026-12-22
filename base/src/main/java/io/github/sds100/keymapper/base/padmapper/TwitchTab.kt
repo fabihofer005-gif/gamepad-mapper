@@ -77,6 +77,7 @@ class TwitchNav {
         }.sortedByDescending { it.live }
         val actions = listOfNotNull(
             action("search", tr("Kanal suchen", "Search channel")),
+            TwitchPip.channel?.let { action("pip", tr("Spiel-Fenster aus", "Game window off") + " (${it.name})") },
             if (Live.on) action("end", if (ask == "end") tr("Nochmal A: beenden", "Press A again: end") else tr("Eigenen Stream beenden", "End your stream")) else null,
             action("logout", if (ask == "logout") tr("Nochmal A: abmelden", "Press A again: sign out") else tr("Abmelden", "Sign out") + " (${Twitch.user})"),
         )
@@ -112,6 +113,7 @@ class TwitchNav {
             TwKind.CHANNEL -> show(Twitch.openChannel(ctx, item))
             TwKind.ACTION -> when {
                 item.id == "search" -> search(ctx)
+                item.id == "pip" -> TwitchPip.stop()
                 ask != item.id -> ask = item.id
                 else -> {
                     ask = null

@@ -33,9 +33,21 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, LIVE, MIC, HOME }
+    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, HOME }
 
-    private val items = Item.values().filter { it != Item.MIC || Live.on }
+    private val items: List<Item>
+        get() = Item.values().filter {
+            when (it) {
+                Item.MIC -> Live.on
+                Item.TWITCH -> Twitch.loggedIn && !Live.on
+                Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
+                else -> true
+            }
+        }
+
+    /** Twitch-Fenster wird gerade verschoben: Menü ist so lange ausgeblendet */
+    private var moving = false
+    private var moveHint: TextView? = null
     private var askEnd = false
 
     /** Schnell wechseln: zuletzt gespielte Spiele (ohne das aktuelle) */
@@ -54,6 +66,8 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val count get() = items.size + recent.size
 
     fun show(wm: WindowManager) {
+        Twitch.init(ctx)
+        if (Twitch.loggedIn) Twitch.refresh(ctx)
         val dim = FrameLayout(ctx).apply {
             setBackgroundColor(0x88000000.toInt())
             setOnClickListener { onClose() }
@@ -139,6 +153,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     /** Taste im Menü. true = verbraucht. */
     fun onKey(code: Int, down: Boolean, repeat: Int): Boolean {
         if (!down) return true
+        if (moving) {
+            moveKey(code, repeat)
+            return true
+        }
         if (code != KeyEvent.KEYCODE_BUTTON_A && code != KeyEvent.KEYCODE_DPAD_CENTER && code != KeyEvent.KEYCODE_ENTER) askEnd = false
         when (code) {
             KeyEvent.KEYCODE_DPAD_UP -> {
@@ -161,8 +179,79 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         return true
     }
 
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun startMove() {
+        val r = root ?: return
+        moving = true
+        r.getChildAt(0)?.visibility = android.view.View.GONE
+        r.setBackgroundColor(0x33000000)
+        val hint = TextView(ctx).apply {
+            text = tr("Mit dem Finger ziehen oder ▲▼◀▶   ·   L1/R1 Größe   ·   A fertig", "Drag with your finger or ▲▼◀▶   ·   L1/R1 size   ·   A done")
+            textSize = 14f
+            setTextColor(Color.WHITE)
+            setPadding(ctx.dp(18), ctx.dp(10), ctx.dp(18), ctx.dp(10))
+            background = GradientDrawable().apply {
+                cornerRadius = ctx.dp(20).toFloat()
+                setColor(0xE61A1C22.toInt())
+            }
+            setOnClickListener { endMove() }
+        }
+        r.addView(hint, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER))
+        moveHint = hint
+        var lx = 0f
+        var ly = 0f
+        r.setOnTouchListener { _, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    TwitchPip.move(ctx, e.rawX - lx, e.rawY - ly)
+                    gm.updatePip()
+                }
+            }
+            lx = e.rawX
+            ly = e.rawY
+            true
+        }
+    }
+
+    private fun endMove() {
+        val r = root ?: return
+        moving = false
+        moveHint?.let { r.removeView(it) }
+        moveHint = null
+        r.setOnTouchListener(null)
+        r.setBackgroundColor(0x88000000.toInt())
+        r.getChildAt(0)?.visibility = android.view.View.VISIBLE
+        SoundFx.confirm()
+        refresh()
+    }
+
+    private fun moveKey(code: Int, repeat: Int) {
+        val s = ctx.dp(if (repeat > 0) 28 else 14).toFloat()
+        when (code) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> TwitchPip.move(ctx, -s, 0f)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> TwitchPip.move(ctx, s, 0f)
+            KeyEvent.KEYCODE_DPAD_UP -> TwitchPip.move(ctx, 0f, -s)
+            KeyEvent.KEYCODE_DPAD_DOWN -> TwitchPip.move(ctx, 0f, s)
+            KeyEvent.KEYCODE_BUTTON_L1 -> if (repeat == 0 && TwitchPip.size(ctx) > 0) TwitchPip.step(ctx, -1)
+            KeyEvent.KEYCODE_BUTTON_R1 -> if (repeat == 0) TwitchPip.step(ctx, 1)
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> if (repeat == 0) endMove()
+        }
+        gm.updatePip()
+    }
+
     private fun change(item: Item, d: Int) {
         when (item) {
+            Item.TWITCH -> {
+                if (!TwitchPip.step(ctx, d)) gm.notice(tr("Gerade ist niemand live", "Nobody is live right now"))
+                gm.updatePip()
+                SoundFx.move()
+            }
+            Item.TWCHANNEL -> {
+                TwitchPip.nextChannel(ctx, d)
+                gm.updatePip()
+                SoundFx.move()
+            }
+            Item.TWVOLUME -> TwitchPip.stepVolume(ctx, d)
             Item.PROFILE -> {
                 val n = (gm.activeSlot() + d + ProfileStore.MAX_SLOTS) % ProfileStore.MAX_SLOTS
                 gm.setSlot(n)
@@ -204,6 +293,14 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 onClose()
                 gm.screenshot()
             }
+            Item.TWITCH -> if (TwitchPip.channel == null) {
+                change(item, 1)
+            } else {
+                TwitchPip.stop()
+                gm.updatePip()
+            }
+            Item.TWCHANNEL, Item.TWVOLUME -> change(item, 1)
+            Item.TWMOVE -> startMove()
             Item.LIVE -> when {
                 !Live.on -> {
                     onClose()
@@ -252,6 +349,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 }
                 Item.HUD -> tr("Leistungs-Overlay", "Performance overlay") to if (gm.hudOn()) tr("An", "On") else tr("Aus", "Off")
                 Item.SHOT -> tr("Screenshot", "Screenshot") to "📷"
+                Item.TWITCH -> tr("Twitch-Fenster", "Twitch window") to "◀  ${TwitchPip.sizeName(ctx)}  ▶"
+                Item.TWCHANNEL -> tr("Kanal", "Channel") to "◀  ${TwitchPip.channel?.name.orEmpty().take(16)}  ▶"
+                Item.TWVOLUME -> tr("Twitch-Lautstärke", "Twitch volume") to "◀  ${TwitchPip.volume(ctx)} %  ▶"
+                Item.TWMOVE -> tr("Fenster verschieben", "Move window") to "✥"
                 Item.LIVE -> when {
                     !Live.on -> tr("Live auf Twitch gehen", "Go live on Twitch") to ""
                     askEnd -> tr("Nochmal A: Stream beenden", "Press A again: end stream") to ""

@@ -203,6 +203,7 @@ object Twitch {
         popular = emptyList()
         channelsAt = 0L
         TWITCH_NAV.page = null
+        TwitchPip.stop()
         images.clear()
         try {
             file(ctx).delete()
@@ -631,7 +632,7 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
         val r = root() ?: return
         val host = act.packageName
         val hint = when (item.kind) {
-            TwKind.LIVE -> tr("A Pause · Y Chat · X Twitch-App · B Zurück", "A Pause · Y Chat · X Twitch app · B Back")
+            TwKind.LIVE -> tr("A Pause · Y Chat · ☰ Im Spiel weiterschauen · X Twitch-App · B Zurück", "A Pause · Y Chat · ☰ Keep watching in game · X Twitch app · B Back")
             TwKind.VIDEO -> tr("A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch-App · B Zurück", "A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch app · B Back")
             else -> tr("A Pause · X Twitch-App · B Zurück", "A Pause · X Twitch app · B Back")
         }
@@ -743,6 +744,12 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
             KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER ->
                 v.evaluateJavascript("toggle()") { if (it != "\"ok\"") tapPlayer(v) }
             KeyEvent.KEYCODE_BUTTON_Y -> if (watching?.kind == TwKind.LIVE) v.evaluateJavascript("toggleChat()") { chat = it == "\"chat\"" }
+            KeyEvent.KEYCODE_BUTTON_START -> watching?.takeIf { it.kind == TwKind.LIVE }?.let {
+                SoundFx.confirm()
+                TwitchPip.start(act, it)
+                close(true)
+                GamepadMode.instance?.notice(it.name + ": " + tr("läuft weiter, sobald du ein Spiel startest", "keeps playing once you start a game"))
+            }
             KeyEvent.KEYCODE_BUTTON_X -> watching?.let {
                 SoundFx.confirm()
                 onOpenLink(it.link)
