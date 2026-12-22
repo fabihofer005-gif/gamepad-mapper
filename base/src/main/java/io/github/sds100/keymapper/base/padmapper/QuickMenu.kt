@@ -107,7 +107,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         list = l
         card.addView(
             TextView(ctx).apply {
-                text = tr("▲▼ wählen   ◀▶ ändern   A ok   B schließen", "▲▼ select   ◀▶ change   A ok   B close")
+                text = trk("▲▼ wählen   ◀▶ ändern   A ok   B schließen", "▲▼ select   ◀▶ change   A ok   B close")
                 textSize = 11f
                 setTextColor(0xFF7E8594.toInt())
                 setPadding(0, ctx.dp(10), 0, 0)
@@ -186,7 +186,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         r.getChildAt(0)?.visibility = android.view.View.GONE
         r.setBackgroundColor(0x33000000)
         val hint = TextView(ctx).apply {
-            text = tr("Mit dem Finger ziehen oder ▲▼◀▶   ·   L1/R1 Größe   ·   A fertig", "Drag with your finger or ▲▼◀▶   ·   L1/R1 size   ·   A done")
+            text = trk("Mit dem Finger ziehen oder ▲▼◀▶   ·   L1/R1 Größe   ·   A fertig", "Drag with your finger or ▲▼◀▶   ·   L1/R1 size   ·   A done")
             textSize = 14f
             setTextColor(Color.WHITE)
             setPadding(ctx.dp(18), ctx.dp(10), ctx.dp(18), ctx.dp(10))
@@ -358,7 +358,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 Item.TWMOVE -> tr("Fenster verschieben", "Move window") to "✥"
                 Item.LIVE -> when {
                     !Live.on -> tr("Live auf Twitch gehen", "Go live on Twitch") to ""
-                    askEnd -> tr("Nochmal A: Stream beenden", "Press A again: end stream") to ""
+                    askEnd -> trk("Nochmal A: Stream beenden", "Press A again: end stream") to ""
                     else -> tr("Stream beenden", "End stream") to "🔴"
                 }
                 Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")

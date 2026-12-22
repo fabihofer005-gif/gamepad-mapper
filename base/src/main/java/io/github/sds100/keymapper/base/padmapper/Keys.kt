@@ -21,14 +21,14 @@ object Keys {
 
     fun name(code: Int): String = when (code) {
         0 -> "?"
-        KeyEvent.KEYCODE_BUTTON_A -> "A"
-        KeyEvent.KEYCODE_BUTTON_B -> "B"
-        KeyEvent.KEYCODE_BUTTON_X -> "X"
-        KeyEvent.KEYCODE_BUTTON_Y -> "Y"
-        KeyEvent.KEYCODE_BUTTON_L1 -> "LB"
-        KeyEvent.KEYCODE_BUTTON_R1 -> "RB"
-        KeyEvent.KEYCODE_BUTTON_L2 -> "LT"
-        KeyEvent.KEYCODE_BUTTON_R2 -> "RT"
+        KeyEvent.KEYCODE_BUTTON_A -> PadStyle.text("A")
+        KeyEvent.KEYCODE_BUTTON_B -> PadStyle.text("B")
+        KeyEvent.KEYCODE_BUTTON_X -> PadStyle.text("X")
+        KeyEvent.KEYCODE_BUTTON_Y -> PadStyle.text("Y")
+        KeyEvent.KEYCODE_BUTTON_L1 -> PadStyle.text("L1")
+        KeyEvent.KEYCODE_BUTTON_R1 -> PadStyle.text("R1")
+        KeyEvent.KEYCODE_BUTTON_L2 -> PadStyle.text("L2")
+        KeyEvent.KEYCODE_BUTTON_R2 -> PadStyle.text("R2")
         KeyEvent.KEYCODE_BUTTON_THUMBL -> "L3"
         KeyEvent.KEYCODE_BUTTON_THUMBR -> "R3"
         KeyEvent.KEYCODE_BUTTON_START -> "Start"
@@ -47,6 +47,20 @@ object Keys {
         RS_LEFT -> "RS←"
         RS_RIGHT -> "RS→"
         else -> KeyEvent.keyCodeToString(code).removePrefix("KEYCODE_").removePrefix("BUTTON_")
+    }
+
+    /** Eigene Screenshot-/Teilen-Taste des Controllers (KEYCODE_SCREENSHOT = 318, ab Android 15) */
+    fun isShot(e: KeyEvent): Boolean {
+        if (e.keyCode != KeyEvent.KEYCODE_SYSRQ && e.keyCode != 318 && e.keyCode != KeyEvent.KEYCODE_MEDIA_RECORD) return false
+        val dev = e.device ?: return false
+        if (dev.isVirtual) return false
+        if (dev.keyboardType != InputDevice.KEYBOARD_TYPE_ALPHABETIC) return true
+        // Manche Controller melden diese Taste über ein eigenes "Tastatur"-Gerät desselben Herstellers.
+        // Echte Tastaturen (Druck-Taste) behalten ihr normales Verhalten.
+        return dev.vendorId != 0 && InputDevice.getDeviceIds().any { id ->
+            val d = InputDevice.getDevice(id)
+            d != null && d.vendorId == dev.vendorId && has(d.sources, InputDevice.SOURCE_GAMEPAD)
+        }
     }
 
     private fun has(src: Int, flag: Int) = (src and flag) == flag

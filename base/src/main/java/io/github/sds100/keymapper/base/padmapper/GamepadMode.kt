@@ -197,6 +197,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             val src = d.sources
             val pad = (src and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
                 (src and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
+            if (pad) PadStyle.refresh(ctx)
             if (!pad || !GameLibrary.autoOpen(ctx)) return
             // im Spiel nicht stören, und nicht mehrmals hintereinander (Wackelkontakt)
             if (currentIsGame || profile != null) return
@@ -775,6 +776,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Von der Bedienungshilfe. true = Taste verbraucht (Key Mapper bekommt sie nicht). */
     fun onKeyEvent(event: KeyEvent): Boolean {
         if (!started) return false
+        if (Keys.isShot(event) && onShotKey(event)) return true
         if (!Keys.isGamepad(event)) return false
         val down = event.action == KeyEvent.ACTION_DOWN
         if (down && event.repeatCount == 0) {
@@ -808,6 +810,23 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (ed != null) return false
         return handleKey(event.keyCode, down)
     }
+
+    /**
+     * Screenshot-Taste am Controller: im Spiel und im Menü selbst aufnehmen, damit das Bild unter
+     * „Medien“ landet. In anderen Apps macht Android wie gewohnt den normalen Screenshot.
+     */
+    private fun onShotKey(event: KeyEvent): Boolean {
+        val down = event.action == KeyEvent.ACTION_DOWN
+        if (down && event.repeatCount == 0) {
+            Diag.keys++
+            Diag.lastKey = Keys.name(event.keyCode)
+            shotKey = Media.supported() && (inGame() || PadHomeVisible.now) && profile?.let { isMapped(it, event.keyCode) } != true
+            if (shotKey) screenshot(60L)
+        }
+        return shotKey
+    }
+
+    private var shotKey = false
 
     private fun onHomeKey(down: Boolean, repeat: Int) {
         if (down) {
@@ -1628,7 +1647,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         setMouse(!mouseOn)
         showPill(
             if (mouseOn) {
-                tr("Maus an  ·  A = klicken  ·  B = zurück  ·  L3+R3 = aus", "Mouse on  ·  A = click  ·  B = back  ·  L3+R3 = off")
+                trk("Maus an  ·  A = klicken  ·  B = zurück  ·  L3+R3 = aus", "Mouse on  ·  A = click  ·  B = back  ·  L3+R3 = off")
             } else {
                 tr("Maus aus", "Mouse off")
             },
@@ -1781,7 +1800,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     // ================= Screenshot =================
 
-    fun screenshot() {
+    fun screenshot(wait: Long = 450L) {
         // Menü erst verschwinden lassen
         handler.postDelayed({
             Media.capture(svc, currentPkg) { ok ->
@@ -1800,7 +1819,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                     )
                 }
             }
-        }, 450)
+        }, wait)
     }
 
     private fun flash() {

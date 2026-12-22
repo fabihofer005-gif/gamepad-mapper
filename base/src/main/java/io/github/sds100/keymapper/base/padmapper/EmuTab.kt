@@ -290,11 +290,11 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (S
             )
             if (!inst) {
                 Spacer(Modifier.width(8.dp))
-                Text(tr("(nicht installiert – A öffnet den Store)", "(not installed – A opens the store)"), color = WarnAmber, fontSize = 13.sp)
+                Text(trk("(nicht installiert – A öffnet den Store)", "(not installed – A opens the store)"), color = WarnAmber, fontSize = 13.sp)
             }
             if (sys.emus.size > 1) {
                 Spacer(Modifier.width(10.dp))
-                Text(tr("X wechseln", "X switch"), color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
+                Text(trk("X wechseln", "X switch"), color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
             }
             if (EmuLibrary.scanning) {
                 Spacer(Modifier.width(12.dp))
@@ -492,7 +492,7 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
                 Icon(Icons.Rounded.FolderOpen, contentDescription = null, tint = Color.White)
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    if (scanned) tr("A  Anderen Ordner wählen", "A  Choose another folder") else tr("A  ROM-Ordner wählen", "A  Choose ROM folder"),
+                    if (scanned) trk("A  Anderen Ordner wählen", "A  Choose another folder") else trk("A  ROM-Ordner wählen", "A  Choose ROM folder"),
                     color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
@@ -506,7 +506,7 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
                 Text(tr("Emulatoren", "Emulators"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    tr("A öffnet den Play Store – nach der Installation erkennt PadDeck den Emulator automatisch.", "A opens the Play Store – PadDeck detects the emulator automatically after installing."),
+                    trk("A öffnet den Play Store – nach der Installation erkennt PadDeck den Emulator automatisch.", "A opens the Play Store – PadDeck detects the emulator automatically after installing."),
                     color = Color.White.copy(alpha = 0.55f),
                     fontSize = 13.sp,
                 )
@@ -538,8 +538,8 @@ object SubTabs {
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SubLabel("L2", first, sub == 0, accent) { onSelect(0) }
-                SubLabel("R2", second, sub == 1, accent) { onSelect(1) }
+                SubLabel(PadStyle.text("L2"), first, sub == 0, accent) { onSelect(0) }
+                SubLabel(PadStyle.text("R2"), second, sub == 1, accent) { onSelect(1) }
             }
             Spacer(Modifier.height(14.dp))
             AnimatedContent(

@@ -135,14 +135,14 @@ fun ControllerTester(accent: Color, onClose: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(tr("Controller testen", "Controller test"), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Medium)
             Text(
-                tr("Drück Tasten und bewege die Sticks. Beenden: B 1 Sekunde halten.", "Press buttons and move the sticks. Exit: hold B for 1 second."),
+                trk("Drück Tasten und bewege die Sticks. Beenden: B 1 Sekunde halten.", "Press buttons and move the sticks. Exit: hold B for 1 second."),
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 14.sp,
             )
             Spacer(Modifier.height(22.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    TriggerBar("L2", lt, accent)
+                    TriggerBar(PadStyle.text("L2"), lt, accent)
                     Spacer(Modifier.height(14.dp))
                     StickView(lx, ly, CtrlSettings.left.dzIn, accent, KeyEvent.KEYCODE_BUTTON_THUMBL in p)
                     Text(tr("Links", "Left") + "  ${fmt(lx)} / ${fmt(ly)}", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
@@ -158,7 +158,7 @@ fun ControllerTester(accent: Color, onClose: () -> Unit) {
                     )
                     rows.forEach { r ->
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            r.forEach { (name, code) -> PadKey(name, code in p, accent) }
+                            r.forEach { (name, code) -> PadKey(PadStyle.text(name), code in p, accent) }
                         }
                         Spacer(Modifier.height(10.dp))
                     }
@@ -171,7 +171,7 @@ fun ControllerTester(accent: Color, onClose: () -> Unit) {
                 }
                 Spacer(Modifier.width(36.dp))
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    TriggerBar("R2", rt, accent)
+                    TriggerBar(PadStyle.text("R2"), rt, accent)
                     Spacer(Modifier.height(14.dp))
                     StickView(rx, ry, CtrlSettings.right.dzIn, accent, KeyEvent.KEYCODE_BUTTON_THUMBR in p)
                     Text(tr("Rechts", "Right") + "  ${fmt(rx)} / ${fmt(ry)}", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
@@ -293,7 +293,7 @@ fun GameOptions(
         Presets.all(ctx, pkg).map { pr ->
             val ask = confirmId == pr.id
             Opt(
-                if (ask) tr("Nochmal A: ersetzt deine Belegung", "Press A again: replaces your mapping") else pr.name + if (pr.pkg.isNotEmpty()) "  ★" else "",
+                if (ask) trk("Nochmal A: ersetzt deine Belegung", "Press A again: replaces your mapping") else pr.name + if (pr.pkg.isNotEmpty()) "  ★" else "",
                 false,
                 if (pr.author.isNotEmpty() && pr.pkg.isNotEmpty()) pr.note + "  · " + pr.author else pr.note,
             ) {
@@ -538,7 +538,7 @@ fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onClose: 
                         .clickable(onClick = onEditProfile)
                         .padding(horizontal = 14.dp, vertical = 7.dp),
                 ) {
-                    Text(tr("X  Profil bearbeiten", "X  Edit profile"), color = Color.White, fontSize = 13.sp)
+                    Text(trk("X  Profil bearbeiten", "X  Edit profile"), color = Color.White, fontSize = 13.sp)
                 }
             }
             Spacer(Modifier.height(6.dp))
@@ -603,7 +603,7 @@ fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onClose: 
                 }
             }
             Spacer(Modifier.height(18.dp))
-            Text(tr("A / B zum Schließen", "A / B to close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+            Text(trk("A / B zum Schließen", "A / B to close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
         }
     }
 }
@@ -934,7 +934,7 @@ fun GameCard(
             }
             Spacer(Modifier.weight(1f))
             Text(
-                if (installed) tr("A  Spielen     B  Schließen", "A  Play     B  Close") else tr("A  Im Play Store     B  Schließen", "A  Play Store     B  Close"),
+                if (installed) trk("A  Spielen     B  Schließen", "A  Play     B  Close") else trk("A  Im Play Store     B  Schließen", "A  Play Store     B  Close"),
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp,
                 maxLines = 1,

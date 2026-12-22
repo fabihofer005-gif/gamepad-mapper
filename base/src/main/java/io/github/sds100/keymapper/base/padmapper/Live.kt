@@ -611,7 +611,7 @@ class LiveActivity : ComponentActivity() {
                 )
                 msg?.let { Text(it, color = WarnAmber, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
                 Text(
-                    tr("▲▼ wählen   ◀▶ ändern   A ok   B abbrechen", "▲▼ select   ◀▶ change   A ok   B cancel"),
+                    trk("▲▼ wählen   ◀▶ ändern   A ok   B abbrechen", "▲▼ select   ◀▶ change   A ok   B cancel"),
                     color = Color.White.copy(alpha = 0.4f),
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 12.dp),
@@ -643,7 +643,7 @@ class LiveActivity : ComponentActivity() {
         }
         Twitch.error?.let { Text(it, color = WarnAmber, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
         Text(
-            if (code == null) tr("A  Mit Twitch verbinden", "A  Connect with Twitch") else tr("A  Twitch-Seite öffnen", "A  Open Twitch page"),
+            if (code == null) trk("A  Mit Twitch verbinden", "A  Connect with Twitch") else trk("A  Twitch-Seite öffnen", "A  Open Twitch page"),
             color = Color.White,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,

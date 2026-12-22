@@ -315,7 +315,7 @@ fun TrophyList(nav: ScrollNav, accent: Color, onClose: () -> Unit) {
                     }
                 }
             }
-            Hint(tr("▲▼ blättern   B schließen", "▲▼ scroll   B close"))
+            Hint(trk("▲▼ blättern   B schließen", "▲▼ scroll   B close"))
         }
     }
 }
@@ -475,7 +475,7 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                         )
                     }
                     Spacer(Modifier.weight(1f))
-                    Text(tr("◀▶ wählen   ▲▼ ändern   A ok   B schließen", "◀▶ select   ▲▼ adjust   A ok   B close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+                    Text(trk("◀▶ wählen   ▲▼ ändern   A ok   B schließen", "◀▶ select   ▲▼ adjust   A ok   B close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
                 }
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -647,8 +647,8 @@ fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose:
             }
             }
             Hint(
-                if (nav.viewing) tr("◀▶ blättern   X teilen   B zurück", "◀▶ browse   X share   B back")
-                else tr("A ansehen   X teilen   B schließen", "A view   X share   B close"),
+                if (nav.viewing) trk("◀▶ blättern   X teilen   B zurück", "◀▶ browse   X share   B back")
+                else trk("A ansehen   X teilen   B schließen", "A view   X share   B close"),
             )
         }
     }
@@ -766,7 +766,7 @@ fun GameHub(pkg: String, name: String, icon: ImageBitmap?, accent: Color, nav: S
                             )
                         }
                         Text(
-                            tr("A  Spielen", "A  Play"),
+                            trk("A  Spielen", "A  Play"),
                             color = Color.White,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -825,7 +825,7 @@ fun GameHub(pkg: String, name: String, icon: ImageBitmap?, accent: Color, nav: S
                 }
             }
             Box(Modifier.align(Alignment.BottomEnd).padding(18.dp)) {
-                Hint(tr("A Spielen   X Store-Seite   ▲▼ blättern   B schließen", "A Play   X Store page   ▲▼ scroll   B close"))
+                Hint(trk("A Spielen   X Store-Seite   ▲▼ blättern   B schließen", "A Play   X Store page   ▲▼ scroll   B close"))
             }
         }
     }
@@ -866,7 +866,7 @@ private fun Overlay(onClose: () -> Unit, content: @Composable () -> Unit) {
 
 @Composable
 private fun Hint(text: String) {
-    Text(text, color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
+    Text(PadStyle.hint(text), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
 }
 
 // =====================================================================

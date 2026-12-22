@@ -63,7 +63,7 @@ object Presets {
             "gen-shooter",
             tr("Shooter – Grundlayout", "Shooter – basic layout"),
             "",
-            tr(
+            trk(
                 "Laufen links, Umsehen rechts, R2 schießen, L2 zielen, A springen, B ducken, X nachladen, Y Waffe wechseln, R1/L1 Granaten.",
                 "Move left, look right, R2 fire, L2 aim, A jump, B crouch, X reload, Y switch weapon, R1/L1 grenades.",
             ),
@@ -88,7 +88,7 @@ object Presets {
             "gen-moba",
             tr("MOBA – Grundlayout", "MOBA – basic layout"),
             "",
-            tr(
+            trk(
                 "Laufen links, A Standardangriff, X/Y/B Fähigkeiten mit Zielen über den rechten Stick, R1 Zauber, L1 zurückkehren.",
                 "Move left, A basic attack, X/Y/B skills aimed with the right stick, R1 spell, L1 recall.",
             ),

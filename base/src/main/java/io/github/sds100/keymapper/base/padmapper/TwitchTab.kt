@@ -78,8 +78,8 @@ class TwitchNav {
         val actions = listOfNotNull(
             action("search", tr("Kanal suchen", "Search channel")),
             TwitchPip.channel?.let { action("pip", tr("Spiel-Fenster aus", "Game window off") + " (${it.name})") },
-            if (Live.on) action("end", if (ask == "end") tr("Nochmal A: beenden", "Press A again: end") else tr("Eigenen Stream beenden", "End your stream")) else null,
-            action("logout", if (ask == "logout") tr("Nochmal A: abmelden", "Press A again: sign out") else tr("Abmelden", "Sign out") + " (${Twitch.user})"),
+            if (Live.on) action("end", if (ask == "end") trk("Nochmal A: beenden", "Press A again: end") else trk("Eigenen Stream beenden", "End your stream")) else null,
+            action("logout", if (ask == "logout") trk("Nochmal A: abmelden", "Press A again: sign out") else trk("Abmelden", "Sign out") + " (${Twitch.user})"),
         )
         return listOf(
             tr("Jetzt live", "Live now") to Twitch.streams,

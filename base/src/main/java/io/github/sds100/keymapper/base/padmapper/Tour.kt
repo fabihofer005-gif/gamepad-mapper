@@ -221,7 +221,7 @@ fun SetupTour(
                                             .background(if (on) accent else Color.White.copy(alpha = 0.1f)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Text(k, color = if (on) Color.Black else Color.White.copy(alpha = 0.6f), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(PadStyle.text(k), color = if (on) Color.Black else Color.White.copy(alpha = 0.6f), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -233,7 +233,7 @@ fun SetupTour(
                         else -> TourPage(
                             Icons.Rounded.VideogameAsset, accent,
                             tr("Dein erstes Spiel", "Your first game"),
-                            tr(
+                            trk(
                                 "1. Spiel hinzufügen: letzte Kachel unter Spiele.\n2. Mit X auf dem Spiel kannst du eine fertige Vorlage für die Belegung laden.\n3. Spiel starten und mit der Home-Taste am Controller die Belegung öffnen und anpassen.",
                                 "1. Add a game: last tile under Games.\n2. Press X on the game to load a ready-made mapping template.\n3. Start the game and press Home on your controller to open and adjust the mapping.",
                             ),
@@ -243,10 +243,10 @@ fun SetupTour(
             }
             Spacer(Modifier.height(26.dp))
             val btn = when {
-                step == 1 && !accOk -> tr("A  Einstellungen öffnen", "A  Open settings")
-                step == 1 && imeNeeded && !imeOk -> tr("A  Tastatur aktivieren", "A  Enable keyboard")
-                step == STEPS - 1 -> tr("A  Los geht's", "A  Let's go")
-                else -> tr("A  Weiter", "A  Next")
+                step == 1 && !accOk -> trk("A  Einstellungen öffnen", "A  Open settings")
+                step == 1 && imeNeeded && !imeOk -> trk("A  Tastatur aktivieren", "A  Enable keyboard")
+                step == STEPS - 1 -> trk("A  Los geht's", "A  Let's go")
+                else -> trk("A  Weiter", "A  Next")
             }
             Text(
                 btn,
@@ -263,7 +263,7 @@ fun SetupTour(
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                 if (step > 0) {
                     Text(
-                        tr("B  Zurück", "B  Back"),
+                        trk("B  Zurück", "B  Back"),
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 13.sp,
                         modifier = Modifier.clickable {

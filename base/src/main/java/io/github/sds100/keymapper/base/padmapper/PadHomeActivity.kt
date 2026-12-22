@@ -345,6 +345,7 @@ class PadHomeActivity : ComponentActivity() {
         super.onResume()
         ProfileStore.init(this)
         resumeTick++
+        PadStyle.refresh(this)
         EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
         lifecycleScope.launch { NewsFeed.refresh(this@PadHomeActivity) }
@@ -1245,6 +1246,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
             ),
             SRow(
+                RowKind.CHOICE,
+                tr("Tastensymbole", "Button symbols"),
+                Icons.Rounded.SportsEsports,
+                choices = listOf("Auto", "A B · L1", "Xbox", "✕ ○ □ △"),
+                choice = PadStyle.choice,
+                onChoose = { PadStyle.set(ctx, it) },
+            ),
+            SRow(
                 RowKind.SWITCH,
                 tr("Standby beim Laden", "Standby while charging"),
                 Icons.Rounded.BatteryChargingFull,
@@ -1578,7 +1587,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     RowKind.SLIDER,
                     tr("Mausgeschwindigkeit", "Mouse speed"),
                     Icons.Rounded.Mouse,
-                    subtitle = tr(
+                    subtitle = trk(
                         "Sticks bewegen den Zeiger, A klickt, A halten zieht, B = zurück",
                         "Sticks move the pointer, A clicks, hold A to drag, B = back",
                     ),
@@ -3320,11 +3329,11 @@ private fun PressA(accent: Color, onPress: () -> Unit) {
                     .clickable(onClick = onPress),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("A", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                Text(PadStyle.text("A"), color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(Modifier.height(10.dp))
-        Text(tr("Drücke A", "Press A"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+        Text(trk("Drücke A", "Press A"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         if (name != null) {
             Spacer(Modifier.height(4.dp))
             Text(name, color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
@@ -3532,26 +3541,26 @@ private fun HomeScreen(
         ) {
                 val hint = when (tab) {
                     TAB_GAMES -> if (SubTabs.games == 1) {
-                        tr("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
+                        trk("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
-                        tr("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
+                        trk("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
                     }
-                    TAB_STORE -> tr("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
+                    TAB_STORE -> trk("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_MEDIA -> if (MEDIA_NAV.folder == null) {
-                        tr("A Öffnen   L1/R1 Reiter", "A Open   L1/R1 Tabs")
+                        trk("A Öffnen   L1/R1 Reiter", "A Open   L1/R1 Tabs")
                     } else {
-                        tr("A Ansehen   X Teilen   B Zurück   L1/R1 Reiter", "A View   X Share   B Back   L1/R1 Tabs")
+                        trk("A Ansehen   X Teilen   B Zurück   L1/R1 Reiter", "A View   X Share   B Back   L1/R1 Tabs")
                     }
                     TAB_NEWS -> if (SubTabs.social == 0) {
-                        tr("A Öffnen   ▲▼ Reihe   B Zurück   L2/R2 Bereich", "A Open   ▲▼ Row   B Back   L2/R2 Section")
+                        trk("A Öffnen   ▲▼ Reihe   B Zurück   L2/R2 Bereich", "A Open   ▲▼ Row   B Back   L2/R2 Section")
                     } else if (Twitch.loggedIn) {
-                        if (TWITCH_NAV.page != null) tr("A Ansehen   X Twitch-App   Y Suche   B Zurück", "A Watch   X Twitch app   Y Search   B Back") else tr("A Öffnen   X Twitch-App   Y Suche   Start Aktualisieren   L2/R2 Bereich", "A Open   X Twitch app   Y Search   Start Refresh   L2/R2 Section")
+                        if (TWITCH_NAV.page != null) trk("A Ansehen   X Twitch-App   Y Suche   B Zurück", "A Watch   X Twitch app   Y Search   B Back") else trk("A Öffnen   X Twitch-App   Y Suche   Start Aktualisieren   L2/R2 Bereich", "A Open   X Twitch app   Y Search   Start Refresh   L2/R2 Section")
                     } else {
-                        tr("A Verbinden   B Zurück   L2/R2 Bereich", "A Connect   B Back   L2/R2 Section")
+                        trk("A Verbinden   B Zurück   L2/R2 Bereich", "A Connect   B Back   L2/R2 Section")
                     }
-                    else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
+                    else -> trk("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
-                Text(hint, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(PadStyle.hint(hint), color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -4850,7 +4859,7 @@ private fun NewsPanel(
             }
             if (items.isNotEmpty()) {
                 Text(
-                    tr("A Öffnen   X Entfernen   Y Alle entfernen   B Schließen", "A Open   X Remove   Y Remove all   B Close"),
+                    trk("A Öffnen   X Entfernen   Y Alle entfernen   B Schließen", "A Open   X Remove   Y Remove all   B Close"),
                     color = Color.White.copy(alpha = 0.45f),
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 12.dp),

@@ -650,9 +650,9 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
         val r = root() ?: return
         val host = act.packageName
         val hint = when (item.kind) {
-            TwKind.LIVE -> tr("A Pause · Y Chat · ☰ Im Spiel weiterschauen · X Twitch-App · B Zurück", "A Pause · Y Chat · ☰ Keep watching in game · X Twitch app · B Back")
-            TwKind.VIDEO -> tr("A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch-App · B Zurück", "A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch app · B Back")
-            else -> tr("A Pause · X Twitch-App · B Zurück", "A Pause · X Twitch app · B Back")
+            TwKind.LIVE -> trk("A Pause · Y Chat · ☰ Im Spiel weiterschauen · X Twitch-App · B Zurück", "A Pause · Y Chat · ☰ Keep watching in game · X Twitch app · B Back")
+            TwKind.VIDEO -> trk("A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch-App · B Zurück", "A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch app · B Back")
+            else -> trk("A Pause · X Twitch-App · B Zurück", "A Pause · X Twitch app · B Back")
         }
         val source = if (isLive) "channel:'$login'" else "video:'${item.id}'"
         val player = if (item.kind == TwKind.CLIP) {
@@ -851,7 +851,7 @@ internal fun TwitchLogin(onOpenUrl: (String) -> Unit) {
             }
             Spacer(Modifier.height(16.dp))
             Text(
-                if (code == null) tr("A  Mit Twitch verbinden", "A  Connect with Twitch") else tr("A  Twitch-Seite öffnen", "A  Open Twitch page"),
+                if (code == null) trk("A  Mit Twitch verbinden", "A  Connect with Twitch") else trk("A  Twitch-Seite öffnen", "A  Open Twitch page"),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -866,7 +866,7 @@ internal fun TwitchLogin(onOpenUrl: (String) -> Unit) {
             )
             if (code != null) {
                 Text(
-                    tr("X  Abbrechen", "X  Cancel"),
+                    trk("X  Abbrechen", "X  Cancel"),
                     color = Color.White.copy(alpha = 0.55f),
                     fontSize = 13.sp,
                     modifier = Modifier.clickable { Twitch.cancelLogin() }.padding(12.dp),
