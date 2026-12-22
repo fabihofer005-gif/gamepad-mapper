@@ -175,6 +175,7 @@ fun ago(iso: String): String {
     return when {
         min < 60 -> tr("vor $min Min.", "${min}m ago")
         min < 60 * 24 -> tr("vor ${min / 60} Std.", "${min / 60}h ago")
+        min < 2880 -> tr("vor 1 Tag", "1d ago")
         else -> tr("vor ${min / 1440} Tagen", "${min / 1440}d ago")
     }
 }

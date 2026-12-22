@@ -3873,7 +3873,7 @@ private fun HomeScreen(
                         ) togetherWith (
                         fadeOut(tween(200)) +
                             slideOutHorizontally(tween(320, easing = FastOutSlowInEasing)) { -dir * it / 8 }
-                        )
+                        ) using SizeTransform(clip = false)
                 },
                 label = "tab",
                 modifier = Modifier.weight(1f).swipeX { d ->
@@ -4802,7 +4802,7 @@ private fun NewsTab(accent: Color, row: Int, sel: Int, onOpen: (Int, Int) -> Uni
     ) {
         item(key = "videos") {
             NewsRow(tr("Neu von Mobile-Creatorn", "New from mobile creators"), row == 0, sel) { st ->
-                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 12.dp, end = 52.dp), modifier = Modifier.bleedX(12.dp)) {
                     itemsIndexed(videos) { i, v ->
                         MediaCard(
                             image = images[v.image],
@@ -4827,7 +4827,7 @@ private fun NewsTab(accent: Color, row: Int, sel: Int, onOpen: (Int, Int) -> Uni
                         fontSize = 13.sp,
                     )
                 } else {
-                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 12.dp, end = 52.dp), modifier = Modifier.bleedX(12.dp)) {
                         itemsIndexed(releases) { i, r ->
                             MediaCard(
                                 image = images[r.icon],
@@ -4846,7 +4846,7 @@ private fun NewsTab(accent: Color, row: Int, sel: Int, onOpen: (Int, Int) -> Uni
         }
         item(key = "articles") {
             NewsRow(tr("Mobile-Gaming-News", "Mobile gaming news"), row == 2, sel) { st ->
-                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(end = 40.dp)) {
+                LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 12.dp, end = 52.dp), modifier = Modifier.bleedX(12.dp)) {
                     itemsIndexed(articles) { i, a ->
                         MediaCard(
                             image = images[a.image],

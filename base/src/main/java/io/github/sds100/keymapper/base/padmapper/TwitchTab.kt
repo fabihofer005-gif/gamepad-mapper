@@ -303,7 +303,7 @@ fun TwitchTab(nav: TwitchNav, accent: Color, onOpenUrl: (String) -> Unit, onWatc
                             }
                         }
                     }
-                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 6.dp, end = 40.dp, top = 6.dp, bottom = 6.dp)) {
+                    LazyRow(state = st, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 12.dp, end = 52.dp, top = 6.dp, bottom = 6.dp), modifier = Modifier.bleedX(12.dp)) {
                         itemsIndexed(list) { i, item ->
                             val click = {
                                 nav.row = ri

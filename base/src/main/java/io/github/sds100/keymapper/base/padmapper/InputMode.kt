@@ -27,8 +27,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -142,6 +144,14 @@ fun TouchButtons(list: List<Pair<Int, String>>, modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+/** Kachelreihe links und rechts breiter machen, damit die vergrößerte, markierte Kachel am Rand nicht abgeschnitten wird */
+fun Modifier.bleedX(by: Dp): Modifier = layout { m, c ->
+    val px = by.roundToPx()
+    val wide = if (c.hasBoundedWidth) c.copy(minWidth = 0, maxWidth = c.maxWidth + 2 * px) else c
+    val p = m.measure(wide)
+    layout((p.width - 2 * px).coerceIn(c.minWidth, c.maxWidth), p.height) { p.place(-px, 0) }
 }
 
 /** Waagrecht wischen: +1 = nach links gewischt (weiter), -1 = nach rechts (zurück). Nur bei Touch-Bedienung. */

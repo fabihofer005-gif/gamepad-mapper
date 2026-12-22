@@ -249,7 +249,7 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (S
             } catch (_: Exception) {
             }
         }
-        LazyRow(state = rowState, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 6.dp)) {
+        LazyRow(state = rowState, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp), modifier = Modifier.bleedX(12.dp)) {
             itemsIndexed(systems) { i, s ->
                 val sel = i == sIdx
                 val focused = sel && nav.row == 0
@@ -555,7 +555,7 @@ object SubTabs {
                 transitionSpec = {
                     val dir = if (targetState > initialState) 1 else -1
                     (fadeIn(tween(280, delayMillis = 40)) + slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { dir * it / 8 }) togetherWith
-                        fadeOut(tween(160))
+                        fadeOut(tween(160)) using androidx.compose.animation.SizeTransform(clip = false)
                 },
                 label = "subTab",
                 modifier = Modifier.fillMaxSize(),
