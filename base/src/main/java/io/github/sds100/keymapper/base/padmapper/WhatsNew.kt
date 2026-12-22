@@ -1,0 +1,84 @@
+package io.github.sds100.keymapper.base.padmapper
+
+import android.content.Context
+import android.view.KeyEvent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/** „Was ist neu“ beim ersten Start nach einem Update. Neue Einträge oben mit der nächsthöheren Nummer anfügen. */
+object WhatsNew {
+    class Note(val level: Int, private val de: String, private val en: String, private val textDe: String, private val textEn: String) {
+        val title get() = tr(de, en)
+        val text get() = trk(textDe, textEn)
+    }
+
+    private val NOTES = listOf(
+        Note(1, "Updates direkt in der App", "Updates inside the app", "Neue Versionen lädt und installiert PadDeck jetzt selbst – aus der Glocke oder den Einstellungen.", "PadDeck now downloads and installs new versions itself – from the bell or the settings."),
+        Note(1, "Akku-Restzeit pro Spiel", "Battery time per game", "PadDeck lernt, wie viel Strom jedes Spiel braucht, und zeigt, wie lange der Akku noch reicht.", "PadDeck learns how much power each game needs and shows how long the battery will last."),
+        Note(1, "Zusammenfassung nach dem Spielen", "Summary after playing", "Spielzeit, Akku, Temperatur und Screenshots auf einen Blick. Abschaltbar unter Einstellungen → Spiel-Modus.", "Playtime, battery, temperature and screenshots at a glance. Can be turned off in Settings → Game mode."),
+        Note(1, "Automatische Sicherung", "Automatic backup", "Einstellungen → Sichern: einmal pro Woche in einen Ordner deiner Wahl.", "Settings → Backup: once a week to a folder of your choice."),
+    )
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("ui", Context.MODE_PRIVATE)
+
+    /** Neues seit dem letzten Mal; bei der allerersten Installation nichts */
+    fun pending(ctx: Context): List<Note> {
+        val newest = NOTES.maxOf { it.level }
+        val seen = prefs(ctx).getInt("whatsnew", if (Tour.done(ctx)) 0 else newest)
+        return NOTES.filter { it.level > seen }.sortedByDescending { it.level }
+    }
+
+    fun markSeen(ctx: Context) = prefs(ctx).edit().putInt("whatsnew", NOTES.maxOf { it.level }).apply()
+
+    fun all() = NOTES.sortedByDescending { it.level }
+}
+
+class WhatsNewPanel(private val notes: List<WhatsNew.Note>) : Panel() {
+    private var at by mutableIntStateOf(0)
+
+    override fun key(code: Int, repeat: Int): Boolean {
+        when (code) {
+            KeyEvent.KEYCODE_DPAD_DOWN -> at = (at + 1).coerceAtMost(notes.size - 1)
+            KeyEvent.KEYCODE_DPAD_UP -> at = (at - 1).coerceAtLeast(0)
+            KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                SoundFx.confirm()
+                Panels.close()
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    @Composable
+    override fun Content(accent: Color) {
+        val st = rememberLazyListState()
+        LaunchedEffect(at) { st.animateScrollToItem(at) }
+        PanelCard(tr("Neu in PadDeck", "New in PadDeck"), trk("A Alles klar   ▲▼ blättern", "A Got it   ▲▼ scroll")) {
+            LazyColumn(state = st, verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.heightIn(max = 340.dp)) {
+                items(notes) { n ->
+                    Column {
+                        Text(n.title, color = accent, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(n.text, color = Color.White.copy(alpha = 0.75f), fontSize = 14.sp, modifier = Modifier.padding(top = 2.dp))
+                    }
+                }
+            }
+            PanelButtons { PanelButton(tr("Alles klar", "Got it"), true) { Panels.close() } }
+        }
+    }
+}

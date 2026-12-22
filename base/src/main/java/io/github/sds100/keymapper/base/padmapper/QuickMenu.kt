@@ -447,6 +447,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         val parts = mutableListOf<String>()
         DeviceStatus.battery(ctx)?.let { b ->
             parts += "🔋 ${b.percent} %" + (if (b.charging) " ⚡" else "") + "  ·  ${b.tempC.roundToInt()} °C"
+            gm.currentGame()?.let { BatteryModel.text(ctx, it) }?.let { parts += tr("reicht $it", "lasts $it") }
         }
         parts += "🌡 " + DeviceStatus.thermalText(DeviceStatus.thermal(ctx))
         gm.sessionMs()?.let { parts += "⏱ " + DeviceStatus.duration(it) }

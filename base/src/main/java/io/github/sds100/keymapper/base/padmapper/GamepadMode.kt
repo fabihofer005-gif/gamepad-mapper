@@ -154,7 +154,12 @@ class GamepadMode(private val svc: AccessibilityService) {
             statusTicks++
             updateHud()
             qam?.refresh()
-            if (statusTicks % 15 == 0) checkWarnings()
+            val now = if (screenOn) playingPkg() else null
+            if (statusTicks % 2 == 0) SessionStats.tick(ctx, now)
+            if (statusTicks % 15 == 0) {
+                BatteryModel.sample(ctx, now)
+                checkWarnings()
+            }
             if (statusTicks % 30 == 0 && screenOn) Notify.tick(ctx, playingPkg() != null)
             handler.postDelayed(this, 2000L)
         }
@@ -414,6 +419,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         profile = np
         if (screenOn) PlayTime.onForeground(ctx, playingPkg())
         val playing = playingPkg()
+        SessionStats.tick(ctx, if (screenOn) playing else null)
         if (playing != sessionPkg) {
             sessionPkg = playing
             sessionStart = SystemClock.elapsedRealtime()
@@ -1082,12 +1088,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         val parts = mutableListOf<String>()
         DeviceStatus.battery(ctx)?.let { b ->
             var t = "🔋 ${b.percent}%" + if (b.charging) " ⚡" else ""
-            DeviceStatus.remainingMinutes(b)?.let { t += " (~" + DeviceStatus.duration(it * 60_000L) + ")" }
+            playingPkg()?.let { BatteryModel.text(ctx, it) }?.let { t += " ($it)" }
             parts += t
             parts += "${b.tempC.roundToInt()}°C " + DeviceStatus.thermalText(DeviceStatus.thermal(ctx))
         }
-        val ping = DeviceStatus.pingMs
-        parts += DeviceStatus.network(ctx) + if (ping >= 0) "  $ping ms" else ""
+        parts += (DeviceStatus.network(ctx) + "  " + DeviceStatus.pingText()).trim()
         parts += java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date())
         sessionMs()?.let { parts += "⏱ " + DeviceStatus.duration(it) }
         return parts.joinToString("   ·   ")

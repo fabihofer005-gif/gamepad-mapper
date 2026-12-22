@@ -99,7 +99,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
+import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.Feedback
+import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Newspaper
@@ -322,6 +324,7 @@ class PadHomeActivity : ComponentActivity() {
             Standby.touch()
         }
         if (PadInput.onMotion(ev)) return true
+        if (Panels.top?.motion(ev) == true) return true
         if (ev.source and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK && ev.action == MotionEvent.ACTION_MOVE) {
             val l = triggerAxis(ev, true)
             val r = triggerAxis(ev, false)
@@ -346,6 +349,7 @@ class PadHomeActivity : ComponentActivity() {
         ProfileStore.init(this)
         resumeTick++
         PadStyle.refresh(this)
+        Updater.onResume(this)
         EmuLibrary.refreshInstalled(this)
         lifecycleScope.launch { UpdateCheck.check(this@PadHomeActivity) }
         lifecycleScope.launch { NewsFeed.refresh(this@PadHomeActivity) }
@@ -820,6 +824,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var newsOpen by remember { mutableStateOf(false) }
     var nameEdit by remember { mutableStateOf(false) }
     var bugOpen by remember { mutableStateOf(false) }
+    // Neuheiten nach einem Update: einmal lesen und gleich als gesehen merken
+    val newNotes = remember { WhatsNew.pending(ctx).also { WhatsNew.markSeen(ctx) } }
+    var summaryOn by remember { mutableStateOf(SessionStats.enabled(ctx)) }
+    var sessionCard by remember { mutableStateOf<SessionStats.Summary?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
     var filter by remember { mutableStateOf("") }
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
@@ -928,6 +936,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
+    val backupFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            AutoBackup.setFolder(ctx, uri)
+            scope.launch { AutoBackup.runIfDue(ctx) }
+        }
+    }
+
     LaunchedEffect(tick, refresh, filter) {
         checks = systemChecks(ctx)
         restricted = !checks[0].ok && restrictedSettings(ctx)
@@ -1014,6 +1029,24 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             }
         }
     }
+
+    LaunchedEffect(booting, tourOpen) {
+        if (!booting && !tourOpen && newNotes.isNotEmpty() && Panels.top == null) {
+            delay(900)
+            Panels.open(WhatsNewPanel(newNotes))
+        }
+    }
+    // Zusammenfassung der letzten Runde kurz einblenden
+    LaunchedEffect(tick, booting, SessionStats.ready) {
+        if (booting) return@LaunchedEffect
+        val s = SessionStats.fresh() ?: return@LaunchedEffect
+        delay(700)
+        sessionCard = s
+        delay(9000)
+        sessionCard = null
+        SessionStats.ready = null
+    }
+    LaunchedEffect(tick) { AutoBackup.runIfDue(ctx) }
 
     // Einrichtung / Controller laufend prüfen (beim Start öfter)
     LaunchedEffect(booting) {
@@ -1331,6 +1364,16 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     },
                 )
             },
+            SRow(
+                RowKind.SWITCH,
+                tr("Zusammenfassung nach dem Spielen", "Summary after playing"),
+                Icons.Rounded.Insights,
+                checked = summaryOn,
+                onA = {
+                    summaryOn = !summaryOn
+                    SessionStats.setEnabled(ctx, summaryOn)
+                },
+            ),
             SRow(RowKind.HEADER, "Twitch"),
             SRow(
                 RowKind.ACTION,
@@ -1401,6 +1444,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 subtitle = tr("Eine gespeicherte Sicherung wiederherstellen", "Restore a saved backup"),
                 onA = { importFile.launch(arrayOf("application/json", "application/octet-stream", "*/*")) },
             ),
+            SRow(
+                RowKind.ACTION,
+                tr("Automatisch sichern (wöchentlich)", "Automatic backup (weekly)"),
+                Icons.Rounded.CloudDone,
+                subtitle = AutoBackup.status(ctx),
+                ok = if (AutoBackup.folder(ctx) != null) true else null,
+                onA = { if (AutoBackup.folder(ctx) == null) backupFolder.launch(null) else AutoBackup.off(ctx) },
+            ),
             SRow(RowKind.HEADER, tr("Sonstiges", "Other")),
             run {
                 val u = update
@@ -1410,12 +1461,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     tr("PadDeck-Version", "PadDeck version"),
                     Icons.Rounded.SystemUpdate,
                     subtitle = if (u != null) {
-                        tr("KM-${u.number} ist da – zum Herunterladen öffnen", "KM-${u.number} is out – open to download")
+                        tr("KM-${u.number} ist da – zum Installieren öffnen", "KM-${u.number} is out – open to install")
                     } else {
                         (if (cur > 0) "KM-$cur" else "?") + tr(" · aktuell", " · up to date")
                     },
                     ok = u == null,
-                    onA = { u?.let { actions.openUrl(it.url) } },
+                    onA = { u?.let { n -> Panels.open(UpdatePanel(n, ctx) { actions.openUrl(it) }) } },
                 )
             },
             SRow(
@@ -1461,6 +1512,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 tr("Fehler melden", "Report a bug"),
                 Icons.Rounded.Feedback,
                 onA = { bugOpen = true },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Was ist neu?", "What's new?"),
+                Icons.Rounded.NewReleases,
+                onA = { Panels.open(WhatsNewPanel(WhatsNew.all())) },
             ),
         )
     }
@@ -1719,6 +1776,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun openNewsLink(url: String) {
         SoundFx.confirm()
         newsOpen = false
+        update?.takeIf { it.url == url }?.let { u ->
+            Panels.open(UpdatePanel(u, ctx) { actions.openUrl(it) })
+            return
+        }
         val s = Twitch.streams.firstOrNull { it.link == url }
         if (s != null) actions.twitch.open(s) else actions.openUrl(url)
     }
@@ -1740,9 +1801,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    BackHandler(enabled = !booting && (TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || bugOpen || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (Panels.top != null || TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || bugOpen || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            Panels.top != null -> Panels.close()
             TwitchHost.watching != null -> actions.twitch.close(true)
             ccOpen -> ccOpen = false
             mediaOpen -> if (mediaNav.viewing) mediaNav.viewing = false else mediaOpen = false
@@ -1833,6 +1895,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent false
                 }
+                if (Panels.key(code, ev.nativeKeyEvent.repeatCount)) return@onPreviewKeyEvent true
                 // Home-Taste direkt (wenn die Bedienungshilfe aus ist): Kontrollzentrum
                 if (code == KeyEvent.KEYCODE_BUTTON_MODE && !ccOpen) {
                     SoundFx.confirm()
@@ -2529,6 +2592,23 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
             }
         }
+
+        AnimatedVisibility(
+            visible = sessionCard != null && Panels.top == null,
+            enter = fadeIn(tween(350)) + slideInHorizontally(tween(350)) { it / 3 },
+            exit = fadeOut(tween(300)),
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 84.dp, end = 30.dp),
+        ) {
+            val s = remember { sessionCard }
+            if (s != null) {
+                SessionCard(s, accent) {
+                    sessionCard = null
+                    SessionStats.ready = null
+                }
+            }
+        }
+
+        Panels.top?.let { p -> androidx.compose.runtime.key(p) { PopIn { p.Content(accent) } } }
 
         if (bugOpen) {
             PopIn {
@@ -3876,7 +3956,7 @@ private fun GamesTab(
                 if (g != null) {
                     val ctx = LocalContext.current
                     Text(
-                        PlayTime.describe(ctx, g.pkg),
+                        PlayTime.describe(ctx, g.pkg) + (BatteryModel.text(ctx, g.pkg)?.let { tr("  ·  Akku reicht $it", "  ·  battery lasts $it") } ?: ""),
                         color = accent,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,

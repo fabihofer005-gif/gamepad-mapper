@@ -77,6 +77,19 @@ object NetGuard {
         return c
     }
 
+    private val RELEASE_HOSTS = setOf("github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")
+
+    fun isReleaseHost(url: String) = url.startsWith("https://") && URL(url).host in RELEASE_HOSTS
+
+    /** Eigene APK aus dem eigenen GitHub-Release (GitHub leitet auf seinen Datei-Server weiter) */
+    fun openRelease(url: String): HttpsURLConnection {
+        require(url.startsWith(RELEASE_PREFIX + "download/") && !url.contains("..") && !url.contains('@')) { "Adresse nicht erlaubt" }
+        val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IllegalArgumentException("kein https")
+        c.connectTimeout = 10_000
+        c.readTimeout = 20_000
+        return c
+    }
+
     /** Twitch-Anmeldung und -API: Status und Antwort (auch bei Fehlern); Token gehen nur an diese zwei Adressen. */
     fun twitch(url: String, body: String? = null, auth: String? = null, clientId: String? = null, patchJson: Boolean = false): Pair<Int, String> {
         require(url.startsWith("https://id.twitch.tv/oauth2/") || url.startsWith("https://api.twitch.tv/helix/")) { "Adresse nicht erlaubt" }

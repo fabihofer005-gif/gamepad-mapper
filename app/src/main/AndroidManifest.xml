@@ -12,6 +12,10 @@
 
 
 
+    <!-- PadMapper: eigene Updates aus der App installieren (Android fragt den Nutzer) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
     <!-- PadMapper: Live-Stream zu Twitch (nur wenn man ihn selbst startet) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -236,6 +240,10 @@
             android:launchMode="singleTask"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name="io.github.sds100.keymapper.base.padmapper.UpdateReceiver"
+            android:exported="false" />
 
         <service
             android:name="io.github.sds100.keymapper.base.padmapper.LiveService"

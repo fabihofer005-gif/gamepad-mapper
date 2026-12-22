@@ -8,10 +8,10 @@ import org.json.JSONObject
 
 /**
  * Schaut auf GitHub nach, ob es eine neuere PadMapper-Version gibt (Release "km-N").
- * Es wird nur die Versionsnummer gelesen – heruntergeladen wird nichts von selbst.
+ * Es werden nur Versionsnummer und Prüfsumme gelesen – heruntergeladen wird nichts von selbst (siehe [Updater]).
  */
 object UpdateCheck {
-    class Update(val number: Int, val date: String) {
+    class Update(val number: Int, val date: String, val sha256: String = "") {
         val url get() = NetGuard.RELEASE_PREFIX + "download/km-$number/PadMapper.apk"
     }
 
@@ -47,7 +47,10 @@ object UpdateCheck {
             if (o.optBoolean("draft") || o.optBoolean("prerelease")) return@withContext
             if (n > current) {
                 val date = o.optString("published_at").take(10)
-                available.value = Update(n, date)
+                val files = o.optJSONArray("assets")
+                val sha = (0 until (files?.length() ?: 0)).mapNotNull { files?.optJSONObject(it) }
+                    .firstOrNull { it.optString("name") == "PadMapper.apk" }?.optString("digest").orEmpty()
+                available.value = Update(n, date, sha.removePrefix("sha256:").takeIf { Regex("[0-9a-f]{64}").matches(it) }.orEmpty())
             }
             lastCheck = now
         } catch (_: Exception) {

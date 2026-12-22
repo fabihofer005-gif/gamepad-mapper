@@ -37,22 +37,11 @@ object DeviceStatus {
         return Battery((level * 100f / scale).roundToInt(), charging, temp)
     }
 
-    // ---- Restzeit aus dem Verbrauch dieser Sitzung schätzen ----
-    private var drainStartLevel = -1
-    private var drainStartAt = 0L
-
-    /** geschätzte Restzeit in Minuten (oder null, solange zu wenig Daten) */
-    fun remainingMinutes(b: Battery): Int? {
-        val now = SystemClock.elapsedRealtime()
-        if (b.charging || drainStartLevel < 0 || b.percent > drainStartLevel) {
-            drainStartLevel = b.percent
-            drainStartAt = now
-            return null
-        }
-        val used = drainStartLevel - b.percent
-        val mins = (now - drainStartAt) / 60_000f
-        if (used < 2 || mins < 5f) return null
-        return (b.percent / (used / mins)).roundToInt()
+    /** Steckt ein Ladekabel – auch wenn der Akku gerade nicht geladen wird (voll, Bypass) */
+    fun plugged(ctx: Context): Boolean = try {
+        (ctx.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+    } catch (_: Exception) {
+        false
     }
 
     /** 0 = normal … 6 = Abschaltung (PowerManager.THERMAL_STATUS_*) */
@@ -109,20 +98,36 @@ object DeviceStatus {
     var pingMs: Int = -1
         private set
 
+    /** Die letzten fünf Messungen, -1 = keine Antwort */
+    @Volatile
+    private var pings: List<Int> = emptyList()
+
     @Volatile
     private var pinging = false
+
+    /** "Ping 24 ms", mit ⚠ wenn das Netz gerade hakt (Aussetzer oder starke Schwankung) */
+    fun pingText(): String {
+        val p = pings
+        if (p.isEmpty()) return ""
+        val good = p.filter { it >= 0 }
+        if (good.isEmpty()) return tr("⚠ keine Antwort", "⚠ no response")
+        val shaky = good.size < p.size || good.max() - good.min() > 80 || pingMs > 150
+        return (if (shaky) "⚠ " else "") + "Ping $pingMs ms"
+    }
 
     fun refreshPing() {
         if (pinging) return
         pinging = true
         pinger.execute {
-            pingMs = try {
+            val ms = try {
                 val t0 = SystemClock.elapsedRealtimeNanos()
                 Socket().use { it.connect(InetSocketAddress("1.1.1.1", 443), 1500) }
                 ((SystemClock.elapsedRealtimeNanos() - t0) / 1_000_000L).toInt()
             } catch (_: Exception) {
                 -1
             }
+            pings = (pings + ms).takeLast(5)
+            pingMs = pings.filter { it >= 0 }.sorted().let { if (it.isEmpty()) -1 else it[it.size / 2] }
             pinging = false
         }
     }
