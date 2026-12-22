@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  * Schnellmenü im Spiel (Home-Taste kurz), wie der "…"-Knopf am Steam Deck.
  * Steuerung: ▲▼ wählen, ◀▶ ändern, A auswählen, B oder Home schließen. Antippen geht auch.
  */
-class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
+class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private val onClose: () -> Unit) {
     private val ctx = gm.ctx
     private var root: FrameLayout? = null
     private var list: LinearLayout? = null
@@ -115,14 +115,18 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         list = l
         card.addView(
             TextView(ctx).apply {
-                text = trk("▲▼ wählen   ◀▶ ändern   A ok   B schließen", "▲▼ select   ◀▶ change   A ok   B close")
+                text = if (touch) {
+                    tr("Antippen zum Auswählen, ◀ ▶ zum Ändern. Daneben tippen schließt.", "Tap to select, ◀ ▶ to change. Tap outside to close.")
+                } else {
+                    trk("▲▼ wählen   ◀▶ ändern   A ok   B schließen", "▲▼ select   ◀▶ change   A ok   B close")
+                }
                 textSize = 11f
                 setTextColor(0xFF7E8594.toInt())
                 setPadding(0, ctx.dp(10), 0, 0)
             },
         )
-        dim.addView(card, FrameLayout.LayoutParams(ctx.dp(380), WRAP_CONTENT, Gravity.CENTER_VERTICAL or Gravity.START).apply {
-            leftMargin = ctx.dp(32)
+        dim.addView(card, FrameLayout.LayoutParams(minOf(ctx.dp(380), ctx.resources.displayMetrics.widthPixels - ctx.dp(48)), WRAP_CONTENT, Gravity.CENTER_VERTICAL or Gravity.START).apply {
+            leftMargin = if (ctx.resources.displayMetrics.widthPixels < ctx.dp(440)) ctx.dp(24) else ctx.dp(32)
         })
         val lp = WindowManager.LayoutParams(
             MATCH_PARENT,
@@ -397,7 +401,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 Item.TWMOVE -> tr("Fenster verschieben", "Move window") to "✥"
                 Item.LIVE -> when {
                     !Live.on -> tr("Live auf Twitch gehen", "Go live on Twitch") to ""
-                    askEnd -> trk("Nochmal A: Stream beenden", "Press A again: end stream") to ""
+                    askEnd -> (if (touch) tr("Nochmal tippen: Stream beenden", "Tap again: end stream") else trk("Nochmal A: Stream beenden", "Press A again: end stream")) to ""
                     else -> tr("Stream beenden", "End stream") to "🔴"
                 }
                 Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")
@@ -436,13 +440,39 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
             if (sw != null) {
                 row.addView(PadToggleView(ctx, sw, accent))
             } else if (value.isNotEmpty()) {
+                val arrows = value.startsWith("◀") && value.endsWith("▶")
+                // Pfeile sind auch mit dem Finger bedienbar
+                fun arrow(label: String, d: Int) {
+                    row.addView(
+                        TextView(ctx).apply {
+                            text = label
+                            textSize = 16f
+                            gravity = Gravity.CENTER
+                            setTextColor(if (i == sel) Color.WHITE else 0xFFB8BEC9.toInt())
+                            contentDescription = if (d < 0) tr("Zurück", "Previous") else tr("Weiter", "Next")
+                            setOnClickListener {
+                                sel = i
+                                askEnd = false
+                                change(item, d)
+                                refresh()
+                            }
+                        },
+                        LinearLayout.LayoutParams(ctx.dp(40), MATCH_PARENT).apply {
+                            // volle Zeilenhöhe als Tippfläche, ohne die Zeile höher zu machen
+                            topMargin = -ctx.dp(11)
+                            bottomMargin = -ctx.dp(11)
+                        },
+                    )
+                }
+                if (arrows) arrow("◀", -1)
                 row.addView(
                     TextView(ctx).apply {
-                        text = value
+                        text = if (arrows) value.removePrefix("◀").removeSuffix("▶").trim() else value
                         textSize = 15f
                         setTextColor(if (i == sel) Color.WHITE else 0xFFB8BEC9.toInt())
                     },
                 )
+                if (arrows) arrow("▶", 1)
             }
             l.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = ctx.dp(2) })
             rowViews += row

@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(8, "🎮-Knopf öffnet das Menü", "🎮 button opens the menu", "Im Spiel kommt beim Antippen jetzt das Schnellmenü, ganz per Finger bedienbar. Das Mapping ist der erste Punkt darin.", "In game, tapping it now opens the quick menu, fully usable by touch. The mapping is its first entry."),
         Note(7, "Spotify-Anmeldung", "Spotify sign-in", "Alle deine Playlists unter Medien → Musik und im Spiel über die Home-Taste. Braucht Premium und eine kurze einmalige Einrichtung.", "All your playlists under Media → Music and in game via the Home button. Needs Premium and a short one-time setup."),
         Note(6, "Deine Playlists", "Your playlists", "In Spotify oder YouTube Music auf „Teilen“ tippen und PadDeck wählen: Die Playlist liegt dann mit Bild unter Medien → Musik.", "Tap \"Share\" in Spotify or YouTube Music and choose PadDeck: the playlist shows up with its cover under Media → Music."),
         Note(5, "Musik steuern", "Control your music", "Spotify, YouTube Music und Co. unter Medien → Musik, im Kontrollzentrum und im Spiel über die Home-Taste.", "Spotify, YouTube Music and more under Media → Music, in the control centre and in game via the Home button."),

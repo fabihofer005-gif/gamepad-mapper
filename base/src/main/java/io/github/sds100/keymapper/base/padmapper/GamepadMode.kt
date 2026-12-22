@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
  * PadMapper-Gamepad-Modus: Controller-Tasten und -Sticks auf die Touch-Steuerung von Spielen legen.
  * Läuft innerhalb von Key Mappers Bedienungshilfe mit.
  *
- * - Schwebeknopf 🎮 in Spielen: antippen = Editor, lange drücken = Belegung an/aus
+ * - Schwebeknopf 🎮 in Spielen: antippen = Schnellmenü, lange drücken = Belegung an/aus
  * - Tasten kommen über die Bedienungshilfe (onKeyEvent)
  * - Sticks kommen über Key Mappers Tastatur (onMotion), die im Spiel automatisch aktiviert wird
  */
@@ -626,7 +626,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 }
                 MotionEvent.ACTION_UP -> {
                     if (!moved) {
-                        if (SystemClock.uptimeMillis() - downTime > 500) toggleMapping() else openEditor()
+                        if (SystemClock.uptimeMillis() - downTime > 500) toggleMapping() else if (editor == null) openQuickMenu(touch = true)
                     }
                 }
             }
@@ -882,14 +882,14 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     // ================= Schnellmenü =================
 
-    private fun openQuickMenu() {
+    private fun openQuickMenu(touch: Boolean = false) {
         val w = wm ?: return
         if (qam != null) return
         setMouse(false)
         releaseAll()
         SoundFx.init(ctx)
         Haptics.init(ctx)
-        val m = QuickMenu(this) { closeQuickMenu() }
+        val m = QuickMenu(this, touch) { closeQuickMenu() }
         try {
             m.show(w)
             qam = m

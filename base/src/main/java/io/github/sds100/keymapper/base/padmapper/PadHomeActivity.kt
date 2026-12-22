@@ -698,11 +698,11 @@ private fun profileInfo(pkg: String): String {
     val count = ProfileStore.forGame(pkg).count { it.elements.isNotEmpty() }
     if (count > 1 || (p != null && p.slot > 0)) {
         val prefix = tr("Profil", "Profile") + " ${ProfileStore.activeSlot(pkg) + 1}/${ProfileStore.MAX_SLOTS}  ·  "
-        if (p == null || p.elements.isEmpty()) return prefix + tr("leer – im Spiel über 🎮 einrichten", "empty – set up in game via 🎮")
+        if (p == null || p.elements.isEmpty()) return prefix + tr("leer – im Spiel: 🎮 → Mapping bearbeiten", "empty – in game: 🎮 → Edit mapping")
         return prefix + controlsText(p)
     }
     if (p == null || p.elements.isEmpty()) {
-        return tr("Noch keine Steuerung – im Spiel über 🎮 einrichten", "No controls yet – set them up in game via 🎮")
+        return tr("Noch keine Steuerung – im Spiel: 🎮 → Mapping bearbeiten", "No controls yet – in game: 🎮 → Edit mapping")
     }
     return controlsText(p)
 }
