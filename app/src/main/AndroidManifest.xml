@@ -320,6 +320,28 @@
             android:exported="false"
             android:foregroundServiceType="mediaProjection|microphone" />
 
+        <!-- PadDeck: Experiment „Touch und Controller gleichzeitig“ (Standard: aus) -->
+        <service
+            android:name="io.github.sds100.keymapper.base.padmapper.DualTouchService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <activity
+            android:name="io.github.sds100.keymapper.base.padmapper.DualTouchAskActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name="io.github.sds100.keymapper.base.padmapper.DualTouchTargetActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+
         <service
             android:name=".system.accessibility.MyAccessibilityService"
             android:configChanges="orientation|screenSize"

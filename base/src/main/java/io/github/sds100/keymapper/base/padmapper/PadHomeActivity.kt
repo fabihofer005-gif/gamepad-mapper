@@ -394,6 +394,7 @@ class PadHomeActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         ProfileStore.init(this)
+        DualTouch.init(this)
         resumeTick++
         PadStyle.refresh(this)
         Updater.onResume(this)
@@ -1693,6 +1694,34 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     GameLibrary.setAutoOpen(ctx, autoOpen)
                 },
             ),
+            SRow(RowKind.HEADER, "Experiment"),
+            SRow(
+                RowKind.SWITCH,
+                tr("Touch und Controller gleichzeitig", "Touch and controller at the same time"),
+                Icons.Rounded.TouchApp,
+                subtitle = if (DualTouch.supported) {
+                    tr("Noch in der Testphase. Braucht bei jedem Start Androids Aufnahme-Erlaubnis, gespeichert wird nichts.", "Still being tested. Needs Android's capture permission on every start, nothing is saved.")
+                } else {
+                    tr("Braucht Android 14 oder neuer", "Needs Android 14 or newer")
+                },
+                checked = DualTouch.on,
+                onA = { DualTouch.set(ctx, !DualTouch.on) },
+            ),
+            *(
+                if (DualTouch.on) {
+                    arrayOf(
+                        SRow(
+                            RowKind.ACTION,
+                            tr("Touch-Test starten", "Start touch test"),
+                            Icons.Rounded.PlayArrow,
+                            subtitle = tr("Im Android-Fenster „Eine App“ und dann PadDeck wählen", "In Android's window choose \"A single app\", then PadDeck"),
+                            onA = { DualTouch.startTest(ctx) },
+                        ),
+                    )
+                } else {
+                    emptyArray<SRow>()
+                }
+                ),
             SRow(RowKind.HEADER, tr("Hilfe & Fehler melden", "Help & bug reports")),
             SRow(
                 RowKind.SWITCH,

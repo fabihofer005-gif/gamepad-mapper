@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.graphics.PathMeasure
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -31,7 +32,15 @@ import android.os.SystemClock
  *    Nummer, egal wie oft er gedrückt wird.
  * 6. Antwortet Android 1 s lang nicht: genauso neu aufsetzen.
  */
-class TouchEngine(private val svc: AccessibilityService) {
+class TouchEngine(private val svc: AccessibilityService, private val displayId: Int = 0) {
+
+    /** Meldet jede Antwort von Android (true = angenommen) */
+    var onResult: ((Boolean) -> Unit)? = null
+
+    /** Nachricht für unseren Bildschirm; der normale Mapper nutzt immer den eingebauten (0) */
+    private fun newGesture() = GestureDescription.Builder().apply {
+        if (displayId != 0 && Build.VERSION.SDK_INT >= 30) setDisplayId(displayId)
+    }
 
     private class Finger(
         var x: Float,
@@ -146,7 +155,7 @@ class TouchEngine(private val svc: AccessibilityService) {
     /** Alle gehaltenen Finger gleichzeitig sauber abheben (gibt Androids Finger-Nummern frei). */
     private fun refreshAll() {
         Diag.refreshes++
-        val builder = GestureDescription.Builder()
+        val builder = newGesture()
         var count = 0
         val it = fingers.entries.iterator()
         while (it.hasNext()) {
@@ -238,7 +247,7 @@ class TouchEngine(private val svc: AccessibilityService) {
         // Neue Finger setzen deshalb immer erst bei 1 ms auf.
         // Reihenfolge: erst alle gehaltenen, dann die neuen – Android nimmt den Platz in der Nachricht
         // als Finger-Index.
-        val builder = GestureDescription.Builder()
+        val builder = newGesture()
         var count = 0
         var anyOpen = false
         var nUp = 0
@@ -300,7 +309,7 @@ class TouchEngine(private val svc: AccessibilityService) {
     /** Kurze Berührung in der Ecke: beendet alle offenen Finger, die Android noch hält. */
     private fun flush() {
         val path = Path().apply { moveTo(1f, 1f) }
-        val g = GestureDescription.Builder()
+        val g = newGesture()
             .addStroke(GestureDescription.StrokeDescription(path, 0, 1))
             .build()
         Diag.flushes++
@@ -328,6 +337,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             svc.dispatchGesture(g, object : AccessibilityService.GestureResultCallback() {
                 override fun onCompleted(gestureDescription: GestureDescription?) {
                     Diag.completed++
+                    onResult?.invoke(true)
                     Diag.latency = ((Diag.latency * 7) + (now() - sentAt)) / 8
                     if (inFlight != no) return
                     inFlight = 0
@@ -338,6 +348,7 @@ class TouchEngine(private val svc: AccessibilityService) {
 
                 override fun onCancelled(gestureDescription: GestureDescription?) {
                     Diag.cancelled++
+                    onResult?.invoke(false)
                     Diag.lastRejected = comp
                     if (inFlight != no) return
                     inFlight = 0
