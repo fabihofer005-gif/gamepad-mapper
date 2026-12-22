@@ -192,8 +192,12 @@ fun BugDialog(accent: Color, onUrl: (String) -> Unit, onClose: () -> Unit) {
             )
             if (crash != null) {
                 Spacer(Modifier.height(10.dp))
-                Pill((if (addCrash) "✓  " else "") + tr("Letzten Absturz anhängen", "Attach last crash"), addCrash) {
-                    addCrash = !addCrash
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { addCrash = !addCrash }.padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(tr("Letzten Absturz anhängen", "Attach last crash"), color = Color.White, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                    PadToggle(addCrash, accent)
                 }
             }
             Spacer(Modifier.height(12.dp))

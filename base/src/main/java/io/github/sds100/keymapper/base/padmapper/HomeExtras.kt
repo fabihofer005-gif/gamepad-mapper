@@ -288,14 +288,15 @@ fun GameOptions(
     LaunchedEffect(Unit) { Presets.refresh(ctx) }
     val hasMapping = ProfileStore.forPackage(pkg)?.elements?.isNotEmpty() == true
 
-    class Opt(val text: String, val active: Boolean, val note: String = "", val run: () -> Unit)
+    /** [sw] = Schiebeschalter, null = einfache Aktion */
+    class Opt(val text: String, val sw: Boolean?, val note: String = "", val run: () -> Unit)
 
     val opts = if (presetMode) {
         Presets.all(ctx, pkg).map { pr ->
             val ask = confirmId == pr.id
             Opt(
                 if (ask) trk("Nochmal A: ersetzt deine Belegung", "Press A again: replaces your mapping") else pr.name + if (pr.pkg.isNotEmpty()) "  ★" else "",
-                false,
+                null,
                 if (pr.author.isNotEmpty() && pr.pkg.isNotEmpty()) pr.note + "  · " + pr.author else pr.note,
             ) {
                 if (hasMapping && confirmId != pr.id) {
@@ -314,7 +315,7 @@ fun GameOptions(
         }
     } else buildList {
         add(
-            Opt(tr("Vorlage für die Belegung laden …", "Load a mapping template …"), false) {
+            Opt(tr("Vorlage für die Belegung laden …", "Load a mapping template …"), null) {
                 presetMode = true
                 confirmId = null
                 msg = null
@@ -322,7 +323,7 @@ fun GameOptions(
         )
         if (hasMapping) {
             add(
-                Opt(tr("Belegung als Vorlage teilen", "Share mapping as template"), false) {
+                Opt(tr("Belegung als Vorlage teilen", "Share mapping as template"), null) {
                     msg = if (Presets.share(ctx, pkg, label)) {
                         tr("Belegung kopiert – im Formular einfügen und absenden.", "Mapping copied – paste it into the form and submit.")
                     } else {
@@ -332,7 +333,7 @@ fun GameOptions(
             )
         }
         add(
-            Opt(if (fav) tr("★ Favorit (an)", "★ Favourite (on)") else tr("☆ Als Favorit markieren", "☆ Mark as favourite"), fav) {
+            Opt(tr("Favorit", "Favourite"), fav) {
                 GameLibrary.setFav(ctx, pkg, !fav)
                 ver++
                 onChanged()
@@ -341,7 +342,7 @@ fun GameOptions(
         val off = GameLibrary.mapperOff(ctx, pkg)
         add(
             Opt(
-                if (off) tr("Mapper: aus", "Mapper: off") else tr("Mapper: an", "Mapper: on"),
+                "Mapper",
                 !off,
                 tr(
                     "Aus = der Controller geht direkt ans Spiel. Für Spiele mit eigener Controller-Steuerung.",
@@ -368,27 +369,21 @@ fun GameOptions(
                 onChanged()
             },
         )
-        add(
-            Opt(tr("Sammlung: keine", "Collection: none"), current == null) {
-                GameLibrary.setCollection(ctx, pkg, null)
-                ver++
-                onChanged()
-            },
-        )
         cols.forEach { c ->
             add(
                 Opt(tr("Sammlung: ", "Collection: ") + c, current == c) {
-                    GameLibrary.setCollection(ctx, pkg, c)
+                    // Ein Spiel steckt höchstens in einer Sammlung; ausschalten nimmt es wieder heraus
+                    GameLibrary.setCollection(ctx, pkg, if (current == c) null else c)
                     ver++
                     onChanged()
                 },
             )
         }
-        add(Opt(tr("Eigenes Symbol wählen …", "Choose your own icon …"), false) { onPickArt(false) })
-        add(Opt(tr("Eigenen Hintergrund wählen …", "Choose your own background …"), false) { onPickArt(true) })
+        add(Opt(tr("Eigenes Symbol wählen …", "Choose your own icon …"), null) { onPickArt(false) })
+        add(Opt(tr("Eigenen Hintergrund wählen …", "Choose your own background …"), null) { onPickArt(true) })
         if (CustomArt.has(ctx, pkg)) {
             add(
-                Opt(tr("Eigene Bilder entfernen", "Remove your own images"), false) {
+                Opt(tr("Eigene Bilder entfernen", "Remove your own images"), null) {
                     CustomArt.reset(ctx, pkg)
                     sel = 0
                     ver++
@@ -396,8 +391,8 @@ fun GameOptions(
                 },
             )
         }
-        add(Opt(tr("+ Neue Sammlung …", "+ New collection …"), false) { onNewCollection() })
-        add(Opt(tr("Aus der Liste entfernen", "Remove from list"), false) { onRemove() })
+        add(Opt(tr("+ Neue Sammlung …", "+ New collection …"), null) { onNewCollection() })
+        add(Opt(tr("Aus der Liste entfernen", "Remove from list"), null) { onRemove() })
     }
 
     Box(
@@ -493,7 +488,7 @@ fun GameOptions(
                                 Text(o.note, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
                             }
                         }
-                        if (o.active) Text("✓", color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        if (o.sw != null) PadToggle(o.sw, accent, Modifier.padding(start = 12.dp))
                     }
                 }
             }

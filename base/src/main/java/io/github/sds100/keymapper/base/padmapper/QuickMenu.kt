@@ -387,7 +387,16 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 },
                 LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f),
             )
-            if (value.isNotEmpty()) {
+            val sw = when (item) {
+                Item.MAPPER -> gm.mapperOn()
+                Item.HUD -> gm.hudOn()
+                Item.MIC -> Live.micOn
+                Item.VIDEO -> !Live.hidden
+                else -> null
+            }
+            if (sw != null) {
+                row.addView(PadToggleView(ctx, sw, accent))
+            } else if (value.isNotEmpty()) {
                 row.addView(
                     TextView(ctx).apply {
                         text = value

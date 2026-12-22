@@ -169,8 +169,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -751,6 +749,8 @@ private class SRow(
     val subtitle: String = "",
     val ok: Boolean? = null,
     val checked: Boolean = false,
+    /** Bei ACTION: Zustand als Schiebeschalter zeigen (umgestellt wird in Android) */
+    val sw: Boolean? = null,
     val value: Float = 0f,
     val valueText: String = "",
     val choices: List<String> = emptyList(),
@@ -1184,6 +1184,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 Icons.Rounded.Accessibility,
                 subtitle = if (acc.ok) tr("Aktiv", "On") else tr("Aus – zum Einschalten öffnen", "Off – open to turn on"),
                 ok = acc.ok,
+                sw = acc.ok,
                 onA = { actions.openAccessibility() },
             ),
             // Nur bis Android 13 nötig: reicht die Sticks an den Mapper weiter
@@ -1193,6 +1194,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 Icons.Rounded.Keyboard,
                 subtitle = if (ime.ok) tr("Aktiviert – schaltet im Spiel automatisch um", "Enabled – switches automatically in games") else tr("Nicht aktiviert – zum Aktivieren öffnen", "Not enabled – open to enable"),
                 ok = ime.ok,
+                sw = ime.ok,
                 onA = { actions.openKeyboards() },
             ),
             SRow(
@@ -1204,7 +1206,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 } else {
                     tr("Einmal aktivieren, um überall mit dem Controller zu tippen", "Enable once to type with the controller everywhere")
                 },
-                ok = if (PadKeyboard.enabled(ctx)) true else null,
+                sw = PadKeyboard.enabled(ctx),
                 onA = { actions.openKeyboards() },
             ),
             SRow(
@@ -1448,6 +1450,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     Icons.Rounded.DoNotDisturbOn,
                     subtitle = tr("Erlaubnis fehlt – zum Erteilen öffnen", "Permission missing – open to grant"),
                     ok = false,
+                    sw = false,
                     onA = { GameMode.openDndPermission(ctx) },
                 )
             },
@@ -1517,6 +1520,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     Icons.Rounded.DoNotDisturbOn,
                     subtitle = tr("Erlaubnis fehlt – zum Erteilen öffnen", "Permission missing – open to grant"),
                     ok = false,
+                    sw = false,
                     onA = { GameMode.openDndPermission(ctx) },
                 )
             },
@@ -1566,7 +1570,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 tr("Automatisch sichern (wöchentlich)", "Automatic backup (weekly)"),
                 Icons.Rounded.CloudDone,
                 subtitle = AutoBackup.status(ctx),
-                ok = if (AutoBackup.folder(ctx) != null) true else null,
+                sw = AutoBackup.folder(ctx) != null,
                 onA = { if (AutoBackup.folder(ctx) == null) backupFolder.launch(null) else AutoBackup.off(ctx) },
             ),
             SRow(RowKind.HEADER, tr("Sonstiges", "Other")),
@@ -4441,7 +4445,7 @@ private fun TallWeekCard(pkg: String, accent: Color, modifier: Modifier) {
     }
     val total = days.sum()
     val played = days.count { it > 0 }
-    TallCard(tr("Diese Woche", "This week"), Icons.Rounded.Timer, accent, modifier, badge = if (played > 0) tr("$played Tage", "$played days") else null) {
+    TallCard(tr("Diese Woche", "This week"), Icons.Rounded.Timer, accent, modifier, badge = if (played > 0) (if (played == 1) tr("1 Tag", "1 day") else tr("$played Tage", "$played days")) else null) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(PlayTime.fmt(total), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
             if (played > 0) {
@@ -4455,11 +4459,13 @@ private fun TallWeekCard(pkg: String, accent: Color, modifier: Modifier) {
             days.forEachIndexed { i, v ->
                 val today = i == 6
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.Bottom) {
+                    // Balken bekommt nur den Platz über dem Buchstaben, sonst schiebt er ihn aus der Karte
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.BottomCenter) {
                     if (v > 0) {
                         Box(
                             Modifier
                                 .width(12.dp)
-                                .fillMaxHeight((v.toFloat() / mx).coerceIn(0.08f, 1f) * 0.82f)
+                                .fillMaxHeight((v.toFloat() / mx).coerceIn(0.08f, 1f))
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(
                                     if (today) {
@@ -4477,6 +4483,7 @@ private fun TallWeekCard(pkg: String, accent: Color, modifier: Modifier) {
                                 .clip(CircleShape)
                                 .background(Color.White.copy(alpha = 0.22f)),
                         )
+                    }
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
@@ -5090,16 +5097,9 @@ private fun SettingRowView(r: SRow, selected: Boolean, divider: Boolean, accent:
                 }
             }
             when (r.kind) {
-                RowKind.SWITCH -> Switch(
-                    checked = r.checked,
-                    onCheckedChange = { onClick() },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Color.White,
-                        checkedTrackColor = accent.copy(alpha = 0.7f),
-                    ),
-                )
+                RowKind.SWITCH -> PadToggle(r.checked, accent)
                 RowKind.SLIDER, RowKind.SLIDER_INFO -> Text(r.valueText, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                RowKind.ACTION -> when (r.ok) {
+                RowKind.ACTION -> if (r.sw != null) PadToggle(r.sw, accent) else when (r.ok) {
                     true -> Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = OkGreen)
                     false -> Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = WarnAmber)
                     else -> Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = Color.White.copy(alpha = 0.6f))

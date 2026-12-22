@@ -598,8 +598,8 @@ class LiveActivity : ComponentActivity() {
                 Spacer(Modifier.height(12.dp))
                 Entry(0, tr("Titel", "Title"), title, accent)
                 Entry(1, tr("Qualität", "Quality"), "◀  " + Live.QUALITIES[quality].label + "  ▶", accent)
-                Entry(2, tr("Mikrofon", "Microphone"), if (mic) tr("An", "On") else tr("Aus", "Off"), accent)
-                Entry(3, tr("Testlauf (niemand sieht zu)", "Test run (nobody can watch)"), if (test) tr("An", "On") else tr("Aus", "Off"), accent)
+                Entry(2, tr("Mikrofon", "Microphone"), "", accent, sw = mic)
+                Entry(3, tr("Testlauf (niemand sieht zu)", "Test run (nobody can watch)"), "", accent, sw = test)
                 Entry(
                     4,
                     when {
@@ -666,7 +666,7 @@ class LiveActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Entry(i: Int, name: String, value: String, accent: Color, big: Boolean = false) {
+    private fun Entry(i: Int, name: String, value: String, accent: Color, big: Boolean = false, sw: Boolean? = null) {
         val on = sel == i
         val shape = RoundedCornerShape(12.dp)
         Row(
@@ -694,6 +694,7 @@ class LiveActivity : ComponentActivity() {
                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
+            if (sw != null) PadToggle(sw, accent)
         }
     }
 }
