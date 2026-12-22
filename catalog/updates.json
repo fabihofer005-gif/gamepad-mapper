@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22 06:34",
+ "updated": "2026-12-22 18:26",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -75,9 +75,9 @@
    ]
   },
   "com.vincentb.MobControl": {
-   "v": "3.27.0",
+   "v": "3.27.1",
    "date": "2026-12-17",
-   "text": "- Vorbereitung auf die UFO Heist-Saison: neue Saison, Piggy Race- und World Clash-Teams im Themen-Look\n- Valentins-Treasure Hunt\n- Neue Kraken Clash-Avatare\n- Galactic Alarm-Startbildschirm, -Symbol und -Umgebung im Base Builder\n- Unterstützung für Eingabestifte\n- Flüssigeres Gameplay: Verbesserungen bei Bildrate und Leistung\n- Fehlerbehebungen: Ton nach dem Neuladen stumm, doppelte Geschenk-Pop-ups aus dem Webshop\n- Diverse Fehlerbehebungen und Verbesserungen",
+   "text": "* Probleme mit der Bildschirmdrehung auf Android-Tablets behoben.\n* Verbesserungen der Stabilität und Leistung auf einigen Geräten.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pbnB0_0VcYtozhDKI42xqtO0NBxoXaChikvGQcvPYYR3zXIh1Am0sqqPMEmQoUcWXzbB5YKga6o3bwgGWxnxsQ",
    "sum": "Tritt Mob Control bei: Baue deine Armee auf an und erobere das Schlachtfeld!",
@@ -184,7 +184,7 @@
   },
   "com.football.soccer.league": {
    "v": "0.2.22",
-   "date": "2026-12-13",
+   "date": "2026-12-22",
    "text": "Einige Fehler wurden behoben.\nOptimierte Schwierigkeit der Matches",
    "yt": "5uv1zNbOhHg",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYfg20BRf30TeqkXKPYdRrxu0iJFTdpd6WvB7mRBVX-GUKc09bbgqxlGdFwrSTyfc0iT4sfVWLFC4PqrwAhxwodH2JRlw",
@@ -255,9 +255,9 @@
    ]
   },
   "com.soccer.score.star": {
-   "v": "0.3.94",
+   "v": "0.4.1",
    "date": "2026-12-14",
-   "text": "Fügen Sie neue Saison hinzu\nWeg zur Meisterschaft: Neue täglich rotierende Kapitel\nTägliche Herausforderung: TRICK ODER ZIEL Saison",
+   "text": "Tägliches Challenge Event: Winterurlaub\nFehlerbehebungen",
    "yt": "6UQBsn0KguI",
    "hero": "https://play-lh.googleusercontent.com/PXGdG411OuY4ezK2oW1qMw3q2RE9EFnayPDR6xqXT_9MRg4kE1c8PUD0wAqJnRboWTSByLh2BcUoshg1wkKUuuA",
    "sum": "Pass, Schuss und TOR! Entfessle deinen inneren Fußball-Superstar.",
@@ -418,7 +418,7 @@
   },
   "games.redbricks.businessworld": {
    "v": "1.1.5",
-   "date": "2026-12-18",
+   "date": "2026-12-22",
    "text": "What's new:\n• A tutorial to start your first business\n• Settings: turn each kind of notification on or off\n• Smoother and more stable on low-end phones\n• Bug fixes & optimizations",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/OhbOODyQ-PLKvYIBTGehJ9ngAHGYZitYMzaq-l6sGsR_JSUuJTkCtjmNnHwHznYJgdDOharLCsIAWL_ns7n-Ug",
@@ -561,9 +561,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.36",
-   "date": "2026-12-21",
-   "text": "• Der Shop im neuen Look: neue Bilder, animierte Karten und Leuchteffekte\n• Neu gestaltete Karte des Gründerpakets auf dem Startbildschirm\n• Der Shop öffnet sich beim ersten Mal flüssiger\n• Fehlerbehebungen",
+   "v": "0.1.37",
+   "date": "2026-12-22",
+   "text": "• Neue Wurfwaffen: Molotowcocktail und Rauchgranate\n• Kampfmesser: eine leise Klinge für den Waffenslot\n• Seltene Trophäen von besonderen Zombies\n• Neue Aufträge mit Sonderbedingungen\n• Kurze Einführung ins Versteck für Neulinge\n• Sauberere Gegenstandssymbole\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -1281,8 +1281,8 @@
    ]
   },
   "com.NeverGames.Gridpunk": {
-   "v": "1.3.01",
-   "date": "2026-11-18",
+   "v": "1.3.02",
+   "date": "2026-12-22",
    "text": "Fehlerbehebungen",
    "yt": "_p5Iz9onr80",
    "hero": "https://play-lh.googleusercontent.com/6h8eP5iYCj-nfnLNCrVZbL03zgFjgs4Mfrt0TeT62L95F23jaHVPCgfEdvftplc2sIagxAiQgLvf_Pll1nqTzlA",
@@ -1389,8 +1389,8 @@
    ]
   },
   "com.criticalforceentertainment.criticalops": {
-   "v": "1.90.2.f3484",
-   "date": "2026-12-17",
+   "v": "1.90.2.f3485",
+   "date": "2026-12-22",
    "text": "Servergesteuerte Bewegung",
    "yt": "w0HUWdCGpxk",
    "hero": "https://play-lh.googleusercontent.com/bsgQZFU5h6fy9MhTE91UVbzPILcmZHQ2oz9SAl_lsYRd7sqxwCBdyp0FYRKQgMGXGjL71yuWdV_LXplDJz3aLdc",
@@ -1407,9 +1407,9 @@
    ]
   },
   "com.zeptolab.bulletecho.google": {
-   "v": "8.3.1",
-   "date": "2026-12-07",
-   "text": "FROHE FEIERTAGE!\nFestdeko auf Karten und im Hauptmenü. Der Weihnachtszug fährt wieder! Zieht euch warm an.\n\nNEUE SKINS\nKryonischer Dragoner: neuer einzigartiger Skin zum Frösteln. Stubenhockerin-Bonnie ist für alle, die lieber unter der Decke feiern.\n\nWINTERPROFIL\nNeue Avatare, Rahmen, Deko, Hintergründe und Eis-Set für Dragoner.\n\nHELDENAUSWAHL\nMehr Helden auf dem Bildschirm, in euren Skins. Auch vor Runden.\n\nBUGFIXES\nDer Weihnachtsmann checkt die Liste zweimal. Bugs gehen dieses Jahr leer aus.",
+   "v": "8.4.0",
+   "date": "2026-12-16",
+   "text": "PROFILANIMATIONEN SIND ZURÜCK\nHeldenskins auf deinem Profilbanner spielen wieder ihre Aktionsanimationen ab. Ein paar Skins setzen diesmal aus, sie wissen, warum.\n\nFREUNDLICHERER CHATFILTER\nDer Chatfilter blockiert keine normalen Wörter mehr.\n\nFEHLERBEHEBUNGEN\nDie Bugs haben sich vom Weihnachtsmann noch ein Update gewünscht. Der Weihnachtsmann hat Nein gesagt.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/k-NHs5SGDXaeBdNARd9h6ofZioY0hrgpUXbUK5lYlcKUychclOsPk2pkv42oq4TTA2NQr2XvBK6TNXreTS7w",
    "sum": "Taktischer PvP-Shooter vom Entwickler von Cut the Rope",
@@ -1785,8 +1785,8 @@
    ]
   },
   "com.indiecode.aos": {
-   "v": "1.6.023",
-   "date": "2026-12-19",
+   "v": "1.6.024",
+   "date": "2026-12-22",
    "text": "Spieloptimierung",
    "yt": "orwor7yyfD4",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
@@ -1839,9 +1839,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.14",
-   "date": "2026-12-21",
-   "text": "Read the Terms of Service and Privacy Policy in the game. Tap Close to return directly to the consent screen.",
+   "v": "1.50.15",
+   "date": "2026-12-22",
+   "text": "Links and contact email in the Terms of Service and Privacy Policy now open directly. The shop, hero screen and match results are more stable.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
@@ -1875,7 +1875,7 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.87-unity",
+   "v": "0.51.88-unity",
    "date": "2026-12-22",
    "text": "Bug fixes and improvements.",
    "yt": "9NuCig-8tts",
@@ -2199,8 +2199,8 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "Varies with device",
-   "date": "2026-12-16",
+   "v": "27.17",
+   "date": "2026-12-21",
    "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
    "yt": "e5PDKXQRKI4",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
@@ -2398,7 +2398,7 @@
   },
   "com.gamebasics.osm": {
    "v": "4.5.0.1",
-   "date": "2026-12-16",
+   "date": "2026-12-22",
    "text": "Ein schönes neues Update, in dem wir ein paar Fehler behoben haben, die unsere Manager aufgespürt haben. Vielen Dank an alle!\n\nManage wie ein Champion und genieße es!",
    "yt": "CfLUwAnsTsM",
    "hero": "https://play-lh.googleusercontent.com/2l1KnDC6mNqWX9abPXvNjzym_-45v96YktBBJLCY01f2NQvril-sPkKDuwzrzNYVNcXYNI_3Tc8_UennvoRktg",
@@ -2703,9 +2703,9 @@
    ]
   },
   "com.onlinebasketballmanager": {
-   "v": "1.37",
-   "date": "2026-12-17",
-   "text": "- new 3D Highlights (MVP Award, missed shots, steals)",
+   "v": "1.38",
+   "date": "2026-12-22",
+   "text": "- new 3D Live Match\n- Free Throws and Fouls integrated in 3D Match",
    "yt": "K65DWzpyp1U",
    "hero": "https://play-lh.googleusercontent.com/4KbZyzlcJllFokThJyNmfNreXn_vexTa96ae1BnJyUMyJBvHENfuxZw0W5OqvRF0wSj-1VqWCWww1JWuH_rF",
    "sum": "Baue dein Traumteam auf und dominiere den Court in diesem Basketball Manager!",
@@ -2991,9 +2991,9 @@
    ]
   },
   "com.pearlabyss.blackdesertm.gl": {
-   "v": "4.13.61",
-   "date": "2026-12-10",
-   "text": "- Neue Klasse: Agent\n- Neues Boutique-Gewand: Spotlight\n- Verbesserungen der Bequemlichkeit",
+   "v": "4.13.71",
+   "date": "2026-12-16",
+   "text": "- Events zu den Festtagen\n- Verbesserungen der Bequemlichkeit",
    "yt": "LsX-IZqLRTc",
    "hero": "https://play-lh.googleusercontent.com/59_uBRy9VGupcLIdMffdZiZnbm9LsUrzl0HwIN-OowcFZnRT-mAluIddKRBqwj4xoctLHa-I5_fky4HWJnCehQ",
    "sum": "Treffpunkt für Abenteurer aus aller Welt: United Server",
@@ -3477,8 +3477,8 @@
    ]
   },
   "com.stove.epic7.google": {
-   "v": "1.0.1055",
-   "date": "2026-12-11",
+   "v": "1.0.1057",
+   "date": "2026-12-22",
    "text": "",
    "yt": "lCdlDlpKoNw",
    "hero": "https://play-lh.googleusercontent.com/ig-5QRYQcIJcnO5U73POiKpmYWuP-OvPqURduxDSwPGX_oSrNqvK6OyUh3Af6ofz8r7KTNLpioQLudBfFEk7VA",
@@ -4737,9 +4737,9 @@
    ]
   },
   "com.murder.hill": {
-   "v": "1.0.5",
+   "v": "1.1.0",
    "date": "2026-12-11",
-   "text": "BIG UPDATE: \"Searching for Olivia - Part 1\"\n\nThe mystery of the mysterious town continues! Explore 3 brand-new locations and uncover what happened to Olivia:\n- Amusement Park\n- Mountain Campsite\n- Farm\n- +120 new quests\n- 10+ new weapons and tools\n- More raids, more action!\n\nUpdate the game now and start uncovering the mysteries!",
+   "text": "Bugs fixed",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iM_WmkxpWIUqEnXb3XtyOSK5a2WMUOE3upz_WinINRydSB2X--TCbnG7mY1PV0Jyw8VoIvOHso3rORmzbIv77A",
    "sum": "Überlebe die Nacht in diesem Mystery-Abenteuer voller Geheimnisse.",
@@ -4773,9 +4773,9 @@
    ]
   },
   "air.com.hfg.scarysneak": {
-   "v": "15.2",
-   "date": "2026-11-17",
-   "text": "Täglicher Gratis-Dreh hinzugefügt!\nGenieße ein werbefreies Erlebnis!",
+   "v": "15.3",
+   "date": "2026-12-22",
+   "text": "Leistungsoptimiert.\nBenutzererfahrung verbessert.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Uh-0X8x5_uLrDNJbkqK8lebMeY3kGtw90EgbUHgHTPrANtbWqscD22fFdDBqhnKarXk1cm9ubjN5m1sP6X9Lpg",
    "sum": "Tauche ein in ein spannendes Mystery-Abenteuer! Erkunde gruselige Räume und löse Rätsel.",
@@ -5403,8 +5403,8 @@
    ]
   },
   "com.Chorrus.SuperOscarRemastered": {
-   "v": "2.8.11",
-   "date": "2026-12-06",
+   "v": "2.8.13",
+   "date": "2026-12-22",
    "text": "Stability and performance improvements.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/jkFqGPlUTP-2TxsEwSi-c-vDiKUsPKcEKjyVjmDWnDEYbDbLVQ13E7wOSquuC4Bxw1fBt3nbmIY8xItYdy2l",
@@ -5781,8 +5781,8 @@
    ]
   },
   "com.wireless.defenseland": {
-   "v": "1.507",
-   "date": "2026-12-18",
+   "v": "1.508",
+   "date": "2026-12-22",
    "text": "Hey! Dieses Update bringt Leistungsverbesserungen und Fehlerbehebungen, damit du Raid Rush weiter in vollen Zügen genießen kannst.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/hkLnhvV8kvUaKVv1YqgxLSENJnQrunn_3_KhKiSgR0gc3crWbMuY7VljMugdICHmopKdcH8QmIT27tt0i96RNA",
@@ -6087,8 +6087,8 @@
    ]
   },
   "com.vizorapps.klondike": {
-   "v": "2.154.1",
-   "date": "2026-12-21",
+   "v": "Varies with device",
+   "date": "2026-12-22",
    "text": "Fest-Update in Klondike!\nRENNSTRECKE\n- Die Aufregung des Wettbewerbs, dröhnende Motoren und ganz viel Wissenschaft ... Hilf Sir Chaney beim Organisieren des perfekten Rennens!\nPOSTTOUR\n- Wohin führt ein sehr wichtiger Brief Kate und Stiller Schatten?\nWUNDERBÜRO\n- Jessie und Mike suchen den verschwundenen Weihnachtsmann!\nDORF DER MEISTER\n- Wie kommt man in Feststimmung? Erfahre das Geheimnis mit Journalistin Marianne.",
    "yt": "iO6wwqq_Y7k",
    "hero": "https://play-lh.googleusercontent.com/HB3jwnI1s4qEuDePX7HQKn51mC_6olMAWhlB4dMF9pjB8iswr6SSj1pH9hSiZack3vdEsv43h47tTilEwk4ILw",
@@ -6124,7 +6124,7 @@
   },
   "adventure.party.real.life": {
    "v": "1.16",
-   "date": "2026-12-18",
+   "date": "2026-12-22",
    "text": "Lucky in Love ist bald da \nNeue Saisonpässe, ein Album, Autos, Haustiere und Skins werden früh im Jahr 2027 auf euch zukommen! Lasst uns fürs Erste jedoch zusammen jenes genießen, was wir in Sunday City bereits haben. Entspannt euch, spielt, feiert und verbringt Zeit mit euren Liebsten. Neue Funktionen werden euch im Spiel erwarten, wenn ihr nach den Feiertagen zurückkehrt. Wir wünschen euch eine fantastische Auszeit! Fühlt euch von unserem Team gedrückt!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/QN7Am07XHRud4ADLIwp5j3pgTlFGY1B4tnzrHkYkglD6eMl_0Uz4TeiSZnZOZsrvWz70fBipKueMAPA_lTclpw",
