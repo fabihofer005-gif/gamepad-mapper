@@ -96,12 +96,23 @@ fun PanelCard(title: String, hint: String = "", maxWidth: Dp = 560.dp, content: 
                 .clickable(remember { MutableInteractionSource() }, indication = null) {}
                 .padding(24.dp),
         ) {
-            if (title.isNotEmpty()) {
-                Text(title, color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Medium)
+            if (title.isNotEmpty() || InputMode.touch) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    if (InputMode.touch) {
+                        Text(
+                            "✕",
+                            color = Color.White.copy(alpha = 0.75f),
+                            fontSize = 18.sp,
+                            modifier = Modifier.clip(CircleShape).clickable { Panels.close() }.padding(horizontal = 16.dp, vertical = 10.dp),
+                        )
+                    }
+                }
                 Spacer(Modifier.height(14.dp))
             }
             content()
-            if (hint.isNotEmpty()) {
+            // Bei Touch hat jedes Fenster eigene Knöpfe und oben ein ✕
+            if (hint.isNotEmpty() && !InputMode.touch) {
                 Text(PadStyle.hint(hint), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp))
             }
         }

@@ -250,7 +250,7 @@ fun SetupTour(
             }
             Text(
                 btn,
-                color = Color.White,
+                color = inkOn(accent),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
@@ -281,7 +281,7 @@ fun SetupTour(
                     )
                 }
                 Text(
-                    tr("Start  Überspringen", "Start  Skip"),
+                    if (InputMode.touch) tr("Überspringen", "Skip") else tr("Start  Überspringen", "Start  Skip"),
                     color = Color.White.copy(alpha = 0.55f),
                     fontSize = 13.sp,
                     modifier = Modifier.clickable { onDone() },

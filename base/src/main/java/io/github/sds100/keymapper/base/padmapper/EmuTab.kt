@@ -294,7 +294,12 @@ fun EmuTab(nav: EmuNav, accent: Color, onPickFolder: () -> Unit, onOpenStore: (S
             }
             if (sys.emus.size > 1) {
                 Spacer(Modifier.width(10.dp))
-                Text(trk("X wechseln", "X switch"), color = Color.White.copy(alpha = 0.45f), fontSize = 13.sp)
+                Text(
+                    if (InputMode.touch) tr("wechseln", "switch") else trk("X wechseln", "X switch"),
+                    color = Color.White.copy(alpha = if (InputMode.touch) 0.9f else 0.45f),
+                    fontSize = 13.sp,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).clickable { InputMode.press(KeyEvent.KEYCODE_BUTTON_X) }.padding(horizontal = 8.dp, vertical = 6.dp),
+                )
             }
             if (EmuLibrary.scanning) {
                 Spacer(Modifier.width(12.dp))
@@ -564,10 +569,10 @@ object SubTabs {
                 .clip(RoundedCornerShape(50))
                 .background(accent.copy(alpha = 0.85f * bg))
                 .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 7.dp),
+                .padding(horizontal = if (InputMode.touch) 22.dp else 16.dp, vertical = if (InputMode.touch) 11.dp else 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
+            if (!InputMode.touch) Text(
                 key,
                 color = ink.copy(alpha = if (active) 0.9f else 0.45f),
                 fontSize = 11.sp,
@@ -577,7 +582,7 @@ object SubTabs {
                     .background(ink.copy(alpha = 0.15f))
                     .padding(horizontal = 5.dp, vertical = 1.dp),
             )
-            Spacer(Modifier.width(8.dp))
+            if (!InputMode.touch) Spacer(Modifier.width(8.dp))
             Text(text, color = ink.copy(alpha = if (active) 1f else 0.6f), fontSize = 15.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
         }
     }

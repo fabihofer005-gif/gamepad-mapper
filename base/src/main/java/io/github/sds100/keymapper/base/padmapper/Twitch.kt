@@ -654,6 +654,28 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
             TwKind.VIDEO -> trk("A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch-App · B Zurück", "A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch app · B Back")
             else -> trk("A Pause · X Twitch-App · B Zurück", "A Pause · X Twitch app · B Back")
         }
+        // Touch: feste Knopfleiste unter dem Bild (nie über dem Video), sonst nur ein Hinweistext
+        val touch = InputMode.touch
+        val bar = if (!touch) {
+            hint
+        } else {
+            val skips = if (item.kind == TwKind.VIDEO) {
+                "<a href='paddeck:${KeyEvent.KEYCODE_DPAD_LEFT}'>− 30 s</a><a href='paddeck:${KeyEvent.KEYCODE_DPAD_RIGHT}'>+ 30 s</a>"
+            } else {
+                ""
+            }
+            skips + InputMode.parse(hint).filter { it.first != KeyEvent.KEYCODE_BUTTON_A }
+                .joinToString("") { (c, l) -> "<a href='paddeck:$c'>$l</a>" }
+        }
+        val barCss = if (!touch) {
+            ""
+        } else {
+            """
+            body{height:calc(100% - 58px) !important}
+            #h{display:flex !important;position:fixed;left:0;right:0;bottom:0;height:58px;box-sizing:border-box;gap:10px;align-items:center;justify-content:center;overflow-x:auto;background:#0b0c10}
+            #h a{flex:none;color:#fff;background:#3a3d45;border-radius:24px;padding:12px 20px;font-size:14px;text-decoration:none}
+            """
+        }
         val source = if (isLive) "channel:'$login'" else "video:'${item.id}'"
         val player = if (item.kind == TwKind.CLIP) {
             """
@@ -684,8 +706,9 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
               #c{width:100%;flex:1;min-height:0}
               #h{display:block}
             }
+            $barCss
             </style></head>
-            <body class="${if (chat && isLive) "chat" else ""}"><div id="p"></div><div id="c"></div><div id="h">$hint</div>
+            <body class="${if (chat && isLive) "chat" else ""}"><div id="p"></div><div id="c"></div><div id="h">$bar</div>
             <script src="https://player.twitch.tv/js/embed/v1.js"></script>
             <script>
             var started=false,pl=null;
@@ -721,6 +744,11 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     if (!request.isForMainFrame) return false
                     val u = request.url.toString()
+                    if (u.startsWith("paddeck:")) {
+                        // Nur echte Fingertipps auf unsere Knöpfe
+                        if (request.hasGesture()) u.removePrefix("paddeck:").toIntOrNull()?.let { c -> view.post { onKey(KeyEvent(KeyEvent.ACTION_DOWN, c)) } }
+                        return true
+                    }
                     if (NetGuard.isLinkOk(u)) onOpenLink(u)
                     return true
                 }

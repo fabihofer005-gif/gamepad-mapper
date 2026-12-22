@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.View
 import android.view.WindowManager
 import android.view.MotionEvent
 import android.widget.Toast
@@ -109,6 +110,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.SignalCellularAlt
@@ -258,6 +260,8 @@ class PadHomeActivity : ComponentActivity() {
         SoundFx.init(this)
         Haptics.init(this)
         Ambient.init(this)
+        InputMode.init(this)
+        InputMode.send = { sendKey(it) }
         EmuLibrary.init(this)
         EmuLibrary.picker = {
             try {
@@ -293,13 +297,38 @@ class PadHomeActivity : ComponentActivity() {
     private var trigR = false
     private var realTriggerKeyAt = 0L
 
+    /** Antippen eines Knopfes wirkt wie die Controller-Taste, zählt aber nicht als Bedienung mit dem Controller */
+    private var synthetic = false
+
+    private fun sendKey(code: Int) {
+        val t = SystemClock.uptimeMillis()
+        // Nach einem Stream (WebView) hat manchmal niemand den Fokus – dann käme die Taste nirgends an
+        if (currentFocus == null) findViewById<View>(android.R.id.content)?.requestFocus()
+        synthetic = true
+        try {
+            dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0))
+            dispatchKeyEvent(KeyEvent(t, t, KeyEvent.ACTION_UP, code, 0))
+        } finally {
+            synthetic = false
+        }
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) InputMode.send = null
+        super.onDestroy()
+    }
+
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         Standby.touch()
-        return super.dispatchTouchEvent(ev)
+        val r = super.dispatchTouchEvent(ev)
+        // Erst nach dem Loslassen umstellen, sonst verschiebt sich die Seite unter dem Finger
+        if (ev.actionMasked == MotionEvent.ACTION_UP) InputMode.used(true)
+        return r
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         Standby.touch()
+        if (!synthetic && Keys.isGamepad(event)) InputMode.used(false)
         if (twitchHost.onKey(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 || event.keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
             if (event.source and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) realTriggerKeyAt = SystemClock.uptimeMillis()
@@ -325,6 +354,7 @@ class PadHomeActivity : ComponentActivity() {
             kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_X)) > 0.5f || kotlin.math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_Y)) > 0.5f
         ) {
             Standby.touch()
+            InputMode.used(false)
         }
         if (PadInput.onMotion(ev)) return true
         if (Panels.top?.motion(ev) == true) return true
@@ -815,7 +845,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     /** Ordner schließen und auf ihm in der Übersicht stehen bleiben */
     fun closeSettingsFolder(): Boolean {
         if (settingsCat < 0) return false
-        settingSel = settingsCat + 1
+        settingSel = settingsCat + 2 // davor steht noch die Zeile "Bedienung"
         settingsCat = -1
         return true
     }
@@ -1615,6 +1645,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     }
 
     LaunchedEffect(tab, storeRow, storeSel, trailerOn, booting, tick) {
+        // Touch: die Karte kommt sofort beim Antippen (siehe onStore), nicht von selbst
+        if (InputMode.touch) {
+            if (tab != TAB_STORE) previewPkg = null
+            return@LaunchedEffect
+        }
         previewPkg = null
         if (booting || !trailerOn || tab != TAB_STORE || storeRow < 1) return@LaunchedEffect
         delay(2000)
@@ -1642,7 +1677,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         out
     }
     val settingsRows: List<SRow> = if (settingsCat !in settingsSections.indices) {
-        listOf(SRow(RowKind.HEADER, tr("Einstellungen", "Settings"))) +
+        listOf(
+            SRow(RowKind.HEADER, tr("Einstellungen", "Settings")),
+            SRow(
+                RowKind.CHOICE,
+                tr("Bedienung", "Controls"),
+                Icons.Rounded.TouchApp,
+                choices = listOf(tr("Automatisch", "Automatic"), "Controller", "Touch"),
+                choice = InputMode.choice,
+                onChoose = { InputMode.set(ctx, it) },
+            ),
+        ) +
             settingsSections.mapIndexed { i, (h, rows) ->
                 SRow(
                     RowKind.ACTION,
@@ -1757,8 +1802,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     }
 
     val focus = remember { FocusRequester() }
-    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit, bugOpen) {
-        if (nameEdit || bugOpen) return@LaunchedEffect
+    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit, bugOpen, optFor, newCollectionFor, TwitchHost.watching, Panels.top) {
+        if (nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@LaunchedEffect
         try {
             focus.requestFocus()
         } catch (_: Exception) {
@@ -2505,7 +2550,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 onStore = { row, i ->
                     storeRow = row
                     storeSel = i
-                    primary()
+                    val g = if (InputMode.touch && row > 0) sections.getOrNull(row - 1)?.games?.getOrNull(i) else null
+                    if (g != null) {
+                        SoundFx.confirm()
+                        previewPkg = g.pkg
+                        scope.launch { GameUpdates.ensure(ctx, g.pkg) }
+                    } else {
+                        primary()
+                    }
                 },
                 onStoreTileRect = { storeTileRect = it },
                 onEmuStore = { emuStoreOpen(it) },
@@ -2539,6 +2591,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
                 onNews = { openNews() },
                 onSearch = { openSearch() },
+                onControl = {
+                    SoundFx.confirm()
+                    ccOpen = true
+                },
                 onProfile = {
                     SoundFx.confirm()
                     statsOpen = true
@@ -3603,7 +3659,7 @@ private fun PressA(accent: Color, onPress: () -> Unit) {
                     .clickable(onClick = onPress),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(PadStyle.text("A"), color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                Text(if (InputMode.touch) "▶" else PadStyle.text("A"), color = inkOn(accent), fontSize = 34.sp, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -3657,6 +3713,7 @@ private fun HomeScreen(
     onRowFocus: (Boolean, Int) -> Unit,
     onNews: () -> Unit,
     onSearch: () -> Unit,
+    onControl: () -> Unit,
     onProfile: () -> Unit,
 ) {
     var clock by remember { mutableStateOf(nowClock()) }
@@ -3731,9 +3788,19 @@ private fun HomeScreen(
                     }
                 }
                 Spacer(Modifier.width(12.dp))
-                StatusIcons(clock, compact = compactBar)
-                Spacer(Modifier.width(if (compactBar) 8.dp else 12.dp))
-                Text(clock, color = Color.White, fontSize = 15.sp, maxLines = 1)
+                // Antippen öffnet das Kontrollzentrum (Lautstärke, Helligkeit, WLAN …)
+                Row(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(if (InputMode.touch) Color.White.copy(alpha = 0.12f) else Color.Transparent)
+                        .clickable(onClick = onControl)
+                        .padding(horizontal = if (InputMode.touch) 12.dp else 0.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    StatusIcons(clock, compact = compactBar)
+                    Spacer(Modifier.width(if (compactBar) 8.dp else 12.dp))
+                    Text(clock, color = Color.White, fontSize = 15.sp, maxLines = 1)
+                }
                 Spacer(Modifier.width(if (compactBar) 8.dp else 14.dp))
                 // Profil
                 Row(
@@ -3781,7 +3848,15 @@ private fun HomeScreen(
                         )
                 },
                 label = "tab",
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).swipeX { d ->
+                    when {
+                        tab == TAB_MEDIA && MEDIA_NAV.folder != null && MEDIA_NAV.viewing ->
+                            InputMode.press(if (d > 0) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT)
+                        d < 0 && ((tab == TAB_SETTINGS && settingsPage >= 0) || (tab == TAB_MEDIA && MEDIA_NAV.folder != null)) ->
+                            InputMode.press(KeyEvent.KEYCODE_BUTTON_B)
+                        tab + d in TAB_GAMES..TAB_SETTINGS -> onTab(tab + d)
+                    }
+                },
             ) { t ->
                 when (t) {
                     TAB_GAMES -> SubTabs.Pane(SubTabs.games, accent, { SubTabs.games = it }) { sub ->
@@ -3844,7 +3919,42 @@ private fun HomeScreen(
                     }
                     else -> trk("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
-                Text(PadStyle.hint(hint), color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (InputMode.touch) {
+                    val back = KeyEvent.KEYCODE_BUTTON_B to tr("Zurück", "Back")
+                    val refresh = KeyEvent.KEYCODE_BUTTON_START to tr("Neu laden", "Refresh")
+                    val search = KeyEvent.KEYCODE_BUTTON_Y to tr("Kanal suchen", "Search channel")
+                    TouchButtons(
+                        when (tab) {
+                            TAB_GAMES -> if (SubTabs.games == 1) {
+                                if (EmuLibrary.folder == null) {
+                                    emptyList()
+                                } else {
+                                    listOf(refresh, KeyEvent.KEYCODE_BUTTON_Y to tr("ROM-Ordner", "ROM folder"))
+                                }
+                            } else {
+                                listOfNotNull(
+                                    KeyEvent.KEYCODE_BUTTON_THUMBL to tr("Vorschlag", "Suggest"),
+                                    (KeyEvent.KEYCODE_BUTTON_START to tr("Spiel-Hub", "Game hub")).takeIf { selected < games.size },
+                                    (KeyEvent.KEYCODE_BUTTON_X to tr("Optionen", "Options")).takeIf { selected < games.size },
+                                )
+                            }
+                            TAB_MEDIA -> when {
+                                MEDIA_NAV.folder == null -> emptyList()
+                                MEDIA_NAV.viewing -> listOf(back, KeyEvent.KEYCODE_BUTTON_X to tr("Teilen", "Share"))
+                                else -> listOf(back)
+                            }
+                            TAB_NEWS -> when {
+                                SubTabs.social == 0 || !Twitch.loggedIn -> emptyList()
+                                TWITCH_NAV.page != null -> listOf(back, search)
+                                else -> listOf(refresh, search)
+                            }
+                            TAB_SETTINGS -> if (settingsPage >= 0) listOf(back) else emptyList()
+                            else -> emptyList()
+                        },
+                    )
+                } else {
+                    KeyHints(hint, color = Color.White.copy(alpha = 0.7f))
+                }
         }
     }
 }
@@ -3919,7 +4029,7 @@ private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Co
             .clip(RoundedCornerShape(14.dp))
             .border(if (focused) 2.dp else 0.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = 10.dp, vertical = if (InputMode.touch) 10.dp else 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -4041,7 +4151,7 @@ private fun GamesTab(
                             .clip(CircleShape)
                             .background(if (on) accent.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.12f))
                             .clickable { onFilter(f) }
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                            .padding(horizontal = if (InputMode.touch) 20.dp else 14.dp, vertical = if (InputMode.touch) 11.dp else 6.dp),
                     ) {
                         Text(
                             when (f) {
@@ -5142,13 +5252,11 @@ private fun NewsPanel(
                 }
             }
             if (items.isNotEmpty()) {
-                Text(
-                    trk("A Öffnen   X Entfernen   Y Alle entfernen   B Schließen", "A Open   X Remove   Y Remove all   B Close"),
-                    color = Color.White.copy(alpha = 0.45f),
-                    fontSize = 11.sp,
-                    modifier = Modifier.padding(top = 12.dp),
-                )
+                if (!InputMode.touch) {
+                    KeyHints(trk("A Öffnen   X Entfernen   Y Alle entfernen   B Schließen", "A Open   X Remove   Y Remove all   B Close"), Modifier.padding(top = 12.dp), fontSize = 11.sp)
+                }
             }
+            if (InputMode.touch) KeyHints(tr("B Schließen", "B Close"), Modifier.padding(top = 12.dp))
         }
     }
 }

@@ -610,12 +610,21 @@ class LiveActivity : ComponentActivity() {
                     "", accent, big = true,
                 )
                 msg?.let { Text(it, color = WarnAmber, fontSize = 13.sp, modifier = Modifier.padding(top = 10.dp)) }
-                Text(
-                    trk("▲▼ wählen   ◀▶ ändern   A ok   B abbrechen", "▲▼ select   ◀▶ change   A ok   B cancel"),
-                    color = Color.White.copy(alpha = 0.4f),
-                    fontSize = 11.sp,
-                    modifier = Modifier.padding(top = 12.dp),
-                )
+                if (InputMode.touch) {
+                    Text(
+                        tr("Abbrechen", "Cancel"),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 15.sp,
+                        modifier = Modifier.padding(top = 10.dp).clickable { finish() }.padding(horizontal = 14.dp, vertical = 10.dp),
+                    )
+                } else {
+                    Text(
+                        trk("▲▼ wählen   ◀▶ ändern   A ok   B abbrechen", "▲▼ select   ◀▶ change   A ok   B cancel"),
+                        color = Color.White.copy(alpha = 0.4f),
+                        fontSize = 11.sp,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                }
             }
         }
     }

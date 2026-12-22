@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(4, "Touch-Bedienung", "Touch controls", "Mit dem Finger erscheinen richtige Knöpfe statt der Tastenhinweise, mit dem Controller wieder die Tasten. Fest einstellen: Einstellungen → Bedienung.", "Use your finger and you get real buttons instead of key hints; use the controller and the hints return. To fix one: Settings → Controls."),
         Note(3, "Themes", "Themes", "Neon, Retro, Minimal, Wald und Sonnenuntergang: Farben, Hintergrund, Klicks und Musik passen zusammen. Einstellungen → Aussehen.", "Neon, Retro, Minimal, Forest and Sunset: matching colours, background, clicks and music. Settings → Appearance."),
         Note(3, "Monatsrückblick", "Monthly recap", "Dein Monat als Bild zum Teilen: Profil öffnen und Y drücken.", "Your month as a picture to share: open your profile and press Y."),
         Note(3, "Was soll ich spielen?", "What should I play?", "Linken Stick drücken (L3) und überraschen lassen.", "Press the left stick (L3) and be surprised."),

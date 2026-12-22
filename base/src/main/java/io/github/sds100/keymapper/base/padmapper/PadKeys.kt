@@ -480,6 +480,7 @@ class PadKeysView(ctx: Context, private val target: TypeTarget) : View(ctx) {
                 x += k.span
             }
         }
+        if (InputMode.touch && !KeyboardSwitch.padConnected()) return
         tp.color = 0x99FFFFFF.toInt()
         tp.textSize = 11f * d
         c.drawText(

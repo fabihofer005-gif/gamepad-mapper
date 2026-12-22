@@ -475,7 +475,7 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                         )
                     }
                     Spacer(Modifier.weight(1f))
-                    Text(trk("◀▶ wählen   ▲▼ ändern   A ok   B schließen", "◀▶ select   ▲▼ adjust   A ok   B close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+                    KeyHints(trk("◀▶ wählen   ▲▼ ändern   A ok   B schließen", "◀▶ select   ▲▼ adjust   A ok   B close"), skip = setOf(KeyEvent.KEYCODE_BUTTON_A))
                 }
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -593,7 +593,13 @@ fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose:
                 val img by produceState<ImageBitmap?>(null, s?.uri) {
                     value = if (s == null) null else withContext(Dispatchers.IO) { Media.full(ctx, s) }
                 }
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .swipeX { InputMode.press(if (it > 0) KeyEvent.KEYCODE_DPAD_RIGHT else KeyEvent.KEYCODE_DPAD_LEFT) },
+                    contentAlignment = Alignment.Center,
+                ) {
                     img?.let { Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp))) }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -647,7 +653,8 @@ fun MediaGallery(nav: MediaNav, accent: Color, shots: List<Media.Shot>, onClose:
             }
             }
             Hint(
-                if (nav.viewing) trk("◀▶ blättern   X teilen   B zurück", "◀▶ browse   X share   B back")
+                if (InputMode.touch && !nav.viewing) tr("B Schließen", "B Close")
+                else if (nav.viewing) trk("◀▶ blättern   X teilen   B zurück", "◀▶ browse   X share   B back")
                 else trk("A ansehen   X teilen   B schließen", "A view   X share   B close"),
             )
         }
@@ -767,12 +774,13 @@ fun GameHub(pkg: String, name: String, icon: ImageBitmap?, accent: Color, nav: S
                         }
                         Text(
                             trk("A  Spielen", "A  Play"),
-                            color = Color.White,
+                            color = inkOn(accent),
                             fontSize = 17.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
                                 .background(accent)
+                                .clickable { InputMode.press(KeyEvent.KEYCODE_BUTTON_A) }
                                 .padding(horizontal = 22.dp, vertical = 11.dp),
                         )
                     }
@@ -825,7 +833,10 @@ fun GameHub(pkg: String, name: String, icon: ImageBitmap?, accent: Color, nav: S
                 }
             }
             Box(Modifier.align(Alignment.BottomEnd).padding(18.dp)) {
-                Hint(trk("A Spielen   X Store-Seite   ▲▼ blättern   B schließen", "A Play   X Store page   ▲▼ scroll   B close"))
+                Hint(
+                    if (InputMode.touch) tr("X Store-Seite   B Schließen", "X Store page   B Close")
+                    else trk("A Spielen   X Store-Seite   ▲▼ blättern   B schließen", "A Play   X Store page   ▲▼ scroll   B close"),
+                )
             }
         }
     }
@@ -866,7 +877,7 @@ private fun Overlay(onClose: () -> Unit, content: @Composable () -> Unit) {
 
 @Composable
 private fun Hint(text: String) {
-    Text(PadStyle.hint(text), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
+    KeyHints(text, Modifier.padding(top = 10.dp))
 }
 
 // =====================================================================

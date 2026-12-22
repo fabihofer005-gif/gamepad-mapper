@@ -626,7 +626,7 @@ fun WeekReview(accent: Color, name: String, onEditProfile: () -> Unit, onRecap: 
                 }
             }
             Spacer(Modifier.height(18.dp))
-            Text(trk("A / B zum Schließen", "A / B to close"), color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp)
+            KeyHints(if (InputMode.touch) tr("B Schließen", "B Close") else trk("A / B zum Schließen", "A / B to close"))
         }
     }
 }
@@ -956,11 +956,11 @@ fun GameCard(
                 )
             }
             Spacer(Modifier.weight(1f))
-            Text(
-                if (installed) trk("A  Spielen     B  Schließen", "A  Play     B  Close") else trk("A  Im Play Store     B  Schließen", "A  Play Store     B  Close"),
+            KeyHints(
+                if (installed) trk("A Spielen   Y Merken   B Schließen", "A Play   Y Wishlist   B Close")
+                else trk("A Im Play Store   Y Merken   B Schließen", "A Play Store   Y Wishlist   B Close"),
                 color = Color.White.copy(alpha = 0.6f),
                 fontSize = 13.sp,
-                maxLines = 1,
             )
         }
     }

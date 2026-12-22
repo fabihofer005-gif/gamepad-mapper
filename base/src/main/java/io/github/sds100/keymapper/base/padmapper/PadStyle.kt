@@ -55,7 +55,8 @@ object PadStyle {
     private val PS_NAMES = mapOf("A" to "✕", "B" to "○", "X" to "□", "Y" to "△")
 
     /** Tastennamen in einem Hinweis (geschrieben mit A B X Y L1 R1 L2 R2) austauschen */
-    fun text(s: String): String {
+    fun text(raw: String): String {
+        val s = if (InputMode.touch) InputMode.clean(raw) else raw
         val names = when (current) {
             XBOX -> XBOX_NAMES
             PLAYSTATION -> PS_NAMES
