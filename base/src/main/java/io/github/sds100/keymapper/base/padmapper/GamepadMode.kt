@@ -402,6 +402,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         engine.reset()
         currentPkg = pkg
         currentIsGame = pkg != null && isGame(pkg)
+        // Beim Verlassen des Spiels sofort, nicht erst beim nächsten Takt
+        if (Live.on) handler.post { Live.updateVideo(ctx, inGameNow()) }
         blockUnmapped = pkg != null && GameLibrary.blockUnmapped(ctx, pkg)
         val np = ProfileStore.forPackage(pkg)
         if (np != null && np !== profile && np.elements.isNotEmpty()) {
@@ -656,9 +658,12 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
+    private var fabHidden = false
+
     private fun updateFab() {
         val f = fab ?: return
-        val show = (profile != null || currentIsGame) && editor == null
+        fabHidden = clean()
+        val show = (profile != null || currentIsGame) && editor == null && !fabHidden
         f.visibility = if (show) View.VISIBLE else View.GONE
         updateDiag(show && GameLibrary.diagEnabled(ctx))
         f.alpha = if (mappingOn) 1f else 0.4f
@@ -943,7 +948,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var livePill: TextView? = null
 
     fun notice(text: String) {
-        if (started) showPill(text)
+        if (started) showPill(text, true)
     }
 
     /** Startfenster für den Twitch-Stream über dem Spiel */
@@ -993,10 +998,12 @@ class GamepadMode(private val svc: AccessibilityService) {
             cornerRadius = dp(10).toFloat()
             setColor(if (Live.test) 0xCC555B66.toInt() else 0xCCD0213A.toInt())
         }
-        v.text = Live.pill()
+        v.text = Live.pill(LivePrefs.flag(ctx, LivePrefs.PILL))
     }
 
     /** Twitch-Fenster nur im Spiel; nicht, während man selbst streamt (sonst würde man es mit übertragen) */
+    fun inGameNow() = started && playingPkg() != null && screenOn
+
     fun updatePip() {
         TwitchPip.update(svc, wm, started && playingPkg() != null && screenOn && !Live.on, screenW, screenH) { w, h -> overlayLp(w, h) }
     }
@@ -1004,9 +1011,11 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun updateHud() {
         updateLive(started && Live.on)
         updatePip()
+        if (Live.on) Live.updateVideo(ctx, inGameNow())
+        if (clean() != fabHidden) updateFab()
         updateBright()
         GameMode.update(ctx, wm, started && playingPkg() != null && screenOn) { overlayLp(1, 1) }
-        val show = started && hudOn() && playingPkg() != null && screenOn
+        val show = started && hudOn() && playingPkg() != null && screenOn && !clean()
         if (!show) {
             removeHud()
             return
@@ -1873,8 +1882,12 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     // ================= Kurzer Hinweis oben (Profil, Maus) =================
 
-    private fun showPill(text: String) {
+    /** Beim Streamen nur das Spiel zeigen (Einstellungen → Twitch) */
+    private fun clean() = Live.on && LivePrefs.flag(ctx, LivePrefs.CLEAN)
+
+    private fun showPill(text: String, always: Boolean = false) {
         val w = wm ?: return
+        if (!always && clean()) return
         handler.removeCallbacks(hidePill)
         var v = pill
         if (v == null) {

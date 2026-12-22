@@ -33,12 +33,12 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, HOME }
+    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, MIC, VIDEO, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
             when (it) {
-                Item.MIC -> Live.on
+                Item.MIC, Item.VIDEO -> Live.on
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
                 else -> true
@@ -273,7 +273,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 gm.setBrightness(steps[(i + d).coerceIn(0, steps.size - 1)])
                 SoundFx.move()
             }
-            Item.HUD, Item.MIC -> activate(item)
+            Item.HUD, Item.MIC, Item.VIDEO -> activate(item)
             else -> {}
         }
     }
@@ -313,6 +313,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 else -> askEnd = true
             }
             Item.MIC -> Live.toggleMic()
+            Item.VIDEO -> Live.toggleHidden(ctx, gm.inGameNow())
             Item.HOME -> {
                 onClose()
                 gm.goHome()
@@ -359,6 +360,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                     else -> tr("Stream beenden", "End stream") to "🔴"
                 }
                 Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")
+                Item.VIDEO -> tr("Bild im Stream", "Video in stream") to if (Live.hidden) tr("Aus (Pause)", "Off (break)") else tr("An", "On")
                 Item.HOME -> tr("Zurück zu PadMapper", "Back to PadMapper") to ""
             }
             val row = LinearLayout(ctx).apply {

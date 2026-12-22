@@ -145,6 +145,12 @@ import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LayersClear
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.HighQuality
+import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wallpaper
@@ -1027,6 +1033,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val unreadNews = news.isNotEmpty() && news.first().id != ui.lastNews
 
     // ---------- Zeilen für Einstellungen ----------
+    LaunchedEffect(Unit) { Twitch.init(ctx) }
+    fun liveSwitch(key: String, title: String, icon: ImageVector) =
+        SRow(RowKind.SWITCH, title, icon, checked = LivePrefs.flag(ctx, key), onA = { LivePrefs.toggle(ctx, key) })
+
     val allSettingsRows: List<SRow> = run {
         val acc = checks[0]
         val ime = checks[1]
@@ -1296,6 +1306,43 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     },
                 )
             },
+            SRow(RowKind.HEADER, "Twitch"),
+            SRow(
+                RowKind.ACTION,
+                tr("Konto", "Account"),
+                Icons.Rounded.LiveTv,
+                subtitle = if (Twitch.loggedIn) Twitch.user else tr("Nicht verbunden – zum Anmelden öffnen", "Not connected – open to sign in"),
+                ok = Twitch.loggedIn,
+                onA = {
+                    SubTabs.social = 1
+                    tab = TAB_NEWS
+                },
+            ),
+            SRow(
+                RowKind.CHOICE,
+                tr("Stream-Qualität", "Stream quality"),
+                Icons.Rounded.HighQuality,
+                choices = Live.QUALITIES.map { "${it.h}p${it.fps}" },
+                choice = LivePrefs.quality(ctx),
+                onChoose = { LivePrefs.setQuality(ctx, it) },
+            ),
+            liveSwitch(LivePrefs.MIC, tr("Mikrofon beim Start an", "Microphone on at start"), Icons.Rounded.Mic),
+            liveSwitch(LivePrefs.TEST, tr("Als Testlauf starten (niemand sieht zu)", "Start as test run (nobody can watch)"), Icons.Rounded.VisibilityOff),
+            if (GameMode.dndAllowed(ctx)) {
+                liveSwitch(LivePrefs.DND, tr("Benachrichtigungen beim Streamen stumm", "Silence notifications while streaming"), Icons.Rounded.DoNotDisturbOn)
+            } else {
+                SRow(
+                    RowKind.ACTION,
+                    tr("Benachrichtigungen beim Streamen stumm", "Silence notifications while streaming"),
+                    Icons.Rounded.DoNotDisturbOn,
+                    subtitle = tr("Erlaubnis fehlt – zum Erteilen öffnen", "Permission missing – open to grant"),
+                    ok = false,
+                    onA = { GameMode.openDndPermission(ctx) },
+                )
+            },
+            liveSwitch(LivePrefs.CLEAN, tr("PadMapper-Einblendungen beim Streamen ausblenden", "Hide PadMapper overlays while streaming"), Icons.Rounded.LayersClear),
+            liveSwitch(LivePrefs.PRIVATE, tr("Außerhalb des Spiels schwarzes Bild senden", "Send a black picture outside the game"), Icons.Rounded.Lock),
+            liveSwitch(LivePrefs.PILL, tr("LIVE-Anzeige mit Zeit und Zuschauern", "LIVE badge with time and viewers"), Icons.Rounded.Timer),
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
             run {
                 val st = storageInfo()

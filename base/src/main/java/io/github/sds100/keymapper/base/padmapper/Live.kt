@@ -75,6 +75,51 @@ import com.pedro.library.generic.GenericStream
 import com.pedro.library.util.BitrateAdapter
 import kotlinx.coroutines.launch
 
+/** Einstellungen → Twitch (dieselben Werte wie im Startfenster) */
+object LivePrefs {
+    /** Compose-Zustand, damit die Einstellungen sofort neu gezeichnet werden */
+    private var ver by mutableIntStateOf(0)
+
+    private fun p(ctx: Context) = ctx.getSharedPreferences("live", Context.MODE_PRIVATE)
+
+    fun flag(ctx: Context, key: String): Boolean {
+        @Suppress("UNUSED_EXPRESSION")
+        ver
+        return p(ctx).getBoolean(key, true)
+    }
+
+    fun toggle(ctx: Context, key: String) {
+        p(ctx).edit().putBoolean(key, !p(ctx).getBoolean(key, true)).apply()
+        ver++
+    }
+
+    fun quality(ctx: Context): Int {
+        @Suppress("UNUSED_EXPRESSION")
+        ver
+        return p(ctx).getInt("quality", 0).coerceIn(0, Live.QUALITIES.size - 1)
+    }
+
+    fun setQuality(ctx: Context, i: Int) {
+        p(ctx).edit().putInt("quality", i).apply()
+        ver++
+    }
+
+    const val MIC = "mic"
+    const val TEST = "test"
+
+    /** „Nicht stören“, solange gestreamt wird */
+    const val DND = "dnd"
+
+    /** Leistungs-Overlay, 🎮-Knopf und kurze Hinweise beim Streamen weglassen */
+    const val CLEAN = "clean"
+
+    /** Bild schwarz schalten, wenn man das Spiel verlässt */
+    const val PRIVATE = "private"
+
+    /** LIVE-Anzeige mit Zeit und Zuschauern; aus = nur ein Punkt */
+    const val PILL = "pill"
+}
+
 /** Zustand der eigenen Twitch-Übertragung */
 object Live {
     enum class State { OFF, CONNECTING, LIVE, RETRY }
@@ -98,6 +143,30 @@ object Live {
         internal set
     internal var liveSince = 0L
 
+    /** Bild von Hand verborgen (Schnellmenü) */
+    var hidden = false
+        private set
+
+    /** Bild gerade schwarz – von Hand oder weil kein Spiel im Vordergrund ist */
+    var black = false
+        private set
+
+    fun toggleHidden(ctx: Context, inGame: Boolean) {
+        hidden = !hidden
+        updateVideo(ctx, inGame)
+    }
+
+    fun updateVideo(ctx: Context, inGame: Boolean) {
+        black = hidden || (!inGame && LivePrefs.flag(ctx, LivePrefs.PRIVATE))
+        service?.applyVideo()
+    }
+
+    internal fun resetVideo(ctx: Context) {
+        hidden = false
+        // Beim Start liegt noch das Startfenster über dem Spiel
+        black = LivePrefs.flag(ctx, LivePrefs.PRIVATE)
+    }
+
     /** Übergabe an den Dienst nur im Speicher (Stream-Schlüssel nie in Intents oder Dateien) */
     internal class Job(val code: Int, val data: Intent, val key: String, val q: Quality, val test: Boolean, val mic: Boolean, val audio: Boolean)
 
@@ -115,7 +184,8 @@ object Live {
         service?.applyMic()
     }
 
-    fun pill(): String {
+    fun pill(full: Boolean): String {
+        if (!full && state == State.LIVE) return "●" + (if (black) "  " + tr("Bild aus", "Video off") else "") + if (!micOn) "  " + tr("Mikro aus", "Mic off") else ""
         val sb = StringBuilder(if (test) "● TEST" else "● LIVE")
         when (state) {
             State.CONNECTING -> sb.append("  ").append(tr("verbindet …", "connecting …"))
@@ -126,6 +196,7 @@ object Live {
                 if (!test && viewers >= 0) sb.append("  👁 ").append(viewers)
             }
         }
+        if (black) sb.append("  ").append(tr("Bild aus", "Video off"))
         if (!micOn) sb.append("  ").append(tr("Mikro aus", "Mic off"))
         return sb.toString()
     }
@@ -201,6 +272,7 @@ class LiveService : Service(), ConnectChecker {
         Live.test = job.test
         Live.micOn = job.mic
         Live.viewers = -1
+        Live.resetVideo(this)
         Live.state = Live.State.CONNECTING
         val a: AudioSource = when {
             !job.audio -> SilenceAudioSource()
@@ -220,7 +292,13 @@ class LiveService : Service(), ConnectChecker {
         adapter.setMaxBitrate(q.bitrate)
         s.startStream(INGEST + key + if (job.test) "?bandwidthtest=true" else "")
         applyMic()
+        applyVideo()
         handler.postDelayed(viewerTick, 30_000L)
+    }
+
+    fun applyVideo() {
+        val gl = stream?.getGlInterface() ?: return
+        if (Live.black != gl.isVideoMuted()) if (Live.black) gl.muteVideo() else gl.unMuteVideo()
     }
 
     fun applyMic() {
@@ -504,6 +582,17 @@ class LiveActivity : ComponentActivity() {
                     color = Color.White.copy(alpha = 0.6f),
                     fontSize = 13.sp,
                 )
+                if (Build.VERSION.SDK_INT >= 34) {
+                    Text(
+                        tr(
+                            "Tipp: Wähle gleich „Eine einzelne App“ und dein Spiel. Dann sind Benachrichtigungen und PadMapper-Einblendungen nicht im Stream.",
+                            "Tip: choose \"A single app\" and your game in the next step. Notifications and PadMapper overlays then stay out of the stream.",
+                        ),
+                        color = Color.White.copy(alpha = 0.8f),
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 Entry(0, tr("Titel", "Title"), title, accent)
                 Entry(1, tr("Qualität", "Quality"), "◀  " + Live.QUALITIES[quality].label + "  ▶", accent)

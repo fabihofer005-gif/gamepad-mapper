@@ -51,7 +51,7 @@ object GameMode {
     fun update(ctx: Context, wm: WindowManager?, playing: Boolean, lp: () -> WindowManager.LayoutParams) {
         val on = playing && enabled(ctx)
         updateAwake(ctx, wm, on && awake(ctx), lp)
-        updateDnd(ctx, on && dnd(ctx))
+        updateDnd(ctx, (on && dnd(ctx)) || (Live.on && LivePrefs.flag(ctx, LivePrefs.DND)))
     }
 
     fun release(ctx: Context, wm: WindowManager?) {
@@ -94,6 +94,19 @@ object GameMode {
             if (want && !setByUs) {
                 // Nur einschalten, wenn der Nutzer es nicht schon selbst anders eingestellt hat
                 if (nm.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL) {
+                    // Ab Android 15 gilt das nur für PadMappers eigene Regel, nicht für die des Nutzers:
+                    // Benachrichtigungen auch nicht einblenden (sonst wären sie z. B. im Stream zu sehen)
+                    if (android.os.Build.VERSION.SDK_INT >= 35) {
+                        nm.setNotificationPolicy(
+                            NotificationManager.Policy(
+                                NotificationManager.Policy.PRIORITY_CATEGORY_ALARMS or NotificationManager.Policy.PRIORITY_CATEGORY_MEDIA or
+                                    NotificationManager.Policy.PRIORITY_CATEGORY_REPEAT_CALLERS,
+                                NotificationManager.Policy.PRIORITY_SENDERS_ANY,
+                                NotificationManager.Policy.PRIORITY_SENDERS_ANY,
+                                NotificationManager.Policy.SUPPRESSED_EFFECT_PEEK or NotificationManager.Policy.SUPPRESSED_EFFECT_STATUS_BAR,
+                            ),
+                        )
+                    }
                     nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
                     p.edit().putBoolean("gm_dnd_set", true).apply()
                 }
