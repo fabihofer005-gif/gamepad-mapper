@@ -45,6 +45,7 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 **Store & news**
 - Curated catalog of controller-friendly games by category (updated daily), trailers and game cards with screenshots
 - "What's new" from the Play Store for your games, gaming news and creator videos
+- Twitch: connect your account, see which streamers you follow are live and watch them (with chat) inside PadMapper
 
 **Emulator library**
 - Point PadMapper at your ROM folder: games are sorted by console, get cover art and launch directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar and more)
@@ -69,7 +70,7 @@ Android only lets apps create touches on screen through an accessibility service
 - notice which app is in the foreground (so the right profile loads),
 - take screenshots when you ask for one.
 
-PadMapper does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check).
+PadMapper does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
 
 ## Fair play
 

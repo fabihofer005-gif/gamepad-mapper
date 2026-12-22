@@ -524,8 +524,11 @@ object SubTabs {
     var games by mutableIntStateOf(0)
     var store by mutableIntStateOf(0)
 
+    /** Social: 0 = News, 1 = Twitch */
+    var social by mutableIntStateOf(0)
+
     @Composable
-    fun Pane(sub: Int, accent: Color, onSelect: (Int) -> Unit, content: @Composable (Int) -> Unit) {
+    fun Pane(sub: Int, accent: Color, onSelect: (Int) -> Unit, first: String = "Play Store", second: String = "Emulator", content: @Composable (Int) -> Unit) {
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier
@@ -534,8 +537,8 @@ object SubTabs {
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SubLabel("L2", tr("Play Store", "Play Store"), sub == 0, accent) { onSelect(0) }
-                SubLabel("R2", tr("Emulator", "Emulator"), sub == 1, accent) { onSelect(1) }
+                SubLabel("L2", first, sub == 0, accent) { onSelect(0) }
+                SubLabel("R2", second, sub == 1, accent) { onSelect(1) }
             }
             Spacer(Modifier.height(14.dp))
             AnimatedContent(

@@ -26,12 +26,13 @@ object NetGuard {
     private val IMAGE_HOSTS = listOf(
         "googleusercontent.com", "ytimg.com", "gamerantimages.com", "futurecdn.net",
         "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com", "wp.com",
+        "static-cdn.jtvnw.net",
     )
 
     /** Links, die per Tippen geöffnet werden dürfen. */
     private val LINK_HOSTS = listOf(
         "youtube.com", "youtu.be", "play.google.com", "gamerant.com", "techradar.com",
-        "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com",
+        "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com", "twitch.tv",
     )
 
     /** Play-Store-Seiten nur zum Auslesen der Bildadresse */
@@ -74,6 +75,30 @@ object NetGuard {
         c.readTimeout = 8000
         if (userAgent != null) c.setRequestProperty("User-Agent", userAgent)
         return c
+    }
+
+    /** Twitch-Anmeldung und -API: Status und Antwort (auch bei Fehlern); Token gehen nur an diese zwei Adressen. */
+    fun twitch(url: String, body: String? = null, auth: String? = null, clientId: String? = null): Pair<Int, String> {
+        require(url.startsWith("https://id.twitch.tv/oauth2/") || url.startsWith("https://api.twitch.tv/helix/")) { "Adresse nicht erlaubt" }
+        val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IllegalArgumentException("kein https")
+        try {
+            c.connectTimeout = 8000
+            c.readTimeout = 10000
+            c.instanceFollowRedirects = false
+            if (auth != null) c.setRequestProperty("Authorization", auth)
+            if (clientId != null) c.setRequestProperty("Client-Id", clientId)
+            if (body != null) {
+                c.requestMethod = "POST"
+                c.doOutput = true
+                c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+                c.outputStream.use { it.write(body.toByteArray()) }
+            }
+            val s = c.responseCode
+            val stream = if (s < 400) c.inputStream else c.errorStream
+            return s to (stream?.use { readBytes(it, MAX_DATA) }?.toString(Charsets.UTF_8) ?: "")
+        } finally {
+            c.disconnect()
+        }
     }
 
     fun readBytes(input: InputStream, max: Int): ByteArray {

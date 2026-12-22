@@ -257,6 +257,7 @@ class PadHomeActivity : ComponentActivity() {
                 startWithBoot = boot,
                 actions = HomeActions(
                     trailer = trailerHost,
+                    twitch = twitchHost,
                     play = { pkg -> launchGame(pkg) },
                     openAccessibility = { openAccessibilityDirect() },
                     openAppInfo = { openAppInfo() },
@@ -282,6 +283,7 @@ class PadHomeActivity : ComponentActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         Standby.touch()
+        if (twitchHost.onKey(event)) return true
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_L2 || event.keyCode == KeyEvent.KEYCODE_BUTTON_R2) {
             if (event.source and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD) realTriggerKeyAt = SystemClock.uptimeMillis()
         }
@@ -360,7 +362,11 @@ class PadHomeActivity : ComponentActivity() {
     /** Trailer-Video über der Oberfläche (Store) */
     private val trailerHost by lazy { TrailerHost(this) { url -> openUrl(url) } }
 
+    /** Twitch-Stream im Vollbild (Social) */
+    private val twitchHost by lazy { TwitchHost(this) { url -> openUrl(url) } }
+
     override fun onStop() {
+        twitchHost.close(false)
         Ambient.stop()
         trailerHost.hide()
         PadHomeVisible.now = false
@@ -435,6 +441,7 @@ class PadHomeActivity : ComponentActivity() {
 
 class HomeActions(
     val trailer: TrailerHost,
+    val twitch: TwitchHost,
     val play: (String) -> Unit,
     val openAccessibility: () -> Unit,
     val openAppInfo: () -> Unit,
@@ -978,6 +985,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             w.attributes = lp
         }
     }
+    // Stream läuft: Zurück-Geste schließt ihn; Kontrollzentrum (Home) liegt sonst unsichtbar dahinter
+    LaunchedEffect(ccOpen) {
+        if (ccOpen) actions.twitch.close(true)
+    }
     // Standby beim Laden: Bildschirm anlassen und nach einer Weile ohne Eingabe die Standby-Uhr zeigen
     LaunchedEffect(standbyOn, standbyMin, booting) {
         while (true) {
@@ -987,7 +998,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             }
             val idle = SystemClock.uptimeMillis() - Standby.lastInput
             if (!standby && !booting && standbyOn && charging && PadHomeVisible.now && idle > standbyMin * 60_000L &&
-                !ccOpen && !mediaOpen && !trophiesOpen && hubFor == null && previewPkg == null && launching == null
+                !ccOpen && !mediaOpen && !trophiesOpen && hubFor == null && previewPkg == null && launching == null && TwitchHost.watching == null
             ) {
                 standby = true
                 Ambient.stop()
@@ -1025,6 +1036,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         tab == TAB_GAMES && SubTabs.games == 1 -> EmuLibrary.systemsWithGames().getOrNull(EMU_NAV.sys)?.color?.let { lerp(it, Color.Black, 0.65f) } ?: Color(0xFF231A2E)
         tab == TAB_STORE -> Color(0xFF0E2A3A)
         tab == TAB_MEDIA -> Color(0xFF14202A)
+        tab == TAB_NEWS && SubTabs.social == 1 -> Color(0xFF1F1433)
         tab == TAB_NEWS -> Color(0xFF2A1420)
         tab == TAB_CONTROLLER -> Color(0xFF221A3A)
         tab == TAB_SETTINGS -> Color(0xFF161A26)
@@ -1628,9 +1640,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
     }
 
-    BackHandler(enabled = !booting && (tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            TwitchHost.watching != null -> actions.twitch.close(true)
             ccOpen -> ccOpen = false
             mediaOpen -> if (mediaNav.viewing) mediaNav.viewing = false else mediaOpen = false
             trophiesOpen -> trophiesOpen = false
@@ -1868,7 +1881,17 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         } else {
                             Haptics.bump()
                         }
+                        TAB_NEWS -> if (SubTabs.social != to) {
+                            SubTabs.social = to
+                            SoundFx.move()
+                            Haptics.tab()
+                        } else {
+                            Haptics.bump()
+                        }
                     }
+                    return@onPreviewKeyEvent true
+                }
+                if (tab == TAB_NEWS && SubTabs.social == 1 && TWITCH_NAV.onKey(ctx, code, { actions.openUrl(it) }) { actions.twitch.open(it) }) {
                     return@onPreviewKeyEvent true
                 }
                 // Emulator-Bereiche haben eigene Steuerung (B, L1/R1, Select laufen normal weiter)
@@ -2130,6 +2153,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 },
                 onStoreTileRect = { storeTileRect = it },
                 onEmuStore = { emuStoreOpen(it) },
+                onOpenUrl = { actions.openUrl(it) },
+                onWatch = { actions.twitch.open(it) },
                 newsRow = newsRow,
                 newsSel = newsSel,
                 onNewsItem = { row, i ->
@@ -3211,6 +3236,8 @@ private fun HomeScreen(
     onStore: (Int, Int) -> Unit,
     onStoreTileRect: (androidx.compose.ui.geometry.Rect) -> Unit,
     onEmuStore: (StoreEmu) -> Unit,
+    onOpenUrl: (String) -> Unit,
+    onWatch: (String) -> Unit,
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
@@ -3256,7 +3283,7 @@ private fun HomeScreen(
                 Spacer(Modifier.width(tabGap))
                 TabLabel(tr("Medien", "Media"), tab == TAB_MEDIA, topFocus == TAB_MEDIA, accent, tabFont) { onTab(TAB_MEDIA) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("News", tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
+                TabLabel("Social", tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
                 Spacer(Modifier.width(tabGap))
                 TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent, tabFont) { onTab(TAB_CONTROLLER) }
                 Spacer(Modifier.width(tabGap))
@@ -3349,7 +3376,9 @@ private fun HomeScreen(
                     }
                     TAB_STORE -> StoreTab(sections, installedIcons, accent, storeRow, storeSel, onStore, onStoreTileRect)
                     TAB_MEDIA -> MediaTab(MEDIA_NAV, accent, remember(games) { games.associate { it.pkg to it.icon } })
-                    TAB_NEWS -> NewsTab(accent, newsRow, newsSel, onNewsItem)
+                    TAB_NEWS -> SubTabs.Pane(SubTabs.social, accent, { SubTabs.social = it }, "News", "Twitch") { sub ->
+                        if (sub == 0) NewsTab(accent, newsRow, newsSel, onNewsItem) else TwitchTab(TWITCH_NAV, accent, onOpenUrl, onWatch)
+                    }
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp)) {
@@ -3387,7 +3416,13 @@ private fun HomeScreen(
                     } else {
                         tr("A Ansehen   X Teilen   B Zurück   L1/R1 Reiter", "A View   X Share   B Back   L1/R1 Tabs")
                     }
-                    TAB_NEWS -> tr("A Öffnen   ▲▼ Reihe   B Zurück   L1/R1 Reiter", "A Open   ▲▼ Row   B Back   L1/R1 Tabs")
+                    TAB_NEWS -> if (SubTabs.social == 0) {
+                        tr("A Öffnen   ▲▼ Reihe   B Zurück   L2/R2 Bereich", "A Open   ▲▼ Row   B Back   L2/R2 Section")
+                    } else if (Twitch.loggedIn) {
+                        tr("A Ansehen   X Twitch-App   Start Aktualisieren   L2/R2 Bereich", "A Watch   X Twitch app   Start Refresh   L2/R2 Section")
+                    } else {
+                        tr("A Verbinden   B Zurück   L2/R2 Bereich", "A Connect   B Back   L2/R2 Section")
+                    }
                     else -> tr("A Auswählen   ◀ ▶ Ändern   B Zurück   L1/R1 Reiter", "A Select   ◀ ▶ Change   B Back   L1/R1 Tabs")
                 }
                 Text(hint, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
