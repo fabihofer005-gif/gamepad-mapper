@@ -44,10 +44,20 @@ object UpdateCheck {
     /** Die passende Veröffentlichung des Kanals */
     private fun newest(test: Boolean): JSONObject? {
         if (!test) return JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadDeck")).takeIf { !it.optBoolean("prerelease") }
-        val a = JSONArray(NetGuard.getText(NetGuard.RELEASES_API, userAgent = "PadDeck"))
-        return (0 until a.length()).mapNotNull { a.optJSONObject(it) }
-            .filter { number(it) > 0 && !it.optBoolean("draft") && apk(it) != null }
-            .maxByOrNull { number(it) }
+        val a = JSONArray(NetGuard.getText(NetGuard.TAGS_API, userAgent = "PadDeck"))
+        val numbers = (0 until a.length()).mapNotNull {
+            Regex("^refs/tags/km-(\\d{1,6})$").find(a.optJSONObject(it)?.optString("ref").orEmpty())?.groupValues?.get(1)?.toIntOrNull()
+        }.sortedDescending()
+        // Die allerneueste kann noch beim Hochladen sein, dann die davor
+        for (n in numbers.take(3)) {
+            val o = try {
+                JSONObject(NetGuard.getText(NetGuard.RELEASE_TAG_API + "km-$n", userAgent = "PadDeck"))
+            } catch (_: java.io.FileNotFoundException) {
+                continue
+            }
+            if (!o.optBoolean("draft") && apk(o) != null) return o
+        }
+        return null
     }
 
     private fun number(o: JSONObject) = Regex("^km-(\\d+)$").find(o.optString("tag_name"))?.groupValues?.get(1)?.toIntOrNull() ?: 0

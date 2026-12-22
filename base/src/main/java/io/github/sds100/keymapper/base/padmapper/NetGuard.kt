@@ -25,8 +25,12 @@ object NetGuard {
     const val ISSUES_NEW = "https://github.com/fabihofer005-gif/gamepad-mapper/issues/new"
     const val LATEST_RELEASE_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases/latest"
 
-    /** Die neuesten Versionen samt Testversionen */
-    const val RELEASES_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases?per_page=10"
+    /** Alle Versionsnummern samt Testversionen (die Release-Liste selbst ist nicht nach Datum sortiert) */
+    const val TAGS_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/git/matching-refs/tags/km-"
+
+    /** Eine bestimmte Version, dahinter „km-N“ */
+    const val RELEASE_TAG_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases/tags/"
+    private val RELEASE_TAG = Regex("km-\\d{1,6}")
 
     /** Bilder: Google Play, YouTube und die Bild-Server der News-Seiten. */
     private val IMAGE_HOSTS = listOf(
@@ -76,7 +80,8 @@ object NetGuard {
         (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
-        url.startsWith(DATA_PREFIX) || url.startsWith(DATA_PREFIX_NEW) || url == LATEST_RELEASE_API || url == RELEASES_API || isImageOk(url) || hostOk(url, PAGE_HOSTS) ||
+        url.startsWith(DATA_PREFIX) || url.startsWith(DATA_PREFIX_NEW) || url == LATEST_RELEASE_API || url == TAGS_API ||
+            (url.startsWith(RELEASE_TAG_API) && RELEASE_TAG.matches(url.removePrefix(RELEASE_TAG_API))) || isImageOk(url) || hostOk(url, PAGE_HOSTS) ||
             url.startsWith(SPOTIFY_PREVIEW) || url.startsWith(YOUTUBE_PREVIEW)
 
     /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
