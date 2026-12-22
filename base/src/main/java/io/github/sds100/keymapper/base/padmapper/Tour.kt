@@ -85,6 +85,8 @@ fun SetupTour(
     imeOk: Boolean,
     padName: String?,
     accent: Color,
+    restricted: Boolean,
+    onUnlock: () -> Unit,
     onOpenAccessibility: () -> Unit,
     onOpenKeyboards: () -> Unit,
     onSkip: () -> Unit,
@@ -97,6 +99,18 @@ fun SetupTour(
         try {
             focus.requestFocus()
         } catch (_: Exception) {
+        }
+    }
+
+    // Eben eingeschaltet: kurz den Haken zeigen, dann von selbst weiter
+    val wasReady = remember { accOk && (!imeNeeded || imeOk) }
+    LaunchedEffect(accOk, imeOk, step) {
+        if (step == 1 && !wasReady && accOk && (!imeNeeded || imeOk)) {
+            kotlinx.coroutines.delay(1100)
+            if (step == 1) {
+                step = 2
+                SoundFx.confirm()
+            }
         }
     }
 
@@ -193,6 +207,26 @@ fun SetupTour(
                                     "So PadDeck can turn your buttons into taps on the screen. PadDeck doesn't read content or collect any data.",
                                 ),
                             )
+                            if (!accOk) {
+                                Spacer(Modifier.height(6.dp))
+                                AccessibilitySteps(tr("Einstellungen öffnen", "Open settings"))
+                                if (restricted) {
+                                    Spacer(Modifier.height(14.dp))
+                                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(WarnAmber.copy(alpha = 0.14f)).padding(14.dp)) {
+                                        Text(tr("Schalter grau oder „Eingeschränkte Einstellung“?", "Switch greyed out or \"Restricted setting\"?"), color = WarnAmber, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                        Steps(
+                                            WarnAmber,
+                                            listOf(
+                                                tr("Den grauen Schalter einmal antippen und die Meldung schließen", "Tap the greyed-out switch once and close the message"),
+                                                tr("Zurück zu PadDeck, hier auf „Freischalten“ tippen", "Come back to PadDeck and tap \"Unlock\" here"),
+                                                tr("Oben rechts ⋮ → „Eingeschränkte Einstellungen zulassen“", "Top right ⋮ → \"Allow restricted settings\""),
+                                                tr("Danach den Schalter nochmal einschalten", "Then turn on the switch again"),
+                                            ),
+                                        )
+                                        PanelButtons { PanelButton(tr("Freischalten", "Unlock"), false) { onUnlock() } }
+                                    }
+                                }
+                            }
                             Spacer(Modifier.height(14.dp))
                             TourStatus(tr("Bedienungshilfe", "Accessibility service"), accOk)
                             if (imeNeeded) TourStatus(tr("PadDeck-Tastatur", "PadDeck keyboard"), imeOk)

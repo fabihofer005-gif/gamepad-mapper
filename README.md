@@ -45,6 +45,8 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 
 **In-game quick menu** (Home button on the controller or the floating 🎮 button)
 - Mapping editor on top of the game, profile switch, volume, brightness, performance overlay, screenshots, quick switch between recent games
+- Your own menu button or combo (e.g. Select + X) for the app menu and the in-game menu
+- Discord button: jump straight into your voice channel
 - Battery and temperature warnings
 
 **Console-style launcher**

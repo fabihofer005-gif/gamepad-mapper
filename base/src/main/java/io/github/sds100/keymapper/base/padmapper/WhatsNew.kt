@@ -29,6 +29,8 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(13, "Eigene Menü-Taste", "Your own menu button", "Eine Taste oder Kombi (z. B. Select + X) öffnet das Menü in der App und im Spiel: Controller → Menü-Taste.", "One button or combo (e.g. Select + X) opens the menu in the app and in games: Controller → Menu button."),
+        Note(13, "Discord im Menü", "Discord in the menu", "Mit einem Druck in deinen Sprachkanal, auch aus dem Spiel. Kanal festlegen: Einstellungen → Discord.", "Jump into your voice channel with one press, even from a game. Set the channel: Settings → Discord."),
         Note(12, "Stabil oder Test", "Stable or test", "Du bekommst jetzt nur noch geprüfte Versionen. Wer Neues zuerst ausprobieren will: Einstellungen → Sonstiges → Testversionen.", "You now only get checked versions. Want new things first? Settings → Other → Test versions."),
         Note(11, "Stabiler beim Zielen", "Steadier aiming", "Viele Tasten nacheinander werfen dich nicht mehr aus dem Zielfernrohr, und die Figur bleibt seltener stehen.", "Pressing many buttons in a row no longer kicks you out of the scope, and your character stops far less often."),
         Note(10, "Neues Tutorial", "New tutorial", "Führt dich in einer Minute durch die ganze App: Einstellungen → Einrichtung → Tutorial starten.", "Shows you around the whole app in a minute: Settings → Setup → Start tutorial."),

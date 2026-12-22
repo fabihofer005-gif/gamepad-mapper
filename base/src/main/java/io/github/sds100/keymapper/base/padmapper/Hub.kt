@@ -58,6 +58,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BrightnessMedium
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.MusicOff
 import androidx.compose.material.icons.rounded.Photo
@@ -345,7 +346,7 @@ const val CC_BT = 4
 const val CC_MEDIA = 5
 const val CC_TROPHY = 6
 const val CC_POWER = 7
-const val CC_COUNT = 8
+const val CC_DISCORD = 8
 
 /** Tasten im Kontrollzentrum; Rückgabe: Aktion für PadHome (Medien/Trophäen öffnen, schließen) */
 object ControlCenter {
@@ -365,7 +366,7 @@ object ControlCenter {
             } else {
                 Haptics.bump()
             }
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (nav.sel < CC_COUNT - 1) {
+            KeyEvent.KEYCODE_DPAD_RIGHT -> if (nav.sel < (if (Discord.installed(ctx)) CC_DISCORD else CC_POWER)) {
                 nav.sel++
                 SoundFx.move()
             } else {
@@ -428,6 +429,10 @@ object ControlCenter {
             CC_WIFI -> open(ctx, if (Build.VERSION.SDK_INT >= 29) Settings.Panel.ACTION_WIFI else Settings.ACTION_WIFI_SETTINGS)
             CC_BT -> open(ctx, Settings.ACTION_BLUETOOTH_SETTINGS)
             CC_MEDIA -> return OPEN_MEDIA
+            CC_DISCORD -> {
+                Discord.open(ctx)
+                return CLOSE
+            }
             CC_TROPHY -> return OPEN_TROPHIES
             CC_POWER -> {
                 if (GamepadMode.instance?.lockScreen() != true) open(ctx, Settings.ACTION_DISPLAY_SETTINGS)
@@ -493,7 +498,7 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                 Spacer(Modifier.height(14.dp))
                 MusicStrip(accent)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    val items: List<Triple<ImageVector, String, String>> = listOf(
+                    val items: List<Triple<ImageVector, String, String>> = listOfNotNull(
                         Triple(Icons.Rounded.VolumeUp, tr("Lautstärke", "Volume"), "$volPct %"),
                         Triple(Icons.Rounded.BrightnessMedium, tr("Helligkeit", "Brightness"), if (ControlCenter.bright < 0) "Auto" else "${ControlCenter.bright} %"),
                         Triple(if (Ambient.on) Icons.Rounded.MusicNote else Icons.Rounded.MusicOff, tr("Menümusik", "Menu music"), if (Ambient.on) tr("An", "On") else tr("Aus", "Off")),
@@ -502,6 +507,7 @@ fun ControlCenterBar(nav: CcNav, accent: Color, visible: Boolean, onPick: (Int) 
                         Triple(Icons.Rounded.Photo, tr("Medien", "Media"), "${Media.list(ctx).size}"),
                         Triple(Icons.Rounded.EmojiEvents, tr("Trophäen", "Trophies"), "${Trophies.unlocked(ctx).size}/${Trophies.all().size}"),
                         Triple(Icons.Rounded.PowerSettingsNew, "Standby", ""),
+                        if (remember { Discord.installed(ctx) }) Triple(Icons.Rounded.Forum, "Discord", "") else null,
                     )
                     items.forEachIndexed { i, (ic, label, value) ->
                         val sel = i == nav.sel

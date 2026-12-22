@@ -160,6 +160,7 @@ import androidx.compose.material.icons.rounded.LayersClear
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.HighQuality
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Storefront
@@ -263,6 +264,8 @@ class PadHomeActivity : ComponentActivity() {
         Haptics.init(this)
         Ambient.init(this)
         InputMode.init(this)
+        MenuKey.init(this)
+        Discord.init(this)
         InputMode.send = { sendKey(it) }
         EmuLibrary.init(this)
         EmuLibrary.picker = {
@@ -343,6 +346,12 @@ class PadHomeActivity : ComponentActivity() {
         if (left) maxOf(ev.getAxisValue(MotionEvent.AXIS_LTRIGGER), ev.getAxisValue(MotionEvent.AXIS_BRAKE))
         else maxOf(ev.getAxisValue(MotionEvent.AXIS_RTRIGGER), ev.getAxisValue(MotionEvent.AXIS_GAS))
 
+    /** L2/R2 als Achse können Teil der Menü-Kombi sein */
+    private fun menuTrigger(code: Int, down: Boolean): Boolean {
+        if (code !in MenuKey.keys || SystemClock.uptimeMillis() - realTriggerKeyAt < 400) return false
+        return GamepadMode.instance?.menuKey(code, down, 0) == true
+    }
+
     private fun fakeTrigger(code: Int) {
         // Kam der Druck schon als echte Taste, nichts doppelt senden
         if (SystemClock.uptimeMillis() - realTriggerKeyAt < 400) return
@@ -366,15 +375,17 @@ class PadHomeActivity : ComponentActivity() {
             val r = triggerAxis(ev, false)
             if (!trigL && l > 0.6f) {
                 trigL = true
-                fakeTrigger(KeyEvent.KEYCODE_BUTTON_L2)
+                if (!menuTrigger(KeyEvent.KEYCODE_BUTTON_L2, true)) fakeTrigger(KeyEvent.KEYCODE_BUTTON_L2)
             } else if (trigL && l < 0.3f) {
                 trigL = false
+                menuTrigger(KeyEvent.KEYCODE_BUTTON_L2, false)
             }
             if (!trigR && r > 0.6f) {
                 trigR = true
-                fakeTrigger(KeyEvent.KEYCODE_BUTTON_R2)
+                if (!menuTrigger(KeyEvent.KEYCODE_BUTTON_R2, true)) fakeTrigger(KeyEvent.KEYCODE_BUTTON_R2)
             } else if (trigR && r < 0.3f) {
                 trigR = false
+                menuTrigger(KeyEvent.KEYCODE_BUTTON_R2, false)
             }
         }
         return super.dispatchGenericMotionEvent(ev)
@@ -764,6 +775,8 @@ private class SRow(
     val onSlide: (Float) -> Unit = {},
     val onChoose: (Int) -> Unit = {},
     val preview: (@Composable () -> Unit)? = null,
+    /** Name für die Führung ([Guide]) */
+    val spot: String = "",
 ) {
     val selectable get() = kind != RowKind.HEADER && kind != RowKind.INFO
 }
@@ -1064,6 +1077,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     // Stream läuft: Zurück-Geste schließt ihn; Kontrollzentrum (Home) liegt sonst unsichtbar dahinter
     LaunchedEffect(ccOpen) {
         if (ccOpen) actions.twitch.close(true)
+        if (ccOpen) Guide.tried = true
     }
     // Standby beim Laden: Bildschirm anlassen und nach einer Weile ohne Eingabe die Standby-Uhr zeigen
     LaunchedEffect(standbyOn, standbyMin, booting) {
@@ -1240,6 +1254,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     PadKeyboard.setAuto(ctx, kbAuto)
                     GamepadMode.instance?.keyboardSwitch?.run()
                 },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Menü-Taste", "Menu button"),
+                Icons.Rounded.SportsEsports,
+                subtitle = tr("Öffnet das Menü in App und Spiel: ", "Opens the menu in app and game: ") + (if (MenuKey.keys.isEmpty()) "Home" else "Home " + tr("oder", "or") + " " + MenuKey.label()),
+                onA = { Panels.open(MenuKeyPanel()) },
             ),
             SRow(
                 RowKind.ACTION,
@@ -1562,6 +1583,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             liveSwitch(LivePrefs.CLEAN, tr("PadDeck-Einblendungen beim Streamen ausblenden", "Hide PadDeck overlays while streaming"), Icons.Rounded.LayersClear),
             liveSwitch(LivePrefs.PRIVATE, tr("Außerhalb des Spiels schwarzes Bild senden", "Send a black picture outside the game"), Icons.Rounded.Lock),
             liveSwitch(LivePrefs.PILL, tr("LIVE-Anzeige mit Zeit und Zuschauern", "LIVE badge with time and viewers"), Icons.Rounded.Timer),
+            SRow(RowKind.HEADER, "Discord"),
+            SRow(
+                RowKind.ACTION,
+                tr("Kanal und Sprach-Blase", "Channel and voice bubble"),
+                Icons.Rounded.Forum,
+                subtitle = if (Discord.link.isEmpty()) tr("Discord-Knopf im Menü, auf Wunsch direkt in deinen Kanal", "Discord button in the menu, straight to your channel if you like") else Discord.link,
+                onA = { Panels.open(DiscordPanel()) },
+            ),
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
             SRow(RowKind.INFO, "", Icons.Rounded.PhoneAndroid, preview = { DeviceOverview(accent) }),
             SRow(
@@ -1806,6 +1835,14 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 Icons.Rounded.SportsEsports,
                 subtitle = if (pad.ok) tr("Bereit", "Ready") else tr("Schließ deinen Controller an", "Connect your controller"),
                 ok = pad.ok,
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Menü-Taste", "Menu button"),
+                Icons.Rounded.SportsEsports,
+                subtitle = tr("Öffnet das Menü in App und Spiel: ", "Opens the menu in app and game: ") + (if (MenuKey.keys.isEmpty()) "Home" else "Home " + tr("oder", "or") + " " + MenuKey.label()),
+                onA = { Panels.open(MenuKeyPanel()) },
+                spot = Guide.MENU_KEY,
             ),
             SRow(
                 RowKind.ACTION,
@@ -2691,6 +2728,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     imeOk = checks.getOrNull(1)?.ok == true,
                     padName = controllerName(),
                     accent = accent,
+                    restricted = restricted,
+                    onUnlock = { actions.openAppInfo() },
                     onOpenAccessibility = { actions.openAccessibility() },
                     onOpenKeyboards = { actions.openKeyboards() },
                     onSkip = {
@@ -2706,7 +2745,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             }
         }
 
-        if (Guide.active && !booting) GuideOverlay(accent)
+        if (Guide.active && !booting) {
+            GuideOverlay(accent, menuOpen = ccOpen) {
+                SoundFx.confirm()
+                ccOpen = true
+            }
+        }
 
         optFor?.let { g ->
             PopIn {
@@ -3395,6 +3439,10 @@ private fun BootScreen(
                             color = Color.White.copy(alpha = 0.7f),
                             fontSize = 14.sp,
                         )
+                        if (step == 0) {
+                            Spacer(Modifier.height(12.dp))
+                            AccessibilitySteps(tr("Jetzt einschalten", "Turn on now"))
+                        }
                         if (step == 0 && restricted) {
                             Spacer(Modifier.height(12.dp))
                             Column(
@@ -5143,6 +5191,7 @@ private fun SettingRowView(r: SRow, selected: Boolean, divider: Boolean, accent:
     val shape = RoundedCornerShape(6.dp)
     Column(
         Modifier
+            .then(if (r.spot.isEmpty()) Modifier else Modifier.guideSpot(r.spot))
             .fillMaxWidth()
             .drawBehind {
                 // dünne Trennlinie unter der Zeile (nicht neben der Auswahl)

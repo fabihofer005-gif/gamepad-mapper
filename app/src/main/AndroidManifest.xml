@@ -133,6 +133,7 @@
     <!-- PadDeck: statt "alle Apps sehen" nur Apps mit Startsymbol (Spiele, Play Store),
          Tastaturen, Browser- und Store-Links. -->
     <queries>
+        <package android:name="com.discord" />
         <!-- Emulatoren für die Emulator-Bibliothek -->
         <package android:name="com.retroarch.aarch64" />
         <package android:name="com.retroarch" />

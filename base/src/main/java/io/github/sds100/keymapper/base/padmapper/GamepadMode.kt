@@ -291,6 +291,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.postDelayed(statusTick, 2000L)
         handler.postDelayed(keyboardSwitch, 3000L)
         Music.init(ctx)
+        MenuKey.init(ctx)
+        Discord.init(ctx)
     }
 
     fun stop() {
@@ -731,7 +733,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (mappingOn) {
                 tr("Mapper an", "Mapper on")
             } else {
-                tr("Mapper aus für dieses Spiel – wieder an über 🎮 oder die Home-Taste", "Mapper off for this game – turn it back on via 🎮 or the Home button")
+                tr("Mapper aus für dieses Spiel – wieder an über 🎮 oder ${MenuKey.label()}", "Mapper off for this game – turn it back on via 🎮 or ${MenuKey.label()}")
             },
             Toast.LENGTH_SHORT,
         ).show()
@@ -821,8 +823,10 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Von der Bedienungshilfe. true = Taste verbraucht (Key Mapper bekommt sie nicht). */
     fun onKeyEvent(event: KeyEvent): Boolean {
         if (!started) return false
+        val pad = Keys.isGamepad(event)
+        if ((pad || MenuKey.wants(event)) && menuKey(event.keyCode, event.action == KeyEvent.ACTION_DOWN, event.repeatCount)) return true
         if (Keys.isShot(event) && onShotKey(event)) return true
-        if (!Keys.isGamepad(event)) return false
+        if (!pad) return false
         val down = event.action == KeyEvent.ACTION_DOWN
         if (down && event.repeatCount == 0) {
             Diag.keys++
@@ -874,6 +878,89 @@ class GamepadMode(private val svc: AccessibilityService) {
     }
 
     private var shotKey = false
+
+    // ---- Eigene Menü-Taste oder -Kombi (Einstellung „Menü-Taste“) ----
+
+    private val menuHeld = HashSet<Int>()
+
+    /** Druck schon verbraucht: auch Wiederholen und Loslassen schlucken */
+    private val menuEaten = HashSet<Int>()
+
+    /** In der App: erste Tasten einer Kombi, die noch auf die übrigen warten */
+    private val menuWaiting = LinkedHashSet<Int>()
+    private val menuFlush = Runnable { flushMenuKeys() }
+    private var menuAt = 0L
+
+    /** Es wurde doch keine Kombi: die Tasten nachreichen */
+    private fun flushMenuKeys() {
+        handler.removeCallbacks(menuFlush)
+        val l = menuWaiting.toList()
+        menuWaiting.clear()
+        if (PadHomeVisible.now) l.forEach { InputMode.press(it) }
+    }
+
+    /** true = Taste gehört zur Menü-Taste und ist verbraucht */
+    fun menuKey(code: Int, down: Boolean, repeat: Int): Boolean {
+        if (MenuKey.learning) {
+            MenuKey.onLearn(code, down, repeat)
+            return true
+        }
+        val ks = MenuKey.keys
+        if (code in menuEaten) {
+            if (down && repeat == 0) {
+                menuEaten.remove(code)
+            } else {
+                if (!down) {
+                    menuEaten.remove(code)
+                    menuHeld.remove(code)
+                }
+                return true
+            }
+        }
+        if (code !in ks) return false
+        if (!down) {
+            menuHeld.remove(code)
+            if (code !in menuWaiting) return false
+            flushMenuKeys()
+            return true
+        }
+        if (repeat > 0) return code in menuWaiting
+        val here = PadHomeVisible.now || inGame() || qam != null || editor != null
+        if (!here || PadKeyboard.shown != null || editor?.learning == true) return false
+        menuHeld += code
+        // Im offenen Schnellmenü bedienen die Tasten das Menü; schließen geht dort mit B, Home oder einer Einzeltaste
+        if (qam != null && ks.size > 1) return false
+        if (menuHeld.containsAll(ks)) {
+            handler.removeCallbacks(menuFlush)
+            menuEaten += menuWaiting
+            menuEaten += code
+            menuWaiting.clear()
+            // Manche Controller melden L2/R2 doppelt (Taste und Achse)
+            val now = SystemClock.uptimeMillis()
+            if (now - menuAt > 300) {
+                menuAt = now
+                toggleMenu()
+            }
+            return true
+        }
+        if (PadHomeVisible.now && editor == null) {
+            // In der App kurz warten, sonst löst z. B. das A von „A + X“ sofort etwas aus
+            menuWaiting += code
+            handler.removeCallbacks(menuFlush)
+            handler.postDelayed(menuFlush, 150)
+            return true
+        }
+        return false
+    }
+
+    private fun toggleMenu() {
+        when {
+            qam != null -> closeQuickMenu()
+            editor != null -> closeEditor()
+            PadHomeVisible.now -> PadHomeBus.home.intValue++
+            inGame() -> openQuickMenu()
+        }
+    }
 
     private fun onHomeKey(down: Boolean, repeat: Int) {
         if (down) {
@@ -1378,6 +1465,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (ed.learning && down) ed.onLearn(code)
             return
         }
+        if (menuKey(code, down, 0)) return
         handleKey(code, down)
     }
 
