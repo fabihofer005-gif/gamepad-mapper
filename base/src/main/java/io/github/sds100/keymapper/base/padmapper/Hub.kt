@@ -700,7 +700,7 @@ object MediaKeys {
 private fun label(ctx: Context, pkg: String): String = try {
     ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString()
 } catch (_: Exception) {
-    "PadMapper"
+    "PadDeck"
 }
 
 // =====================================================================

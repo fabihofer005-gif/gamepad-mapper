@@ -52,7 +52,7 @@ object Trophies {
     private fun frac(v: Int, goal: Int) = (v.toFloat() / goal).coerceIn(0f, 1f)
 
     val ALL: List<Def> = listOf(
-        Def("first", Tier.BRONZE, "Los geht's", "Let's go", "Spiele dein erstes Spiel mit PadMapper", "Play your first game with PadMapper") { frac(it.totalMs, 60_000L) },
+        Def("first", Tier.BRONZE, "Los geht's", "Let's go", "Spiele dein erstes Spiel mit PadDeck", "Play your first game with PadDeck") { frac(it.totalMs, 60_000L) },
         Def("h1", Tier.BRONZE, "Warmgespielt", "Warmed up", "1 Stunde Spielzeit insgesamt", "1 hour of total playtime") { frac(it.totalMs, H) },
         Def("h10", Tier.SILVER, "Dranbleiben", "Keep going", "10 Stunden Spielzeit insgesamt", "10 hours of total playtime") { frac(it.totalMs, 10 * H) },
         Def("h50", Tier.GOLD, "Handheld-Profi", "Handheld pro", "50 Stunden Spielzeit insgesamt", "50 hours of total playtime") { frac(it.totalMs, 50 * H) },
@@ -73,7 +73,7 @@ object Trophies {
     )
 
     /** Platin: alle anderen Trophäen */
-    val PLATIN = Def("platin", Tier.PLATIN, "PadMapper-Meister", "PadMapper master", "Alle anderen Trophäen freigeschaltet", "Unlocked every other trophy") { 0f }
+    val PLATIN = Def("platin", Tier.PLATIN, "PadDeck-Meister", "PadDeck master", "Alle anderen Trophäen freigeschaltet", "Unlocked every other trophy") { 0f }
 
     /** Neueste freigeschaltete Trophäe – für das Popup in PadMapper (Compose) */
     val popup = mutableStateOf<Def?>(null)

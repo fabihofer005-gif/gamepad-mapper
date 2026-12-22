@@ -23,7 +23,7 @@ object Diag {
     var note = ""
 
     fun text(): String =
-        "PadMapper-Diagnose\n" +
+        "PadDeck-Diagnose\n" +
             "App: $pkg\n" +
             "Taste: $lastKey ${if (lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten $keys · Stick direkt $motions · Stick gesamt $imeMotions\n" +
             "Finger $fingers · gesendet $dispatched · ok $completed · abgebrochen $cancelled · " +

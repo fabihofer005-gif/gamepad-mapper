@@ -1,5 +1,5 @@
 name: Works on my device / Läuft bei mir
-description: Tell us PadMapper works (or partly works) on your phone and controller
+description: Tell us PadDeck works (or partly works) on your phone and controller
 labels: ["device report"]
 body:
   - type: input

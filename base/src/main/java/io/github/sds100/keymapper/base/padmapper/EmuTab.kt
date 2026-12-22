@@ -461,8 +461,8 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
                     )
                 } else {
                     tr(
-                        "Wähle deinen ROM-Ordner. PadMapper sortiert die Spiele nach Konsole, lädt Cover und startet sie direkt im passenden Emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar …). Am besten ein Unterordner pro Konsole, z. B. ROMs/psx, ROMs/gba.",
-                        "Choose your ROM folder. PadMapper sorts the games by console, loads covers and launches them directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar …). Best: one subfolder per console, e.g. ROMs/psx, ROMs/gba.",
+                        "Wähle deinen ROM-Ordner. PadDeck sortiert die Spiele nach Konsole, lädt Cover und startet sie direkt im passenden Emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar …). Am besten ein Unterordner pro Konsole, z. B. ROMs/psx, ROMs/gba.",
+                        "Choose your ROM folder. PadDeck sorts the games by console, loads covers and launches them directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar …). Best: one subfolder per console, e.g. ROMs/psx, ROMs/gba.",
                     )
                 },
                 color = Color.White.copy(alpha = 0.75f),
@@ -472,8 +472,8 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
             Spacer(Modifier.height(8.dp))
             Text(
                 tr(
-                    "Spiele und BIOS-Dateien liefert PadMapper nicht mit – nutze Sicherungen deiner eigenen Spiele.",
-                    "PadMapper does not include games or BIOS files – use backups of games you own.",
+                    "Spiele und BIOS-Dateien liefert PadDeck nicht mit – nutze Sicherungen deiner eigenen Spiele.",
+                    "PadDeck does not include games or BIOS files – use backups of games you own.",
                 ),
                 color = Color.White.copy(alpha = 0.5f),
                 fontSize = 13.sp,
@@ -506,7 +506,7 @@ private fun EmuEmpty(nav: EmuNav, accent: Color, scanned: Boolean, onPickFolder:
                 Text(tr("Emulatoren", "Emulators"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    tr("A öffnet den Play Store – nach der Installation erkennt PadMapper den Emulator automatisch.", "A opens the Play Store – PadMapper detects the emulator automatically after installing."),
+                    tr("A öffnet den Play Store – nach der Installation erkennt PadDeck den Emulator automatisch.", "A opens the Play Store – PadDeck detects the emulator automatically after installing."),
                     color = Color.White.copy(alpha = 0.55f),
                     fontSize = 13.sp,
                 )

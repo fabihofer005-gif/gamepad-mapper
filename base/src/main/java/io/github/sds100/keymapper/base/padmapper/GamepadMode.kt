@@ -527,7 +527,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                     val ok = svc.softKeyboardController.switchToInputMethod(ourIme)
                     Toast.makeText(
                         ctx,
-                        if (ok) "PadMapper: Tastatur für Sticks aktiv" else "PadMapper: Tastatur-Umschaltung fehlgeschlagen ($ourIme)",
+                        if (ok) "PadDeck: Tastatur für Sticks aktiv" else "PadDeck: Tastatur-Umschaltung fehlgeschlagen ($ourIme)",
                         Toast.LENGTH_LONG,
                     ).show()
                 }
@@ -538,7 +538,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 if (normal != null) svc.softKeyboardController.switchToInputMethod(normal)
             }
         } catch (e: Exception) {
-            Toast.makeText(ctx, "PadMapper: Tastatur-Fehler: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(ctx, "PadDeck: Tastatur-Fehler: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -618,7 +618,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             val p = profile
             val ime = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
                 ?.substringBefore('/')?.substringAfterLast('.') ?: "?"
-            v.text = "PadMapper-Diagnose\n" +
+            v.text = "PadDeck-Diagnose\n" +
                 "Profil: ${p?.name ?: "keins"} (${p?.elements?.size ?: 0} Elemente) · Belegung ${if (mappingOn) "AN" else "AUS"} · Tastatur: $ime\n" +
                 "Taste: ${Diag.lastKey} ${if (Diag.lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten ${Diag.keys} · Stick ${Diag.imeMotions}\n" +
                 "Finger ${Diag.fingers} · gesendet ${Diag.dispatched} · ok ${Diag.completed} · abgebrochen ${Diag.cancelled} · " +

@@ -1,12 +1,14 @@
-# PadMapper
+# PadDeck
 
 **A console-style launcher and touch mapper for Android – play any mobile game with a controller.**
 
-PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a console-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
+PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a console-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
+
+*PadDeck was called PadMapper until December 2026. Same app, same updates – the download file is still named `PadMapper.apk`.*
 
 **Languages:** English (default) and German – switch in the settings.
 
-> **Beta.** So far PadMapper has only been tested on a Samsung Galaxy Fold with a Razer Kishi V3. Feedback from other phones and controllers is very welcome – see [Report a bug](#feedback).
+> **Beta.** So far PadDeck has only been tested on a Samsung Galaxy Fold with a Razer Kishi V3. Feedback from other phones and controllers is very welcome – see [Report a bug](#feedback).
 
 <p align="center">
   <img src="docs/screenshots/games.jpg" width="49%" alt="Games">
@@ -29,7 +31,7 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 - Left stick as a movement joystick, right stick as camera, with dead zone, curves and sensitivity per game (X/Y separately)
 - Up to 10 simultaneous touches, button modes (normal, hold 0.5 s, MOBA-style)
 - Several profiles per game, copy profiles, mouse mode (press L3 + R3)
-- Works on Android 14+ without an extra keyboard; older versions use the included PadMapper keyboard
+- Works on Android 14+ without an extra keyboard; older versions use the included PadDeck keyboard
 
 **In-game quick menu** (Home button on the controller)
 - Mapping editor on top of the game, profile switch, volume, brightness, performance overlay, screenshots, quick switch between recent games
@@ -45,19 +47,19 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 **Store & news**
 - Curated catalog of controller-friendly games by category (updated daily), trailers and game cards with screenshots
 - "What's new" from the Play Store for your games, gaming news and creator videos
-- Twitch: connect your account, see which streamers you follow are live and watch streams (with chat), clips and past streams, or search for channels inside PadMapper
+- Twitch: connect your account, see which streamers you follow are live and watch streams (with chat), clips and past streams, or search for channels inside PadDeck
 - Watch a Twitch stream in a small movable window while you play, or just listen
 - Go live: stream your game to your own Twitch channel from the quick menu (with an invisible test run)
 
 **Emulator library**
-- Point PadMapper at your ROM folder: games are sorted by console, get cover art and launch directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar and more)
-- PadMapper does **not** include or download any games or BIOS files – use backups of games you own
+- Point PadDeck at your ROM folder: games are sorted by console, get cover art and launch directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar and more)
+- PadDeck does **not** include or download any games or BIOS files – use backups of games you own
 
 ## Install
 
 1. Download the latest `PadMapper.apk` from [Releases](../../releases/latest)
 2. Install it (allow installing from your browser/file manager if Android asks)
-3. Open PadMapper – the setup walks you through enabling the accessibility service
+3. Open PadDeck – the setup walks you through enabling the accessibility service
 
 Updates show up in the app (bell icon) as soon as a new release is out.
 
@@ -65,35 +67,35 @@ Updates show up in the app (bell icon) as soon as a new release is out.
 
 ## Why the accessibility service?
 
-Android only lets apps create touches on screen through an accessibility service. PadMapper uses it to
+Android only lets apps create touches on screen through an accessibility service. PadDeck uses it to
 
 - turn controller input into touches in the game you are playing,
 - read controller buttons and sticks,
 - notice which app is in the foreground (so the right profile loads),
 - take screenshots when you ask for one.
 
-PadMapper does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
+PadDeck does **not** read the content of other apps' screens, does not log what you type, and has no ads, analytics or tracking. Network access is limited to an allowlist (game catalog, news, Play Store info, update check, and Twitch if you connect it; the Twitch sign-in stays on your device).
 
 ## Fair play
 
-Touch mapping can be against the terms of service of some online games, and games with anti-cheat may detect it. Check the rules of the games you play – **use PadMapper at your own risk**. PadMapper only turns your controller input into touches; it does not read game memory, automate gameplay or give any aim assistance.
+Touch mapping can be against the terms of service of some online games, and games with anti-cheat may detect it. Check the rules of the games you play – **use PadDeck at your own risk**. PadDeck only turns your controller input into touches; it does not read game memory, automate gameplay or give any aim assistance.
 
 ## Feedback
 
-Found a bug or tested PadMapper on another device? Open an [issue](../../issues/new/choose) – or use *Settings → Other → Report a bug* in the app, which fills in your phone model, Android version and controller for you.
+Found a bug or tested PadDeck on another device? Open an [issue](../../issues/new/choose) – or use *Settings → Help & bug reports → Report a bug* in the app, which fills in your phone model, Android version and controller for you.
 
 ## Credits & license
 
-PadMapper is based on **[Key Mapper](https://github.com/keymapperorg/KeyMapper)** by sds100 and contributors, licensed under the GNU General Public License v3. PadMapper is licensed under GPL-3.0 as well – see [`LICENSE.md`](LICENSE.md).
+PadDeck is based on **[Key Mapper](https://github.com/keymapperorg/KeyMapper)** by sds100 and contributors, licensed under the GNU General Public License v3. PadDeck is licensed under GPL-3.0 as well – see [`LICENSE.md`](LICENSE.md).
 
 Streaming uses [RootEncoder](https://github.com/pedroSG94/RootEncoder) by pedroSG94 (Apache License 2.0).
 
-PadMapper was developed with a lot of help from AI (Claude by Anthropic).
+PadDeck was developed with a lot of help from AI (Claude by Anthropic).
 
-Game names, icons, artwork and trailers belong to their respective owners and are loaded from public sources (Google Play, YouTube) at runtime. PadMapper is not affiliated with Sony, Microsoft, Razer, Google or any game publisher.
+Game names, icons, artwork and trailers belong to their respective owners and are loaded from public sources (Google Play, YouTube) at runtime. PadDeck is not affiliated with Sony, Microsoft, Razer, Google or any game publisher.
 
 ---
 
 ### Deutsch (kurz)
 
-PadMapper macht aus Handy und Controller einen Handheld (Englisch als Standard, Deutsch in den Einstellungen wählbar): Konsolen-Oberfläche, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.
+PadDeck macht aus Handy und Controller einen Handheld (Englisch als Standard, Deutsch in den Einstellungen wählbar): Konsolen-Oberfläche, Store mit Trailern, Emulator-Bibliothek, Trophäen – und Controller-Steuerung für Spiele, die nur Touch haben. Ohne Root, ohne PC. **Beta**, bisher nur auf Galaxy Fold mit Razer Kishi V3 getestet. Download unter [Releases](../../releases/latest), Fehler bitte als [Issue](../../issues/new/choose) melden.

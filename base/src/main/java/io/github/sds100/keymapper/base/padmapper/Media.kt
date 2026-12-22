@@ -67,8 +67,8 @@ object Media {
         val label = try {
             ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(pkg, 0)).toString()
         } catch (_: Exception) {
-            "PadMapper"
-        }.replace(Regex("[^A-Za-z0-9 ._-]"), "").trim().ifEmpty { "PadMapper" }
+            "PadDeck"
+        }.replace(Regex("[^A-Za-z0-9 ._-]"), "").trim().ifEmpty { "PadDeck" }
         val name = label + " " + SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).format(Date()) + ".png"
         val cv = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, name)

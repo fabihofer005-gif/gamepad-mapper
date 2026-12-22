@@ -547,7 +547,7 @@ private fun systemChecks(ctx: Context): List<CheckItem> {
         CheckItem(Icons.Rounded.Accessibility, tr("Bedienungshilfe", "Accessibility service"), if (acc) tr("aktiv", "on") else tr("ausgeschaltet", "off"), acc),
         CheckItem(
             Icons.Rounded.Keyboard,
-            tr("PadMapper-Tastatur", "PadMapper keyboard"),
+            tr("PadDeck-Tastatur", "PadDeck keyboard"),
             when {
                 !keyboardNeeded -> tr("nicht nötig (Android 14+)", "not needed (Android 14+)")
                 ime -> tr("bereit", "ready")
@@ -1083,7 +1083,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ),
             SRow(
                 RowKind.ACTION,
-                tr("PadMapper-Tastatur", "PadMapper keyboard"),
+                tr("PadDeck-Tastatur", "PadDeck keyboard"),
                 Icons.Rounded.Keyboard,
                 subtitle = if (ime.ok) tr("Aktiviert – schaltet im Spiel automatisch um", "Enabled – switches automatically in games") else tr("Nicht aktiviert – zum Aktivieren öffnen", "Not enabled – open to enable"),
                 ok = ime.ok,
@@ -1357,7 +1357,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     onA = { GameMode.openDndPermission(ctx) },
                 )
             },
-            liveSwitch(LivePrefs.CLEAN, tr("PadMapper-Einblendungen beim Streamen ausblenden", "Hide PadMapper overlays while streaming"), Icons.Rounded.LayersClear),
+            liveSwitch(LivePrefs.CLEAN, tr("PadDeck-Einblendungen beim Streamen ausblenden", "Hide PadDeck overlays while streaming"), Icons.Rounded.LayersClear),
             liveSwitch(LivePrefs.PRIVATE, tr("Außerhalb des Spiels schwarzes Bild senden", "Send a black picture outside the game"), Icons.Rounded.Lock),
             liveSwitch(LivePrefs.PILL, tr("LIVE-Anzeige mit Zeit und Zuschauern", "LIVE badge with time and viewers"), Icons.Rounded.Timer),
             SRow(RowKind.HEADER, tr("Gerät", "Device")),
@@ -1383,7 +1383,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 tr("Belegungen sichern", "Save mappings"),
                 Icons.Rounded.Download,
                 subtitle = tr("Alle Belegungen und Einstellungen als Datei speichern", "Save all mappings and settings to a file"),
-                onA = { exportFile.launch("PadMapper-Sicherung.json") },
+                onA = { exportFile.launch("PadDeck-Sicherung.json") },
             ),
             SRow(
                 RowKind.ACTION,
@@ -1398,7 +1398,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 val cur = UpdateCheck.currentNumber(ctx)
                 SRow(
                     RowKind.ACTION,
-                    tr("PadMapper-Version", "PadMapper version"),
+                    tr("PadDeck-Version", "PadDeck version"),
                     Icons.Rounded.SystemUpdate,
                     subtitle = if (u != null) {
                         tr("KM-${u.number} ist da – zum Herunterladen öffnen", "KM-${u.number} is out – open to download")
@@ -2872,7 +2872,7 @@ private fun BootScreen(
         }
         Spacer(Modifier.height(22.dp))
         Text(
-            "PADMAPPER",
+            "PADDECK",
             color = Color.White,
             fontSize = 34.sp,
             fontWeight = FontWeight.Light,
@@ -2978,12 +2978,12 @@ private fun BootScreen(
                         Text(
                             when (step) {
                                 0 -> tr(
-                                    "Damit verwandelt PadMapper deine Tasten in Berührungen im Spiel. PadMapper liest dabei nur, welches Spiel offen ist – sonst nichts.",
-                                    "This lets PadMapper turn your buttons into touches in the game. It only reads which game is open – nothing else.",
+                                    "Damit verwandelt PadDeck deine Tasten in Berührungen im Spiel. PadDeck liest dabei nur, welches Spiel offen ist – sonst nichts.",
+                                    "This lets PadDeck turn your buttons into touches in the game. It only reads which game is open – nothing else.",
                                 )
                                 1 -> tr(
-                                    "Darüber kommen die Stick-Bewegungen an. Schalte in der Liste „Key Mapper Input Method“ ein – PadMapper wechselt die Tastatur danach selbst, nur im Spiel.",
-                                    "Stick movement arrives through it. Turn on “Key Mapper Input Method” in the list – PadMapper switches keyboards by itself afterwards, only in games.",
+                                    "Darüber kommen die Stick-Bewegungen an. Schalte in der Liste „Key Mapper Input Method“ ein – PadDeck wechselt die Tastatur danach selbst, nur im Spiel.",
+                                    "Stick movement arrives through it. Turn on “Key Mapper Input Method” in the list – PadDeck switches keyboards by itself afterwards, only in games.",
                                 )
                                 else -> tr("Steck den Kishi an oder verbinde einen Bluetooth-Controller.", "Plug in your Kishi or connect a Bluetooth controller.")
                             },
@@ -3511,7 +3511,7 @@ private fun HomeScreen(
                             Icon(Icons.Rounded.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
-                                tr("PadMapper basiert auf Key Mapper von sds100 (GPL-3.0).", "PadMapper is based on Key Mapper by sds100 (GPL-3.0)."),
+                                tr("PadDeck basiert auf Key Mapper von sds100 (GPL-3.0).", "PadDeck is based on Key Mapper by sds100 (GPL-3.0)."),
                                 color = Color.White.copy(alpha = 0.5f),
                                 fontSize = 12.sp,
                             )
@@ -3875,7 +3875,7 @@ private fun GamesTab(
                     Spacer(Modifier.height(2.dp))
                 }
                 Text(
-                    if (g != null) profileInfo(g.pkg) else tr("Wähle eine installierte App aus, die PadMapper steuern soll", "Pick an installed app for PadMapper to control"),
+                    if (g != null) profileInfo(g.pkg) else tr("Wähle eine installierte App aus, die PadDeck steuern soll", "Pick an installed app for PadDeck to control"),
                     color = Color.White.copy(alpha = 0.75f),
                     fontSize = 16.sp,
                 )

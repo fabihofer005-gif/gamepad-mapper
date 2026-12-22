@@ -253,7 +253,7 @@ class LiveService : Service(), ConnectChecker {
             ?.createNotificationChannel(NotificationChannel(CHANNEL, "Live-Stream", NotificationManager.IMPORTANCE_LOW))
         val note = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(io.github.sds100.keymapper.base.R.drawable.ic_padmapper_note)
-            .setContentTitle(tr("PadMapper streamt auf Twitch", "PadMapper is streaming to Twitch"))
+            .setContentTitle(tr("PadDeck streamt auf Twitch", "PadDeck is streaming to Twitch"))
             .setOngoing(true)
             .build()
         var types = 0
@@ -587,8 +587,8 @@ class LiveActivity : ComponentActivity() {
                 if (Build.VERSION.SDK_INT >= 34) {
                     Text(
                         tr(
-                            "Tipp: Wähle gleich „Eine einzelne App“ und dein Spiel. Dann sind Benachrichtigungen und PadMapper-Einblendungen nicht im Stream.",
-                            "Tip: choose \"A single app\" and your game in the next step. Notifications and PadMapper overlays then stay out of the stream.",
+                            "Tipp: Wähle gleich „Eine einzelne App“ und dein Spiel. Dann sind Benachrichtigungen und PadDeck-Einblendungen nicht im Stream.",
+                            "Tip: choose \"A single app\" and your game in the next step. Notifications and PadDeck overlays then stay out of the stream.",
                         ),
                         color = Color.White.copy(alpha = 0.8f),
                         fontSize = 13.sp,
@@ -626,8 +626,8 @@ class LiveActivity : ComponentActivity() {
         Text(
             if (code == null) {
                 tr(
-                    "Zum Streamen braucht PadMapper einmal zusätzliche Rechte: deinen Stream-Schlüssel lesen sowie Titel und Kategorie ändern.",
-                    "To stream, PadMapper needs extra permissions once: read your stream key and change title and category.",
+                    "Zum Streamen braucht PadDeck einmal zusätzliche Rechte: deinen Stream-Schlüssel lesen sowie Titel und Kategorie ändern.",
+                    "To stream, PadDeck needs extra permissions once: read your stream key and change title and category.",
                 )
             } else {
                 tr(

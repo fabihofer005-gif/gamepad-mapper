@@ -107,9 +107,9 @@ object Bell {
                     "upd-km-${u.number}",
                     u.date,
                     "Update verfügbar: KM-${u.number}",
-                    "Neue PadMapper-Version. Mit A oder Tippen herunterladen und installieren.",
+                    "Neue PadDeck-Version. Mit A oder Tippen herunterladen und installieren.",
                     "Update available: KM-${u.number}",
-                    "New PadMapper version. Press A or tap to download and install.",
+                    "New PadDeck version. Press A or tap to download and install.",
                     link = u.url,
                 )
             },

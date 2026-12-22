@@ -98,7 +98,7 @@ object BugReport {
     private fun version(ctx: Context) = UpdateCheck.currentNumber(ctx).let { if (it > 0) "km-$it" else "?" }
 
     /** Zeile mit den Gerätedaten, so wie sie mitgeschickt werden */
-    fun info(ctx: Context) = "${device()} · ${android()} · PadMapper ${version(ctx)} · ${controller()}"
+    fun info(ctx: Context) = "${device()} · ${android()} · PadDeck ${version(ctx)} · ${controller()}"
 
     private fun body(topic: String, text: String, crash: String?): String =
         "[$topic]\n\n" + text.trim().take(MAX_TEXT) +
@@ -121,8 +121,8 @@ object BugReport {
     fun share(ctx: Context, topic: String, text: String, crash: String?) {
         try {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, "PadMapper: $topic")
-                .putExtra(Intent.EXTRA_TEXT, "PadMapper\n${info(ctx)}\n\n${body(topic, text, crash)}")
+                .putExtra(Intent.EXTRA_SUBJECT, "PadDeck: $topic")
+                .putExtra(Intent.EXTRA_TEXT, "PadDeck\n${info(ctx)}\n\n${body(topic, text, crash)}")
             ctx.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
         }

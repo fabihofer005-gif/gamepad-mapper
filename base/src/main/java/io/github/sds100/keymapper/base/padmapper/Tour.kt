@@ -178,7 +178,7 @@ fun SetupTour(
                     when (s) {
                         0 -> TourPage(
                             Icons.Rounded.WavingHand, accent,
-                            tr("Willkommen bei PadMapper", "Welcome to PadMapper"),
+                            tr("Willkommen bei PadDeck", "Welcome to PadDeck"),
                             tr(
                                 "Spiel jedes Handyspiel mit Controller – auch Spiele ohne Controller-Unterstützung. In vier kurzen Schritten bist du startklar.",
                                 "Play any mobile game with a controller – even games without controller support. Four quick steps and you're ready.",
@@ -189,13 +189,13 @@ fun SetupTour(
                                 Icons.Rounded.Accessibility, accent,
                                 tr("Bedienungshilfe einschalten", "Turn on the accessibility service"),
                                 tr(
-                                    "Damit PadMapper deine Tasten in Tipps auf dem Bildschirm umwandeln kann. PadMapper liest dabei keine Inhalte und sammelt keine Daten.",
-                                    "So PadMapper can turn your buttons into taps on the screen. PadMapper doesn't read content or collect any data.",
+                                    "Damit PadDeck deine Tasten in Tipps auf dem Bildschirm umwandeln kann. PadDeck liest dabei keine Inhalte und sammelt keine Daten.",
+                                    "So PadDeck can turn your buttons into taps on the screen. PadDeck doesn't read content or collect any data.",
                                 ),
                             )
                             Spacer(Modifier.height(14.dp))
                             TourStatus(tr("Bedienungshilfe", "Accessibility service"), accOk)
-                            if (imeNeeded) TourStatus(tr("PadMapper-Tastatur", "PadMapper keyboard"), imeOk)
+                            if (imeNeeded) TourStatus(tr("PadDeck-Tastatur", "PadDeck keyboard"), imeOk)
                         }
                         2 -> {
                             TourPage(

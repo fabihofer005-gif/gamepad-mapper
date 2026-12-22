@@ -99,10 +99,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: km-${{ github.run_number }}
-          name: PadMapper Beta km-${{ github.run_number }}
+          name: PadDeck Beta km-${{ github.run_number }}
           body: |
-            **PadMapper Beta** – download `PadMapper.apk` below and install it.
-            So far only tested on a Galaxy Fold with a Razer Kishi V3. Please report problems as an issue (or in the app: Settings → Other → Report a bug).
+            **PadDeck Beta** (formerly PadMapper) – download `PadMapper.apk` below and install it.
+            So far only tested on a Galaxy Fold with a Razer Kishi V3. Please report problems as an issue (or in the app: Settings → Help & bug reports → Report a bug).
           files: PadMapper.apk
           prerelease: false
           make_latest: true

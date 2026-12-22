@@ -41,7 +41,7 @@ object UpdateCheck {
             return@withContext
         }
         try {
-            val o = JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadMapper"))
+            val o = JSONObject(NetGuard.getText(NetGuard.LATEST_RELEASE_API, userAgent = "PadDeck"))
             val tag = o.optString("tag_name")
             val n = Regex("^km-(\\d+)$").find(tag)?.groupValues?.get(1)?.toIntOrNull() ?: return@withContext
             if (o.optBoolean("draft") || o.optBoolean("prerelease")) return@withContext

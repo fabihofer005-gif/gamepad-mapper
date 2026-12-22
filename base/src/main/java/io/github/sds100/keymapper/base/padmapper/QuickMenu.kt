@@ -84,7 +84,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
         }
         card.addView(
             TextView(ctx).apply {
-                text = "PadMapper"
+                text = "PadDeck"
                 textSize = 20f
                 setTextColor(Color.WHITE)
                 typeface = Typeface.DEFAULT_BOLD
@@ -363,7 +363,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 }
                 Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")
                 Item.VIDEO -> tr("Bild im Stream", "Video in stream") to if (Live.hidden) tr("Aus (Pause)", "Off (break)") else tr("An", "On")
-                Item.HOME -> tr("Zurück zu PadMapper", "Back to PadMapper") to ""
+                Item.HOME -> tr("Zurück zu PadDeck", "Back to PadDeck") to ""
             }
             val row = LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL

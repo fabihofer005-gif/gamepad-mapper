@@ -827,8 +827,8 @@ internal fun TwitchLogin(onOpenUrl: (String) -> Unit) {
             Text(
                 if (code == null) {
                     tr(
-                        "Sieh, wer von deinen gefolgten Streamern live ist, und schau direkt hier zu. Du meldest dich bei Twitch an – PadMapper sieht dein Passwort nicht.",
-                        "See which streamers you follow are live and watch them right here. You sign in on Twitch – PadMapper never sees your password.",
+                        "Sieh, wer von deinen gefolgten Streamern live ist, und schau direkt hier zu. Du meldest dich bei Twitch an – PadDeck sieht dein Passwort nicht.",
+                        "See which streamers you follow are live and watch them right here. You sign in on Twitch – PadDeck never sees your password.",
                     )
                 } else {
                     tr(

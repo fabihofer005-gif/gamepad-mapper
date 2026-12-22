@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        PadMapper copied your mapping to the clipboard. Paste it into the field below.
-        PadMapper hat deine Belegung kopiert – einfach unten einfügen.
+        PadDeck copied your mapping to the clipboard. Paste it into the field below.
+        PadDeck hat deine Belegung kopiert – einfach unten einfügen.
   - type: input
     id: game
     attributes:

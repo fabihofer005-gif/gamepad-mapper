@@ -67,7 +67,7 @@ object Presets {
                 "Laufen links, Umsehen rechts, R2 schießen, L2 zielen, A springen, B ducken, X nachladen, Y Waffe wechseln, R1/L1 Granaten.",
                 "Move left, look right, R2 fire, L2 aim, A jump, B crouch, X reload, Y switch weapon, R1/L1 grenades.",
             ),
-            "PadMapper",
+            "PadDeck",
             pack(
                 listOf(
                     stick(0.17f, 0.70f),
@@ -92,7 +92,7 @@ object Presets {
                 "Laufen links, A Standardangriff, X/Y/B Fähigkeiten mit Zielen über den rechten Stick, R1 Zauber, L1 zurückkehren.",
                 "Move left, A basic attack, X/Y/B skills aimed with the right stick, R1 spell, L1 recall.",
             ),
-            "PadMapper",
+            "PadDeck",
             pack(
                 listOf(
                     stick(0.15f, 0.72f),
@@ -110,7 +110,7 @@ object Presets {
             tr("Nur Sticks", "Sticks only"),
             "",
             tr("Laufen und Umsehen – die Knöpfe setzt du selbst.", "Move and look – you place the buttons yourself."),
-            "PadMapper",
+            "PadDeck",
             pack(listOf(stick(0.18f, 0.70f), look(0.68f, 0.45f, 0.50f, 0.62f))),
         ),
     )
@@ -235,7 +235,7 @@ object Presets {
             .put("profile", prof)
         try {
             val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("PadMapper preset", entry.toString(1)))
+            cm.setPrimaryClip(ClipData.newPlainText("PadDeck preset", entry.toString(1)))
         } catch (_: Exception) {
             return false
         }
