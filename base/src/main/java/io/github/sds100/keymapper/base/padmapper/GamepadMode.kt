@@ -694,8 +694,11 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun updateFab() {
         val f = fab ?: return
         fabHidden = clean()
-        val show = (profile != null || currentIsGame) && editor == null && !fabHidden && mappingOn
+        val show = (profile != null || currentIsGame) && editor == null && !fabHidden
         f.visibility = if (show) View.VISIBLE else View.GONE
+        // Mapper aus (Spielen per Touch): Knopf bleibt, nur grau und blasser
+        (f.background?.mutate() as? GradientDrawable)?.setColor(if (mappingOn) 0xDD4F8CFF.toInt() else 0xDD5A5F6B.toInt())
+        f.alpha = if (mappingOn) 1f else 0.6f
         updateDiag(show && GameLibrary.diagEnabled(ctx))
     }
 
@@ -715,7 +718,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (mappingOn) {
                 tr("Mapper an", "Mapper on")
             } else {
-                tr("Mapper aus für dieses Spiel – wieder an: Home-Taste", "Mapper off for this game – turn it back on with the Home button")
+                tr("Mapper aus für dieses Spiel – wieder an über 🎮 oder die Home-Taste", "Mapper off for this game – turn it back on via 🎮 or the Home button")
             },
             Toast.LENGTH_SHORT,
         ).show()
