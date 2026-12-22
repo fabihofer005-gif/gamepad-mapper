@@ -1,4 +1,4 @@
-"""Baut news/feed.json für den News-Reiter von PadMapper.
+"""Baut news/feed.json für den News-Reiter von PadDeck.
 
 Läuft alle 6 Stunden als GitHub Action:
 - Schlagzeilen von Mobile-Gaming-Seiten (RSS)

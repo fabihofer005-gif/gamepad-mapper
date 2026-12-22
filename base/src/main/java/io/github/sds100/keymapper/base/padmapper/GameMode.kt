@@ -81,7 +81,7 @@ object GameMode {
         }
     }
 
-    /** Merkt sich in den Einstellungen, ob PadMapper „Nicht stören“ eingeschaltet hat – auch nach einem Absturz */
+    /** Merkt sich in den Einstellungen, ob PadDeck „Nicht stören“ eingeschaltet hat – auch nach einem Absturz */
     private fun updateDnd(ctx: Context, want: Boolean) {
         val p = prefs(ctx)
         val setByUs = p.getBoolean("gm_dnd_set", false)
@@ -94,7 +94,7 @@ object GameMode {
             if (want && !setByUs) {
                 // Nur einschalten, wenn der Nutzer es nicht schon selbst anders eingestellt hat
                 if (nm.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL) {
-                    // Ab Android 15 gilt das nur für PadMappers eigene Regel, nicht für die des Nutzers:
+                    // Ab Android 15 gilt das nur für PadDecks eigene Regel, nicht für die des Nutzers:
                     // Benachrichtigungen auch nicht einblenden (sonst wären sie z. B. im Stream zu sehen)
                     if (android.os.Build.VERSION.SDK_INT >= 35) {
                         nm.setNotificationPolicy(

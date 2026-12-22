@@ -7,8 +7,8 @@ import org.json.JSONObject
 import java.util.Calendar
 
 /**
- * Eigene Trophäen (wie auf der PS5). Google-Play-Erfolge kann PadMapper nicht auslesen,
- * daher vergibt PadMapper eigene – aus Spielzeit, Serien, Emulator und Screenshots.
+ * Eigene Trophäen (wie auf der PS5). Google-Play-Erfolge kann PadDeck nicht auslesen,
+ * daher vergibt PadDeck eigene – aus Spielzeit, Serien, Emulator und Screenshots.
  */
 object Trophies {
     enum class Tier(val de: String, val en: String, val color: Color) {
@@ -75,7 +75,7 @@ object Trophies {
     /** Platin: alle anderen Trophäen */
     val PLATIN = Def("platin", Tier.PLATIN, "PadDeck-Meister", "PadDeck master", "Alle anderen Trophäen freigeschaltet", "Unlocked every other trophy") { 0f }
 
-    /** Neueste freigeschaltete Trophäe – für das Popup in PadMapper (Compose) */
+    /** Neueste freigeschaltete Trophäe – für das Popup in PadDeck (Compose) */
     val popup = mutableStateOf<Def?>(null)
 
     /** Popup im Spiel (von GamepadMode gesetzt) */

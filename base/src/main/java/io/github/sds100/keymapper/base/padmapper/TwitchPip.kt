@@ -19,7 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * Kleines Twitch-Fenster über dem Spiel. Nimmt keine Berührungen an: Tipps (auch die von PadMapper)
+ * Kleines Twitch-Fenster über dem Spiel. Nimmt keine Berührungen an: Tipps (auch die von PadDeck)
  * gehen immer ans Spiel. Verschoben wird es über das Schnellmenü. Außerhalb eines Spiels,
  * bei ausgeschaltetem Bildschirm und während man selbst streamt, ist es weg.
  */

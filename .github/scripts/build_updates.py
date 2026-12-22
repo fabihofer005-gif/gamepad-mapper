@@ -104,7 +104,7 @@ def main():
                 yt = yt or y2
             except Exception as ex:
                 print("html fail", pkg, ex, file=sys.stderr)
-        # Großes Titelbild (Feature-Grafik) für den PS5-artigen Hintergrund in PadMapper
+        # Großes Titelbild (Feature-Grafik) für den PS5-artigen Hintergrund in PadDeck
         hero = d.get("headerImage") or d.get("videoImage") or ""
         if not (isinstance(hero, str) and hero.startswith("https://") and ("googleusercontent.com" in hero or "ytimg.com" in hero)):
             hero = ""

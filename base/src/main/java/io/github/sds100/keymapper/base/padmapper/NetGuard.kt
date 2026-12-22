@@ -7,18 +7,21 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * Sicherheitsregeln für alles, was PadMapper aus dem Internet lädt oder öffnet:
+ * Sicherheitsregeln für alles, was PadDeck aus dem Internet lädt oder öffnet:
  * - nur verschlüsselt (https)
  * - nur von bekannten Seiten
  * - mit Größenbegrenzung, damit eine manipulierte Datei die App nicht lahmlegen kann
  */
 object NetGuard {
     /** Spielelisten und News kommen nur aus dem eigenen GitHub-Repository. */
-    private val DATA_PREFIX = "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/"
+    private const val DATA_PREFIX = "https://raw.githubusercontent.com/fabihofer005-gif/gamepad-mapper/"
+
+    /** Dasselbe Repository nach der Umbenennung */
+    private const val DATA_PREFIX_NEW = "https://raw.githubusercontent.com/fabihofer005-gif/PadDeck/"
 
     /** Eigene Releases (Update-Hinweis): nur dieses Repository */
     const val RELEASE_PREFIX = "https://github.com/fabihofer005-gif/gamepad-mapper/releases/"
-    /** Neue Fehlermeldung (Issue-Formular) im PadMapper-Repo */
+    /** Neue Fehlermeldung (Issue-Formular) im PadDeck-Repo */
     const val ISSUES_NEW = "https://github.com/fabihofer005-gif/gamepad-mapper/issues/new"
     const val LATEST_RELEASE_API = "https://api.github.com/repos/fabihofer005-gif/gamepad-mapper/releases/latest"
 
@@ -70,7 +73,7 @@ object NetGuard {
         (url.startsWith(ISSUES_NEW) && !url.contains("..") && !url.contains('@'))
 
     private fun allowed(url: String) =
-        url.startsWith(DATA_PREFIX) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS) ||
+        url.startsWith(DATA_PREFIX) || url.startsWith(DATA_PREFIX_NEW) || url == LATEST_RELEASE_API || isImageOk(url) || hostOk(url, PAGE_HOSTS) ||
             url.startsWith(SPOTIFY_PREVIEW) || url.startsWith(YOUTUBE_PREVIEW)
 
     /** Verbindung nur über https zu erlaubten Adressen (Weiterleitungen bleiben bei https). */
@@ -160,6 +163,18 @@ object NetGuard {
 
     /** Datei herunterladen (Text), nur aus erlaubten Quellen und begrenzt groß. */
     fun getText(url: String, max: Int = MAX_DATA, userAgent: String? = null): String {
+        if (url.startsWith(DATA_PREFIX)) {
+            // Unter dem alten Namen nicht mehr da: beim neuen nachsehen
+            return try {
+                fetchText(url, max, userAgent)
+            } catch (_: java.io.FileNotFoundException) {
+                fetchText(DATA_PREFIX_NEW + url.removePrefix(DATA_PREFIX), max, userAgent)
+            }
+        }
+        return fetchText(url, max, userAgent)
+    }
+
+    private fun fetchText(url: String, max: Int, userAgent: String?): String {
         val c = open(url, userAgent)
         try {
             return c.inputStream.use { readBytes(it, max) }.toString(Charsets.UTF_8)

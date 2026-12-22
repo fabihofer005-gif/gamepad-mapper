@@ -22,7 +22,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
-/** Einträge der Glocke: PadMapper-Update, eigene Meldungen, Updates installierter Spiele */
+/** Einträge der Glocke: PadDeck-Update, eigene Meldungen, Updates installierter Spiele */
 object Bell {
     /** Vom Nutzer entfernte Einträge. Eine neue Version hat eine neue Kennung und erscheint wieder. */
     private val gone = mutableStateOf<Set<String>?>(null)
@@ -318,7 +318,7 @@ object Notify {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val b = NotificationCompat.Builder(ctx, channel)
-            .setSmallIcon(R.drawable.ic_padmapper_note)
+            .setSmallIcon(R.drawable.ic_paddeck_note)
             .setAutoCancel(true)
             .setContentIntent(open)
         if (items.size == 1) {

@@ -288,7 +288,7 @@ object PlayTime {
 }
 
 
-/** Ist der PadMapper-Startbildschirm gerade sichtbar? (gesetzt von PadHomeActivity) */
+/** Ist der PadDeck-Startbildschirm gerade sichtbar? (gesetzt von PadHomeActivity) */
 /** Ereignisse vom Dienst an die Oberfläche (Home-Taste im Menü → Kontrollzentrum) */
 object PadHomeBus {
     val home = androidx.compose.runtime.mutableIntStateOf(0)

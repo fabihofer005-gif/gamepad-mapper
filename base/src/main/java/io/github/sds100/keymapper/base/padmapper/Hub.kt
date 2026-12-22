@@ -197,7 +197,7 @@ fun TrophyIcon(tier: Trophies.Tier, unlocked: Boolean, size: Int = 44) {
     }
 }
 
-/** Popup oben rechts, wenn in PadMapper eine Trophäe freigeschaltet wird */
+/** Popup oben rechts, wenn in PadDeck eine Trophäe freigeschaltet wird */
 @Composable
 fun BoxScope.TrophyToast() {
     val d = Trophies.popup.value
@@ -354,7 +354,7 @@ object ControlCenter {
     const val OPEN_MEDIA = 2
     const val OPEN_TROPHIES = 3
 
-    /** Helligkeit 10..100 % in PadMapper (und im Spiel); -1 = automatisch */
+    /** Helligkeit 10..100 % in PadDeck (und im Spiel); -1 = automatisch */
     var bright by mutableIntStateOf(-1)
 
     fun onKey(ctx: Context, nav: CcNav, code: Int): Int {

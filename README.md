@@ -4,7 +4,7 @@
 
 PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluetooth or USB gamepad) into something that feels like a real handheld: a console-style home screen, a store with trailers, an emulator library, trophies – and, most importantly, controller support for games that only have touch controls.
 
-*PadDeck was called PadMapper until December 2026. Same app, same updates – the download file is still named `PadMapper.apk`.*
+*PadDeck was called PadMapper until December 2026. Same app, same updates.*
 
 **Languages:** English (default) and German – switch in the settings.
 
@@ -63,7 +63,7 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 
 ## Install
 
-1. Download the latest `PadMapper.apk` from [Releases](../../releases/latest)
+1. Download the latest `PadDeck.apk` from [Releases](../../releases/latest)
 2. Install it (allow installing from your browser/file manager if Android asks)
 3. Open PadDeck – the setup walks you through enabling the accessibility service
 

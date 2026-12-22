@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
-        <!-- PadMapper: Key-Mapper-Schnittstellen für fremde Apps sind geschlossen (exported=false). -->
+        <!-- PadDeck: Key-Mapper-Schnittstellen für fremde Apps sind geschlossen (exported=false). -->
 
         <!-- Use a different task affinity so this activity doesn't close other activities -->
         <activity
@@ -57,7 +57,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- PadMapper: nur die eigene Tastatur/Bedienungshilfe darf sich verbinden (nicht exportiert).
+        <!-- PadDeck: nur die eigene Tastatur/Bedienungshilfe darf sich verbinden (nicht exportiert).
          Sonst könnten fremde Apps Controller-Eingaben mitlesen oder einschleusen. -->
         <service
             android:name=".KeyEventRelayService"

@@ -26,7 +26,7 @@ class KeyEventRelayServiceWrapperImpl @Inject constructor(
     private var keyEventRelayService: IKeyEventRelayService? = null
 
     /**
-     * PadMapper: angemeldete Clients merken. Ist die Leitung bei der Anmeldung noch nicht
+     * PadDeck: angemeldete Clients merken. Ist die Leitung bei der Anmeldung noch nicht
      * verbunden, ging die Anmeldung sonst still verloren (dann kamen nie Stick-Bewegungen an).
      */
     private val registeredClients = mutableMapOf<String, IKeyEventRelayServiceCallback>()

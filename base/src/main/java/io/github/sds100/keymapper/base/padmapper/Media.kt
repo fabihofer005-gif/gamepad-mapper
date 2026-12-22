@@ -18,8 +18,8 @@ import java.util.Locale
 
 /**
  * Screenshots (wie der Create-Knopf der PS5): Bild über die Bedienungshilfe aufnehmen
- * (Android 11+), in Bilder/PadMapper speichern und in "Medien" zeigen.
- * PadMapper braucht dafür keine Speicher-Berechtigung – es sieht nur seine eigenen Bilder.
+ * (Android 11+), in Bilder/PadDeck speichern und in "Medien" zeigen.
+ * PadDeck braucht dafür keine Speicher-Berechtigung – es sieht nur seine eigenen Bilder.
  */
 object Media {
     class Shot(val uri: Uri, val pkg: String, val time: Long)
@@ -74,7 +74,7 @@ object Media {
             put(MediaStore.Images.Media.DISPLAY_NAME, name)
             put(MediaStore.Images.Media.MIME_TYPE, "image/png")
             if (Build.VERSION.SDK_INT >= 29) {
-                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PadMapper")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PadDeck")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
         }
@@ -103,7 +103,7 @@ object Media {
         val cv = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, title + " " + SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).format(Date()) + ".png")
             put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PadMapper")
+            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PadDeck")
         }
         return try {
             val uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: return null

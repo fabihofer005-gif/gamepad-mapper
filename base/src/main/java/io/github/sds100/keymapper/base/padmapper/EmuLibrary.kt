@@ -26,7 +26,7 @@ import java.net.URLEncoder
  * Emulator-Bibliothek wie beim AYN Odin / ES-DE:
  * ROM-Ordner (einmal gewählt, ohne Speicher-Berechtigung) → Spiele nach Konsole →
  * Start direkt im passenden Emulator. Startbefehle wie in ES-DE (Open Source).
- * PadMapper liefert keine ROMs oder BIOS-Dateien.
+ * PadDeck liefert keine ROMs oder BIOS-Dateien.
  */
 
 /** Wie ein Emulator ein Spiel bekommt */
@@ -264,7 +264,7 @@ val EMU_SYSTEMS = listOf(
     ),
 )
 
-/** Alle Pakete, die PadMapper sehen muss (auch im Manifest unter <queries>) */
+/** Alle Pakete, die PadDeck sehen muss (auch im Manifest unter <queries>) */
 val EMU_PACKAGES: List<String> = EMU_SYSTEMS.flatMap { s -> s.emus.flatMap { e -> e.apps.map { it.first } } }.distinct()
 
 object EmuLibrary {

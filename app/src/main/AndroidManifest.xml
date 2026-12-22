@@ -12,7 +12,7 @@
 
 
 
-    <!-- PadMapper: eigene Updates aus der App installieren (Android fragt den Nutzer) -->
+    <!-- PadDeck: eigene Updates aus der App installieren (Android fragt den Nutzer) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
@@ -22,7 +22,7 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
-    <!-- PadMapper: Live-Stream zu Twitch (nur wenn man ihn selbst startet) -->
+    <!-- PadDeck: Live-Stream zu Twitch (nur wenn man ihn selbst startet) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
@@ -31,7 +31,7 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
-    <!-- PadMapper: Berechtigungen aus Key Mapper, die PadMapper nie braucht, werden entfernt.
+    <!-- PadDeck: Berechtigungen aus Key Mapper, die PadDeck nie braucht, werden entfernt.
          Weniger Rechte = weniger, was missbraucht werden kann. -->
     <uses-permission
         android:name="android.permission.ACCESS_FINE_LOCATION"
@@ -86,7 +86,7 @@
         tools:node="remove" />
 
 
-    <!-- PadMapper: weitere Key-Mapper-Rechte, die PadMapper nicht braucht -->
+    <!-- PadDeck: weitere Key-Mapper-Rechte, die PadDeck nicht braucht -->
     <uses-permission
         android:name="android.permission.USE_FINGERPRINT"
         tools:node="remove" />
@@ -130,7 +130,7 @@
     <uses-feature android:name="android.hardware.wifi" tools:node="remove" />
     <uses-feature android:name="android.hardware.bluetooth" tools:node="remove" />
 
-    <!-- PadMapper: statt "alle Apps sehen" nur Apps mit Startsymbol (Spiele, Play Store),
+    <!-- PadDeck: statt "alle Apps sehen" nur Apps mit Startsymbol (Spiele, Play Store),
          Tastaturen, Browser- und Store-Links. -->
     <queries>
         <!-- Emulatoren für die Emulator-Bibliothek -->
@@ -189,7 +189,7 @@
         android:usesCleartextTraffic="false"
         android:extractNativeLibs="true"
         tools:ignore="GoogleAppIndexingWarning,MissingTvBanner">
-        <!-- PadMapper: nur verschlüsselte Verbindungen (https). -->
+        <!-- PadDeck: nur verschlüsselte Verbindungen (https). -->
 
         <!-- Use KeyMapperApp during backup and restore so Hilt components don't crash.
          Only respected on Android 16+. See @bool/allow_backup. -->
@@ -197,7 +197,7 @@
             android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"
             android:value="false" />
 
-        <!-- PadMapper: alte Key-Mapper-Oberfläche nur noch aus der App selbst erreichbar -->
+        <!-- PadDeck: alte Key-Mapper-Oberfläche nur noch aus der App selbst erreichbar -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
@@ -212,12 +212,12 @@
             </intent-filter>
         </activity>
 
-        <!-- PadMapper: Entwickler-Vorschau aus der Compose-Bibliothek gehört nicht in die App -->
+        <!-- PadDeck: Entwickler-Vorschau aus der Compose-Bibliothek gehört nicht in die App -->
         <activity
             android:name="androidx.compose.ui.tooling.PreviewActivity"
             tools:node="remove" />
 
-        <!-- PadMapper: eigener Startbildschirm im Konsolen-Stil -->
+        <!-- PadDeck: eigener Startbildschirm im Konsolen-Stil -->
         <activity
             android:name="io.github.sds100.keymapper.base.padmapper.PadHomeActivity"
             android:exported="true"
@@ -334,7 +334,7 @@
                 android:resource="@xml/config_accessibility_service" />
         </service>
 
-        <!-- PadMapper: Key-Mapper-Teile ohne Funktion in PadMapper (Kacheln, Autostart, Geräteadministrator,
+        <!-- PadDeck: Key-Mapper-Teile ohne Funktion in PadDeck (Kacheln, Autostart, Geräteadministrator,
              Benachrichtigungen mitlesen, Shizuku/Root-Brücke, Verknüpfungen, alte Schnittstellen). -->
         <service android:name="io.github.sds100.keymapper.tiles.ToggleMappingsTile" tools:node="remove" />
         <service android:name="io.github.sds100.keymapper.tiles.ToggleKeyMapperKeyboardTile" tools:node="remove" />

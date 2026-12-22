@@ -25,6 +25,7 @@ android {
     }
 
     defaultConfig {
+        // Interne Kennung bleibt: Mit einer neuen wäre PadDeck für Android eine fremde App ohne Updates, Einstellungen und Rechte
         applicationId = "at.osirislabs.padmapper.km"
         minSdk = libs.versions.min.sdk.get().toInt()
         targetSdk = libs.versions.target.sdk.get().toInt()
@@ -38,12 +39,12 @@ android {
     }
 
     signingConfigs {
-        // Fester Schlüssel für PadMapper. Er liegt nur verschlüsselt im Repository (padmapper.jks.enc);
+        // Fester Schlüssel für PadDeck. Er liegt nur verschlüsselt im Repository (paddeck.jks.enc);
         // der Build-Server entschlüsselt ihn mit dem geheimen Passwort PM_KEY_PASS (GitHub-Secret).
-        create("padmapper") {
-            storeFile = file("padmapper.jks")
+        create("paddeck") {
+            storeFile = file("paddeck.jks")
             storePassword = System.getenv("PM_KEY_PASS")
-            keyAlias = "padmapper"
+            keyAlias = "padmapper" // steht so in der Schlüsseldatei
             keyPassword = System.getenv("PM_KEY_PASS")
         }
         create("release") {
@@ -67,11 +68,11 @@ android {
         }
 
         debug {
-            // PadMapper: keine Entwickler-Hintertür (kein Auslesen der App-Daten per USB/ADB)
+            // PadDeck: keine Entwickler-Hintertür (kein Auslesen der App-Daten per USB/ADB)
             isDebuggable = false
             applicationIdSuffix = ""
-            versionNameSuffix = "-padmapper.${versionProperties.getProperty("VERSION_NUM") ?: "0"}"
-            signingConfig = signingConfigs.getByName("padmapper")
+            versionNameSuffix = "-paddeck.${versionProperties.getProperty("VERSION_NUM") ?: "0"}"
+            signingConfig = signingConfigs.getByName("paddeck")
         }
 
         create("debug_release") {
@@ -134,7 +135,7 @@ android {
             // can access them. Start in Android 6.0, they are no longer extracted by default.
             useLegacyPackaging = true
 
-            // PadMapper: Root/Shizuku-Brücke (sysbridge, evdev, adb, conscrypt) wird nie gestartet,
+            // PadDeck: Root/Shizuku-Brücke (sysbridge, evdev, adb, conscrypt) wird nie gestartet,
             // und Emulator-Bibliotheken (x86) braucht kein Handy. Spart ~25 MB.
             excludes += setOf(
                 "lib/x86/**",

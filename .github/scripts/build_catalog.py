@@ -1,4 +1,4 @@
-"""Baut catalog/games.json für den Store-Reiter von PadMapper.
+"""Baut catalog/games.json für den Store-Reiter von PadDeck.
 
 Läuft täglich als GitHub Action:
 - pro Kategorie viele Kandidaten: Play-Store-Suche, Play-Store-Kategorieseiten, feste Auswahl (seeds.json)

@@ -112,7 +112,7 @@ class TwPage(val title: String, val channel: TwItem?) {
 
 /**
  * Twitch: gefolgte Live-Streams anzeigen. Anmeldung über Twitchs Geräte-Code (offizieller Weg für Apps
- * ohne Server) – PadMapper sieht nie ein Passwort und fragt nur das Recht „gefolgte Kanäle lesen“ an.
+ * ohne Server) – PadDeck sieht nie ein Passwort und fragt nur das Recht „gefolgte Kanäle lesen“ an.
  * Die Client-ID ist öffentlich; ein Client-Secret gibt es bei dieser Anmeldung nicht.
  */
 object Twitch {
@@ -761,7 +761,7 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
         Ambient.stop()
     }
 
-    /** resumeMusic: Menümusik wieder einblenden (nicht, wenn PadMapper in den Hintergrund geht) */
+    /** resumeMusic: Menümusik wieder einblenden (nicht, wenn PadDeck in den Hintergrund geht) */
     fun close(resumeMusic: Boolean) {
         val v = web ?: return
         web = null

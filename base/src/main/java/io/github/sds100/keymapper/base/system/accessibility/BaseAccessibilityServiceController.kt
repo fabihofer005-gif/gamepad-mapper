@@ -160,7 +160,7 @@ abstract class BaseAccessibilityServiceController(
         MutableStateFlow(AccessibilityServiceInfo.FEEDBACK_HAPTIC)
 
     val serviceEventTypes: MutableStateFlow<Int> =
-        // PadMapper: TYPE_WINDOW_STATE_CHANGED liefert die App im Vordergrund ohne Fensterinhalte
+        // PadDeck: TYPE_WINDOW_STATE_CHANGED liefert die App im Vordergrund ohne Fensterinhalte
         MutableStateFlow(AccessibilityEvent.TYPE_WINDOWS_CHANGED or AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
 
     private val serviceNotificationTimeout: MutableStateFlow<Long> =
@@ -184,7 +184,7 @@ abstract class BaseAccessibilityServiceController(
             override fun onMotionEvent(event: MotionEvent?): Boolean {
                 event ?: return false
 
-                // PadMapper zuerst: Sticks im Spiel steuern Joystick/Kamera auf dem Bildschirm.
+                // PadDeck zuerst: Sticks im Spiel steuern Joystick/Kamera auf dem Bildschirm.
                 // Kommt aus einem anderen Thread -> auf dem Hauptthread verarbeiten.
                 if (padMapperMotion(event)) return true
 
@@ -434,7 +434,7 @@ abstract class BaseAccessibilityServiceController(
 
     private val padMapperHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
-    /** Leitet Stick-Bewegungen an PadMapper weiter. true = PadMapper verwendet sie. */
+    /** Leitet Stick-Bewegungen an PadDeck weiter. true = PadDeck verwendet sie. */
     private fun padMapperMotion(event: MotionEvent): Boolean {
         if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
             return service.gamepadMode.onMotion(event)

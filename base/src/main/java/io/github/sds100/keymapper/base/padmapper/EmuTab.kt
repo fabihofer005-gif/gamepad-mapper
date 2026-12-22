@@ -69,7 +69,7 @@ import kotlinx.coroutines.launch
 /** Spalten passen sich der Bildschirmbreite an (wird beim Zeichnen gesetzt) */
 var EMU_COLS = 6
 
-/** Auswahl bleibt erhalten, solange PadMapper läuft */
+/** Auswahl bleibt erhalten, solange PadDeck läuft */
 val EMU_NAV = EmuNav()
 
 /** Auswahl im Emulator-Reiter: Reihe 0 = Konsolenleiste, Reihe 1 = Spiele */

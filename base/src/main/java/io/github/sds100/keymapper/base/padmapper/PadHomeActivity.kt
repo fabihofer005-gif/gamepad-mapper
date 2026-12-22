@@ -226,7 +226,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * Startbildschirm von PadMapper im Konsolen-Stil (eigenes Design).
+ * Startbildschirm von PadDeck im Konsolen-Stil (eigenes Design).
  * Bedienbar per Touch und per Controller (Steuerkreuz/Stick, A, B, Y, L1/R1, Select).
  */
 class PadHomeActivity : ComponentActivity() {
@@ -459,7 +459,7 @@ class PadHomeActivity : ComponentActivity() {
         }
     }
 
-    /** Ab Android 13 direkt die Seite mit dem PadMapper-Schalter öffnen, sonst die Liste */
+    /** Ab Android 13 direkt die Seite mit dem PadDeck-Schalter öffnen, sonst die Liste */
     private fun openAccessibilityDirect() {
         if (Build.VERSION.SDK_INT >= 33) {
             try {
@@ -1917,7 +1917,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         Notify.cancel(ctx)
     }
 
-    /** Streamer direkt in PadMapper ansehen, alles andere im Browser oder Play Store öffnen */
+    /** Streamer direkt in PadDeck ansehen, alles andere im Browser oder Play Store öffnen */
     fun openNewsLink(url: String) {
         SoundFx.confirm()
         newsOpen = false

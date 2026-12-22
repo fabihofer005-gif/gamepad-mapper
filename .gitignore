@@ -99,5 +99,5 @@ evdev/build
 evdev/.cxx
 evdev/src/main/rust/*/target
 .kotlin/*
-# PadMapper-Signaturschlüssel (nur für Eigengebrauch) mitversionieren
-app/padmapper.jks
+# PadDeck-Signaturschlüssel (nur für Eigengebrauch) mitversionieren
+app/paddeck.jks

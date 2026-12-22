@@ -272,7 +272,7 @@ class LiveService : Service(), ConnectChecker {
         getSystemService(NotificationManager::class.java)
             ?.createNotificationChannel(NotificationChannel(CHANNEL, "Live-Stream", NotificationManager.IMPORTANCE_LOW))
         val note = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(io.github.sds100.keymapper.base.R.drawable.ic_padmapper_note)
+            .setSmallIcon(io.github.sds100.keymapper.base.R.drawable.ic_paddeck_note)
             .setContentTitle(tr("PadDeck streamt auf Twitch", "PadDeck is streaming to Twitch"))
             .setOngoing(true)
             .build()

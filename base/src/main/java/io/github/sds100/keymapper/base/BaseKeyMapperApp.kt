@@ -200,14 +200,14 @@ abstract class BaseKeyMapperApp : MultiDexApplication() {
 
         Timber.plant(loggingTree.get())
 
-        // PadMapper: Key Mappers eigene Dauer-Benachrichtigungen (Pause, Tastatur) nicht anzeigen
+        // PadDeck: Key Mappers eigene Dauer-Benachrichtigungen (Pause, Tastatur) nicht anzeigen
 
         processLifecycleOwner.lifecycle.addObserver(
             object : LifecycleObserver {
                 @Suppress("DEPRECATION")
                 @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
                 fun onResume() {
-                    // PadMapper: keine Key-Mapper-Benachrichtigung beim Öffnen
+                    // PadDeck: keine Key-Mapper-Benachrichtigung beim Öffnen
                     if (BuildConfig.DEBUG &&
                         permissionAdapter.get().isGranted(Permission.WRITE_SECURE_SETTINGS)
                     ) {

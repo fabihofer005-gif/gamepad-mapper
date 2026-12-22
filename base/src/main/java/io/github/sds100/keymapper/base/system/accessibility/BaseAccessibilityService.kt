@@ -201,7 +201,7 @@ abstract class BaseAccessibilityService :
         }
     }
 
-    /** PadMapper: Controller auf Touch-Steuerung von Spielen legen. */
+    /** PadDeck: Controller auf Touch-Steuerung von Spielen legen. */
     val gamepadMode: io.github.sds100.keymapper.base.padmapper.GamepadMode by lazy {
         io.github.sds100.keymapper.base.padmapper.GamepadMode(this)
     }
@@ -213,7 +213,7 @@ abstract class BaseAccessibilityService :
         try {
             gamepadMode.start()
         } catch (e: Exception) {
-            Timber.e(e, "PadMapper: start failed")
+            Timber.e(e, "PadDeck: start failed")
         }
         lifecycleRegistry.currentState = Lifecycle.State.STARTED
 
@@ -310,25 +310,25 @@ abstract class BaseAccessibilityService :
         try {
             gamepadMode.onAccessibilityEvent(event)
         } catch (e: Exception) {
-            Timber.e(e, "PadMapper: accessibility event failed")
+            Timber.e(e, "PadDeck: accessibility event failed")
         }
 
         getController()?.onAccessibilityEvent(event)
     }
 
-    /** PadMapper ab Android 14: Stick-Bewegungen direkt, ohne eigene Tastatur */
+    /** PadDeck ab Android 14: Stick-Bewegungen direkt, ohne eigene Tastatur */
     override fun onMotionEvent(event: MotionEvent) {
         try {
             gamepadMode.onMotion(event)
         } catch (e: Exception) {
-            Timber.e(e, "PadMapper: onMotionEvent")
+            Timber.e(e, "PadDeck: onMotionEvent")
         }
     }
 
     override fun onKeyEvent(event: KeyEvent?): Boolean {
         event ?: return super.onKeyEvent(event)
 
-        // PadMapper zuerst: belegte Controller-Tasten im Spiel gehen auf den Bildschirm
+        // PadDeck zuerst: belegte Controller-Tasten im Spiel gehen auf den Bildschirm
         if (gamepadMode.onKeyEvent(event)) return true
 
         val kmKeyEvent = KMKeyEvent.fromAndroidKeyEvent(event) ?: return false

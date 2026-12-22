@@ -92,7 +92,7 @@ object DeviceStatus {
     }
 
     // ---- Internet-Ping (im Hintergrund) ----
-    private val pinger = Executors.newSingleThreadExecutor { r -> Thread(r, "padmapper-ping").apply { isDaemon = true } }
+    private val pinger = Executors.newSingleThreadExecutor { r -> Thread(r, "paddeck-ping").apply { isDaemon = true } }
 
     @Volatile
     var pingMs: Int = -1

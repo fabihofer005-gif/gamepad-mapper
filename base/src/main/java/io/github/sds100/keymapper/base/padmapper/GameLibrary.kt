@@ -52,7 +52,7 @@ object GameLibrary {
         prefs(ctx).edit().putStringSet("block", if (on) s + pkg else s - pkg).apply()
     }
 
-    /** PadMapper in diesem Spiel ganz aus: der Controller geht unverändert ans Spiel */
+    /** PadDeck in diesem Spiel ganz aus: der Controller geht unverändert ans Spiel */
     fun mapperOff(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "mapper_off")
 
     fun setMapperOff(ctx: Context, pkg: String, off: Boolean) {
@@ -146,7 +146,7 @@ object GameLibrary {
 
     // ---------- Diagnose-Anzeige im Spiel ----------
 
-    /** PadMapper öffnen, wenn ein Controller verbunden wird */
+    /** PadDeck öffnen, wenn ein Controller verbunden wird */
     fun autoOpen(ctx: Context): Boolean = prefs(ctx).getBoolean("autoOpen", true)
 
     fun setAutoOpen(ctx: Context, on: Boolean) {

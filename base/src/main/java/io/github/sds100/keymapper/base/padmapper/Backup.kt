@@ -6,7 +6,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Sichern und Laden aller PadMapper-Einstellungen (Belegungen, Stick-Einstellungen,
+ * Sichern und Laden aller PadDeck-Einstellungen (Belegungen, Stick-Einstellungen,
  * Spielereihe, Aussehen) als eine JSON-Datei.
  */
 object Backup {
@@ -15,7 +15,7 @@ object Backup {
     fun export(ctx: Context, uri: Uri): Boolean = try {
         ProfileStore.save()
         CtrlSettings.save(ctx)
-        val root = JSONObject().put("app", "PadMapper").put("version", 1)
+        val root = JSONObject().put("app", "PadDeck").put("version", 1)
         for (name in FILES) {
             val o = JSONObject()
             for ((k, v) in ctx.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE).all) {
@@ -42,7 +42,8 @@ object Backup {
         val raw = ctx.contentResolver.openInputStream(uri)?.use { NetGuard.readBytes(it, 5_000_000).toString(Charsets.UTF_8) }
             ?: throw IllegalStateException()
         val root = JSONObject(raw)
-        if (root.optString("app") != "PadMapper") throw IllegalStateException()
+        // Sicherungen von früher heißen noch „PadMapper“
+        if (root.optString("app") !in setOf("PadDeck", "PadMapper")) throw IllegalStateException()
         for (name in FILES) {
             val o = root.optJSONObject(name) ?: continue
             val ed = ctx.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear()

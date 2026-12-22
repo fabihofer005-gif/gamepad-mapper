@@ -5,7 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** Sprache der PadMapper-Oberfläche (Deutsch/Englisch). */
+/** Sprache der PadDeck-Oberfläche (Deutsch/Englisch). */
 object Lang {
     var en by mutableStateOf(false)
 

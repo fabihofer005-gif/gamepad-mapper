@@ -40,7 +40,7 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 
 /**
- * PadMapper-Gamepad-Modus: Controller-Tasten und -Sticks auf die Touch-Steuerung von Spielen legen.
+ * PadDeck-Gamepad-Modus: Controller-Tasten und -Sticks auf die Touch-Steuerung von Spielen legen.
  * Läuft innerhalb von Key Mappers Bedienungshilfe mit.
  *
  * - Schwebeknopf 🎮 in Spielen: antippen = Schnellmenü, lange drücken = Belegung an/aus
@@ -193,7 +193,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
-    // ---- Controller verbunden -> PadMapper öffnen ----
+    // ---- Controller verbunden -> PadDeck öffnen ----
     private var lastAutoOpen = 0L
     private val inputListener = object : InputManager.InputDeviceListener {
         override fun onInputDeviceAdded(deviceId: Int) {
@@ -236,7 +236,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     }
 
     /**
-     * PadMapper startet ein Spiel selbst (Startbildschirm oder Schnell wechseln).
+     * PadDeck startet ein Spiel selbst (Startbildschirm oder Schnell wechseln).
      * Androids Fenster-Meldung kommt dabei nicht immer an – darum sagen wir dem Mapper direkt Bescheid
      * und schauen kurz danach nach, ob er das Spiel übernommen hat.
      */
@@ -345,7 +345,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     // ================= Welches Spiel ist offen? =================
 
     /**
-     * Welche App ist vorne? PadMapper liest dafür KEINE Bildschirminhalte: Android meldet bei jedem
+     * Welche App ist vorne? PadDeck liest dafür KEINE Bildschirminhalte: Android meldet bei jedem
      * Wechsel nur Paketname und Klasse des neuen Fensters (TYPE_WINDOW_STATE_CHANGED).
      * Die Bedienungshilfe hat das Recht "Fensterinhalte abrufen" gar nicht mehr.
      */
@@ -356,7 +356,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         val pkg = event.packageName?.toString() ?: return
         val cls = event.className?.toString() ?: ""
         if (pkg == svc.packageName) {
-            // nur echte Bildschirme von PadMapper zählen, nicht unsere eigenen Einblendungen
+            // nur echte Bildschirme von PadDeck zählen, nicht unsere eigenen Einblendungen
             if (isActivity(pkg, cls) && currentPkg != null) switchTo(null)
             return
         }
@@ -490,7 +490,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     private fun isPadKey(code: Int) = KeyEvent.isGamepadButton(code) || code in Keys.DPADS
 
-    /** Braucht PadMapper gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
+    /** Braucht PadDeck gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
     private fun wantSticks(): Boolean {
         if (!started) return false
         if (qam != null || mouseOn || PadKeyboard.shown != null) return true
@@ -525,14 +525,14 @@ class GamepadMode(private val svc: AccessibilityService) {
             svc.serviceInfo = info
             sticksClaimed = want
         } catch (e: Exception) {
-            Timber.e(e, "PadMapper: motionEventSources")
+            Timber.e(e, "PadDeck: motionEventSources")
         }
     }
 
     private fun applyKeyboard() {
         if (directSticks) {
             applyStickSource()
-            // Früher wurde die PadMapper-Tastatur benutzt: falls sie noch aktiv ist, zurück zur normalen
+            // Früher wurde die PadDeck-Tastatur benutzt: falls sie noch aktiv ist, zurück zur normalen
             try {
                 val cur = Settings.Secure.getString(svc.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
                 if (isOurIme(cur)) {
@@ -829,7 +829,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (down && event.repeatCount == 0) ed.onLearn(event.keyCode)
             return true
         }
-        // Home-Taste am Controller: kurz = Mapping-Menü (im Spiel), halten = PadMapper öffnen.
+        // Home-Taste am Controller: kurz = Mapping-Menü (im Spiel), halten = PadDeck öffnen.
         // Wer sie im Profil selbst belegt, bekommt seine Belegung.
         if (event.keyCode == KeyEvent.KEYCODE_BUTTON_MODE) {
             val p = profile
@@ -873,7 +873,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         when {
             qam != null -> closeQuickMenu()
             editor != null -> closeEditor()
-            // In PadMapper selbst: Kontrollzentrum (wie die PS-Taste auf der PS5)
+            // In PadDeck selbst: Kontrollzentrum (wie die PS-Taste auf der PS5)
             PadHomeVisible.now -> PadHomeBus.home.intValue++
             currentPkg != null && (currentIsGame || profile != null) -> openQuickMenu()
             else -> openHome()

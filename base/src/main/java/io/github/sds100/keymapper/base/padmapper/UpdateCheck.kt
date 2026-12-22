@@ -7,12 +7,12 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
- * Schaut auf GitHub nach, ob es eine neuere PadMapper-Version gibt (Release "km-N").
+ * Schaut auf GitHub nach, ob es eine neuere PadDeck-Version gibt (Release "km-N").
  * Es werden nur Versionsnummer und Prüfsumme gelesen – heruntergeladen wird nichts von selbst (siehe [Updater]).
  */
 object UpdateCheck {
     class Update(val number: Int, val date: String, val sha256: String = "") {
-        val url get() = NetGuard.RELEASE_PREFIX + "download/km-$number/PadMapper.apk"
+        val url get() = NetGuard.RELEASE_PREFIX + "download/km-$number/PadDeck.apk"
     }
 
     /** Neuere Version, falls vorhanden */
@@ -23,10 +23,10 @@ object UpdateCheck {
     private var lastCheck = 0L
     private var running = false
 
-    /** Nummer dieser Version (aus "4.7.2-padmapper.53"), 0 wenn unbekannt */
+    /** Nummer dieser Version (aus "4.7.2-paddeck.53", früher "-padmapper.53"), 0 wenn unbekannt */
     fun currentNumber(ctx: Context): Int = try {
         val name = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
-        Regex("padmapper\\.(\\d+)").find(name)?.groupValues?.get(1)?.toInt() ?: 0
+        Regex("pad(?:deck|mapper)\\.(\\d+)").find(name)?.groupValues?.get(1)?.toInt() ?: 0
     } catch (_: Exception) {
         0
     }
@@ -49,7 +49,7 @@ object UpdateCheck {
                 val date = o.optString("published_at").take(10)
                 val files = o.optJSONArray("assets")
                 val sha = (0 until (files?.length() ?: 0)).mapNotNull { files?.optJSONObject(it) }
-                    .firstOrNull { it.optString("name") == "PadMapper.apk" }?.optString("digest").orEmpty()
+                    .firstOrNull { it.optString("name") == "PadDeck.apk" }?.optString("digest").orEmpty()
                 available.value = Update(n, date, sha.removePrefix("sha256:").takeIf { Regex("[0-9a-f]{64}").matches(it) }.orEmpty())
             }
             lastCheck = now

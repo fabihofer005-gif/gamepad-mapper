@@ -189,7 +189,7 @@ abstract class BaseMainActivity : AppCompatActivity() {
                 this@BaseMainActivity,
                 broadcastReceiver,
                 this,
-                // PadMapper: nur Meldungen aus der eigenen App annehmen
+                // PadDeck: nur Meldungen aus der eigenen App annehmen
                 ContextCompat.RECEIVER_NOT_EXPORTED,
             )
         }
