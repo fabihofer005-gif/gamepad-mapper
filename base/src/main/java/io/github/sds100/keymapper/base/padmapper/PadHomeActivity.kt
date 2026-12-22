@@ -793,12 +793,12 @@ private fun pct(v: Float) = "${(v * 100).roundToInt()} %"
 
 // ======================= Oberfläche =======================
 
-private const val TAB_GAMES = 0
-private const val TAB_STORE = 1
-private const val TAB_MEDIA = 2
-private const val TAB_NEWS = 3
-private const val TAB_CONTROLLER = 4
-private const val TAB_SETTINGS = 5
+internal const val TAB_GAMES = 0
+internal const val TAB_STORE = 1
+internal const val TAB_MEDIA = 2
+internal const val TAB_NEWS = 3
+internal const val TAB_CONTROLLER = 4
+internal const val TAB_SETTINGS = 5
 private const val TOP_BELL = 6
 private const val TOP_PROFILE = 7
 
@@ -866,6 +866,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
     var newCollectionFor by remember { mutableStateOf<GameEntry?>(null) }
     var testerOpen by remember { mutableStateOf(false) }
+    var guided by remember { mutableStateOf(false) }
     var tourOpen by remember { mutableStateOf(!Tour.done(ctx)) }
     var restricted by remember { mutableStateOf(false) }
     var statsOpen by remember { mutableStateOf(false) }
@@ -1095,8 +1096,24 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    LaunchedEffect(booting, tourOpen) {
-        if (!booting && !tourOpen && newNotes.isNotEmpty() && Panels.top == null) {
+    // Führung: selbst zum passenden Bereich wechseln
+    LaunchedEffect(Guide.step, booting) {
+        val s = Guide.stop
+        if (s != null && !booting) {
+            topFocus = -1
+            ccOpen = false
+            if (s.tab == TAB_GAMES) SubTabs.games = 0
+            if (s.tab == TAB_MEDIA) SubTabs.media = 1
+            if (s.tab == TAB_NEWS) SubTabs.social = 0
+            tab = s.tab
+            guided = true
+        } else if (s == null && guided) {
+            guided = false
+            tab = TAB_GAMES
+        }
+    }
+    LaunchedEffect(booting, tourOpen, Guide.active) {
+        if (!booting && !tourOpen && !Guide.active && newNotes.isNotEmpty() && Panels.top == null) {
             delay(900)
             Panels.open(WhatsNewPanel(newNotes))
         }
@@ -1228,6 +1245,13 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 tr("Einrichtung erneut zeigen", "Show setup again"),
                 Icons.Rounded.School,
                 onA = { tourOpen = true },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Tutorial starten", "Start tutorial"),
+                Icons.Rounded.School,
+                subtitle = tr("Zeigt dir in einer Minute die ganze App", "Shows you the whole app in a minute"),
+                onA = { Guide.start() },
             ),
             SRow(RowKind.HEADER, tr("Töne", "Sounds")),
             SRow(
@@ -1811,8 +1835,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     }
 
     val focus = remember { FocusRequester() }
-    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit, bugOpen, optFor, newCollectionFor, TwitchHost.watching, Panels.top) {
-        if (nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@LaunchedEffect
+    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit, bugOpen, optFor, newCollectionFor, TwitchHost.watching, Panels.top, Guide.active) {
+        if (Guide.active || nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@LaunchedEffect
         try {
             focus.requestFocus()
         } catch (_: Exception) {
@@ -2014,9 +2038,10 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    BackHandler(enabled = !booting && (Panels.top != null || TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || bugOpen || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (Panels.top != null || TwitchHost.watching != null || tourOpen || Guide.active || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || bugOpen || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
+            Guide.active -> Guide.end()
             Panels.top != null -> Panels.close()
             TwitchHost.watching != null -> actions.twitch.close(true)
             ccOpen -> ccOpen = false
@@ -2222,7 +2247,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent true
                 }
-                if (tourOpen || picker || removeAsk != null || nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
+                if (tourOpen || Guide.active || picker || removeAsk != null || nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
                     when (code) {
                         // Pfeile links/rechts bewegen oben nichts mehr – dafür L1/R1
@@ -2655,13 +2680,20 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     accent = accent,
                     onOpenAccessibility = { actions.openAccessibility() },
                     onOpenKeyboards = { actions.openKeyboards() },
+                    onSkip = {
+                        tourOpen = false
+                        Tour.setDone(ctx)
+                    },
                     onDone = {
                         tourOpen = false
                         Tour.setDone(ctx)
+                        Guide.start()
                     },
                 )
             }
         }
+
+        if (Guide.active && !booting) GuideOverlay(accent)
 
         optFor?.let { g ->
             PopIn {
@@ -3772,17 +3804,17 @@ private fun HomeScreen(
                         .horizontalScroll(tabScroll),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                TabLabel(tr("Spiele", "Games"), tab == TAB_GAMES, topFocus == TAB_GAMES, accent, tabFont) { onTab(TAB_GAMES) }
+                TabLabel(tr("Spiele", "Games"), TAB_GAMES, tab == TAB_GAMES, topFocus == TAB_GAMES, accent, tabFont) { onTab(TAB_GAMES) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("Store", tab == TAB_STORE, topFocus == TAB_STORE, accent, tabFont) { onTab(TAB_STORE) }
+                TabLabel("Store", TAB_STORE, tab == TAB_STORE, topFocus == TAB_STORE, accent, tabFont) { onTab(TAB_STORE) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel(tr("Medien", "Media"), tab == TAB_MEDIA, topFocus == TAB_MEDIA, accent, tabFont) { onTab(TAB_MEDIA) }
+                TabLabel(tr("Medien", "Media"), TAB_MEDIA, tab == TAB_MEDIA, topFocus == TAB_MEDIA, accent, tabFont) { onTab(TAB_MEDIA) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("Social", tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
+                TabLabel("Social", TAB_NEWS, tab == TAB_NEWS, topFocus == TAB_NEWS, accent, tabFont) { onTab(TAB_NEWS) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel("Controller", tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent, tabFont) { onTab(TAB_CONTROLLER) }
+                TabLabel("Controller", TAB_CONTROLLER, tab == TAB_CONTROLLER, topFocus == TAB_CONTROLLER, accent, tabFont) { onTab(TAB_CONTROLLER) }
                 Spacer(Modifier.width(tabGap))
-                TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent, tabFont) { onTab(TAB_SETTINGS) }
+                TabLabel(tr("Einstellungen", "Settings"), TAB_SETTINGS, tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent, tabFont) { onTab(TAB_SETTINGS) }
                 }
                 Spacer(Modifier.width(8.dp))
                 Box(
@@ -3819,6 +3851,7 @@ private fun HomeScreen(
                 // Antippen öffnet das Kontrollzentrum (Lautstärke, Helligkeit, WLAN …)
                 Row(
                     Modifier
+                        .guideSpot(Guide.STATUS)
                         .clip(CircleShape)
                         .background(if (InputMode.touch) Color.White.copy(alpha = 0.12f) else Color.Transparent)
                         .clickable(onClick = onControl)
@@ -3993,9 +4026,10 @@ private fun HomeScreen(
                             TAB_SETTINGS -> if (settingsPage >= 0) listOf(back) else emptyList()
                             else -> emptyList()
                         },
+                        Modifier.guideSpot(Guide.HINTS),
                     )
                 } else {
-                    KeyHints(hint, color = Color.White.copy(alpha = 0.7f))
+                    KeyHints(hint, Modifier.guideSpot(Guide.HINTS), color = Color.White.copy(alpha = 0.7f))
                 }
         }
     }
@@ -4065,9 +4099,10 @@ private fun netKind(ctx: Context): Int = try {
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
 
 @Composable
-private fun TabLabel(text: String, active: Boolean, focused: Boolean, accent: Color, fontSize: androidx.compose.ui.unit.TextUnit = 17.sp, onClick: () -> Unit) {
+private fun TabLabel(text: String, index: Int, active: Boolean, focused: Boolean, accent: Color, fontSize: androidx.compose.ui.unit.TextUnit = 17.sp, onClick: () -> Unit) {
     Column(
         Modifier
+            .guideSpot(Guide.tabKey(index))
             .clip(RoundedCornerShape(14.dp))
             .border(if (focused) 2.dp else 0.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
@@ -4215,6 +4250,7 @@ private fun GamesTab(
             verticalAlignment = Alignment.CenterVertically,
             contentPadding = PaddingValues(end = 40.dp),
             modifier = Modifier
+                .guideSpot(Guide.GAMES)
                 .fillMaxWidth()
                 .height(if (short) 108.dp else 132.dp),
         ) {

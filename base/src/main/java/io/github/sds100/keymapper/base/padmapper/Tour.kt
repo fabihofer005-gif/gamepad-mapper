@@ -33,7 +33,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Accessibility
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.SportsEsports
-import androidx.compose.material.icons.rounded.VideogameAsset
 import androidx.compose.material.icons.rounded.WavingHand
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -77,7 +76,7 @@ private val TOUR_KEYS = mapOf(
     KeyEvent.KEYCODE_BUTTON_START to "Start", KeyEvent.KEYCODE_BUTTON_SELECT to "Select",
 )
 
-private const val STEPS = 4
+private const val STEPS = 3
 
 @Composable
 fun SetupTour(
@@ -88,6 +87,7 @@ fun SetupTour(
     accent: Color,
     onOpenAccessibility: () -> Unit,
     onOpenKeyboards: () -> Unit,
+    onSkip: () -> Unit,
     onDone: () -> Unit,
 ) {
     val focus = remember { FocusRequester() }
@@ -139,8 +139,8 @@ fun SetupTour(
                         step--
                         SoundFx.back()
                     }
-                    KeyEvent.KEYCODE_BUTTON_START -> if (step != 2) onDone()
-                    KeyEvent.KEYCODE_BACK -> onDone()
+                    KeyEvent.KEYCODE_BUTTON_START -> if (step != 2) onSkip()
+                    KeyEvent.KEYCODE_BACK -> onSkip()
                 }
                 true
             },
@@ -180,8 +180,8 @@ fun SetupTour(
                             Icons.Rounded.WavingHand, accent,
                             tr("Willkommen bei PadDeck", "Welcome to PadDeck"),
                             tr(
-                                "Spiel jedes Handyspiel mit Controller – auch Spiele ohne Controller-Unterstützung. In vier kurzen Schritten bist du startklar.",
-                                "Play any mobile game with a controller – even games without controller support. Four quick steps and you're ready.",
+                                "Spiel jedes Handyspiel mit Controller – auch Spiele ohne Controller-Unterstützung. Erst kurz einrichten, dann zeigt dir PadDeck in einer Minute alles.",
+                                "Play any mobile game with a controller – even games without controller support. Quick setup first, then PadDeck shows you around in a minute.",
                             ),
                         )
                         1 -> {
@@ -197,7 +197,7 @@ fun SetupTour(
                             TourStatus(tr("Bedienungshilfe", "Accessibility service"), accOk)
                             if (imeNeeded) TourStatus(tr("PadDeck-Tastatur", "PadDeck keyboard"), imeOk)
                         }
-                        2 -> {
+                        else -> {
                             TourPage(
                                 Icons.Rounded.SportsEsports, accent,
                                 tr("Controller testen", "Test your controller"),
@@ -230,14 +230,6 @@ fun SetupTour(
                                 Text(tr("Funktioniert!", "Works!"), color = OkGreenTour, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                             }
                         }
-                        else -> TourPage(
-                            Icons.Rounded.VideogameAsset, accent,
-                            tr("Dein erstes Spiel", "Your first game"),
-                            trk(
-                                "1. Spiel hinzufügen: letzte Kachel unter Spiele.\n2. Mit X auf dem Spiel kannst du eine fertige Vorlage für die Belegung laden.\n3. Spiel starten und mit der Home-Taste am Controller die Belegung öffnen und anpassen.",
-                                "1. Add a game: last tile under Games.\n2. Press X on the game to load a ready-made mapping template.\n3. Start the game and press Home on your controller to open and adjust the mapping.",
-                            ),
-                        )
                     }
                 }
             }
@@ -245,7 +237,7 @@ fun SetupTour(
             val btn = when {
                 step == 1 && !accOk -> trk("A  Einstellungen öffnen", "A  Open settings")
                 step == 1 && imeNeeded && !imeOk -> trk("A  Tastatur aktivieren", "A  Enable keyboard")
-                step == STEPS - 1 -> trk("A  Los geht's", "A  Let's go")
+                step == STEPS - 1 -> trk("A  App zeigen", "A  Show me around")
                 else -> trk("A  Weiter", "A  Next")
             }
             Text(
@@ -284,7 +276,7 @@ fun SetupTour(
                     if (InputMode.touch) tr("Überspringen", "Skip") else tr("Start  Überspringen", "Start  Skip"),
                     color = Color.White.copy(alpha = 0.55f),
                     fontSize = 13.sp,
-                    modifier = Modifier.clickable { onDone() },
+                    modifier = Modifier.clickable { onSkip() },
                 )
             }
         }

@@ -541,6 +541,7 @@ object SubTabs {
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier
+                    .guideSpot(Guide.SUB)
                     .clip(RoundedCornerShape(50))
                     .background(Color.White.copy(alpha = 0.08f))
                     .padding(4.dp),

@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(10, "Neues Tutorial", "New tutorial", "Führt dich in einer Minute durch die ganze App: Einstellungen → Einrichtung → Tutorial starten.", "Shows you around the whole app in a minute: Settings → Setup → Start tutorial."),
         Note(9, "Menü per Touch", "Menu by touch", "Oben rechts auf Akku und Uhr tippen öffnet das Kontrollzentrum – dasselbe wie die Home-Taste am Controller.", "Tap the battery and clock at the top right to open the control center – same as the Home button on your controller."),
         Note(8, "🎮-Knopf öffnet das Menü", "🎮 button opens the menu", "Im Spiel kommt beim Antippen jetzt das Schnellmenü, ganz per Finger bedienbar. Das Mapping ist der erste Punkt darin.", "In game, tapping it now opens the quick menu, fully usable by touch. The mapping is its first entry."),
         Note(7, "Spotify-Anmeldung", "Spotify sign-in", "Alle deine Playlists unter Medien → Musik und im Spiel über die Home-Taste. Braucht Premium und eine kurze einmalige Einrichtung.", "All your playlists under Media → Music and in game via the Home button. Needs Premium and a short one-time setup."),
