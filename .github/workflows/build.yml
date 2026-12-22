@@ -58,6 +58,12 @@ jobs:
         run: |
           echo "VERSION_NUM=${{ github.run_number }}" >> app/version.properties
           chmod +x gradlew
+          # Die Plugin-Server haben manchmal Aussetzer: erst nur laden und bei Bedarf wiederholen
+          for i in 1 2 3 4; do
+            ./gradlew help --no-daemon -q > /dev/null && break
+            echo "Plugins nicht erreichbar, Versuch $i"
+            sleep 30
+          done
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
           find app/build/outputs/apk -name "*.apk"
           cp "$(find app/build/outputs/apk -name '*.apk' | head -1)" PadDeck.apk
