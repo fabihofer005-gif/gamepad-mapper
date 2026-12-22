@@ -3507,7 +3507,7 @@ private fun HomeScreen(
                     }
                     TAB_CONTROLLER -> RowsTab(ctrlRows, ctrlSel, accent, { onRow(true, it) }, { onRowFocus(true, it) })
                     else -> RowsTab(settingsRows, settingSel, accent, { onRow(false, it) }, { onRowFocus(false, it) }, page = settingsPage) {
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp, top = 14.dp)) {
                             Icon(Icons.Rounded.Info, contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
@@ -4561,9 +4561,7 @@ private fun RowsPage(
     val title = rows.firstOrNull()?.takeIf { it.kind == RowKind.HEADER }
     val list = if (title != null) rows.drop(1) else rows
     val off = if (title != null) 1 else 0
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Breite Bildschirme: Liste eingerückt wie ein Konsolenmenü, schmale ganz nutzen
-        val indent = if (maxWidth > 700.dp) maxWidth * 0.12f else 0.dp
+    Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             if (title != null) {
                 Text(
@@ -4571,7 +4569,8 @@ private fun RowsPage(
                     color = Color.White.copy(alpha = 0.92f),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Light,
-                    modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 18.dp),
+                    // bündig mit den Symbolen der Liste
+                    modifier = Modifier.padding(start = 16.dp, top = 2.dp, bottom = 18.dp),
                 )
             }
             LazyColumn(
@@ -4579,7 +4578,6 @@ private fun RowsPage(
                 contentPadding = PaddingValues(bottom = 80.dp),
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = indent)
                     .widthIn(max = 880.dp),
             ) {
                 itemsIndexed(list) { j, r ->
