@@ -665,7 +665,7 @@ class GamepadMode(private val svc: AccessibilityService) {
                 "Profil: ${p?.name ?: "keins"} (${p?.elements?.size ?: 0} Elemente) · Belegung ${if (mappingOn) "AN" else "AUS"} · Tastatur: $ime\n" +
                 "Taste: ${Diag.lastKey} ${if (Diag.lastKeyUsed) "(belegt)" else "(nicht belegt)"} · Tasten ${Diag.keys} · Stick ${Diag.imeMotions}\n" +
                 "Finger ${Diag.fingers} · gesendet ${Diag.dispatched} · ok ${Diag.completed} · abgebrochen ${Diag.cancelled} · " +
-                "abgelehnt ${Diag.failed} · Notfall ${Diag.watchdog} · Abschluss ${Diag.flushes} · Neu-Aufsetzen ${Diag.refreshes} · Antwort ⌀ ${Diag.latency} ms\n" +
+                "abgelehnt ${Diag.failed} · Notfall ${Diag.watchdog} · Abschluss ${Diag.flushes} · Neu-Aufsetzen ${Diag.refreshes} · Nummern ${Diag.numbers}/10 · gewartet ${Diag.waiting} · Antwort ⌀ ${Diag.latency} ms\n" +
                 "Zuletzt abgelehnt: ${Diag.lastRejected}"
             handler.postDelayed(this, 300)
         }
@@ -1637,7 +1637,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         val minY = if (el.camFull) margin else cy - hh
         val maxY = if (el.camFull) screenH - margin else cy + hh
         if (st == null) {
-            val (lx0, ly0) = landingPoint(el, p, v[0], v[1])
+            val (lx0, ly0) = camLanding(el, p, v[0])
             cams[el.id] = CamState(engine.down(lx0, ly0, soft = true), lx0, ly0)
             return true
         }
@@ -1652,7 +1652,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             // Rand erreicht: abheben, neu aufsetzen und die Bewegung im selben Zug fortsetzen
             // (alles in einer Nachricht – so geht kein Bild verloren)
             engine.up(st.finger)
-            val (lx1, ly1) = landingPoint(el, p, v[0], v[1])
+            val (lx1, ly1) = camLanding(el, p, v[0])
             val nf = engine.down(lx1, ly1, soft = true)
             val tx = (lx1 + dx).coerceIn(minX, maxX)
             val ty = (ly1 + dy).coerceIn(minY, maxY)
@@ -1664,6 +1664,18 @@ class GamepadMode(private val svc: AccessibilityService) {
             engine.move(st.finger, nx, ny)
         }
         return true
+    }
+
+    /**
+     * Nur zwei feste Aufsetz-Stellen (links/rechts, entgegen der Drehung): Jede neue Stelle kostet eine von
+     * Androids 10 Finger-Nummern. Sind sie knapp, lieber die schon benutzte Seite nehmen.
+     */
+    private fun camLanding(el: Element, p: Profile, vx: Float): Pair<Float, Float> {
+        val dir = if (vx >= 0f) 1f else -1f
+        val best = landingPoint(el, p, dir, 0f)
+        if (engine.cheap(best.first, best.second)) return best
+        val other = landingPoint(el, p, -dir, 0f)
+        return if (engine.known(other.first, other.second)) other else best
     }
 
     /**

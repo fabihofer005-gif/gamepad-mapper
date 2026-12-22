@@ -24,6 +24,11 @@ import android.os.SystemClock
  * 4. Höchstens so viele Finger wie Android pro Nachricht erlaubt.
  * 5. Lehnt Android ab: alle offenen Finger sauber beenden und nur die wirklich
  *    gehaltenen neu aufsetzen.
+ * 7. Android gibt seine 10 Finger-Nummern erst frei, wenn alle Finger oben sind. Schickt man aber
+ *    GENAU dieselbe Berührung (dasselbe StrokeDescription-Objekt, also dieselbe Kennung) noch einmal,
+ *    bekommt sie ihre alte Nummer zurück (MotionEventInjector.mStrokeIdToPointerId). Deshalb wird jede
+ *    Berührung pro Stelle nur einmal gebaut und immer wieder verwendet: Ein Knopf verbraucht eine
+ *    Nummer, egal wie oft er gedrückt wird.
  * 6. Antwortet Android 1 s lang nicht: genauso neu aufsetzen.
  */
 class TouchEngine(private val svc: AccessibilityService) {
@@ -31,8 +36,8 @@ class TouchEngine(private val svc: AccessibilityService) {
     private class Finger(
         var x: Float,
         var y: Float,
-        val homeX: Float,
-        val homeY: Float,
+        var homeX: Float,
+        var homeY: Float,
         val restartAtHome: Boolean,
         /** Kurz Abheben stört nicht (Joystick, Kamera) – im Gegensatz zu gehaltenen Knöpfen wie Zielen */
         val soft: Boolean,
@@ -41,6 +46,9 @@ class TouchEngine(private val svc: AccessibilityService) {
         var lastY = y
         var stroke: GestureDescription.StrokeDescription? = null
         var wantUp = false
+
+        /** Aufsetz-Stelle (ganze Pixel) = Schlüssel für die wiederverwendbare Berührung */
+        val key get() = (homeX.toLong() shl 32) or homeY.toLong()
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -57,12 +65,23 @@ class TouchEngine(private val svc: AccessibilityService) {
     /** Android hält möglicherweise noch Finger von uns gedrückt. */
     private var open = false
 
-    /**
-     * Wie viele Finger-Nummern Android seit dem letzten "alle Finger oben" vergeben hat.
-     * Android hat nur 10 Nummern und gibt sie erst frei, wenn ALLE Finger oben sind.
-     * Werden sie knapp, heben wir kurz alle Finger gemeinsam ab und setzen neu auf.
-     */
-    private var idsUsed = 0
+    /** Berührung pro Aufsetz-Stelle, siehe Regel 7 */
+    private val taps = HashMap<Long, GestureDescription.StrokeDescription>()
+
+    /** Stellen, die seit dem letzten "alle Finger oben" eine von Androids 10 Nummern belegen */
+    private val used = HashSet<Long>()
+
+    private fun keyOf(x: Float, y: Float) = (cx(x).toLong() shl 32) or cy(y).toLong()
+
+    /** Aufsetzen an dieser Stelle kostet keine neue Nummer, oder es sind noch reichlich frei */
+    fun cheap(x: Float, y: Float) = keyOf(x, y) in used || used.size < ID_LIMIT - RESERVE_CAM
+
+    fun known(x: Float, y: Float) = keyOf(x, y) in used
+
+    private fun numbersFree() {
+        used.clear()
+        if (taps.size > 200) taps.clear()
+    }
 
     var maxX = 4000f
     var maxY = 4000f
@@ -145,10 +164,7 @@ class TouchEngine(private val svc: AccessibilityService) {
             } else {
                 // Gleich danach neu aufsetzen
                 f.stroke = null
-                if (f.restartAtHome) {
-                    f.lastX = f.homeX
-                    f.lastY = f.homeY
-                }
+                restart(f)
             }
         }
         if (count == 0) return
@@ -158,87 +174,88 @@ class TouchEngine(private val svc: AccessibilityService) {
     private fun resync() {
         // Alle Finger beim nächsten Mal als neue Berührung aufsetzen.
         // Eine neue (nicht fortgesetzte) Nachricht beendet bei Android automatisch alle offenen Finger.
-        idsUsed = 0
+        numbersFree()
         fingers.entries.removeAll { it.value.wantUp }
         fingers.values.forEach { f ->
             f.stroke = null
-            if (f.restartAtHome) {
-                f.lastX = f.homeX
-                f.lastY = f.homeY
-            }
+            restart(f)
         }
         open = true
     }
 
+    /** Joystick beginnt wieder in der Mitte, alles andere dort, wo der Finger zuletzt war */
+    private fun restart(f: Finger) {
+        if (f.restartAtHome) {
+            f.lastX = f.homeX
+            f.lastY = f.homeY
+        } else {
+            f.homeX = f.lastX
+            f.homeY = f.lastY
+        }
+    }
+
     private fun step() {
         if (inFlight != 0) return
-        val changed = fingers.values.any {
-            it.stroke == null || it.wantUp || it.x != it.lastX || it.y != it.lastY
-        }
-        if (!changed) return
+        // Nie aufgesetzt und schon wieder losgelassen -> einfach vergessen
+        fingers.entries.removeAll { it.value.stroke == null && it.value.wantUp }
 
-        // Gehen Androids Finger-Nummern aus? Dann erst alle kurz abheben.
-        val newStrokes = fingers.values.count { it.stroke == null && !it.wantUp }
-        val held = fingers.values.count { it.stroke != null }
-        if (newStrokes > 0 && held > 0 && idsUsed + newStrokes > ID_LIMIT) {
-            refreshAll()
-            return
+        val held = fingers.values.filter { it.stroke != null }
+        // Neue Finger. An einer Stelle nie zwei gleichzeitig: Sie hätten dieselbe Nummer. Wird ein Knopf
+        // sofort wieder gedrückt, kommt er in der nächsten Nachricht dran (ein paar ms später).
+        val busy = held.mapTo(HashSet()) { it.key }
+        var fresh = fingers.values.filter { it.stroke == null && busy.add(it.key) }
+
+        if (held.isNotEmpty() && fresh.isNotEmpty()) {
+            // Ein gehaltener Knopf (Zielen!) darf nie zwischendurch abgehoben werden
+            val hard = held.any { !it.soft && !it.wantUp }
+            val needed = fresh.count { it.key !in used }
+            if (!hard) {
+                // Nur Joystick/Kamera unten: Bevor ein Knopf gedrückt wird, lieber jetzt kurz neu aufsetzen,
+                // damit beim Zielen danach genug Nummern frei sind. Die Kamera allein stört das gar nicht.
+                val running = held.any { it.restartAtHome && !it.wantUp }
+                val button = fresh.any { !it.soft }
+                val limit = if (button) (if (running) SOFT_LIMIT_RUN else SOFT_LIMIT) else ID_LIMIT
+                if (used.size + needed > limit && used.size > held.size) {
+                    refreshAll()
+                    return
+                }
+            }
+            if (used.size + needed > ID_LIMIT) {
+                // Alle Nummern belegt: Tasten mit eigener Nummer gehen weiter, die übrigen warten,
+                // bis der gehaltene Knopf losgelassen ist
+                Diag.waiting++
+                var room = ID_LIMIT - used.size
+                fresh = fresh.filter { it.key in used || room-- > 0 }
+            }
         }
-        // Lieber früh neu aufsetzen, solange nur Joystick/Kamera gehalten werden (merkt man kaum),
-        // statt später mitten im Zielen: dann würde das Spiel das Loslassen des Ziel-Knopfs sehen.
-        val hardHeld = fingers.values.any { it.stroke != null && !it.wantUp && !it.soft }
-        if (newStrokes > 0 && held > 0 && !hardHeld && idsUsed + newStrokes > ID_LIMIT - RESERVE) {
-            refreshAll()
+        if (fresh.isEmpty() && held.none { it.wantUp || it.x != it.lastX || it.y != it.lastY }) {
+            if (fingers.isEmpty() && open) flush()
             return
         }
 
         // Android-Regel (MotionEventInjector.prepareToContinueOldGesture): Im ERSTEN Zeitschritt einer
         // fortgesetzten Nachricht müssen genau die bisher gehaltenen Finger stehen – nicht mehr.
-        // Ein neuer Finger, der bei 0 ms beginnt, wird mitgezählt -> Android bricht ALLES ab.
-        // Deshalb setzen neue Finger in so einer Nachricht erst 1 ms später auf.
-        val continuing = fingers.values.any { it.stroke != null }
-
+        // Neue Finger setzen deshalb immer erst bei 1 ms auf.
+        // Reihenfolge: erst alle gehaltenen, dann die neuen – Android nimmt den Platz in der Nachricht
+        // als Finger-Index.
         val builder = GestureDescription.Builder()
         var count = 0
         var anyOpen = false
-        var nNew = 0
         var nUp = 0
         var nMove = 0
-        val it = fingers.entries.iterator()
-        while (it.hasNext()) {
-            val f = it.next().value
-            val prev = f.stroke
-            if (prev == null && f.wantUp) {
-                // Nie (neu) aufgesetzt -> einfach vergessen
-                it.remove()
-                continue
-            }
-            if (count >= maxStrokes) continue
-            val isNew = prev == null
-            val ending = f.wantUp
+        for (f in held) {
             val moved = f.x != f.lastX || f.y != f.lastY
             val path = Path()
             path.moveTo(f.lastX, f.lastY)
             if (moved) path.lineTo(f.x, f.y)
-            val keepGoing = !ending
-            // WICHTIG: Alle Finger einer Nachricht bekommen dieselbe Dauer. Sonst fehlt ein kürzerer
+            // WICHTIG: Alle Finger einer Nachricht enden gleichzeitig. Sonst fehlt ein kürzerer
             // Finger im letzten Zeitschritt, und Android lehnt die nächste Fortsetzung ab.
-            val dur = STROKE_MS
-            val stroke = if (prev == null) {
-                if (continuing) {
-                    // Gleiches Ende wie alle anderen, aber nicht im ersten Zeitschritt
-                    GestureDescription.StrokeDescription(path, NEW_DELAY_MS, dur - NEW_DELAY_MS, keepGoing)
-                } else {
-                    GestureDescription.StrokeDescription(path, 0, dur, keepGoing)
-                }
-            } else {
-                prev.continueStroke(path, 0, dur, keepGoing)
-            }
+            val stroke = f.stroke!!.continueStroke(path, 0, STROKE_MS, !f.wantUp)
             builder.addStroke(stroke)
             count++
-            if (prev == null) idsUsed++
             f.stroke = stroke
             if (moved) {
+                nMove++
                 // Endpunkt genau so berechnen wie Android, damit die nächste Fortsetzung passt
                 val pm = PathMeasure(path, false)
                 if (pm.getPosTan(pm.length, endPos, null)) {
@@ -249,19 +266,30 @@ class TouchEngine(private val svc: AccessibilityService) {
                     f.lastY = f.y
                 }
             }
-            if (isNew) nNew++
-            if (!keepGoing) nUp++
-            if (moved) nMove++
-            if (keepGoing) anyOpen = true else it.remove()
+            if (f.wantUp) nUp++ else anyOpen = true
         }
+        var nNew = 0
+        for (f in fresh) {
+            if (count >= maxStrokes) break
+            // Immer ohne Bewegung aufsetzen (die folgt in der nächsten Nachricht), sonst wäre die
+            // Berührung nicht wiederverwendbar
+            val stroke = taps.getOrPut(f.key) {
+                val path = Path().apply { moveTo(f.homeX, f.homeY) }
+                GestureDescription.StrokeDescription(path, NEW_DELAY_MS, STROKE_MS - NEW_DELAY_MS, true)
+            }
+            builder.addStroke(stroke)
+            count++
+            nNew++
+            used += f.key
+            f.stroke = stroke
+            f.lastX = f.homeX
+            f.lastY = f.homeY
+            anyOpen = true
+        }
+        fingers.entries.removeAll { it.value.wantUp && it.value.stroke != null }
         Diag.fingers = fingers.size
+        Diag.numbers = used.size
         lastComposition = "$count Finger: $nNew neu, $nUp hoch, $nMove bewegt"
-
-        if (count == 0) {
-            // Nichts mehr gehalten, aber Android hält evtl. noch alte Finger -> sauber beenden
-            if (open) flush()
-            return
-        }
         send(builder.build(), anyOpen)
         // Weitere Wechsel stehen noch aus -> gleich nach der Antwort weitermachen (kick in onCompleted)
     }
@@ -304,7 +332,7 @@ class TouchEngine(private val svc: AccessibilityService) {
                     if (inFlight != no) return
                     inFlight = 0
                     open = staysOpen
-                    if (!staysOpen) idsUsed = 0
+                    if (!staysOpen) numbersFree()
                     kick() // inzwischen gesammelte Änderungen senden
                 }
 
@@ -338,8 +366,14 @@ class TouchEngine(private val svc: AccessibilityService) {
         /** Android vergibt nur die Finger-Nummern 0–9 */
         const val ID_LIMIT = 10
 
-        /** So viele Nummern bleiben frei, wenn früh neu aufgesetzt wird (für Tipps beim Zielen) */
-        const val RESERVE = 4
+        /** Ab so vielen belegten Nummern wird vor einem Knopfdruck neu aufgesetzt: nur Kamera unten … */
+        const val SOFT_LIMIT = 5
+
+        /** … oder auch der Joystick (kurzer Aussetzer beim Laufen, deshalb später) */
+        const val SOFT_LIMIT_RUN = 7
+
+        /** So viele Nummern lässt die Kamera beim Aufsetzen an einer neuen Stelle für Knöpfe frei */
+        const val RESERVE_CAM = 4
 
         /** Notfall-Neustart, wenn Android so lange nicht antwortet */
         const val WATCHDOG_MS = 1000L

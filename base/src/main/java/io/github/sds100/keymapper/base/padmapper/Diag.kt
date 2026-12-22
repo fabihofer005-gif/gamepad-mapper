@@ -16,6 +16,10 @@ object Diag {
     var watchdog = 0
     var flushes = 0
     var refreshes = 0
+
+    /** Belegte Finger-Nummern (von 10) und wie oft eine Taste darauf warten musste */
+    var numbers = 0
+    var waiting = 0
     var lastRejected = "–"
     var latency = 0L
     var fingers = 0

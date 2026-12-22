@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(11, "Stabiler beim Zielen", "Steadier aiming", "Viele Tasten nacheinander werfen dich nicht mehr aus dem Zielfernrohr, und die Figur bleibt seltener stehen.", "Pressing many buttons in a row no longer kicks you out of the scope, and your character stops far less often."),
         Note(10, "Neues Tutorial", "New tutorial", "Führt dich in einer Minute durch die ganze App: Einstellungen → Einrichtung → Tutorial starten.", "Shows you around the whole app in a minute: Settings → Setup → Start tutorial."),
         Note(9, "Menü per Touch", "Menu by touch", "Oben rechts auf Akku und Uhr tippen öffnet das Kontrollzentrum – dasselbe wie die Home-Taste am Controller.", "Tap the battery and clock at the top right to open the control center – same as the Home button on your controller."),
         Note(8, "🎮-Knopf öffnet das Menü", "🎮 button opens the menu", "Im Spiel kommt beim Antippen jetzt das Schnellmenü, ganz per Finger bedienbar. Das Mapping ist der erste Punkt darin.", "In game, tapping it now opens the quick menu, fully usable by touch. The mapping is its first entry."),
