@@ -103,6 +103,7 @@ import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.EmojiEvents
@@ -499,7 +500,7 @@ private fun accessibilityOn(ctx: Context): Boolean {
 
 private fun imeEnabled(ctx: Context): Boolean = try {
     val imm = ctx.getSystemService(InputMethodManager::class.java)
-    imm.enabledInputMethodList.any { it.packageName == ctx.packageName }
+    imm.enabledInputMethodList.any { it.packageName == ctx.packageName && it.id.endsWith("KeyMapperImeService") }
 } catch (_: Exception) {
     false
 }
@@ -826,6 +827,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var bugOpen by remember { mutableStateOf(false) }
     // Neuheiten nach einem Update: einmal lesen und gleich als gesehen merken
     val newNotes = remember { WhatsNew.pending(ctx).also { WhatsNew.markSeen(ctx) } }
+    var kbAuto by remember { mutableStateOf(PadKeyboard.auto(ctx)) }
     var summaryOn by remember { mutableStateOf(SessionStats.enabled(ctx)) }
     var sessionCard by remember { mutableStateOf<SessionStats.Summary?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
@@ -1090,7 +1092,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     val allSettingsRows: List<SRow> = run {
         val acc = checks[0]
         val ime = checks[1]
-        listOf(
+        listOfNotNull(
             SRow(RowKind.HEADER, tr("Profil", "Profile")),
             SRow(
                 RowKind.ACTION,
@@ -1115,13 +1117,37 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 ok = acc.ok,
                 onA = { actions.openAccessibility() },
             ),
-            SRow(
+            // Nur bis Android 13 nötig: reicht die Sticks an den Mapper weiter
+            if (!keyboardNeeded) null else SRow(
                 RowKind.ACTION,
                 tr("PadDeck-Tastatur", "PadDeck keyboard"),
                 Icons.Rounded.Keyboard,
                 subtitle = if (ime.ok) tr("Aktiviert – schaltet im Spiel automatisch um", "Enabled – switches automatically in games") else tr("Nicht aktiviert – zum Aktivieren öffnen", "Not enabled – open to enable"),
                 ok = ime.ok,
                 onA = { actions.openKeyboards() },
+            ),
+            SRow(
+                RowKind.ACTION,
+                tr("Controller-Tastatur", "Controller keyboard"),
+                Icons.Rounded.Keyboard,
+                subtitle = if (PadKeyboard.enabled(ctx)) {
+                    tr("Bereit – in jedem Textfeld mit den Sticks tippen", "Ready – type with the sticks in any text field")
+                } else {
+                    tr("Einmal aktivieren, um überall mit dem Controller zu tippen", "Enable once to type with the controller everywhere")
+                },
+                ok = if (PadKeyboard.enabled(ctx)) true else null,
+                onA = { actions.openKeyboards() },
+            ),
+            SRow(
+                RowKind.SWITCH,
+                tr("Controller-Tastatur automatisch benutzen", "Use the controller keyboard automatically"),
+                Icons.Rounded.Keyboard,
+                checked = kbAuto,
+                onA = {
+                    kbAuto = !kbAuto
+                    PadKeyboard.setAuto(ctx, kbAuto)
+                    GamepadMode.instance?.keyboardSwitch?.run()
+                },
             ),
             SRow(
                 RowKind.ACTION,
@@ -1793,6 +1819,42 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         bellSel = bellSel.coerceIn(0, maxOf(0, left.size - 1))
     }
 
+    /** Alles, was es gibt, mit einem Suchbegriff; ohne Begriff die zuletzt gespielten Spiele */
+    fun find(q: String): List<Hit> {
+        val gameKind = tr("Spiel", "Game")
+        fun own(list: List<GameEntry>) = list.map { g -> Hit(g.label, gameKind, g.icon) { startGame(g) } }
+        if (q.isEmpty()) return own(games.take(8))
+        val parts = q.lowercase().split(' ').filter { it.isNotEmpty() }
+        fun ok(t: String) = t.lowercase().let { l -> parts.all { it in l } }
+        fun rank(t: String) = if (t.lowercase().startsWith(parts[0])) 0 else 1
+        val mine = games.filter { ok(it.label) }.sortedBy { rank(it.label) }
+        val have = mine.map { it.pkg }.toSet()
+        val store = sections.flatMap { it.games }.distinctBy { it.pkg }.filter { it.pkg !in have && ok(it.name) }.sortedBy { rank(it.name) }.take(12)
+        val roms = EmuLibrary.systemsWithGames().flatMap { sy -> EmuLibrary.romsOf(sy.id).filter { ok(it.title) }.map { sy to it } }.take(12)
+        val sets = settingsSections.flatMapIndexed { c, (h, rows) -> rows.mapIndexed { i, row -> Triple(c, i, row) to h.title } }
+            .filter { (t, h) -> ok(t.third.title) || ok(h) }.take(10)
+        return own(mine) +
+            roms.map { (sy, rom) ->
+                Hit(rom.title, sy.name, EmuLibrary.coverOf(rom)) {
+                    if (!EmuLibrary.launch(ctx, rom)) Toast.makeText(ctx, tr("Start fehlgeschlagen", "Launch failed"), Toast.LENGTH_SHORT).show()
+                }
+            } +
+            store.map { g -> Hit(g.name, "Store", installedIcons[g.pkg] ?: StoreCatalog.icons[g.pkg]) { actions.openStore(storeUrl(g.pkg)) } } +
+            sets.map { (t, h) ->
+                Hit(t.third.title, h, null) {
+                    topFocus = -1
+                    tab = TAB_SETTINGS
+                    settingsCat = t.first
+                    settingSel = t.second + 1
+                }
+            }
+    }
+
+    fun openSearch() {
+        SoundFx.confirm()
+        Panels.open(SearchPanel { find(it) })
+    }
+
     // Auf eine Benachrichtigung getippt: Glocke öffnen, sobald das Menü da ist
     LaunchedEffect(PadHomeBus.bell.value, booting) {
         if (PadHomeBus.bell.value && !booting) {
@@ -2049,6 +2111,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                         }
                         else -> return@onPreviewKeyEvent false
                     }
+                    return@onPreviewKeyEvent true
+                }
+                // R3 (rechten Stick drücken): Suche über alles
+                if (code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
+                    openSearch()
                     return@onPreviewKeyEvent true
                 }
                 // L2/R2: Unterbereich wechseln (Play Store ↔ Emulator) in Spiele und Store
@@ -2363,6 +2430,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     if (isCtrl) ctrlSel = i else settingSel = i
                 },
                 onNews = { openNews() },
+                onSearch = { openSearch() },
                 onProfile = {
                     SoundFx.confirm()
                     statsOpen = true
@@ -3462,6 +3530,7 @@ private fun HomeScreen(
     onRow: (Boolean, Int) -> Unit,
     onRowFocus: (Boolean, Int) -> Unit,
     onNews: () -> Unit,
+    onSearch: () -> Unit,
     onProfile: () -> Unit,
 ) {
     var clock by remember { mutableStateOf(nowClock()) }
@@ -3505,6 +3574,15 @@ private fun HomeScreen(
                 TabLabel(tr("Einstellungen", "Settings"), tab == TAB_SETTINGS, topFocus == TAB_SETTINGS, accent, tabFont) { onTab(TAB_SETTINGS) }
                 }
                 Spacer(Modifier.width(8.dp))
+                Box(
+                    Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .clickable(onClick = onSearch),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.Search, contentDescription = tr("Suche", "Search"), tint = Color.White, modifier = Modifier.size(22.dp))
+                }
                 // News-Glocke
                 Box(
                     Modifier
@@ -3623,7 +3701,7 @@ private fun HomeScreen(
                     TAB_GAMES -> if (SubTabs.games == 1) {
                         trk("A Spielen   X Emulator   Y Ordner   Start Neu einlesen   L2/R2 Bereich", "A Play   X Emulator   Y Folder   Start Rescan   L2/R2 Section")
                     } else {
-                        trk("A Spielen   ☰ Spiel-Hub   X Optionen   ▲▼ Sammlung   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   ▲▼ Collection   L2/R2 Section")
+                        trk("A Spielen   ☰ Spiel-Hub   X Optionen   R3 Suche   L2/R2 Bereich", "A Play   ☰ Game hub   X Options   R3 Search   L2/R2 Section")
                     }
                     TAB_STORE -> trk("A Im Play Store öffnen   B Zurück   L1/R1 Reiter", "A Open in Play Store   B Back   L1/R1 Tabs")
                     TAB_MEDIA -> if (MEDIA_NAV.folder == null) {

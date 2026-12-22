@@ -29,6 +29,8 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(2, "Controller-Tastatur", "Controller keyboard", "Tippen mit beiden Sticks und L2/R2, mit Wortvorschlägen – in jeder App. Einmal aktivieren: Einstellungen → Einrichtung.", "Type with both sticks and L2/R2, with word suggestions – in any app. Enable once: Settings → Setup."),
+        Note(2, "Suche über alles", "Search everything", "Rechten Stick drücken (R3) oder auf die Lupe tippen: Spiele, Store, ROMs und Einstellungen.", "Press the right stick (R3) or tap the magnifier: games, store, ROMs and settings."),
         Note(1, "Updates direkt in der App", "Updates inside the app", "Neue Versionen lädt und installiert PadDeck jetzt selbst – aus der Glocke oder den Einstellungen.", "PadDeck now downloads and installs new versions itself – from the bell or the settings."),
         Note(1, "Akku-Restzeit pro Spiel", "Battery time per game", "PadDeck lernt, wie viel Strom jedes Spiel braucht, und zeigt, wie lange der Akku noch reicht.", "PadDeck learns how much power each game needs and shows how long the battery will last."),
         Note(1, "Zusammenfassung nach dem Spielen", "Summary after playing", "Spielzeit, Akku, Temperatur und Screenshots auf einen Blick. Abschaltbar unter Einstellungen → Spiel-Modus.", "Playtime, battery, temperature and screenshots at a glance. Can be turned off in Settings → Game mode."),

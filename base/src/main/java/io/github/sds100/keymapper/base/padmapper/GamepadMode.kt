@@ -202,7 +202,12 @@ class GamepadMode(private val svc: AccessibilityService) {
             val src = d.sources
             val pad = (src and InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
                 (src and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
-            if (pad) PadStyle.refresh(ctx)
+            if (pad) {
+                PadStyle.refresh(ctx)
+                PadKeyboard.dismissed = false
+                handler.removeCallbacks(keyboardSwitch)
+                handler.postDelayed(keyboardSwitch, 700)
+            }
             if (!pad || !GameLibrary.autoOpen(ctx)) return
             // im Spiel nicht stören, und nicht mehrmals hintereinander (Wackelkontakt)
             if (currentIsGame || profile != null) return
@@ -212,7 +217,10 @@ class GamepadMode(private val svc: AccessibilityService) {
             handler.postDelayed({ if (started) openHome() }, 400)
         }
 
-        override fun onInputDeviceRemoved(deviceId: Int) {}
+        override fun onInputDeviceRemoved(deviceId: Int) {
+            handler.removeCallbacks(keyboardSwitch)
+            handler.postDelayed(keyboardSwitch, 1500)
+        }
 
         override fun onInputDeviceChanged(deviceId: Int) {}
     }
@@ -268,6 +276,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         handler.postDelayed(playFlush, 60_000L)
         handler.postDelayed(statusTick, 2000L)
+        handler.postDelayed(keyboardSwitch, 3000L)
     }
 
     fun stop() {
@@ -278,6 +287,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.removeCallbacks(homeLong)
         handler.removeCallbacks(playFlush)
         handler.removeCallbacks(statusTick)
+        handler.removeCallbacks(keyboardSwitch)
         closeQuickMenu()
         removeHud()
         updateLive(false)
@@ -463,7 +473,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         ).flattenToShortString()
     }
 
-    private fun isOurIme(id: String?) = id != null && id.startsWith("${svc.packageName}/")
+    private fun isOurIme(id: String?) = id != null && id.startsWith("${svc.packageName}/") && id.endsWith("KeyMapperImeService")
 
     /** Im Spiel mit Belegung: Key-Mapper-Tastatur (für die Sticks). Sonst: wieder die normale Tastatur. */
     /** Ab Android 14 bekommt die Bedienungshilfe die Sticks selbst – keine eigene Tastatur nötig. */
@@ -482,11 +492,23 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Braucht PadMapper gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
     private fun wantSticks(): Boolean {
         if (!started) return false
-        if (qam != null || mouseOn) return true
+        if (qam != null || mouseOn || PadKeyboard.shown != null) return true
         if (blockUnmapped && mappingOn) return true
         val p = profile
         return p != null && mappingOn && p.elements.isNotEmpty()
     }
+
+    /** Controller-Tastatur auf oder zu */
+    fun keyboardChanged() {
+        handler.post {
+            if (!started) return@post
+            releaseAll()
+            applyStickSource()
+        }
+    }
+
+    /** Tastatur passend zum Controller umschalten */
+    val keyboardSwitch = Runnable { if (started) KeyboardSwitch.apply(svc) }
 
     private fun applyStickSource() {
         if (Build.VERSION.SDK_INT < 34) return
@@ -799,6 +821,8 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
             return true
         }
+        // Controller-Tastatur offen: alle Tasten außer Home gehen an sie
+        PadKeyboard.shown?.let { if (event.keyCode != KeyEvent.KEYCODE_BUTTON_MODE) return it.onPad(event) }
         val ed = editor
         if (ed != null && ed.learning) {
             if (down && event.repeatCount == 0) ed.onLearn(event.keyCode)
@@ -1322,6 +1346,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             qamNav(m, e)
             return true
         }
+        PadKeyboard.shown?.let { return it.onStick(e) }
         Diag.imeMotions++
         editor?.onStickSignal()
 

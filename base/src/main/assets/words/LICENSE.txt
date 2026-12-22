@@ -1,0 +1,7 @@
+Word lists for the PadDeck controller keyboard (ordered by frequency, filtered and re-cased).
+
+- Frequencies: wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), data licensed CC BY-SA 4.0
+- Spelling and capitalisation (de): igerman98 by Björn Jacke, GPL-2.0 or GPL-3.0
+- Spelling (en): Hunspell en_US by Kevin Atkinson et al. (SCOWL), BSD-style/MIT licences
+
+The combined lists are distributed under GPL-3.0 together with PadDeck.

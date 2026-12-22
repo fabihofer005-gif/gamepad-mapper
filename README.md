@@ -88,6 +88,8 @@ Found a bug or tested PadDeck on another device? Open an [issue](../../issues/ne
 
 PadDeck is based on **[Key Mapper](https://github.com/keymapperorg/KeyMapper)** by sds100 and contributors, licensed under the GNU General Public License v3. PadDeck is licensed under GPL-3.0 as well – see [`LICENSE.md`](LICENSE.md).
 
+Word suggestions of the controller keyboard use frequencies from [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0) and spelling from igerman98 (GPL) and Hunspell en_US.
+
 Streaming uses [RootEncoder](https://github.com/pedroSG94/RootEncoder) by pedroSG94 (Apache License 2.0).
 
 PadDeck was developed with a lot of help from AI (Claude by Anthropic).

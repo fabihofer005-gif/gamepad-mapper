@@ -241,6 +241,20 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- PadDeck: Controller-Tastatur für alle Apps -->
+        <service
+            android:name="io.github.sds100.keymapper.base.padmapper.PadKeyboard"
+            android:exported="true"
+            android:label="@string/paddeck_keyboard"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/paddeck_keyboard" />
+        </service>
+
         <receiver
             android:name="io.github.sds100.keymapper.base.padmapper.UpdateReceiver"
             android:exported="false" />
