@@ -461,6 +461,12 @@ class LiveActivity : ComponentActivity() {
         setContent { Panel(accent) }
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Abgebrochen, gespeichert oder live gegangen: zurück im Spiel. pkg ist leer, wenn es aus den Einstellungen kam
+        if (isFinishing && pkg.isNotEmpty()) GamepadMode.instance?.backToGame(pkg)
+    }
+
     private fun openTwitch(url: String) {
         if (!NetGuard.isLinkOk(url)) return
         try {

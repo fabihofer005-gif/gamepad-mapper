@@ -249,6 +249,19 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
+    /**
+     * Ein PadDeck-Fenster über dem Spiel (Live-Start, Stream-Titel) wurde geschlossen. Android meldet das Spiel
+     * danach oft nicht neu – ohne das blieben Knopf und Mapper weg. Nur wenn inzwischen keine andere App vorne ist.
+     */
+    fun backToGame(pkg: String) {
+        if (!NetGuard.validPackage(pkg)) return
+        for (delay in longArrayOf(250L, 900L, 2000L)) {
+            handler.postDelayed({
+                if (started && editor == null && currentPkg == null && !PadHomeVisible.now) switchTo(pkg)
+            }, delay)
+        }
+    }
+
     fun start() {
         if (started) return
         started = true
