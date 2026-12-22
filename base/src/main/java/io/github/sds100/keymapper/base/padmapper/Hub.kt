@@ -105,7 +105,7 @@ import kotlin.math.roundToInt
 // =====================================================================
 
 @Composable
-fun HeroBackdrop(pkg: String?) {
+fun HeroBackdrop(pkg: String?, base: Color) {
     val ctx = LocalContext.current
     LaunchedEffect(pkg, GameUpdates.data.value) { if (pkg != null) HeroArt.load(ctx, pkg) }
     val img = pkg?.let { HeroArt.images[it] }
@@ -120,6 +120,15 @@ fun HeroBackdrop(pkg: String?) {
             val screen = androidx.compose.ui.platform.LocalConfiguration.current
             val tall = screen.screenHeightDp > screen.screenWidthDp * 0.7f
             val imgH = if (tall) maxHeight * 0.6f else maxHeight
+            // Das Bild ist halb durchsichtig: deckende Fläche dahinter, damit Wellen, Punkte oder Neon nicht durchscheinen
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(imgH)
+                    .background(
+                        if (tall) Brush.verticalGradient(0f to base, 0.8f to base, 1f to base.copy(alpha = 0f)) else Brush.verticalGradient(listOf(base, base)),
+                    ),
+            )
             Image(
                 bmp,
                 contentDescription = null,

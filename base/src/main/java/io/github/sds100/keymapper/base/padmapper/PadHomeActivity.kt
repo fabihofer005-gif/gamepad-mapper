@@ -2442,7 +2442,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 }
             },
     ) {
-        LivingBackground(if (booting) bgColor else Themes.tint(ui, bgColor), ui.bgStyle)
+        LivingBackground(
+            if (booting) bgColor else Themes.tint(ui, bgColor),
+            ui.bgStyle,
+            hero = !booting && tab == TAB_GAMES && SubTabs.games == 0 && current != null && HeroArt.images.containsKey(current.pkg),
+        )
         // Einstellungen/Controller: weiches Licht von oben links wie bei einem Konsolenmenü
         AnimatedVisibility(
             visible = !booting && (tab == TAB_SETTINGS || tab == TAB_CONTROLLER),
@@ -2470,7 +2474,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             enter = fadeIn(tween(600)),
             exit = fadeOut(tween(400)),
         ) {
-            HeroBackdrop(current?.pkg)
+            HeroBackdrop(current?.pkg, lerp(Themes.tint(ui, bgColor), Color.Black, 0.35f))
         }
 
         AnimatedVisibility(
@@ -2901,7 +2905,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
 
 /** style: 0 Wellen, 1 Lichtpunkte, 2 Ruhig, 3 Aus */
 @Composable
-private fun LivingBackground(target: Color, style: Int) {
+private fun LivingBackground(target: Color, style: Int, hero: Boolean = false) {
     val color by animateColorAsState(target, tween(1800, easing = FastOutSlowInEasing), label = "bg")
     val t = rememberInfiniteTransition(label = "bgAnim")
     val slow = if (style == 2) 2.2f else 1f
@@ -2933,7 +2937,7 @@ private fun LivingBackground(target: Color, style: Int) {
         )
         if (style == 3) return@Canvas
         if (style == 4) {
-            neonGrid(drift)
+            neonGrid(drift, sun = !hero)
             return@Canvas
         }
         if (style == 5) {
@@ -4156,7 +4160,7 @@ private fun GamesTab(
 
     // Passt sich jedem Bildschirm an: hoch/quadratisch (Fold offen, Handy hochkant) → Infos direkt unter den Kacheln,
     // breit → Infos unten, flach (Außendisplay, Handy quer) → kompakter
-    BoxWithConstraints(Modifier.fillMaxSize().padding(bottom = 52.dp)) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(bottom = if (InputMode.touch) 80.dp else 52.dp)) {
     // Am ganzen Bildschirm messen (nicht am Bereich unter den Leisten): fast quadratisch (Fold offen) oder hochkant
     val screen = androidx.compose.ui.platform.LocalConfiguration.current
     val tall = screen.screenHeightDp > screen.screenWidthDp * 0.7f

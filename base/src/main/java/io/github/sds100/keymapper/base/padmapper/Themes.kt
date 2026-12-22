@@ -45,18 +45,19 @@ object Themes {
 }
 
 /** Neon: Sonne über einem Gitter, das auf einen zuläuft. [drift] läuft von 0 bis 1. */
-fun DrawScope.neonGrid(drift: Float) {
+fun DrawScope.neonGrid(drift: Float, sun: Boolean = true) {
     val w = size.width
     val h = size.height
     val hy = h * 0.6f
     val r = size.minDimension * 0.24f
     val c = Offset(w * 0.5f, hy - r * 0.35f)
-    drawCircle(
+    // Über einem Spielbild bleibt nur das Gitter darunter
+    if (sun) drawCircle(
         Brush.verticalGradient(listOf(Color(0xFFFFC45C), Color(0xFFFF4F9A)), startY = c.y - r, endY = c.y + r),
         radius = r, center = c, alpha = 0.42f,
     )
     // Streifen in der Sonne
-    for (i in 0 until 5) {
+    if (sun) for (i in 0 until 5) {
         val y = c.y + r * (0.05f + i * 0.2f)
         drawRect(Color(0xFF1C0630).copy(alpha = 0.55f), Offset(c.x - r, y), Size(2 * r, r * (0.03f + i * 0.018f)))
     }
