@@ -16,6 +16,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.multidex.MultiDexApplication
 import dagger.Lazy
+import io.github.sds100.keymapper.base.padmapper.BugReport
 import io.github.sds100.keymapper.base.expertmode.SystemBridgeAutoStarter
 import io.github.sds100.keymapper.base.expertmode.SystemBridgeConfigSync
 import io.github.sds100.keymapper.base.keymaps.MappingsStateBroadcastController
@@ -128,6 +129,8 @@ abstract class BaseKeyMapperApp : MultiDexApplication() {
 
         Thread.setDefaultUncaughtExceptionHandler { thread, exception ->
             if (userManager?.isUserUnlocked != false) {
+                BugReport.saveCrash(this, exception)
+
                 // log in a blocking manner and always log regardless of whether the setting is turned on
                 val entry = LogEntryEntity(
                     id = 0,

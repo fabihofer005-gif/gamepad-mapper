@@ -818,6 +818,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var removeAsk by remember { mutableStateOf<GameEntry?>(null) }
     var newsOpen by remember { mutableStateOf(false) }
     var nameEdit by remember { mutableStateOf(false) }
+    var bugOpen by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
     var filter by remember { mutableStateOf("") }
     var optFor by remember { mutableStateOf<GameEntry?>(null) }
@@ -1422,6 +1423,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     GameLibrary.setAutoOpen(ctx, autoOpen)
                 },
             ),
+            SRow(RowKind.HEADER, tr("Hilfe & Fehler melden", "Help & bug reports")),
             SRow(
                 RowKind.SWITCH,
                 tr("Diagnose im Spiel anzeigen", "Show diagnostics in game"),
@@ -1436,7 +1438,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 RowKind.ACTION,
                 tr("Fehler melden", "Report a bug"),
                 Icons.Rounded.Feedback,
-                onA = { actions.openUrl(bugReportUrl(ctx)) },
+                onA = { bugOpen = true },
             ),
         )
     }
@@ -1584,8 +1586,8 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     }
 
     val focus = remember { FocusRequester() }
-    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit) {
-        if (nameEdit) return@LaunchedEffect
+    LaunchedEffect(booting, picker, removeAsk, newsOpen, nameEdit, bugOpen) {
+        if (nameEdit || bugOpen) return@LaunchedEffect
         try {
             focus.requestFocus()
         } catch (_: Exception) {
@@ -1711,7 +1713,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
         }
     }
 
-    BackHandler(enabled = !booting && (TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
+    BackHandler(enabled = !booting && (TwitchHost.watching != null || tourOpen || ccOpen || mediaOpen || trophiesOpen || hubFor != null || picker || removeAsk != null || newsOpen || nameEdit || bugOpen || optFor != null || newCollectionFor != null || testerOpen || statsOpen || tab != TAB_GAMES)) {
         SoundFx.back()
         when {
             TwitchHost.watching != null -> actions.twitch.close(true)
@@ -1731,6 +1733,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             }
             optFor != null -> optFor = null
             nameEdit -> nameEdit = false
+            bugOpen -> bugOpen = false
             newsOpen -> newsOpen = false
             removeAsk != null -> removeAsk = null
             picker -> picker = false
@@ -1915,7 +1918,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     }
                     return@onPreviewKeyEvent true
                 }
-                if (tourOpen || picker || removeAsk != null || nameEdit || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
+                if (tourOpen || picker || removeAsk != null || nameEdit || bugOpen || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
                     when (code) {
                         // Pfeile links/rechts bewegen oben nichts mehr – dafür L1/R1
@@ -2505,6 +2508,23 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     SoundFx.back()
                     newsOpen = false
                 }
+            }
+        }
+
+        if (bugOpen) {
+            PopIn {
+                BugDialog(
+                    accent = accent,
+                    onUrl = { url ->
+                        SoundFx.confirm()
+                        bugOpen = false
+                        actions.openUrl(url)
+                    },
+                    onClose = {
+                        SoundFx.back()
+                        bugOpen = false
+                    },
+                )
             }
         }
 
@@ -3585,19 +3605,6 @@ private fun netKind(ctx: Context): Int = try {
     }
 } catch (_: Exception) {
     0
-}
-
-/** Link zu einer neuen Fehlermeldung auf GitHub – nur Gerätedaten, nichts Persönliches */
-private fun bugReportUrl(ctx: Context): String {
-    fun enc(v: String) = java.net.URLEncoder.encode(v, "UTF-8")
-    val pad = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
-        .firstOrNull { it.sources and InputDevice.SOURCE_GAMEPAD == InputDevice.SOURCE_GAMEPAD && !it.isVirtual }?.name ?: ""
-    val ver = UpdateCheck.currentNumber(ctx).let { if (it > 0) "km-$it" else "" }
-    return NetGuard.ISSUES_NEW + "?template=bug_report.yml" +
-        "&device=" + enc("${Build.MANUFACTURER} ${Build.MODEL}") +
-        "&android=" + enc("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})") +
-        "&controller=" + enc(pad) +
-        "&version=" + enc(ver)
 }
 
 private fun nowClock(): String = SimpleDateFormat("HH:mm", Locale.GERMAN).format(Date())
