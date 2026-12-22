@@ -160,6 +160,7 @@ import androidx.compose.material.icons.rounded.LayersClear
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.HighQuality
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
@@ -3827,6 +3828,15 @@ private fun HomeScreen(
                     StatusIcons(clock, compact = compactBar)
                     Spacer(Modifier.width(if (compactBar) 8.dp else 12.dp))
                     Text(clock, color = Color.White, fontSize = 15.sp, maxLines = 1)
+                    if (InputMode.touch) {
+                        // Zeigt, dass sich hier das Menü öffnen lässt (am Controller: Home-Taste)
+                        Icon(
+                            Icons.Rounded.KeyboardArrowDown,
+                            contentDescription = tr("Kontrollzentrum öffnen", "Open control center"),
+                            tint = Color.White,
+                            modifier = Modifier.padding(start = 2.dp).size(20.dp),
+                        )
+                    }
                 }
                 Spacer(Modifier.width(if (compactBar) 8.dp else 14.dp))
                 // Profil

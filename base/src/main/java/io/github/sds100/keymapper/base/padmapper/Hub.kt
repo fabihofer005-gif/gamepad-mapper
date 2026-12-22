@@ -978,7 +978,7 @@ fun MediaTab(nav: MediaTabNav, accent: Color, icons: Map<String, ImageBitmap>) {
                 Spacer(Modifier.height(14.dp))
                 Text(tr("Noch keine Screenshots", "No screenshots yet"), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.height(6.dp))
-                Text(tr("Im Spiel: Home-Taste → Screenshot", "In a game: Home button → Screenshot"), color = Color.White.copy(alpha = 0.55f), fontSize = 15.sp)
+                Text(if (InputMode.touch) tr("Im Spiel: 🎮 → Screenshot", "In a game: 🎮 → Screenshot") else tr("Im Spiel: Home-Taste → Screenshot", "In a game: Home button → Screenshot"), color = Color.White.copy(alpha = 0.55f), fontSize = 15.sp)
             }
         }
         return

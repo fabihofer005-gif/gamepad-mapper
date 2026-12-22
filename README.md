@@ -15,13 +15,23 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
   <img src="docs/screenshots/game-card.jpg" width="49%" alt="Game card in the store">
 </p>
 <p align="center">
+  <img src="docs/screenshots/quick-menu.jpg" width="49%" alt="Quick menu in game">
+  <img src="docs/screenshots/go-live.jpg" width="49%" alt="Go live on Twitch">
+</p>
+<p align="center">
+  <img src="docs/screenshots/music.jpg" width="32%" alt="Music and playlists">
+  <img src="docs/screenshots/twitch.jpg" width="32%" alt="Twitch">
   <img src="docs/screenshots/store.jpg" width="32%" alt="Store">
+</p>
+<p align="center">
   <img src="docs/screenshots/news.jpg" width="32%" alt="News">
   <img src="docs/screenshots/controller.jpg" width="32%" alt="Controller settings">
+  <img src="docs/screenshots/settings.jpg" width="32%" alt="Settings">
 </p>
 <p align="center">
   <img src="docs/screenshots/start.jpg" width="32%" alt="Start screen">
-  <img src="docs/screenshots/settings.jpg" width="32%" alt="Settings">
+  <img src="docs/screenshots/game-options.jpg" width="32%" alt="Options per game">
+  <img src="docs/screenshots/bell.jpg" width="32%" alt="News and updates">
 </p>
 
 ## Features
@@ -33,7 +43,7 @@ PadDeck turns your phone + controller (Razer Kishi, Backbone, GameSir, any Bluet
 - Several profiles per game, copy profiles, mouse mode (press L3 + R3)
 - Works on Android 14+ without an extra keyboard; older versions use the included PadDeck keyboard
 
-**In-game quick menu** (Home button on the controller)
+**In-game quick menu** (Home button on the controller or the floating 🎮 button)
 - Mapping editor on top of the game, profile switch, volume, brightness, performance overlay, screenshots, quick switch between recent games
 - Battery and temperature warnings
 
