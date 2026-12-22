@@ -616,7 +616,7 @@ class TwitchNav {
             when {
                 confirm -> {
                     SoundFx.confirm()
-                    Twitch.login(ctx, openUrl)
+                    Twitch.login(ctx, openUrl = openUrl)
                 }
                 code == KeyEvent.KEYCODE_BUTTON_X && Twitch.code != null -> {
                     SoundFx.back()
@@ -882,7 +882,7 @@ private fun TwitchLogin(onOpenUrl: (String) -> Unit) {
                     .background(TwitchPurple)
                     .clickable {
                         SoundFx.confirm()
-                        Twitch.login(ctx, onOpenUrl)
+                        Twitch.login(ctx, openUrl = onOpenUrl)
                     }
                     .padding(horizontal = 26.dp, vertical = 11.dp),
             )
