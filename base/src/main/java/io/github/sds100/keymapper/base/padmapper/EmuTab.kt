@@ -53,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -556,6 +557,7 @@ object SubTabs {
 
     @Composable
     private fun SubLabel(key: String, text: String, active: Boolean, accent: Color, onClick: () -> Unit) {
+        val ink = if (active && accent.luminance() > 0.55f) Color(0xFF14161C) else Color.White
         val bg by animateFloatAsState(if (active) 1f else 0f, tween(220), label = "subBg")
         Row(
             Modifier
@@ -567,16 +569,16 @@ object SubTabs {
         ) {
             Text(
                 key,
-                color = Color.White.copy(alpha = if (active) 0.9f else 0.45f),
+                color = ink.copy(alpha = if (active) 0.9f else 0.45f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(5.dp))
-                    .background(Color.White.copy(alpha = 0.15f))
+                    .background(ink.copy(alpha = 0.15f))
                     .padding(horizontal = 5.dp, vertical = 1.dp),
             )
             Spacer(Modifier.width(8.dp))
-            Text(text, color = Color.White.copy(alpha = if (active) 1f else 0.6f), fontSize = 15.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+            Text(text, color = ink.copy(alpha = if (active) 1f else 0.6f), fontSize = 15.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
         }
     }
 }

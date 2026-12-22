@@ -78,14 +78,34 @@ import org.json.JSONObject
 import java.io.File
 import java.net.URLEncoder
 
-class LiveStream(
+enum class TwKind { LIVE, CHANNEL, CLIP, VIDEO, ACTION }
+
+/** Eine Kachel im Twitch-Bereich. id: Kanal-ID, Clip-ID, Video-ID oder Aktion */
+class TwItem(
+    val kind: TwKind,
+    val id: String,
     val login: String,
     val name: String,
-    val game: String,
-    val title: String,
-    val viewers: Int,
-    val image: String,
-)
+    val title: String = "",
+    val sub: String = "",
+    val image: String = "",
+    val badge: String = "",
+    val live: Boolean = false,
+) {
+    /** Offizielle Adresse zum Öffnen in der Twitch-App */
+    val link: String
+        get() = when (kind) {
+            TwKind.CLIP -> "https://clips.twitch.tv/$id"
+            TwKind.VIDEO -> "https://www.twitch.tv/videos/$id"
+            else -> "https://www.twitch.tv/$login"
+        }
+}
+
+/** Unterseite: ein Kanal oder ein Suchergebnis */
+class TwPage(val title: String, val channel: TwItem?) {
+    var rows by mutableStateOf<List<Pair<String, List<TwItem>>>>(emptyList())
+    var loading by mutableStateOf(true)
+}
 
 /**
  * Twitch: gefolgte Live-Streams anzeigen. Anmeldung über Twitchs Geräte-Code (offizieller Weg für Apps
@@ -113,8 +133,13 @@ object Twitch {
         private set
     var user by mutableStateOf("")
         private set
-    var streams by mutableStateOf<List<LiveStream>>(emptyList())
+    var streams by mutableStateOf<List<TwItem>>(emptyList())
         private set
+    var channels by mutableStateOf<List<TwItem>>(emptyList())
+        private set
+    var popular by mutableStateOf<List<TwItem>>(emptyList())
+        private set
+    private var channelsAt = 0L
 
     /** null = noch nie geladen */
     var loadedOnce by mutableStateOf(false)
@@ -174,6 +199,10 @@ object Twitch {
         canStream = false
         loadedOnce = false
         streams = emptyList()
+        channels = emptyList()
+        popular = emptyList()
+        channelsAt = 0L
+        TWITCH_NAV.page = null
         images.clear()
         try {
             file(ctx).delete()
@@ -404,24 +433,13 @@ object Twitch {
                 if (loggedIn) error = tr("Twitch antwortet gerade nicht", "Twitch isn't responding right now")
                 return
             }
-            val a = JSONObject(text).getJSONArray("data")
-            val out = ArrayList<LiveStream>()
-            for (i in 0 until a.length()) {
-                val o = a.getJSONObject(i)
-                val login = o.optString("user_login")
-                if (!LOGIN.matches(login)) continue
-                out += LiveStream(
-                    login, o.optString("user_name", login), o.optString("game_name"), o.optString("title"),
-                    o.optInt("viewer_count"),
-                    o.optString("thumbnail_url").replace("{width}", "440").replace("{height}", "248"),
-                )
-            }
-            streams = out
+            streams = parseStreams(text)
             error = null
             loadedOnce = true
-            val live = out.map { it.login }.toSet()
-            images.keys.filter { it !in live }.forEach { images.remove(it) }
-            scope.launch { loadImages(out) }
+            if (images.size > 200) images.clear()
+            val lang = if (Lang.en) "en" else "de"
+            api(ctx, "https://api.twitch.tv/helix/streams?first=30&language=$lang")?.let { popular = parseStreams(it) }
+            if (channelsAt == 0L || SystemClock.elapsedRealtime() - channelsAt > 600_000L) loadChannels(ctx)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -431,20 +449,151 @@ object Twitch {
         }
     }
 
-    private suspend fun loadImages(list: List<LiveStream>) {
-        for (s in list) {
-            val bmp = withContext(Dispatchers.IO) {
-                try {
-                    val b = NetGuard.getImage(s.image)
-                    BitmapFactory.decodeByteArray(b, 0, b.size)?.asImageBitmap()
-                } catch (_: Exception) {
-                    null
-                }
+    private fun data(text: String?): List<JSONObject> {
+        val a = text?.let { JSONObject(it).optJSONArray("data") } ?: return emptyList()
+        return (0 until a.length()).mapNotNull { a.optJSONObject(it) }
+    }
+
+    private fun parseStreams(text: String) = data(text).mapNotNull { o ->
+        val login = o.optString("user_login")
+        if (!LOGIN.matches(login)) return@mapNotNull null
+        TwItem(
+            TwKind.LIVE, o.optString("user_id"), login, o.optString("user_name", login),
+            o.optString("title"), o.optString("game_name"),
+            // Vorschaubild ändert sich laufend: alle 5 Minuten neu laden
+            o.optString("thumbnail_url").replace("{width}", "440").replace("{height}", "248") + "?t=" + System.currentTimeMillis() / 300_000L,
+            count(o.optInt("viewer_count")) + " " + tr("Zuschauer", "viewers"), live = true,
+        )
+    }
+
+    fun count(n: Int) = when {
+        n >= 1_000_000 -> "%.1f M".format(n / 1_000_000f)
+        n >= 10_000 -> "${n / 1000} K"
+        n >= 1000 -> "%.1f K".format(n / 1000f)
+        else -> "$n"
+    }
+
+    private suspend fun loadChannels(ctx: Context) {
+        val list = ArrayList<JSONObject>()
+        var after = ""
+        for (page in 0 until 5) {
+            val t = api(ctx, "https://api.twitch.tv/helix/channels/followed?first=100&user_id=$userId" + if (after.isEmpty()) "" else "&after=" + URLEncoder.encode(after, "UTF-8")) ?: return
+            list += data(t)
+            after = JSONObject(t).optJSONObject("pagination")?.optString("cursor").orEmpty()
+            if (after.isEmpty()) break
+        }
+        val pics = HashMap<String, String>()
+        list.map { it.optString("broadcaster_id") }.filter { ID_OK.matches(it) }.chunked(100).forEach { ids ->
+            data(api(ctx, "https://api.twitch.tv/helix/users?" + ids.joinToString("&") { "id=$it" }))
+                .forEach { pics[it.optString("id")] = it.optString("profile_image_url") }
+        }
+        channels = list.mapNotNull { o ->
+            val id = o.optString("broadcaster_id")
+            val login = o.optString("broadcaster_login")
+            if (!ID_OK.matches(id) || !LOGIN.matches(login)) return@mapNotNull null
+            TwItem(TwKind.CHANNEL, id, login, o.optString("broadcaster_name", login), image = pics[id].orEmpty())
+        }
+        channelsAt = SystemClock.elapsedRealtime()
+    }
+
+    private fun date(iso: String) = try {
+        java.time.Instant.parse(iso).atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yy"))
+    } catch (_: Exception) {
+        ""
+    }
+
+    private suspend fun clips(ctx: Context, id: String, range: String) =
+        data(api(ctx, "https://api.twitch.tv/helix/clips?first=30&broadcaster_id=$id$range")).mapNotNull { o ->
+            val cid = o.optString("id")
+            if (!CLIP.matches(cid)) return@mapNotNull null
+            val sec = o.optDouble("duration", 0.0).toInt()
+            TwItem(
+                TwKind.CLIP, cid, "", o.optString("title"),
+                tr("von ", "by ") + o.optString("creator_name"),
+                date(o.optString("created_at")) + "  ·  " + count(o.optInt("view_count")) + " " + tr("Aufrufe", "views"),
+                o.optString("thumbnail_url"), "%d:%02d".format(sec / 60, sec % 60),
+            )
+        }
+
+    private suspend fun videos(ctx: Context, id: String) =
+        data(api(ctx, "https://api.twitch.tv/helix/videos?first=30&type=all&user_id=$id")).mapNotNull { o ->
+            val vid = o.optString("id")
+            if (!ID_OK.matches(vid)) return@mapNotNull null
+            TwItem(
+                TwKind.VIDEO, vid, "", o.optString("title"), "",
+                date(o.optString("created_at")) + "  ·  " + count(o.optInt("view_count")) + " " + tr("Aufrufe", "views"),
+                o.optString("thumbnail_url").replace("%{width}", "320").replace("%{height}", "180"),
+                o.optString("duration").replace("h", "h ").replace("m", "m "),
+            )
+        }
+
+    /** Kanalseite: Live-Stream, Clips und vergangene Streams */
+    fun openChannel(ctx: Context, c: TwItem): TwPage {
+        val app = ctx.applicationContext
+        val p = TwPage(c.name, c)
+        fill(p) {
+            if (!validate(app)) return@fill
+            val rows = ArrayList<Pair<String, List<TwItem>>>()
+            fun add(t: String, l: List<TwItem>) {
+                if (l.isEmpty()) return
+                rows += t to l
+                p.rows = rows.toList()
             }
-            if (bmp != null && loggedIn) images[s.login] = bmp
+            add(tr("Jetzt live", "Live now"), api(app, "https://api.twitch.tv/helix/streams?user_id=${c.id}")?.let { parseStreams(it) } ?: emptyList())
+            val now = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS)
+            add(tr("Clips der letzten 30 Tage", "Clips from the last 30 days"), clips(app, c.id, "&started_at=${now.minusSeconds(30L * 86_400L)}&ended_at=$now"))
+            add(tr("Vergangene Streams & Videos", "Past streams & videos"), videos(app, c.id))
+            add(tr("Beliebteste Clips", "Top clips"), clips(app, c.id, ""))
+        }
+        return p
+    }
+
+    fun search(ctx: Context, q: String): TwPage {
+        val app = ctx.applicationContext
+        val p = TwPage(tr("Suche: ", "Search: ") + q, null)
+        fill(p) {
+            if (!validate(app)) return@fill
+            val found = data(api(app, "https://api.twitch.tv/helix/search/channels?first=40&query=" + URLEncoder.encode(q, "UTF-8"))).mapNotNull { o ->
+                val login = o.optString("broadcaster_login")
+                val id = o.optString("id")
+                if (!LOGIN.matches(login) || !ID_OK.matches(id)) return@mapNotNull null
+                TwItem(TwKind.CHANNEL, id, login, o.optString("display_name", login), image = o.optString("thumbnail_url"), live = o.optBoolean("is_live"))
+            }
+            if (found.isNotEmpty()) p.rows = listOf(tr("Kanäle", "Channels") to found.sortedByDescending { it.live })
+        }
+        return p
+    }
+
+    private fun fill(p: TwPage, block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                error = offline()
+            } finally {
+                p.loading = false
+            }
         }
     }
 
+    /** Bild einer sichtbaren Kachel laden */
+    suspend fun loadImage(url: String) {
+        if (url.isEmpty() || images.containsKey(url)) return
+        val bmp = withContext(Dispatchers.IO) {
+            try {
+                val b = NetGuard.getImage(url)
+                BitmapFactory.decodeByteArray(b, 0, b.size)?.asImageBitmap()
+            } catch (_: Exception) {
+                null
+            }
+        }
+        if (bmp != null && loggedIn) images[url] = bmp
+    }
+
+    private val ID_OK = Regex("^[0-9]{1,20}$")
+    val CLIP = Regex("^[A-Za-z0-9_-]{1,120}$")
     val LOGIN = Regex("^[A-Za-z0-9_]{1,30}$")
 }
 
@@ -458,8 +607,8 @@ object Twitch {
  */
 class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> Unit) {
     companion object {
-        /** Name des laufenden Streams, null = keiner */
-        var watching by mutableStateOf<String?>(null)
+        /** Was gerade läuft, null = nichts */
+        var watching by mutableStateOf<TwItem?>(null)
             private set
         private var chat = true
     }
@@ -469,12 +618,37 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
     private fun root(): FrameLayout? = act.findViewById(android.R.id.content)
 
     @SuppressLint("SetJavaScriptEnabled")
-    fun open(login: String) {
-        if (!Twitch.LOGIN.matches(login)) return
+    fun open(item: TwItem) {
+        val login = item.login
+        val ok = when (item.kind) {
+            TwKind.LIVE -> Twitch.LOGIN.matches(login)
+            TwKind.VIDEO, TwKind.CLIP -> Twitch.CLIP.matches(item.id)
+            else -> false
+        }
+        if (!ok) return
+        val isLive = item.kind == TwKind.LIVE
         close(false)
         val r = root() ?: return
         val host = act.packageName
-        val hint = tr("A Pause · Y Chat · X Twitch-App · B Zurück", "A Pause · Y Chat · X Twitch app · B Back")
+        val hint = when (item.kind) {
+            TwKind.LIVE -> tr("A Pause · Y Chat · X Twitch-App · B Zurück", "A Pause · Y Chat · X Twitch app · B Back")
+            TwKind.VIDEO -> tr("A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch-App · B Zurück", "A Pause · ◀▶ 30 s · L1/R1 5 min · X Twitch app · B Back")
+            else -> tr("A Pause · X Twitch-App · B Zurück", "A Pause · X Twitch app · B Back")
+        }
+        val source = if (isLive) "channel:'$login'" else "video:'${item.id}'"
+        val player = if (item.kind == TwKind.CLIP) {
+            """
+            var f=document.createElement('iframe');
+            f.allow='autoplay; fullscreen';
+            f.src='https://clips.twitch.tv/embed?clip=${item.id}&parent=$host&autoplay=true&muted=false';
+            document.getElementById('p').appendChild(f);
+            """
+        } else {
+            """
+            pl=new Twitch.Player('p',{$source,width:'100%',height:'100%',parent:['$host'],autoplay:true,muted:false});
+            pl.addEventListener(Twitch.Player.PLAYING,function(){started=true;});
+            """
+        }
         val html = """
             <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
             <style>
@@ -492,7 +666,7 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
               #h{display:block}
             }
             </style></head>
-            <body class="${if (chat) "chat" else ""}"><div id="p"></div><div id="c"></div><div id="h">$hint</div>
+            <body class="${if (chat && isLive) "chat" else ""}"><div id="p"></div><div id="c"></div><div id="h">$hint</div>
             <script src="https://player.twitch.tv/js/embed/v1.js"></script>
             <script>
             var started=false,pl=null;
@@ -510,8 +684,8 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
               if(pl.isPaused())pl.play();else pl.pause();
               return 'ok';
             }
-            pl=new Twitch.Player('p',{channel:'$login',width:'100%',height:'100%',parent:['$host'],autoplay:true,muted:false});
-            pl.addEventListener(Twitch.Player.PLAYING,function(){started=true;});
+            function skip(d){if(pl&&started)pl.seek(Math.max(0,pl.getCurrentTime()+d));}
+            $player
             loadChat();
             </script></body></html>
         """.trimIndent()
@@ -536,7 +710,7 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
         }
         r.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         web = v
-        watching = login
+        watching = item
         Ambient.stop()
     }
 
@@ -568,11 +742,21 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
             }
             KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER ->
                 v.evaluateJavascript("toggle()") { if (it != "\"ok\"") tapPlayer(v) }
-            KeyEvent.KEYCODE_BUTTON_Y -> v.evaluateJavascript("toggleChat()") { chat = it == "\"chat\"" }
+            KeyEvent.KEYCODE_BUTTON_Y -> if (watching?.kind == TwKind.LIVE) v.evaluateJavascript("toggleChat()") { chat = it == "\"chat\"" }
             KeyEvent.KEYCODE_BUTTON_X -> watching?.let {
                 SoundFx.confirm()
-                onOpenLink("https://www.twitch.tv/$it")
+                onOpenLink(it.link)
             }
+            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1 ->
+                if (watching?.kind == TwKind.VIDEO) {
+                    val d = when (code) {
+                        KeyEvent.KEYCODE_DPAD_LEFT -> -30
+                        KeyEvent.KEYCODE_DPAD_RIGHT -> 30
+                        KeyEvent.KEYCODE_BUTTON_L1 -> -300
+                        else -> 300
+                    }
+                    v.evaluateJavascript("skip($d)", null)
+                }
         }
         return true
     }
@@ -595,241 +779,10 @@ class TwitchHost(private val act: Activity, private val onOpenLink: (String) -> 
     }
 }
 
-// =====================================================================
-//  Bereich „Social → Twitch“
-// =====================================================================
-
-private var TWITCH_COLS = 3
 private val TwitchPurple = Color(0xFF9146FF)
 
-val TWITCH_NAV = TwitchNav()
-
-class TwitchNav {
-    var sel by mutableIntStateOf(0)
-    var askLogout by mutableStateOf(false)
-
-    /** true = Taste verarbeitet; B, L1/R1, L2/R2 laufen im Hauptmenü weiter */
-    fun onKey(ctx: Context, code: Int, openUrl: (String) -> Unit, watch: (String) -> Unit): Boolean {
-        val confirm = code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER
-        if (code != KeyEvent.KEYCODE_BUTTON_Y) askLogout = false
-        if (!Twitch.loggedIn) {
-            when {
-                confirm -> {
-                    SoundFx.confirm()
-                    Twitch.login(ctx, openUrl = openUrl)
-                }
-                code == KeyEvent.KEYCODE_BUTTON_X && Twitch.code != null -> {
-                    SoundFx.back()
-                    Twitch.cancelLogin()
-                }
-            }
-            return confirm || code in Keys.DPADS || code in OWN
-        }
-        val list = Twitch.streams
-        when (code) {
-            KeyEvent.KEYCODE_BUTTON_START -> {
-                SoundFx.confirm()
-                Twitch.refresh(ctx)
-                return true
-            }
-            KeyEvent.KEYCODE_BUTTON_Y -> {
-                if (askLogout) {
-                    askLogout = false
-                    SoundFx.back()
-                    if (Live.on) Live.stop() else Twitch.logout(ctx)
-                } else {
-                    askLogout = true
-                    SoundFx.move()
-                }
-                return true
-            }
-        }
-        if (list.isEmpty()) return confirm || code in Keys.DPADS || code in OWN
-        val i = sel.coerceIn(0, list.size - 1)
-        val c = TWITCH_COLS
-        when {
-            confirm -> {
-                SoundFx.confirm()
-                watch(list[i].login)
-            }
-            code == KeyEvent.KEYCODE_BUTTON_X -> {
-                SoundFx.confirm()
-                openUrl("https://www.twitch.tv/" + list[i].login)
-            }
-            code == KeyEvent.KEYCODE_DPAD_LEFT -> move(i, if (i % c > 0) i - 1 else i)
-            code == KeyEvent.KEYCODE_DPAD_RIGHT -> move(i, if (i % c < c - 1 && i < list.size - 1) i + 1 else i)
-            code == KeyEvent.KEYCODE_DPAD_UP -> move(i, if (i >= c) i - c else i)
-            code == KeyEvent.KEYCODE_DPAD_DOWN -> move(i, if (i / c < (list.size - 1) / c) minOf(i + c, list.size - 1) else i)
-            else -> return false
-        }
-        return true
-    }
-
-    private fun move(from: Int, to: Int) {
-        if (from == to) {
-            Haptics.bump()
-        } else {
-            sel = to
-            SoundFx.move()
-        }
-    }
-
-    private companion object {
-        val OWN = setOf(KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_Y, KeyEvent.KEYCODE_BUTTON_START)
-    }
-}
-
-private fun viewers(n: Int) = when {
-    n >= 1_000_000 -> "%.1f M".format(n / 1_000_000f)
-    n >= 10_000 -> "${n / 1000} K"
-    n >= 1000 -> "%.1f K".format(n / 1000f)
-    else -> "$n"
-}
-
 @Composable
-fun TwitchTab(nav: TwitchNav, accent: Color, onOpenUrl: (String) -> Unit, onWatch: (String) -> Unit) {
-    val ctx = LocalContext.current
-    LaunchedEffect(Unit) { Twitch.init(ctx) }
-    LaunchedEffect(Twitch.loggedIn) {
-        while (Twitch.loggedIn) {
-            if (PadHomeVisible.now && TwitchHost.watching == null) Twitch.load(ctx.applicationContext)
-            delay(60_000)
-        }
-    }
-    if (!Twitch.loggedIn) {
-        TwitchLogin(onOpenUrl)
-        return
-    }
-    val list = Twitch.streams
-    val sel = nav.sel.coerceIn(0, maxOf(0, list.size - 1))
-    Column(Modifier.fillMaxSize()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Jetzt live", "Live now"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.width(12.dp))
-            Text(
-                Twitch.user + if (Twitch.loadedOnce) "  ·  ${list.size}" else "",
-                color = Color.White.copy(alpha = 0.55f),
-                fontSize = 14.sp,
-                maxLines = 1,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                when {
-                    Live.on && nav.askLogout -> tr("Y  Stream wirklich beenden?", "Y  Really end the stream?")
-                    Live.on -> tr("Y  Eigenen Stream beenden", "Y  End your stream")
-                    nav.askLogout -> tr("Y  Wirklich abmelden?", "Y  Really sign out?")
-                    else -> tr("Y  Abmelden", "Y  Sign out")
-                },
-                color = if (nav.askLogout) WarnAmber else Color.White.copy(alpha = 0.5f),
-                fontSize = 13.sp,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable { nav.onKey(ctx, KeyEvent.KEYCODE_BUTTON_Y, onOpenUrl, onWatch) }
-                    .padding(8.dp),
-            )
-        }
-        Twitch.error?.let { Text(it, color = WarnAmber, fontSize = 13.sp) }
-        Spacer(Modifier.height(8.dp))
-        if (list.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(bottom = 60.dp), contentAlignment = Alignment.Center) {
-                Text(
-                    when {
-                        Twitch.loadedOnce -> tr("Gerade ist niemand live, dem du folgst.", "Nobody you follow is live right now.")
-                        Twitch.error != null -> tr("Start  Nochmal versuchen", "Start  Try again")
-                        else -> tr("Streams werden geladen …", "Loading streams …")
-                    },
-                    color = Color.White.copy(alpha = 0.65f),
-                    fontSize = 16.sp,
-                )
-            }
-            return@Column
-        }
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val cols = (maxWidth / 250.dp).toInt().coerceIn(1, 5)
-            TWITCH_COLS = cols
-            val state = rememberLazyGridState()
-            LaunchedEffect(sel) {
-                try {
-                    state.animateScrollToItem(maxOf(0, sel - cols))
-                } catch (_: Exception) {
-                }
-            }
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(cols),
-                state = state,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-                contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 80.dp),
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                itemsIndexed(list, key = { _, s -> s.login }) { i, s ->
-                    StreamCard(s, i == sel, accent) {
-                        nav.sel = i
-                        SoundFx.confirm()
-                        onWatch(s.login)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StreamCard(s: LiveStream, focused: Boolean, accent: Color, onClick: () -> Unit) {
-    val sc by animateFloatAsState(if (focused) 1.03f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "stream")
-    val shape = RoundedCornerShape(14.dp)
-    Column(
-        Modifier
-            .graphicsLayer {
-                scaleX = sc
-                scaleY = sc
-            }
-            .clickable(onClick = onClick),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .aspectRatio(16f / 9f)
-                .clip(shape)
-                .background(Color.White.copy(alpha = 0.08f))
-                .border(if (focused) 2.5.dp else 0.dp, if (focused) accent else Color.Transparent, shape),
-        ) {
-            Twitch.images[s.login]?.let {
-                Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            }
-            Text(
-                "LIVE",
-                color = Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(8.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(Color(0xFFE0263C))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-            )
-            Text(
-                viewers(s.viewers) + " " + tr("Zuschauer", "viewers"),
-                color = Color.White,
-                fontSize = 11.sp,
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(8.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(Color.Black.copy(alpha = 0.65f))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(s.name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(s.title, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(s.game, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-private fun TwitchLogin(onOpenUrl: (String) -> Unit) {
+internal fun TwitchLogin(onOpenUrl: (String) -> Unit) {
     val ctx = LocalContext.current
     val code = Twitch.code
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

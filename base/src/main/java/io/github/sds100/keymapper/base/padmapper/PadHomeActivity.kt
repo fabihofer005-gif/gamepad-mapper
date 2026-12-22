@@ -1664,6 +1664,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             removeAsk != null -> removeAsk = null
             picker -> picker = false
             tab == TAB_SETTINGS && settingsCat >= 0 -> closeSettingsFolder()
+            tab == TAB_NEWS && SubTabs.social == 1 && TWITCH_NAV.page != null -> TWITCH_NAV.back()
             else -> tab = TAB_GAMES
         }
     }
@@ -3237,7 +3238,7 @@ private fun HomeScreen(
     onStoreTileRect: (androidx.compose.ui.geometry.Rect) -> Unit,
     onEmuStore: (StoreEmu) -> Unit,
     onOpenUrl: (String) -> Unit,
-    onWatch: (String) -> Unit,
+    onWatch: (TwItem) -> Unit,
     newsRow: Int,
     newsSel: Int,
     onNewsItem: (Int, Int) -> Unit,
@@ -3419,7 +3420,7 @@ private fun HomeScreen(
                     TAB_NEWS -> if (SubTabs.social == 0) {
                         tr("A Öffnen   ▲▼ Reihe   B Zurück   L2/R2 Bereich", "A Open   ▲▼ Row   B Back   L2/R2 Section")
                     } else if (Twitch.loggedIn) {
-                        tr("A Ansehen   X Twitch-App   Start Aktualisieren   L2/R2 Bereich", "A Watch   X Twitch app   Start Refresh   L2/R2 Section")
+                        if (TWITCH_NAV.page != null) tr("A Ansehen   X Twitch-App   Y Suche   B Zurück", "A Watch   X Twitch app   Y Search   B Back") else tr("A Öffnen   X Twitch-App   Y Suche   Start Aktualisieren   L2/R2 Bereich", "A Open   X Twitch app   Y Search   Start Refresh   L2/R2 Section")
                     } else {
                         tr("A Verbinden   B Zurück   L2/R2 Bereich", "A Connect   B Back   L2/R2 Section")
                     }

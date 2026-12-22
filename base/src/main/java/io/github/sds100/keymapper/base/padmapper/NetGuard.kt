@@ -26,7 +26,7 @@ object NetGuard {
     private val IMAGE_HOSTS = listOf(
         "googleusercontent.com", "ytimg.com", "gamerantimages.com", "futurecdn.net",
         "mobilegaminghub.com", "toucharcade.com", "gamingonphone.com", "wp.com",
-        "static-cdn.jtvnw.net",
+        "static-cdn.jtvnw.net", "clips-media-assets.twitch.tv", "clips-media-assets2.twitch.tv",
     )
 
     /** Links, die per Tippen geöffnet werden dürfen. */
