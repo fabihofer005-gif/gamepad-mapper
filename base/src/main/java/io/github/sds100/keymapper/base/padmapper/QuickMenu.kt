@@ -33,9 +33,10 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, HOME }
+    private enum class Item { MAPPING, PROFILE, VOLUME, BRIGHT, HUD, SHOT, LIVE, MIC, HOME }
 
-    private val items = Item.values()
+    private val items = Item.values().filter { it != Item.MIC || Live.on }
+    private var askEnd = false
 
     /** Schnell wechseln: zuletzt gespielte Spiele (ohne das aktuelle) */
     private val recent: List<Pair<String, String>> = run {
@@ -138,6 +139,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
     /** Taste im Menü. true = verbraucht. */
     fun onKey(code: Int, down: Boolean, repeat: Int): Boolean {
         if (!down) return true
+        if (code != KeyEvent.KEYCODE_BUTTON_A && code != KeyEvent.KEYCODE_DPAD_CENTER && code != KeyEvent.KEYCODE_ENTER) askEnd = false
         when (code) {
             KeyEvent.KEYCODE_DPAD_UP -> {
                 sel = (sel - 1 + count) % count
@@ -182,7 +184,7 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 gm.setBrightness(steps[(i + d).coerceIn(0, steps.size - 1)])
                 SoundFx.move()
             }
-            Item.HUD -> activate(item)
+            Item.HUD, Item.MIC -> activate(item)
             else -> {}
         }
     }
@@ -202,6 +204,18 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 onClose()
                 gm.screenshot()
             }
+            Item.LIVE -> when {
+                !Live.on -> {
+                    onClose()
+                    gm.goLive()
+                }
+                askEnd -> {
+                    onClose()
+                    Live.stop()
+                }
+                else -> askEnd = true
+            }
+            Item.MIC -> Live.toggleMic()
             Item.HOME -> {
                 onClose()
                 gm.goHome()
@@ -238,6 +252,12 @@ class QuickMenu(private val gm: GamepadMode, private val onClose: () -> Unit) {
                 }
                 Item.HUD -> tr("Leistungs-Overlay", "Performance overlay") to if (gm.hudOn()) tr("An", "On") else tr("Aus", "Off")
                 Item.SHOT -> tr("Screenshot", "Screenshot") to "📷"
+                Item.LIVE -> when {
+                    !Live.on -> tr("Live auf Twitch gehen", "Go live on Twitch") to ""
+                    askEnd -> tr("Nochmal A: Stream beenden", "Press A again: end stream") to ""
+                    else -> tr("Stream beenden", "End stream") to "🔴"
+                }
+                Item.MIC -> tr("Mikrofon", "Microphone") to if (Live.micOn) tr("An", "On") else tr("Aus", "Off")
                 Item.HOME -> tr("Zurück zu PadMapper", "Back to PadMapper") to ""
             }
             val row = LinearLayout(ctx).apply {

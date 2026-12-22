@@ -102,6 +102,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
+    // PadMapper: Bildschirm zu Twitch streamen (Apache-2.0). 2.7.0 = letzte Version für Kotlin 2.2
+    implementation("com.github.pedroSG94.RootEncoder:library:2.7.0")
+
     // random stuff
     implementation(libs.google.android.material)
     implementation(libs.kotson)

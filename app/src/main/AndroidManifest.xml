@@ -12,6 +12,15 @@
 
 
 
+    <!-- PadMapper: Live-Stream zu Twitch (nur wenn man ihn selbst startet) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
     <!-- PadMapper: Berechtigungen aus Key Mapper, die PadMapper nie braucht, werden entfernt.
          Weniger Rechte = weniger, was missbraucht werden kann. -->
     <uses-permission
@@ -82,9 +91,6 @@
         tools:node="remove" />
     <uses-permission
         android:name="android.permission.BLUETOOTH_CONNECT"
-        tools:node="remove" />
-    <uses-permission
-        android:name="android.permission.ACCESS_NOTIFICATION_POLICY"
         tools:node="remove" />
     <uses-permission
         android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
@@ -224,6 +230,20 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="io.github.sds100.keymapper.base.padmapper.LiveActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name="io.github.sds100.keymapper.base.padmapper.LiveService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
 
         <service
             android:name=".system.accessibility.MyAccessibilityService"

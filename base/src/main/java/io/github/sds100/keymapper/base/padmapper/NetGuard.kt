@@ -78,7 +78,7 @@ object NetGuard {
     }
 
     /** Twitch-Anmeldung und -API: Status und Antwort (auch bei Fehlern); Token gehen nur an diese zwei Adressen. */
-    fun twitch(url: String, body: String? = null, auth: String? = null, clientId: String? = null): Pair<Int, String> {
+    fun twitch(url: String, body: String? = null, auth: String? = null, clientId: String? = null, patchJson: Boolean = false): Pair<Int, String> {
         require(url.startsWith("https://id.twitch.tv/oauth2/") || url.startsWith("https://api.twitch.tv/helix/")) { "Adresse nicht erlaubt" }
         val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IllegalArgumentException("kein https")
         try {
@@ -88,9 +88,9 @@ object NetGuard {
             if (auth != null) c.setRequestProperty("Authorization", auth)
             if (clientId != null) c.setRequestProperty("Client-Id", clientId)
             if (body != null) {
-                c.requestMethod = "POST"
+                c.requestMethod = if (patchJson) "PATCH" else "POST"
                 c.doOutput = true
-                c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+                c.setRequestProperty("Content-Type", if (patchJson) "application/json" else "application/x-www-form-urlencoded")
                 c.outputStream.use { it.write(body.toByteArray()) }
             }
             val s = c.responseCode

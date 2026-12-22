@@ -273,6 +273,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         handler.removeCallbacks(statusTick)
         closeQuickMenu()
         removeHud()
+        updateLive(false)
         removeBright()
         GameMode.release(ctx, wm)
         Trophies.overlay = null
@@ -937,7 +938,64 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
     }
 
+    private var livePill: TextView? = null
+
+    fun notice(text: String) {
+        if (started) showPill(text)
+    }
+
+    /** Startfenster für den Twitch-Stream über dem Spiel */
+    fun goLive() {
+        val pkg = currentPkg ?: return
+        releaseAll()
+        try {
+            ctx.startActivity(
+                Intent(ctx, LiveActivity::class.java).putExtra("pkg", pkg)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Immer sichtbar, solange gestreamt wird – auch außerhalb des Spiels */
+    private fun updateLive(show: Boolean) {
+        val w = wm ?: return
+        val cur = livePill
+        if (!show) {
+            livePill = null
+            if (cur != null) {
+                try {
+                    w.removeView(cur)
+                } catch (_: Exception) {
+                }
+            }
+            return
+        }
+        val v = cur ?: TextView(ctx).apply {
+            textSize = 11f
+            setTextColor(Color.WHITE)
+            setPadding(dp(10), dp(4), dp(10), dp(4))
+        }.also { nv ->
+            val lp = overlayLp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+            lp.gravity = Gravity.TOP or Gravity.START
+            lp.x = dp(44)
+            lp.y = dp(4)
+            try {
+                w.addView(nv, lp)
+            } catch (_: Exception) {
+                return
+            }
+            livePill = nv
+        }
+        v.background = GradientDrawable().apply {
+            cornerRadius = dp(10).toFloat()
+            setColor(if (Live.test) 0xCC555B66.toInt() else 0xCCD0213A.toInt())
+        }
+        v.text = Live.pill()
+    }
+
     private fun updateHud() {
+        updateLive(started && Live.on)
         updateBright()
         GameMode.update(ctx, wm, started && playingPkg() != null && screenOn) { overlayLp(1, 1) }
         val show = started && hudOn() && playingPkg() != null && screenOn

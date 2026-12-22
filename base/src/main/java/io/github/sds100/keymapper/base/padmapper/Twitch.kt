@@ -95,6 +95,10 @@ class LiveStream(
 object Twitch {
     private const val CLIENT_ID = "euota01ubahcku23mlyy4h6w1i48fu"
     private const val SCOPE = "user:read:follows"
+
+    /** Zusätzlich zum Streamen – wird erst angefragt, wenn man live gehen will */
+    private const val KEY_SCOPE = "channel:read:stream_key"
+    private const val SCOPE_STREAM = "$SCOPE $KEY_SCOPE channel:manage:broadcast"
     private const val ID = "https://id.twitch.tv/oauth2/"
     private const val VALIDATE_MS = 3_600_000L
 
@@ -102,6 +106,10 @@ object Twitch {
     private val tokenLock = Mutex()
 
     var loggedIn by mutableStateOf(false)
+        private set
+
+    /** Rechte zum Streamen vorhanden */
+    var canStream by mutableStateOf(false)
         private set
     var user by mutableStateOf("")
         private set
@@ -144,13 +152,14 @@ object Twitch {
             userId = o.optString("id")
             user = o.optString("u")
             loggedIn = refresh.isNotEmpty()
+            canStream = loggedIn && o.optBoolean("live")
         } catch (_: Exception) {
         }
     }
 
     private fun save(ctx: Context) {
         try {
-            file(ctx).writeText(JSONObject().put("a", access).put("r", refresh).put("id", userId).put("u", user).toString())
+            file(ctx).writeText(JSONObject().put("a", access).put("r", refresh).put("id", userId).put("u", user).put("live", canStream).toString())
         } catch (_: Exception) {
         }
     }
@@ -162,6 +171,7 @@ object Twitch {
         user = ""
         validatedAt = 0L
         loggedIn = false
+        canStream = false
         loadedOnce = false
         streams = emptyList()
         images.clear()
@@ -181,7 +191,7 @@ object Twitch {
 
     // ------------------------------------------------------------------ Anmeldung
 
-    fun login(ctx: Context, openUrl: (String) -> Unit) {
+    fun login(ctx: Context, stream: Boolean = false, openUrl: (String) -> Unit) {
         if (code != null) {
             codeUrl?.let(openUrl)
             return
@@ -189,9 +199,10 @@ object Twitch {
         if (loginJob?.isActive == true) return
         error = null
         val app = ctx.applicationContext
+        val scopes = if (stream) SCOPE_STREAM else SCOPE
         loginJob = scope.launch {
             try {
-                val (st, text) = post("device", "client_id" to CLIENT_ID, "scopes" to SCOPE)
+                val (st, text) = post("device", "client_id" to CLIENT_ID, "scopes" to scopes)
                 if (st != 200) {
                     error = tr("Twitch hat die Anmeldung abgelehnt ($st)", "Twitch rejected the sign-in ($st)")
                     return@launch
@@ -208,7 +219,7 @@ object Twitch {
                     val (s, t) = try {
                         post(
                             "token",
-                            "client_id" to CLIENT_ID, "scopes" to SCOPE, "device_code" to device,
+                            "client_id" to CLIENT_ID, "scopes" to scopes, "device_code" to device,
                             "grant_type" to "urn:ietf:params:oauth:grant-type:device_code",
                         )
                     } catch (e: java.io.IOException) {
@@ -218,6 +229,9 @@ object Twitch {
                         val r = JSONObject(t)
                         access = r.getString("access_token")
                         refresh = r.getString("refresh_token")
+                        val granted = r.optJSONArray("scope")
+                        canStream = granted != null && (0 until granted.length()).any { granted.optString(it) == KEY_SCOPE }
+                        userId = ""
                         save(app)
                         validatedAt = 0L
                         loggedIn = true
@@ -308,14 +322,71 @@ object Twitch {
         return false
     }
 
-    private suspend fun api(ctx: Context, url: String): String? {
+    private suspend fun api(ctx: Context, url: String, patch: String? = null): String? {
         repeat(2) { n ->
             val used = access
-            val (s, t) = withContext(Dispatchers.IO) { NetGuard.twitch(url, auth = "Bearer $used", clientId = CLIENT_ID) }
-            if (s == 200) return t
+            val (s, t) = withContext(Dispatchers.IO) { NetGuard.twitch(url, patch, "Bearer $used", CLIENT_ID, patchJson = patch != null) }
+            if (s == 200 || s == 204) return t
             if (s != 401 || n > 0 || !renew(ctx, used)) return null
         }
         return null
+    }
+
+    // ------------------------------------------------------------------ Selbst streamen
+
+    /** Stream-Schlüssel frisch von Twitch holen; wird nirgends gespeichert */
+    suspend fun streamKey(ctx: Context): String? {
+        error = null
+        val app = ctx.applicationContext
+        return try {
+            if (!validate(app)) return null
+            api(app, "https://api.twitch.tv/helix/streams/key?broadcaster_id=$userId")
+                ?.let { JSONObject(it).getJSONArray("data").getJSONObject(0).getString("stream_key") }
+                ?.takeIf { it.isNotEmpty() && it.all { c -> c.isLetterOrDigit() || c == '_' || c == '-' } }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            error = offline()
+            null
+        }
+    }
+
+    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
+
+    /** Titel und (wenn eindeutig gefunden) Kategorie des Kanals setzen */
+    suspend fun setChannel(ctx: Context, title: String, game: String): Boolean {
+        val app = ctx.applicationContext
+        return try {
+            val body = JSONObject().put("title", title.take(140))
+            if (game.isNotBlank()) {
+                val a = api(app, "https://api.twitch.tv/helix/search/categories?first=20&query=" + URLEncoder.encode(game, "UTF-8"))
+                    ?.let { JSONObject(it).optJSONArray("data") }
+                if (a != null) {
+                    (0 until a.length()).map { a.getJSONObject(it) }
+                        .firstOrNull { norm(it.optString("name")) == norm(game) }
+                        ?.let { body.put("game_id", it.optString("id")) }
+                }
+            }
+            api(app, "https://api.twitch.tv/helix/channels?broadcaster_id=$userId", body.toString()) != null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun ownViewers(ctx: Context, done: (Int) -> Unit) {
+        val app = ctx.applicationContext
+        scope.launch {
+            try {
+                if (!validate(app)) return@launch
+                val a = api(app, "https://api.twitch.tv/helix/streams?user_id=$userId")?.let { JSONObject(it).optJSONArray("data") }
+                a?.optJSONObject(0)?.let { done(it.optInt("viewer_count")) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Streams
@@ -565,7 +636,7 @@ class TwitchNav {
                 if (askLogout) {
                     askLogout = false
                     SoundFx.back()
-                    Twitch.logout(ctx)
+                    if (Live.on) Live.stop() else Twitch.logout(ctx)
                 } else {
                     askLogout = true
                     SoundFx.move()
@@ -643,7 +714,12 @@ fun TwitchTab(nav: TwitchNav, accent: Color, onOpenUrl: (String) -> Unit, onWatc
                 modifier = Modifier.weight(1f),
             )
             Text(
-                if (nav.askLogout) tr("Y  Wirklich abmelden?", "Y  Really sign out?") else tr("Y  Abmelden", "Y  Sign out"),
+                when {
+                    Live.on && nav.askLogout -> tr("Y  Stream wirklich beenden?", "Y  Really end the stream?")
+                    Live.on -> tr("Y  Eigenen Stream beenden", "Y  End your stream")
+                    nav.askLogout -> tr("Y  Wirklich abmelden?", "Y  Really sign out?")
+                    else -> tr("Y  Abmelden", "Y  Sign out")
+                },
                 color = if (nav.askLogout) WarnAmber else Color.White.copy(alpha = 0.5f),
                 fontSize = 13.sp,
                 modifier = Modifier

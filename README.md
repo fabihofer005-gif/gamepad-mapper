@@ -46,6 +46,7 @@ PadMapper turns your phone + controller (Razer Kishi, Backbone, GameSir, any Blu
 - Curated catalog of controller-friendly games by category (updated daily), trailers and game cards with screenshots
 - "What's new" from the Play Store for your games, gaming news and creator videos
 - Twitch: connect your account, see which streamers you follow are live and watch them (with chat) inside PadMapper
+- Go live: stream your game to your own Twitch channel from the quick menu (with an invisible test run)
 
 **Emulator library**
 - Point PadMapper at your ROM folder: games are sorted by console, get cover art and launch directly in the right emulator (RetroArch, DuckStation, PPSSPP, Dolphin, NetherSX2, melonDS, Azahar and more)
@@ -83,6 +84,8 @@ Found a bug or tested PadMapper on another device? Open an [issue](../../issues/
 ## Credits & license
 
 PadMapper is based on **[Key Mapper](https://github.com/keymapperorg/KeyMapper)** by sds100 and contributors, licensed under the GNU General Public License v3. PadMapper is licensed under GPL-3.0 as well – see [`LICENSE.md`](LICENSE.md).
+
+Streaming uses [RootEncoder](https://github.com/pedroSG94/RootEncoder) by pedroSG94 (Apache License 2.0).
 
 PadMapper was developed with a lot of help from AI (Claude by Anthropic).
 
