@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
+import androidx.compose.runtime.mutableStateOf
 import androidx.core.app.NotificationCompat
 import io.github.sds100.keymapper.base.R
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +23,20 @@ import java.util.Locale
 
 /** Einträge der Glocke: PadMapper-Update, eigene Meldungen, Updates installierter Spiele */
 object Bell {
+    /** Vom Nutzer entfernte Einträge. Eine neue Version hat eine neue Kennung und erscheint wieder. */
+    private val gone = mutableStateOf<Set<String>?>(null)
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("notify", Context.MODE_PRIVATE)
+
+    fun removed(ctx: Context): Set<String> =
+        gone.value ?: (prefs(ctx).getStringSet("gone", null)?.toSet() ?: emptySet()).also { gone.value = it }
+
+    fun remove(ctx: Context, ids: Collection<String>) {
+        val s = removed(ctx) + ids
+        gone.value = s
+        prefs(ctx).edit().putStringSet("gone", s).apply()
+    }
+
     private fun day(d: String): Long? = try {
         SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(d.take(10))?.time
     } catch (_: Exception) {
@@ -167,7 +182,7 @@ object Notify {
         // Alte Kennungen behalten, damit nichts doppelt kommt, wenn eine Quelle kurz fehlt
         prefs(ctx).edit().putStringSet("seen", ((seen ?: emptySet()) + all.map { it.id }).toList().takeLast(400).toSet()).apply()
         if (seen == null || PadHomeVisible.now) return
-        val fresh = all.filter { n -> n.id !in seen && done.none { n.id.startsWith(it) } }
+        val fresh = all.filter { n -> n.id !in seen && n.id !in Bell.removed(ctx) && done.none { n.id.startsWith(it) } }
         if (fresh.isNotEmpty()) show(ctx, fresh)
     }
 

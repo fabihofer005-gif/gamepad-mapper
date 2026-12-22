@@ -871,9 +871,12 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     var gmAwake by remember { mutableStateOf(GameMode.awake(ctx)) }
     var gmBright by remember { mutableIntStateOf(GameMode.brightness(ctx)) }
     val updData = GameUpdates.data.value
-    val news = remember(newsManual, games, updData, Lang.en, update) {
-        Bell.items(update, newsManual, games.map { it.pkg to it.label })
+    val bellGone = Bell.removed(ctx)
+    val news = remember(newsManual, games, updData, Lang.en, update, bellGone) {
+        Bell.items(update, newsManual, games.map { it.pkg to it.label }).filter { it.id !in bellGone }
     }
+    var bellSel by remember { mutableIntStateOf(0) }
+    var bellAsk by remember { mutableStateOf(false) }
     val accent = ui.accentColor()
 
     fun updateUi(n: UiPrefs) {
@@ -1683,8 +1686,21 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
     fun openNews() {
         SoundFx.confirm()
         newsOpen = true
+        bellSel = 0
+        bellAsk = false
         Notify.cancel(ctx)
         news.firstOrNull()?.let { updateUi(ui.copy(lastNews = it.id)) }
+    }
+
+    fun removeNews(ids: List<String>) {
+        SoundFx.back()
+        Haptics.tick()
+        val left = news.filter { it.id !in ids }
+        Bell.remove(ctx, ids)
+        bellAsk = false
+        bellSel = bellSel.coerceIn(0, maxOf(0, left.size - 1))
+        // Der nächste Eintrag rückt nach, ist aber nicht neu
+        updateUi(ui.copy(lastNews = left.firstOrNull()?.id ?: ""))
     }
 
     // Auf eine Benachrichtigung getippt: Glocke öffnen, sobald das Menü da ist
@@ -1865,19 +1881,39 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     return@onPreviewKeyEvent true
                 }
                 if (newsOpen) {
-                    val link = news.firstOrNull()?.link
-                    if (code == KeyEvent.KEYCODE_BUTTON_A && link != null) {
-                        SoundFx.confirm()
-                        newsOpen = false
-                        actions.openUrl(link)
-                        return@onPreviewKeyEvent true
+                    val cur = news.getOrNull(bellSel.coerceIn(0, maxOf(0, news.size - 1)))
+                    if (code != KeyEvent.KEYCODE_BUTTON_Y) bellAsk = false
+                    when (code) {
+                        KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> {
+                            val to = bellSel + if (code == KeyEvent.KEYCODE_DPAD_UP) -1 else 1
+                            if (to in news.indices) {
+                                bellSel = to
+                                SoundFx.move()
+                            } else {
+                                Haptics.bump()
+                            }
+                        }
+                        KeyEvent.KEYCODE_BUTTON_X -> cur?.let { removeNews(listOf(it.id)) }
+                        KeyEvent.KEYCODE_BUTTON_Y -> if (news.isNotEmpty()) {
+                            if (bellAsk) {
+                                removeNews(news.map { it.id })
+                            } else {
+                                bellAsk = true
+                                SoundFx.move()
+                            }
+                        }
+                        KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> cur?.link?.let {
+                            SoundFx.confirm()
+                            newsOpen = false
+                            actions.openUrl(it)
+                        }
+                        KeyEvent.KEYCODE_BUTTON_B, KeyEvent.KEYCODE_BUTTON_SELECT -> {
+                            SoundFx.back()
+                            newsOpen = false
+                        }
+                        else -> return@onPreviewKeyEvent false
                     }
-                    if (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_BUTTON_SELECT) {
-                        SoundFx.back()
-                        newsOpen = false
-                        return@onPreviewKeyEvent true
-                    }
-                    return@onPreviewKeyEvent false
+                    return@onPreviewKeyEvent true
                 }
                 if (tourOpen || picker || removeAsk != null || nameEdit || optFor != null || newCollectionFor != null) return@onPreviewKeyEvent false
                 if (topFocus >= 0) {
@@ -2455,7 +2491,11 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             PopIn {
                 NewsPanel(
                     news,
-                    accent,
+                    sel = bellSel,
+                    askAll = bellAsk,
+                    onRemove = { removeNews(listOf(it)) },
+                    onRemoveAll = { if (bellAsk) removeNews(news.map { it.id }) else bellAsk = true },
+                    accent = accent,
                     onLink = { url ->
                         SoundFx.confirm()
                         newsOpen = false
@@ -4716,7 +4756,16 @@ private fun SettingRowView(r: SRow, selected: Boolean, divider: Boolean, accent:
 // ----------------------- News -----------------------
 
 @Composable
-private fun NewsPanel(items: List<NewsItem>, accent: Color, onLink: (String) -> Unit, onClose: () -> Unit) {
+private fun NewsPanel(
+    items: List<NewsItem>,
+    sel: Int,
+    askAll: Boolean,
+    onRemove: (String) -> Unit,
+    onRemoveAll: () -> Unit,
+    accent: Color,
+    onLink: (String) -> Unit,
+    onClose: () -> Unit,
+) {
     Box(
         Modifier
             .fillMaxSize()
@@ -4736,32 +4785,61 @@ private fun NewsPanel(items: List<NewsItem>, accent: Color, onLink: (String) -> 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Notifications, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
-                Text(tr("Neuigkeiten", "News"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+                Text(tr("Neuigkeiten", "News"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                if (items.isNotEmpty()) {
+                    Text(
+                        if (askAll) tr("Wirklich alle?", "Really all?") else tr("Alle entfernen", "Remove all"),
+                        color = if (askAll) WarnAmber else Color.White.copy(alpha = 0.6f),
+                        fontSize = 13.sp,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onRemoveAll).padding(8.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(14.dp))
             if (items.isEmpty()) {
                 Text(tr("Noch keine Neuigkeiten.", "No news yet."), color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp)
             }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                itemsIndexed(items) { _, n ->
+            val st = rememberLazyListState()
+            LaunchedEffect(sel) {
+                try {
+                    st.animateScrollToItem(max(0, sel - 1))
+                } catch (_: Exception) {
+                }
+            }
+            LazyColumn(state = st, verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.weight(1f, fill = false)) {
+                itemsIndexed(items, key = { _, n -> n.id }) { i, n ->
                     val link = n.link
-                    Column(
-                        if (link != null) {
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(accent.copy(alpha = 0.18f))
-                                .clickable { onLink(link) }
-                                .padding(12.dp)
-                        } else {
-                            Modifier
-                        },
+                    Row(
+                        Modifier
+                            .animateItem()
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color.White.copy(alpha = if (i == sel) 0.14f else 0.05f))
+                            .border(1.5.dp, if (i == sel) Color.White.copy(alpha = 0.7f) else Color.Transparent, RoundedCornerShape(14.dp))
+                            .clickable(enabled = link != null) { link?.let(onLink) }
+                            .padding(start = 14.dp, top = 12.dp, bottom = 12.dp),
                     ) {
-                        Text(n.date, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp)
-                        Text(n.title(), color = if (link != null) accent else Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                        Text(n.text(), color = Color.White.copy(alpha = 0.75f), fontSize = 14.sp)
+                        Column(Modifier.weight(1f)) {
+                            Text(n.date, color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp)
+                            Text(n.title(), color = if (link != null) accent else Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                            Text(n.text(), color = Color.White.copy(alpha = 0.75f), fontSize = 14.sp)
+                        }
+                        Text(
+                            "✕",
+                            color = Color.White.copy(alpha = 0.6f),
+                            fontSize = 16.sp,
+                            modifier = Modifier.clip(CircleShape).clickable { onRemove(n.id) }.padding(horizontal = 14.dp, vertical = 8.dp),
+                        )
                     }
                 }
+            }
+            if (items.isNotEmpty()) {
+                Text(
+                    tr("A Öffnen   X Entfernen   Y Alle entfernen   B Schließen", "A Open   X Remove   Y Remove all   B Close"),
+                    color = Color.White.copy(alpha = 0.45f),
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(top = 12.dp),
+                )
             }
         }
     }
