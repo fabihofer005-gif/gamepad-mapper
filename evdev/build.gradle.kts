@@ -82,7 +82,7 @@ dependencies {
 // The list of event names needs to be parsed from the input.h file in the NDK.
 // input.h can be found in the Android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/darwin-x86_64/sysroot/usr/include/linux/input.h
 // folder on macOS.
-val generateLibEvDevEventNames by tasks.registering(Exec::class) {
+val generateLibEvDevEventNames = if (skipNative) null else tasks.register("generateLibEvDevEventNames", Exec::class) {
     group = "build"
     description = "Generates event names header from input.h"
 
@@ -122,14 +122,14 @@ val generateLibEvDevEventNames by tasks.registering(Exec::class) {
 
 if (!skipNative) {
     tasks.named("preBuild") {
-        dependsOn(generateLibEvDevEventNames)
+        dependsOn(generateLibEvDevEventNames!!)
     }
 }
 
 // Ensure event names are generated before cargo build runs
 if (!skipNative) afterEvaluate {
     tasks.matching { it.name.contains("cargoBuild") }.configureEach {
-        dependsOn(generateLibEvDevEventNames)
+        dependsOn(generateLibEvDevEventNames!!)
     }
 }
 
@@ -137,8 +137,7 @@ if (!skipNative) afterEvaluate {
 //
 // Run cargo build when the files change.
 // See https://github.com/mozilla/rust-android-gradle/issues/166
-tasks.whenTaskAdded {
-    if (skipNative) return@whenTaskAdded
+if (!skipNative) tasks.whenTaskAdded {
     if (name == "mergeDebugJniLibFolders" || name == "mergeReleaseJniLibFolders") {
         outputs.upToDateWhen { false }
 

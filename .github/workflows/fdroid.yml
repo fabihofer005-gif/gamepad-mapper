@@ -31,7 +31,7 @@ jobs:
           $AAPT2 dump badging "$APK" > /tmp/b.txt; grep -E "^package|application-label:|sdkVersion|targetSdk" /tmp/b.txt
           $AAPT2 dump permissions "$APK" | grep -o "name='[^']*'" | sort
           grep -q "name='io.github.fabihofer005_gif.paddeck' versionCode='1000'" /tmp/b.txt
-          ! grep -E "REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT" /tmp/b.txt
+          if grep -E "REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT" /tmp/b.txt; then echo "::error::Updater-Rechte noch drin"; exit 1; fi
           ls "$(dirname "$APK")"; unzip -l "$APK" | grep "\.so" || echo "keine nativen Bibliotheken"
           cp "$APK" PadDeck-fdroid.apk
       - uses: actions/upload-artifact@v4
