@@ -1,7 +1,6 @@
 package io.github.sds100.keymapper.base.padmapper
 
 import android.app.Activity
-import android.content.ComponentName
 import android.os.Build
 import android.content.pm.PackageInstaller
 import android.app.AppOpsManager
@@ -144,6 +143,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.SportsSoccer
@@ -285,7 +285,7 @@ class PadHomeActivity : ComponentActivity() {
                     trailer = trailerHost,
                     twitch = twitchHost,
                     play = { pkg -> launchGame(pkg) },
-                    openAccessibility = { openAccessibilityDirect() },
+                    openAccessibility = { Consent.openAccessibility(this) },
                     openAppInfo = { openAppInfo() },
                     openKeyboards = { openSettings(Settings.ACTION_INPUT_METHOD_SETTINGS) },
                     openStore = { url -> openStore(url) },
@@ -471,23 +471,6 @@ class PadHomeActivity : ComponentActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
         }
-    }
-
-    /** Ab Android 13 direkt die Seite mit dem PadDeck-Schalter öffnen, sonst die Liste */
-    private fun openAccessibilityDirect() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            try {
-                val cn = ComponentName(packageName, "io.github.sds100.keymapper.system.accessibility.MyAccessibilityService")
-                startActivity(
-                    Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
-                        .putExtra(Intent.EXTRA_COMPONENT_NAME, cn.flattenToString())
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
-                return
-            } catch (_: Exception) {
-            }
-        }
-        openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS)
     }
 
     private fun openAppInfo() {
@@ -1722,9 +1705,15 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
             ),
             SRow(
                 RowKind.ACTION,
+                tr("Datenschutz", "Privacy policy"),
+                Icons.Rounded.PrivacyTip,
+                onA = { Edition.openPrivacy(ctx) },
+            ),
+            SRow(
+                RowKind.ACTION,
                 tr("Was ist neu?", "What's new?"),
                 Icons.Rounded.NewReleases,
-                onA = { Panels.open(WhatsNewPanel(WhatsNew.all())) },
+                onA = { Panels.open(WhatsNewPanel(WhatsNew.all(ctx))) },
             ),
         )
     }

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_accessibility_description">PadDeck uses this service to turn the buttons and sticks of your controller into touches in games, to notice which game is open, and to take a screenshot when you ask for one. It doesn\'t read the content of other apps, and everything stays on your device.</string>
+</resources>

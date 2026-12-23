@@ -1,0 +1,51 @@
+# Baut die Datei für Google Play (AAB) und prüft sie. Veröffentlicht nichts.
+name: Play-Version bauen
+on:
+  push:
+    branches: [playstore]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Vorbereiten
+        env:
+          PM_KEY_PASS: ${{ secrets.PM_KEY_PASS }}
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/paddeck.jks.enc -out app/paddeck.jks -pass env:PM_KEY_PASS
+          chmod +x gradlew
+          for i in 1 2 3 4 5; do ./gradlew help --no-daemon -q -PskipNative=true > /dev/null && break; sleep 45; done
+      - name: Bauen
+        env:
+          PM_KEY_PASS: ${{ secrets.PM_KEY_PASS }}
+        run: ./gradlew :app:assemblePlay :app:bundlePlay -PskipNative=true --no-daemon --stacktrace
+      - name: Prüfen
+        run: |
+          APK=$(find app/build/outputs/apk/play -name '*.apk' | head -1); AAB=$(find app/build/outputs/bundle -name '*.aab' | head -1); ls -la "$APK" "$AAB"
+          AAPT2=$(ls -d $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          $AAPT2 dump badging "$APK" > /tmp/b.txt; grep -E "^package|application-label:|dkVersion" /tmp/b.txt
+          echo "RECHTE"; $AAPT2 dump permissions "$APK" | grep -o "name='[^']*'" | sort -u
+          grep -q "name='at.osirislabs.paddeck' versionCode='1000'" /tmp/b.txt
+          if grep -E "REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT|QUERY_ALL_PACKAGES|MANAGE_EXTERNAL" /tmp/b.txt; then echo "::error::Verbotene Rechte noch drin"; exit 1; fi
+          $AAPT2 dump xmltree --file AndroidManifest.xml "$APK" > /tmp/m.txt
+          if grep -E "DualTouch|UpdateReceiver" /tmp/m.txt; then echo "::error::Touch+Stick oder Updater noch drin"; exit 1; fi
+          grep -c ConsentActivity /tmp/m.txt
+          unzip -l "$APK" | grep "\.so" || echo "keine nativen Bibliotheken"
+          $(ls -d $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1) verify --print-certs "$APK" | head -3
+          cp "$APK" PadDeck-Play-Test.apk; cp "$AAB" PadDeck-Play.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play
+          path: |
+            PadDeck-Play-Test.apk
+            PadDeck-Play.aab

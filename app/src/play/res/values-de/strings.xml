@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_accessibility_description">PadDeck nutzt diesen Dienst, um Tasten und Sticks deines Controllers in Berührungen in Spielen umzuwandeln, das offene Spiel zu erkennen und auf Wunsch ein Bildschirmfoto zu machen. Inhalte anderer Apps werden nicht gelesen, alles bleibt auf deinem Gerät.</string>
+</resources>

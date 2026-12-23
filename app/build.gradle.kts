@@ -63,6 +63,13 @@ android {
             isShrinkResources = false
         }
 
+        // Google Play: like release, but signed with our upload key. Google signs the final app.
+        create("play") {
+            initWith(getByName("release"))
+            matchingFallbacks.add("release")
+            signingConfig = signingConfigs.getByName("paddeck")
+        }
+
         debug {
             // PadDeck: keine Entwickler-Hintertür (kein Auslesen der App-Daten per USB/ADB)
             isDebuggable = false
@@ -149,6 +156,9 @@ android {
         getByName("release") {
             res.srcDirs("src/debug/res")
         }
+        getByName("play") {
+            res.srcDirs("src/debug/res", "src/play/res")
+        }
         getByName("androidTest") {
             assets.srcDirs(files("$projectDir/schemas"))
             resources.srcDirs("src/test/resources")
@@ -176,6 +186,19 @@ androidComponents {
         variant.outputs.forEach {
             it.versionCode.set(v.getProperty("FDROID_VERSION_CODE").toInt())
             it.versionName.set(v.getProperty("FDROID_VERSION_NAME"))
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("play")) { variant ->
+        val v = Properties().apply {
+            project.file("version.properties").inputStream().use { load(it) }
+        }
+        variant.applicationId.set("at.osirislabs.paddeck")
+        variant.outputs.forEach {
+            it.versionCode.set(v.getProperty("PLAY_VERSION_CODE").toInt())
+            it.versionName.set(v.getProperty("PLAY_VERSION_NAME"))
         }
     }
 }

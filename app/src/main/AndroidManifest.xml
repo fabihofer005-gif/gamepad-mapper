@@ -219,6 +219,14 @@
             tools:node="remove" />
 
         <!-- PadDeck: eigener Startbildschirm im Konsolen-Stil -->
+        <!-- PadDeck: Zustimmung vor dem Einschalten der Bedienungshilfe -->
+        <activity
+            android:name="io.github.sds100.keymapper.base.padmapper.ConsentActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <activity
             android:name="io.github.sds100.keymapper.base.padmapper.PadHomeActivity"
             android:exported="true"

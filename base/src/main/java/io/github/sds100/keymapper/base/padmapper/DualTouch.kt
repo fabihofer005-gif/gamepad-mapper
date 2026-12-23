@@ -56,7 +56,7 @@ object DualTouch {
     val supported get() = Build.VERSION.SDK_INT >= 34
 
     /** Pro Spiel, Standard: aus (Spiel-Optionen in PadDeck) */
-    fun enabled(ctx: Context, pkg: String) = supported && GameLibrary.dualTouch(ctx, pkg)
+    fun enabled(ctx: Context, pkg: String) = supported && !Edition.play(ctx) && GameLibrary.dualTouch(ctx, pkg)
 
     /** Androids Freigabe-Fenster ist offen: Der Controller gehört so lange Android, nicht dem Mapper */
     var asking = false

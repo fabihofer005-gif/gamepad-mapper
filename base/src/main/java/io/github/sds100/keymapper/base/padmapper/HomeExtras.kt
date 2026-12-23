@@ -354,7 +354,7 @@ fun GameOptions(
                 onChanged()
             },
         )
-        if (DualTouch.supported) {
+        if (DualTouch.supported && !Edition.play(ctx)) {
             val dual = GameLibrary.dualTouch(ctx, pkg)
             add(
                 Opt(

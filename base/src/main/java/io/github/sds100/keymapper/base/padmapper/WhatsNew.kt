@@ -62,12 +62,13 @@ object WhatsNew {
     fun pending(ctx: Context): List<Note> {
         val newest = NOTES.maxOf { it.level }
         val seen = prefs(ctx).getInt("whatsnew", if (Tour.done(ctx)) 0 else newest)
-        return NOTES.filter { it.level > seen }.sortedByDescending { it.level }
+        return all(ctx).filter { it.level > seen }.sortedByDescending { it.level }
     }
 
     fun markSeen(ctx: Context) = prefs(ctx).edit().putInt("whatsnew", NOTES.maxOf { it.level }).apply()
 
-    fun all() = NOTES.sortedByDescending { it.level }
+    /** In der Play-Version ohne Einträge zu Dingen, die es dort nicht gibt (Testversionen, Touch + Controller) */
+    fun all(ctx: Context) = NOTES.filter { !Edition.play(ctx) || (it.level != 12 && it.level != 14) }.sortedByDescending { it.level }
 }
 
 class WhatsNewPanel(private val notes: List<WhatsNew.Note>) : Panel() {
