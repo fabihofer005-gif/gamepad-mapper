@@ -95,7 +95,7 @@ object BugReport {
 
     private fun android() = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
 
-    private fun version(ctx: Context) = UpdateCheck.currentNumber(ctx).let { if (it > 0) "km-$it" else "?" }
+    private fun version(ctx: Context) = UpdateCheck.currentNumber(ctx).let { if (it > 0) "km-$it" else UpdateCheck.versionName(ctx) }
 
     /** Zeile mit den Gerätedaten, so wie sie mitgeschickt werden */
     fun info(ctx: Context) = "${device()} · ${android()} · PadDeck ${version(ctx)} · ${controller()}"

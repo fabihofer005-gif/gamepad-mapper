@@ -1650,24 +1650,32 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                     subtitle = if (u != null) {
                         tr("KM-${u.number} ist da – zum Installieren öffnen", "KM-${u.number} is out – open to install")
                     } else {
-                        (if (cur > 0) "KM-$cur" else "?") + tr(" · aktuell", " · up to date")
+                        if (!UpdateCheck.selfUpdate(ctx)) UpdateCheck.versionName(ctx) else (if (cur > 0) "KM-$cur" else "?") + tr(" · aktuell", " · up to date")
                     },
                     ok = u == null,
                     onA = { u?.let { n -> Panels.open(UpdatePanel(n, ctx) { actions.openUrl(it) }) } },
                 )
             },
-            SRow(
-                RowKind.SWITCH,
-                tr("Testversionen", "Test versions"),
-                Icons.Rounded.BugReport,
-                subtitle = tr("Neues zuerst ausprobieren, kann Fehler haben. Aus = nur stabile Versionen.", "Try new things first, may have bugs. Off = stable versions only."),
-                checked = testBuilds,
-                onA = {
-                    testBuilds = !testBuilds
-                    UpdateCheck.setTestChannel(ctx, testBuilds)
-                    scope.launch { UpdateCheck.check(ctx) }
-                },
-            ),
+            *(
+                if (UpdateCheck.selfUpdate(ctx)) {
+                    arrayOf(
+                        SRow(
+                            RowKind.SWITCH,
+                            tr("Testversionen", "Test versions"),
+                            Icons.Rounded.BugReport,
+                            subtitle = tr("Neues zuerst ausprobieren, kann Fehler haben. Aus = nur stabile Versionen.", "Try new things first, may have bugs. Off = stable versions only."),
+                            checked = testBuilds,
+                            onA = {
+                                testBuilds = !testBuilds
+                                UpdateCheck.setTestChannel(ctx, testBuilds)
+                                scope.launch { UpdateCheck.check(ctx) }
+                            },
+                        ),
+                    )
+                } else {
+                    emptyArray<SRow>()
+                }
+                ),
             SRow(
                 RowKind.SWITCH,
                 tr("Benachrichtigung bei Updates und News", "Notify about updates and news"),

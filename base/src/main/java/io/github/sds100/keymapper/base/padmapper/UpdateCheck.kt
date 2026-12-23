@@ -24,6 +24,15 @@ object UpdateCheck {
     private var lastCheck = 0L
     private var running = false
 
+    /** Nur die Version von GitHub aktualisiert sich selbst. Aus einem Store (F-Droid) macht das der Store. */
+    fun selfUpdate(ctx: Context) = ctx.packageName == "at.osirislabs.padmapper.km"
+
+    fun versionName(ctx: Context): String = try {
+        ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "?"
+    } catch (_: Exception) {
+        "?"
+    }
+
     /** Nummer dieser Version (aus "4.7.2-paddeck.53", früher "-padmapper.53"), 0 wenn unbekannt */
     fun currentNumber(ctx: Context): Int = try {
         val name = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
@@ -68,6 +77,7 @@ object UpdateCheck {
     }
 
     suspend fun check(ctx: Context) = withContext(Dispatchers.IO) {
+        if (!selfUpdate(ctx)) return@withContext
         val now = System.currentTimeMillis()
         if (running || now - lastCheck < 10 * 60 * 1000L) return@withContext
         running = true

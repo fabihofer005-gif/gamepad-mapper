@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.jlleitschuh.gradle.ktlint)
 }
 
+// PadDeck never starts the system bridge, and :app leaves its libraries out of the APK.
+// -PskipNative=true skips compiling them (no NDK needed), e.g. for F-Droid.
+val skipNative = providers.gradleProperty("skipNative").orNull == "true"
+
 android {
     namespace = "io.github.sds100.keymapper.sysbridge"
     compileSdk = libs.versions.compile.sdk.get().toInt()
@@ -47,10 +51,12 @@ android {
         }
     }
 
-    externalNativeBuild {
-        cmake {
-            path("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
+    if (!skipNative) {
+        externalNativeBuild {
+            cmake {
+                path("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
+            }
         }
     }
 

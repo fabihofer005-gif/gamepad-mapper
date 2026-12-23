@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.mozilla.rust.android)
 }
 
+// See sysbridge/build.gradle.kts: the library is not part of the PadDeck APK, so it can be skipped (no Rust or NDK needed).
+val skipNative = providers.gradleProperty("skipNative").orNull == "true"
+
 android {
     namespace = "io.github.sds100.keymapper.evdev"
     compileSdk = libs.versions.compile.sdk.get().toInt()
@@ -117,12 +120,14 @@ val generateLibEvDevEventNames by tasks.registering(Exec::class) {
 // instead of C++ Binder layer. The Kotlin side still uses IEvdevCallback AIDL,
 // but that's handled by Android's standard AIDL processing.
 
-tasks.named("preBuild") {
-    dependsOn(generateLibEvDevEventNames)
+if (!skipNative) {
+    tasks.named("preBuild") {
+        dependsOn(generateLibEvDevEventNames)
+    }
 }
 
 // Ensure event names are generated before cargo build runs
-afterEvaluate {
+if (!skipNative) afterEvaluate {
     tasks.matching { it.name.contains("cargoBuild") }.configureEach {
         dependsOn(generateLibEvDevEventNames)
     }
@@ -133,6 +138,7 @@ afterEvaluate {
 // Run cargo build when the files change.
 // See https://github.com/mozilla/rust-android-gradle/issues/166
 tasks.whenTaskAdded {
+    if (skipNative) return@whenTaskAdded
     if (name == "mergeDebugJniLibFolders" || name == "mergeReleaseJniLibFolders") {
         outputs.upToDateWhen { false }
 

@@ -1,0 +1,40 @@
+# Baut die F-Droid-Version so wie F-Droid: ohne NDK, ohne Rust, ohne Schlüssel. Veröffentlicht nichts.
+name: F-Droid-Version prüfen
+on:
+  push:
+    branches: [fdroid]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Bauen ohne NDK und Rust
+        run: |
+          sudo rm -rf "$ANDROID_HOME/ndk" "$ANDROID_HOME/ndk-bundle" ~/.cargo ~/.rustup
+          unset ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          for i in 1 2 3; do ./gradlew help --no-daemon -q -PskipNative=true > /dev/null && break; sleep 30; done
+          ./gradlew :app:assembleRelease -PskipNative=true --no-daemon --stacktrace
+      - name: Prüfen
+        run: |
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1); ls -la "$APK"
+          AAPT2=$(ls -d $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          $AAPT2 dump badging "$APK" > /tmp/b.txt; grep -E "^package|application-label:|sdkVersion|targetSdk" /tmp/b.txt
+          $AAPT2 dump permissions "$APK" | grep -o "name='[^']*'" | sort
+          grep -q "name='io.github.fabihofer005_gif.paddeck' versionCode='1000'" /tmp/b.txt
+          ! grep -E "REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT" /tmp/b.txt
+          ls "$(dirname "$APK")"; unzip -l "$APK" | grep "\.so" || echo "keine nativen Bibliotheken"
+          cp "$APK" PadDeck-fdroid.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fdroid-apk
+          path: PadDeck-fdroid.apk

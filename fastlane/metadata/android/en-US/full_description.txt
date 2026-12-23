@@ -1,55 +1,31 @@
-Make custom macros on your keyboard or gamepad, make on-screen buttons in any app, and unlock new functionality from your volume buttons!
+PadDeck turns your phone and controller into a handheld console. It maps your buttons and sticks to the touch controls of games that don't support controllers, and adds a launcher you can use entirely with the controller.
 
-Key Mapper supports a huge variety of buttons and keys*:
+<b>Touch mapping</b>
 
-- ALL your phone buttons (volume AND side key)
-- Game controllers (D-pad, ABXY, and most others)
-- Keyboards
-- Headsets and headphones
-- Fingerprint sensor
+* Buttons, triggers and both sticks, without root, a PC or Shizuku
+* Sensitivity, dead zone and curves per game, several profiles per game
+* Button combos and a mouse mode for menus
+* Quick menu in the game: mapping editor, volume, brightness, performance overlay, screenshots
 
-Not enough keys? Design your own on-screen button layouts and remap those just like real keys!
+<b>Launcher</b>
 
+* Everything works with the controller or by touch
+* Playtime, trophies, themes and battery use per game
+* Controller keyboard with offline word suggestions (English and German)
+* Emulator library: sorts your own ROMs by console and starts them in the right emulator. No games or BIOS files included.
 
-What shortcuts can I make?
---------------------------
+<b>Optional</b>
 
-With over 100 individual actions, the sky is the limit.
-Build complex macros with screen taps and gestures, keyboard inputs, open apps, control media, and even send intents directly to other apps.
+* Music control, watching Twitch in a small window, streaming your own game to Twitch
 
+<b>Permissions</b>
 
-How much control do I have?
----------------------------
+* The accessibility service creates the touches, reads the controller and notices which game is open. PadDeck does not read the content of other apps' screens.
+* The experimental option "Touch and controller together" uses Android's screen capture. It is off by default, asks first, and nothing is recorded or saved.
+* No ads, analytics or tracking.
 
-TRIGGERS: You decide how to trigger a key map. Long press, double press, press as many times as you like! Combine keys on different devices, and even include your on-screen buttons.
+<b>Good to know</b>
 
-ACTIONS: Design specific macros for what you want to do. Combine over 100 actions, and choose the delay between each one. Set repeating actions to automate and speed up slow tasks.
-
-CONSTRAINTS: You choose when key maps should run and when they shouldn't. Only need it in one specific app? Or when media is playing? On your lockscreen? Constrain your key maps for maximum control.
-
-* Most devices are already supported, with new devices being added over time. Let us know if it's not working for you and we can prioritize your device.
-
-Not currently supported:
- - Mouse buttons
- - Joysticks and triggers (LT,RT) on gamepads
-
-
-Security and accessibility services
----------------------------
-
-This app includes our Key Mapper Accessibility service that uses the Android Accessibility API to detect the app in focus and adapt key presses to user-defined key maps. It is also used to draw assistive Floating Button overlays on top of other apps.
-
-By accepting to run the accessibility service, the app will monitor key strokes while you're using your device. It will also emulate swipes and pinches if you are using those actions in the app.
-
-It will NOT collect any user data or connect to the internet to send any data anywhere.
-
-Our accessibility service is only triggered by the user when pressing a physical key on their device. It can be turned off any time by the user in the system accessibility settings.
-
-Come say hi in our Discord community!
-keymapper.app/discord
-
-See the code for yourself! (Open source)
-github.com/keymapperorg/KeyMapper
-
-Read the documentation:
-keymapper.app
+* PadDeck is in beta and has so far only been tested on a Samsung Galaxy Fold with a Razer Kishi V3.
+* Some online games don't allow touch mapping. Check the rules of your game and use PadDeck at your own risk.
+* Based on Key Mapper by sds100 and contributors (GPL-3.0). Developed with a lot of help from AI (Claude by Anthropic).

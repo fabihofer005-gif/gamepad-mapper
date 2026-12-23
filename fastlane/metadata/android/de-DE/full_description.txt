@@ -1,0 +1,31 @@
+PadDeck macht aus Handy und Controller eine Handheld-Konsole. Es legt Tasten und Sticks auf die Touch-Steuerung von Spielen, die keine Controller unterstützen, und bringt eine Oberfläche mit, die komplett mit dem Controller bedienbar ist.
+
+<b>Belegung</b>
+
+* Tasten, Trigger und beide Sticks, ohne Root, PC oder Shizuku
+* Empfindlichkeit, Deadzone und Kurven pro Spiel, mehrere Profile pro Spiel
+* Tastenkombis und ein Mausmodus für Menüs
+* Schnellmenü im Spiel: Belegung, Lautstärke, Helligkeit, Leistungsanzeige, Screenshots
+
+<b>Oberfläche</b>
+
+* Alles geht mit dem Controller oder per Touch
+* Spielzeit, Trophäen, Themes und Akkuverbrauch pro Spiel
+* Controller-Tastatur mit Wortvorschlägen ohne Internet (Deutsch und Englisch)
+* Emulator-Bibliothek: sortiert deine eigenen ROMs nach Konsole und startet sie im passenden Emulator. Spiele oder BIOS-Dateien sind nicht dabei.
+
+<b>Freiwillig</b>
+
+* Musiksteuerung, Twitch in einem kleinen Fenster schauen, das eigene Spiel auf Twitch streamen
+
+<b>Rechte</b>
+
+* Die Bedienungshilfe erzeugt die Berührungen, liest den Controller und erkennt, welches Spiel offen ist. PadDeck liest keine Bildschirminhalte anderer Apps.
+* Die experimentelle Option „Touch und Controller gleichzeitig“ nutzt Androids Bildschirmaufnahme. Sie ist zuerst aus, fragt vorher, und nichts wird gespeichert.
+* Keine Werbung, keine Analyse, kein Tracking.
+
+<b>Gut zu wissen</b>
+
+* PadDeck ist eine Beta und bisher nur auf einem Samsung Galaxy Fold mit Razer Kishi V3 getestet.
+* Manche Online-Spiele erlauben Touch-Mapping nicht. Prüfe die Regeln deines Spiels, Nutzung auf eigenes Risiko.
+* Basiert auf Key Mapper von sds100 und weiteren (GPL-3.0). Mit viel Hilfe von KI entwickelt (Claude von Anthropic).

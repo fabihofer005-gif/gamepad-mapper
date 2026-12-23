@@ -57,14 +57,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-            )
-            signingConfig = signingConfigs.getByName("release")
-            versionNameSuffix = "-foss"
+            // F-Droid version: unsigned (F-Droid signs it), without the in-app updater (see src/release/AndroidManifest.xml).
+            // Its application ID and version are set in androidComponents below.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
 
         debug {
@@ -149,6 +145,10 @@ android {
     }
 
     sourceSets {
+        // Same name and icons as the version on GitHub
+        getByName("release") {
+            res.srcDirs("src/debug/res")
+        }
         getByName("androidTest") {
             assets.srcDirs(files("$projectDir/schemas"))
             resources.srcDirs("src/test/resources")
@@ -162,6 +162,20 @@ android {
         outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
             output.outputFileName = "keymapper-$versionName.apk"
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val v = Properties().apply {
+            project.file("version.properties").inputStream().use { load(it) }
+        }
+        // Own ID, because F-Droid signs with another key: both versions can be installed side by side
+        variant.applicationId.set("io.github.fabihofer005_gif.paddeck")
+        variant.outputs.forEach {
+            it.versionCode.set(v.getProperty("FDROID_VERSION_CODE").toInt())
+            it.versionName.set(v.getProperty("FDROID_VERSION_NAME"))
         }
     }
 }
