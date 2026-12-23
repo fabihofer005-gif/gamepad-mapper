@@ -358,7 +358,7 @@ fun GameOptions(
             val dual = GameLibrary.dualTouch(ctx, pkg)
             add(
                 Opt(
-                    tr("Touch und Controller gleichzeitig (Test)", "Touch and controller together (test)"),
+                    tr("Touch und Controller gleichzeitig (experimentell)", "Touch and controller together (experimental)"),
                     dual,
                     tr(
                         "Braucht eine Belegung. Android fragt einmal nach dem Entsperren, ob PadDeck den Bildschirm sehen darf. Gespeichert wird nichts.",
