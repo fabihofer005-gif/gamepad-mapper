@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23 06:39",
+ "updated": "2026-12-23 18:29",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -75,9 +75,9 @@
    ]
   },
   "com.football.soccer.league": {
-   "v": "0.2.22",
-   "date": "2026-12-22",
-   "text": "Einige Fehler wurden behoben.\nOptimierte Schwierigkeit der Matches",
+   "v": "0.2.26",
+   "date": "2026-12-23",
+   "text": "Einige Fehler behoben\nOptimierte Match-KI",
    "yt": "5uv1zNbOhHg",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYfg20BRf30TeqkXKPYdRrxu0iJFTdpd6WvB7mRBVX-GUKc09bbgqxlGdFwrSTyfc0iT4sfVWLFC4PqrwAhxwodH2JRlw",
    "sum": "Stelle dein Fußball-Traumteam zusammen!",
@@ -417,9 +417,9 @@
    ]
   },
   "com.dynoracer.game": {
-   "v": "1.0.17",
-   "date": "2026-12-22",
-   "text": "New: the gallery – a photo session on a car lift in 6 locations, save or share your photos – and your collection in a multi-storey car park. Burnouts: brake and gas together in the free ride and the test drive. Creator tournaments: a win counts for its class and the prize follows your form. Fixes.",
+   "v": "1.0.19",
+   "date": "2026-12-23",
+   "text": "New: the game in Traditional Chinese, Romanian, Hungarian, Bulgarian, Malay, Ukrainian and Russian. New, stronger parts for weaker engines in 86 cars. The strongest engines have their full power. A new rival level: Legend. One career, always with your furthest progress. Better burnout smoke. Fixes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecpha5qfXHC9pxnlJA5CIm4k0leRfpctEIM7v6EY_y8wPZ-OLSOdKK_vADhRSLOG9VOU4GCsVg2g7e4ThMmwIeux7vx6MCqwM",
    "sum": "Auto-Tuning- und Rennspiel mit realistischer Physik und Sounds. Modif dein Traumauto!",
@@ -489,9 +489,9 @@
    ]
   },
   "dev.savassi.hoopscareer": {
-   "v": "1.9.6",
-   "date": "2026-12-21",
-   "text": "BallSZN 1.9.6:\n- Leichtere Lobs: PASS halten\n- Schlankeres Scoreboard auf den Plaza-Courts\n- Saison-Pass zeigt nach jedem Online-Spiel den Fortschritt, Gratis-Belohnung auf Stufe 1\n- Sag GUTES SPIEL! nach Online-Spielen\n- Schnellerer Start ins Online-Spiel\n- Time deinen Sprung zum Blocken\n- Karriere-Schwierigkeit im Pausemenü\n- Fixes\n- Die Karriere bleibt offline",
+   "v": "1.9.7",
+   "date": "2026-12-23",
+   "text": "BallSZN 1.9.7:\n- DER SHOP ist neu: jeder Look an deinem Spieler, zieh zum Drehen\n- Turniere in jeder Region: Live-Spiele und Ergebnisse\n- Neuer Endbildschirm online, auf dem sich dein Saison-Pass füllt\n- Klarere Menüs: START, EINSTELLUNGEN, Karriere, GM-MODUS und ONLINE\n- GM-MODUS: Trade-Anrufe zeigen DU GIBST und DU BEKOMMST\n- Weniger Hitze und Akkuverbrauch, flüssiger bei 120 FPS\n- Online: ruhigerer Ball am Ring\n- Weniger Abstürze auf Android\n- Die Karriere bleibt offline",
    "yt": "cuwhhAK0-dc",
    "hero": "https://play-lh.googleusercontent.com/SaBWiWr_zqYK9ofZlbZqFt9rQY910-bvr-V-LKB31wNzQkAi1EsGDwgTRYD_EKFfyJGJxW4jG5ftFuKQcq2L5iY",
    "sum": "Basketball Spiel ohne Internet: Karriere von der Highschool zur Liga, GM-Modus.",
@@ -652,7 +652,7 @@
   },
   "com.hoverla.survival": {
    "v": "0.4.23",
-   "date": "2026-12-19",
+   "date": "2026-12-22",
    "text": "• Lags und Ruckler bei Basen mit vielen Beton- oder gebauten Wänden (30+ Segmente) behoben, besonders auf schwächeren Geräten",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
@@ -1083,7 +1083,7 @@
    ]
   },
   "com.edkongames.mobs": {
-   "v": "10.20",
+   "v": "10.21",
    "date": "2026-12-21",
    "text": "Bug fixes and optimization",
    "yt": "",
@@ -1533,9 +1533,9 @@
    ]
   },
   "com.blitzteam.battleprime": {
-   "v": "14.2.1",
-   "date": "2026-11-13",
-   "text": "- WALLTER — Neuer Held schließt sich dem Kampf an.\n- Neue Karte.\n- Balance- und Gameplay-Verbesserungen.\n- Neue epische und legendäre Skins für Helden und Waffen.\n- Verschiedene Fehlerbehebungen und Optimierungen.",
+   "v": "14.3",
+   "date": "2026-12-17",
+   "text": "- Neue epische und legendäre Skins für Helden und Waffen.\n- In-Game-Events mit wertvollen Preisen.\n- Balance- und Gameplay-Verbesserungen.\n- Verschiedene Bugfixes und Optimierungen.",
    "yt": "VGKGQOrUJz0",
    "hero": "https://play-lh.googleusercontent.com/afWPIgKxwkR-DnF53u4cR87MBoN9KZRTY0H0AxW-7MKfO4jZugII_3oTBymND_OGrZGPlgQqtmDcD1hNnQPn",
    "sum": "Schießspiele: Waffen, Pistolen und PVP-Ballerspiele militär. Action, FPS Shooter",
@@ -1551,9 +1551,9 @@
    ]
   },
   "nice.ricochet": {
-   "v": "2.5.1",
-   "date": "2026-12-15",
-   "text": "Das Winterfest ist vom 14. Dezember bis 4. Januar zurück: Die Winterfest-Box kehrt mit dem neuen epischen Outfit Festtagswache und dem Waffen-Skin Festtagssalve für Dread in den Laden zurück, dazu die Winterfest-Prüfung mit festlichen Belohnungen.\n\nBots setzen die Fähigkeiten ihrer Helden jetzt geschickter ein und wählen ihre Ziele besser.\n\nAußerdem stecken langjährige Spieler nicht mehr in einem abgeschlossenen Neulingpass fest.\n\nDanke, dass ihr Ricochet Squad spielt!",
+   "v": "2.6.0",
+   "date": "2026-12-22",
+   "text": "Jeder Held hat jetzt einen eigenen Fertigkeitenbaum! Verteile Talentpunkte, schalte beide Vorteile derselben Fähigkeit frei und bringe deine Helden auf Stufe 20. Ihre Stufen und alle gefundenen Vorteile bleiben erhalten.\n\nSpiele mit dem Controller und belege die Tasten in den Einstellungen neu.\n\nWir haben einen Fehler behoben, durch den Leo im Surfer-Outfit unsichtbar werden konnte.\n\nDanke, dass ihr Ricochet Squad spielt!",
    "yt": "LQpnXdyHrSY",
    "hero": "https://play-lh.googleusercontent.com/vY-8_2dtqYi-4HlvPAri73FU6v0Y1DJBm0QtIDgx3GAlGML9OJg71OdV7ZmUI0AY3wPrgLrkV4PTkTlx1MHN",
    "sum": "Ricochet Squad - Mehrspieler-3v3-PvP-Ballerspiel mit zerstörbaren Karten",
@@ -1623,11 +1623,11 @@
    ]
   },
   "com.bubblesquid.extractionzero": {
-   "v": "Varies with device",
-   "date": "",
-   "text": "",
+   "v": "3.0.3",
+   "date": "2026-12-23",
+   "text": "Neues App-Symbol! Dazu frische Spieldateien für einen schnellen Start nach der Installation.",
    "yt": "kCwnMj04Hvc",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphbJ-FBakaJ53xn-eA_aBfPBYHHxIOxa037CeyswrKsPTxSud-atTbyfLrpbH8sDYHZ4p1w2--Bmd1rDyhBqcNLutK1GPQ",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZd_6zhyB23SxHzSfQhSBAMUl-lsUT35tc3tNAElNGATz08JysRsIeVxcRCiS9Zv_Ec52ldr_7gfPo293E1MOdjN6cwRP4H",
    "sum": "Extraction-Shooter: plündern, Roboter-Bosse besiegen, rechtzeitig entkommen!",
    "dev": "Bubble Squid Studio",
    "inst": "1.000+",
@@ -1643,7 +1643,7 @@
   "com.arohed.ironexfil": {
    "v": "Varies with device",
    "date": "",
-   "text": "IronExfil 1.0.2 — Stability Update & Holiday Gift:\n- Happy Holidays! Claim 20 free Uranium Chips right in Base (or enter bonus code HOLIDAY26 in Supply Codes, valid through Jan 15, 2027).\n- Major Android graphics stability fixes: resolved Adreno/WebGL crashes, improved memory handling on pause and low-RAM devices, and added automatic crash-safe graphics fallback.\n- Faster cold-start loading and smoother app switching with reduced freezes.",
+   "text": "IronExfil 1.0.2: Fix Update & Thank-You Gift\n- Thank you for playing! After your first raid, claim 10 Uranium Chips and $2,000,000 on the Deploy screen.\n- Holiday gift: 20 free Uranium Chips, or use code HOLIDAY26. Both gifts end Jan 15, 2027.\n- Fixed permanent chip upgrades that did not arrive after purchase.\n- Fixed raids that stayed paused in Slow-Mo, hidden daily contracts, and double taps that could buy twice.\n- Clearer raid buttons and many small fixes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYxbK8WybbDyqziTytXFShxHtQYs84t-ahHOPhgzBr9Pr74_X5aHKaBCQhscw5tseRAhhJz7GYJVBl9uHwdDNxQZVi4T5o",
    "sum": "Reinfahren, Chaos stiften, Beute schnappen, lebend wieder raus. Panzer-Extraktionsangriffe.",
@@ -1839,8 +1839,8 @@
    ]
   },
   "com.indiecode.aos": {
-   "v": "1.6.024",
-   "date": "2026-12-22",
+   "v": "1.6.025",
+   "date": "2026-12-23",
    "text": "Spieloptimierung",
    "yt": "orwor7yyfD4",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
@@ -1965,9 +1965,9 @@
    ]
   },
   "com.WalkTalk.FlightMaster": {
-   "v": "1.17.1",
+   "v": "1.18.0",
    "date": "2026-12-21",
-   "text": "- Fehlerbehebungen: Einige Fehler wurden behoben, damit deine Flüge noch reibungsloser laufen! 🐛✈️",
+   "text": "- Weihnachten übernimmt das Spiel! Festliche App-Icons und Startbildschirme, fallender Schnee, eine verschneite Umgebung, Weihnachtsbäume und ein festlicher Flugzeug-Skin sorgen für Weihnachtsstimmung! 🎄❄️\n- Distanzanzeige: Wir testen einen neuen Look für den Distanzzähler. Weniger Schweben, mehr Fliegen! ✈️\n- Magie hinter den Kulissen: Wir haben Fehler behoben und die Performance verbessert, damit alles noch flüssiger läuft! 🚀",
    "yt": "ZyEb3My3GyI",
    "hero": "https://play-lh.googleusercontent.com/80eKIQi5GJB99mlIzjh7U-Xz2vdtD6mRO_7MzxqWWVfqp8m6OF2FvPuqIkDf7qKsblZWRT61KKu4Gr98e5Biemo",
    "sum": "Schleudere dein Flugzeug in die Luft, rüste es auf und erobere den Himmel!",
@@ -2001,8 +2001,8 @@
    ]
   },
   "com.rush.xtreme.sports": {
-   "v": "1.6.5",
-   "date": "2026-12-14",
+   "v": "1.8.0",
+   "date": "2026-12-23",
    "text": "-Bug fixes",
    "yt": "u_50YPtQK0Q",
    "hero": "https://play-lh.googleusercontent.com/bJhLVaxH0l3cVaAa94-S4FShAf_yG1XMWpv1-B91ywflMiMJ1XP6_bYdjKeG8wz0EkcXLmVZc5-LMdv_FU7d0w",
@@ -2217,9 +2217,9 @@
    ]
   },
   "com.xten.ufl": {
-   "v": "17.1.0",
-   "date": "2026-12-12",
-   "text": "Kader und Spielerporträts sind jetzt auf dem Stand der Sommertransfers 2026. Im neuen Halbzeitmenü können Sie Spieler auswechseln oder die Taktik ändern. Weniger Unterbrechungen bei Vertragsabschlüssen, beim Laden von Partien auf Android und beim Öffnen von Lobbys. Spielerwerte fallen auf dem Platz stärker ins Gewicht.",
+   "v": "17.2.0",
+   "date": "2026-12-22",
+   "text": "Im neuen Koop-Modus steuern Sie mit einem Freund ein Team in einer 11-gegen-11-Partie gegen eine KI-Mannschaft. Die Winterkollektion bringt neue Karten wie Raphinha und Quaresma sowie neue Lootboxen, im Öffnungsvideo fällt Schnee. Die Kamera ruckelt beim Dribbeln nicht mehr. Ab dem 25. Dezember gewinnen Sie mit 13 Lucky-Spin-Drehungen alle 13 Belohnungen.",
    "yt": "0d5k4PhMBp0",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYLOeAtkZzKOwSxobGkGxjqYZHmSbxmpulN6zz4Ai8elhP1p-REr3W2Juz2-noBRz4m7Mkk6UF1IBic9FtrjuccXTzhf2I",
    "sum": "Realistische Fußball. Spiele wie FC & baue dein Fussball Team.",
@@ -2307,9 +2307,9 @@
    ]
   },
   "com.miniclip.footballstrike": {
-   "v": "1.64.0",
+   "v": "1.65.1",
    "date": "2026-12-18",
-   "text": "\"Ein neues Update ist da! ⚽\n\n🃏 Wild Cards: Nutze diese Items, um beliebige Bälle derselben Qualität zu verbessern! Jetzt im Shop erhältlich, weitere Möglichkeiten zum Erhalten folgen in Kürze. (Diese Funktion wird schrittweise eingeführt und ist möglicherweise noch nicht für alle Spieler verfügbar.)\n\n🛠️ Bugfixes & Performance-Optimierungen: Wir haben Fehler behoben und die Performance optimiert, damit das Spielgeschehen flüssig bleibt.\"",
+   "text": "Ein brandneues Update ist da – die Winter Champions Season startet!\n\n🏆 Google Play Games-Belohnungen: Schalte Belohnungen frei und sichere sie dir, indem du spielst und Herausforderungen meisterst.\n\n📊 Google Play Games-Statistiken: Verfolge deine Spielstatistiken direkt in deinem Google Play Games-Profil und vergleiche dich mit anderen Spielern.\n\nDamit endet das Jahr bei Football Strike. Vielen Dank fürs Mitspielen und seid gespannt auf die nächste Herausforderung auf dem Platz!",
    "yt": "wwFdsyNEvSw",
    "hero": "https://play-lh.googleusercontent.com/6MUflOpriDh7QxYElr29Zw2EZey1pzHP1cdz190iCYapzhHnu_besZglDFgERiXY_Mwik1tSvMAk8qdNb-vkHg",
    "sum": "Ultraschnelle Freistoß-Action für mehrere Spieler: das ist Football Strike!",
@@ -2397,7 +2397,7 @@
    ]
   },
   "com.gamebasics.osm": {
-   "v": "4.5.0.1",
+   "v": "4.5.1.0",
    "date": "2026-12-22",
    "text": "Ein schönes neues Update, in dem wir ein paar Fehler behoben haben, die unsere Manager aufgespürt haben. Vielen Dank an alle!\n\nManage wie ein Champion und genieße es!",
    "yt": "CfLUwAnsTsM",
@@ -2595,8 +2595,8 @@
    ]
   },
   "com.cg.tennis": {
-   "v": "1.8.12",
-   "date": "2026-11-13",
+   "v": "1.8.13",
+   "date": "2026-12-23",
    "text": "Fixed some crash bugs of the game. Thanks.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/8cYvOOlwXoglLeQeaTnV8WHOJX026yLbQjp5xZZbwiXolTdVvXGwsrSESUpEG4Nmh0vcYSmbeMA8zkbxD7yiMw",
@@ -2668,7 +2668,7 @@
   },
   "com.miniclip.minitennis": {
    "v": "1.9.0",
-   "date": "2026-09-09",
+   "date": "2026-12-17",
    "text": "Fehlerbehebungen und Verbesserungen der Stabilität",
    "yt": "45Rg4g2JKUk",
    "hero": "https://play-lh.googleusercontent.com/7Bv0fyNiAVyNHIb6FffzDr1XNtd5kcQqtrS3hR1f16uxBqDzLj-gehuwNnIiyVHErWpBg-O8PiYyCa2JVTmI4g",
@@ -3261,8 +3261,8 @@
    ]
   },
   "com.Redeev.Oniro": {
-   "v": "1.6.5",
-   "date": "2026-12-21",
+   "v": "1.6.6",
+   "date": "2026-12-23",
    "text": "- Versunkene Stadt Aureal: Portale können nach dem Töten von Dschinns erscheinen.\n- Neuer Verzauberer verbessert Sekundärwerte der Ausrüstung.\n- Edelsteinsockel für Handschuhe, Stiefel und Gürtel.\n- Edelsteinstufen: Himmlisch und Göttlich.\n- Chance auf legendäre Gegenstände um 250% erhöht.\n- Klassen, Fertigkeiten und Seteffekte angepasst.\n- Gamepad-Steuerung überarbeitet, größeres Sichtfeld, abschaltbare Fertigkeitsindikatoren und Aufladungszähler.\n- Viele Fehler behoben.",
    "yt": "9xaMNz5D25w",
    "hero": "https://play-lh.googleusercontent.com/8e43MGnA_Oni896VswCN1FnambB1OJWGtMRcgKkL_CvmGPL3R64oSgAo-vWvLtUldfM8aMgiuYTqDFUdCDiWxg",
@@ -3369,9 +3369,9 @@
    ]
   },
   "com.Jaems.ProjectCreationRPG": {
-   "v": "2.60280",
-   "date": "2026-11-10",
-   "text": "Reduced monster and boss HP scaling in Mythic II–IV towers, Slime Dungeons, and the Demon Realm to ease combat difficulty.",
+   "v": "2.61001",
+   "date": "2026-12-22",
+   "text": "Christmas event · Dec 23, 2026–Jan 15, 2027 (KST)\nCollect Golden Snowflakes from Santa to upgrade the new artifact.\n\nUpdates\nWhile online, you can unlock and reroll Potential. Some equipment now drops with Potential.\nBoss HP increased by 10% and attack by 15%. Adjusted Mythic II–IV combat.\nBuying Auto Potion Use from Today’s Deals opens its settings.\n\nFixes\nFixed a save warning that could block new players after waiting on the title screen.\nFixed a loading issue at startup.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/LTNvHpmyvvWxA1jXlIMrT4FSCQEH_mkfccJFaRXShg0K3QWPea5zOIU_UHg1JmNwXgPU8sXNY5xyrLyYLVhI",
    "sum": "Hack-and-Slash-RPG. Erklimme Türme, sammle Ausrüstung, verbessere deine Schwerter und schmiede Macht.",
@@ -3477,9 +3477,9 @@
    ]
   },
   "com.moonton.mobilehero": {
-   "v": "1.1.720",
-   "date": "2026-12-16",
-   "text": "1. Sie folgt dem langen Schatten des Purpurroten Mondes und begibt sich ins Getümmel, wobei sie ihre Sense hinter sich herzieht – die neue Epische Heldin Abendrote Asta feiert ihr Debüt!\n2. Das Weihnachtsevent Weihnachtswunderland ist da! Weihnachtsgabe, Weihnachtspaket und weitere Events laufen ebenfalls. Mach mit und hab Spaß!",
+   "v": "1.1.722",
+   "date": "2026-12-23",
+   "text": "Neun Jahre lang lebte sie in einem Traum und glaubte, das Schilffeld sei die ganze Welt. Dann zeigte ihr ein Besucher aus weiter Ferne die echten Sterne jenseits ihres Traums – wird sie sich dieses Mal dafür entscheiden, aufzuwachen? Der neue Legendäre Hybridheld (Astral + Chaos) Traumbann-Nephthys ist eingetroffen!",
    "yt": "zLxZnxPaSho",
    "hero": "https://play-lh.googleusercontent.com/mZT8DHuN7XurX5RpF_a3jwLP3WU8TEWICOTl50OybxDVjYM2PD_UelV0Y-5OHpSbqTmrk5dI3iMR_bKIZArl",
    "sum": "30 Millionen Spieler！Google—Bestes Casual des Jahres！",
@@ -3621,9 +3621,9 @@
    ]
   },
   "com.bandainamcoent.tensuramrkww": {
-   "v": "5.0.40",
-   "date": "2026-12-17",
-   "text": "ver5.0.40\nFixed a few bugs.",
+   "v": "5.0.41",
+   "date": "2026-12-23",
+   "text": "ver5.0.41\nFixed a few bugs.",
    "yt": "p3qi1t_EvDw",
    "hero": "https://play-lh.googleusercontent.com/nQ9su_67zNKeIXsKuE0ANZtIHJcxpWy7lbCHSzDRcnzsNQ6HJUp4akZ44AofN-gQfXn_lO_K4ZzyrD9xsh1tFQ",
    "sum": "beinhaltet zufällige Gegenstandskäufe Reinkarnation als Schleim",
@@ -4108,7 +4108,7 @@
   },
   "com.eyesthegame.eyes": {
    "v": "8.5.1",
-   "date": "2026-12-19",
+   "date": "2026-12-23",
    "text": "„Alptraum“ ist dir zu leicht? Willkommen in der Hölle.\n- „Hölle“ ist der neue höchste Schwierigkeitsgrad in Eyes. Wer eine Augenrune benutzt, ruft das Monster herbei. Manche Gänge sind versperrt und die Warnung „LAUF!“ bleibt aus.\n- Verschiedene Fehlerbehebungen und Verbesserungen.\nViel Glück. Du wirst es brauchen.",
    "yt": "-ltP5gATpY8",
    "hero": "https://play-lh.googleusercontent.com/u28B7jwNX91ZwFIq4m6DOskvQObj5vXwMbEGZE_1Ws2_n65-tanqhmYR-IYpZxKP24raA85hxIFXF3BBKdTX_7c",
@@ -4216,7 +4216,7 @@
   },
   "com.innplaylabs.animalkingdomraid": {
    "v": "17.6.0",
-   "date": "2026-12-04",
+   "date": "2026-12-23",
    "text": "Neu\n\n- Wir halten alles in Topform! Dieses Update bringt Fehlerbehebungen und Leistungsverbesserungen für ein stabileres Spiel. Viel Spaß bei deinem nächsten Insel-Abenteuer!\n\nFolge uns:\nhttps://www.facebook.com/AnimalsandCoins\nhttps://www.instagram.com/animalsandcoins",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/7mlBZTFWZlaZo8k6q6aJtWb1DS4XZgRTNF0RNsr1y9lAfUF_V06errTfTvRMiXhucXun6q9yRTDd8CedkCqV7A",
@@ -4539,9 +4539,9 @@
    ]
   },
   "com.darkcurry.darksteel": {
-   "v": "1.26",
+   "v": "1.27.1",
    "date": "2026-12-22",
-   "text": "Neu in 1.26\n- Bots zur Arena hinzugefügt\n- NPC-Kämpfe verbessert\n- Separate Vibrationseinstellungen\n- Inaktive Charaktere entfernt\n- Fehlerbehebungen und Verbesserungen",
+   "text": "Mythische Ausrüstung, Arenaprämien und Crimson Christmas\n\n- Mythisch schmieden oder Runisch aufwerten. Sechste Temperstufe.\n- Crimson Christmas ist zurück: Schneearenen und eine Lebkuchenwaffe pro Klasse.\n- Legende III, II und I. Blutstränen in Wochen- und Saisonrangliste, auch rückwirkend.\n- Arena-Shop: mythische Waffen, Kritischer Orb, Roter Stahl und Große Orbs.\n- Fürs ganze Konto: Gesichtsbemalung und Oberkörpertätowierung.\n- Bessere Spezialangriffe, Umhänge – und mehr, als hier reinpasst!",
    "yt": "v3JES250VNM",
    "hero": "https://play-lh.googleusercontent.com/JW2HW1rOPIL3kTfO5Ot0lNfbIq8hNrrf3AUN4UYub57nsQBgs6X3TfdoFo_eW4GeE1B0O5UjM-PMWygdeyetZQ",
    "sum": "Action fight: Knight, Samurai, Gladiator kampfen im sword medieval ritterspiele",
@@ -4701,9 +4701,9 @@
    ]
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.60",
-   "date": "2026-12-19",
-   "text": "- Neue Level hinzugefügt, darunter weihnachtliche Level.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
+   "v": "1.61",
+   "date": "2026-12-23",
+   "text": "- Zwei neue Sprachen hinzugefügt: Italienisch und traditionelles Chinesisch.\n- Neue Sprachauswahl, klarere Hinweise und bessere Übersetzungen.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY6viBEqMKcHpctGW5bsOZ__LkYvCfgv1mQ_N5X0XKJGGQPOpWPdLsUDRp_Vkw7yA8A3chsJ0G0MFV8WYkBovTxv080hjw",
    "sum": "Betritt Übernatürliche Geschichte, ein gruseliges Horror-Puzzle",
@@ -4989,8 +4989,8 @@
    ]
   },
   "com.hsyecheng.blockworldcraft": {
-   "v": "1.5.10",
-   "date": "2026-11-12",
+   "v": "1.5.11",
+   "date": "2026-12-23",
    "text": "Bug fixes and performance improvements.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Om5WfYbe0LYDoS0DfkBF3XWrhMs5PdkXGwy1sndEfWvhFKpCgHTOUQRjf0wN4yxtl_nRGdOzEH0NGYCrn94bRg",
@@ -5583,9 +5583,9 @@
    ]
   },
   "com.master.hotelmaster": {
-   "v": "1.40.0",
-   "date": "2026-12-11",
-   "text": "Die weihnachtliche Schneemannjagd ist da!\n• Schmilz Schneemänner mit der Heißluftpistole und sammle Lutscher\n• Tausche Lutscher gegen Tickets und dreh am Glücksrad\n• Gewinne Ressourcen, Gästeschlüssel und Zuckerstangen\n• Hol dir mit Zuckerstangen Weihnachtsmann-, Pinguin- und Panda-Skins im Shop\n• Heuere einen Helfer an, der die Schneemänner für dich schmilzt",
+   "v": "1.40.1",
+   "date": "2026-12-23",
+   "text": "Weihnachten ist da!\n• Schmilz Schneemänner und sammle Lutscher\n• Setze Lutscher am Glücksrad ein\n• Erhalte Ressourcen, Gästeschlüssel und Zuckerstangen\n• Gib Zuckerstangen im Shop für festliche Skins aus\n• Heuere einen Helfer an, der die Schneemänner für dich schmilzt\n• Fehler beim automatischen Öffnen von Gästekarten-Packs behoben",
    "yt": "6rcVjMYFwg8",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphb8d06ruaMrFXnz2OvRkWVnIp1GTupUNpO7U6zzyWPKig7FnP0GBlBcxHaazgjpxheOvLNHF2gKHlB1ciI2MMYvzf2cTE4",
    "sum": "Bau dir ein Gastgewerbe-Imperium auf und widme dich dem Geschäft mit Hingabe!",
@@ -5637,7 +5637,7 @@
    ]
   },
   "games.vaveda.militaryoverturn": {
-   "v": "1.31.1",
+   "v": "1.31.2",
    "date": "2026-12-17",
    "text": "⚔️ Clan Wars, New Event\n🎨 Visual Upgrades – Enjoy stunning new visuals and effects\n🆕 New Levels – Push your limits and conquer them all\n\n💬 Keep sending your feedback — let’s make this adventure even more legendary together!",
    "yt": "U7Kxv3N-lao",
@@ -5763,7 +5763,7 @@
    ]
   },
   "com.topwar.gp": {
-   "v": "Varies with device",
+   "v": "1.690.0",
    "date": "2026-12-16",
    "text": "Update Ankündigung\n1. Andere Behebungen und Optimierungen",
    "yt": "",
@@ -5836,8 +5836,8 @@
   },
   "com.fun.lastwar.gp": {
    "v": "Varies with device",
-   "date": "2026-12-15",
-   "text": "Fehlerbehebungen:\nDie Beschreibung von MURPHYs Fähigkeit [Stellung halten] wurde korrigiert. Sie stellt nun klar, dass die Fähigkeit auf deine vordere Reihe einschließlich Overlord wirkt. Der tatsächliche Effekt bleibt unverändert.",
+   "date": "2026-12-22",
+   "text": "Optimierungen:\n[Allianzzug] Neue Regeln zur Rückgabe von Handelsverträgen: Ab dem 25.12.2026 (Serverzeit) erhalten Kommandanten, die einen Handelsvertrag verschenkt haben, aber nicht in den Zug einsteigen konnten, ihren Vertrag per Post zurück, sobald die Fahrgäste feststehen. Handelsverträge, die der Zugleiter bereits erhalten hat, werden ihm nicht wieder abgezogen.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/6UOotz5KV_PYhWsTxaQ9A6BGUrACCAvK1akx-KywMc2-wfMC-klt7EJtzHr0JhFr_fuU5T2peLRR59o47Oe8rg",
    "sum": "Schließe dich Last War an – Zombies und schnelle Gefechte warten auf dich!",
@@ -5997,9 +5997,9 @@
    ]
   },
   "com.studio27.MelonPlayground": {
-   "v": "40.3",
-   "date": "2026-12-17",
-   "text": "Update 40.3 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n71 bugs fixed",
+   "v": "40.4",
+   "date": "2026-12-23",
+   "text": "Update 40.4 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n102 bugs fixed",
    "yt": "GTZEbDUzcnI",
    "hero": "https://play-lh.googleusercontent.com/dKauIsgUpa8KZ094j_M4a0Eqr23DmhdFdr3HvMr5kFcFuSVC00ixH49XBfaZlXxkiHrb5DL0JZ8x69YnlO1edA",
    "sum": "Ein einfaches Sandbox-Spiel, bei dem Sie Ihre eigenen Szenarien erstellen.",
@@ -6123,9 +6123,9 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.24.12102",
-   "date": "2026-12-17",
-   "text": "🐎 Wildpferde: Aufsitzen und die Welt erkunden\n🏚️ PvE-Raidbasen mit Bots, Fallen und Beute\n💀 Todesbildschirm: Killer, Waffe, Todesort und verlorene Items\n🧩 HUD-Anpassung mit neuen Funktionen überarbeitet\n👋 Emote-Rad: Winken, Klatschen und mehr; Auswahl unter SKINS\n⛰️ DeathMatch Village verbessert, mehr zu entdecken\n⚡ Strommodus überarbeitet: Kabel einfacher und schneller verlegen",
+   "v": "1.25.12137",
+   "date": "2026-12-23",
+   "text": "🚙 Neuer Fahrzeug-Tab im SKINS-Menü\n📲 Web-Hub-Login per QR-Code mit dem Spielhandy\n🔔 Benachrichtigung nach Ressourcen-Download im Hintergrund\n⚔️ Clan-Kampf-Banner zeigt den Grund des Ausscheidens",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
    "sum": "Bauen und Überleben: Erkunden Mehrspieler Spiel und Auf Einer Insel Überleben",
@@ -6141,9 +6141,9 @@
    ]
   },
   "com.vizorapps.klondike": {
-   "v": "Varies with device",
+   "v": "2.155.1",
    "date": "2026-12-22",
-   "text": "Fest-Update in Klondike!\nRENNSTRECKE\n- Die Aufregung des Wettbewerbs, dröhnende Motoren und ganz viel Wissenschaft ... Hilf Sir Chaney beim Organisieren des perfekten Rennens!\nPOSTTOUR\n- Wohin führt ein sehr wichtiger Brief Kate und Stiller Schatten?\nWUNDERBÜRO\n- Jessie und Mike suchen den verschwundenen Weihnachtsmann!\nDORF DER MEISTER\n- Wie kommt man in Feststimmung? Erfahre das Geheimnis mit Journalistin Marianne.",
+   "text": "Neujahrsupdate in Klondike!\nWINTERWALD\n- Eine Festtradition ist in Gefahr, Duke und Deb nehmen die Sache selbst in die Pfote.\nSTEILHÄNGE\n- Hilf Henry und Gabriela dabei, das einzigartige Bergökosystem zu bewahren!\nSCHNEEMANNSCHLUCHT\n- Die Schneemannbande raubt die Banken von Dawson aus! Mike und Jessie erteilen den Schurken eine Lektion.\nHOTEL MYSTIK\n- Glaubst du an das Übernatürliche? Löse mit Amber zusammen das Rätsel des Hotels!\nNEUJAHRSÜBERRASCHUNG\n- Es gibt noch mehr Geschenke!",
    "yt": "iO6wwqq_Y7k",
    "hero": "https://play-lh.googleusercontent.com/HB3jwnI1s4qEuDePX7HQKn51mC_6olMAWhlB4dMF9pjB8iswr6SSj1pH9hSiZack3vdEsv43h47tTilEwk4ILw",
    "sum": "Farm Spiele: sammle Ernten und baue ein Dorfleben auf",
