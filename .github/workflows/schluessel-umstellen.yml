@@ -1,0 +1,56 @@
+# Einmalig: stellt den Signierschlüssel auf ein neues Passwort um (PM_KEY_NEU).
+# Zeigt keine Passwörter an; das Ergebnis ist doppelt verschlüsselt.
+name: Schlüssel umstellen
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  umstellen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          ALT: ${{ secrets.PM_KEY_PASS }}
+          NEU: ${{ secrets.PM_KEY_NEU }}
+        run: |
+          [ -n "$ALT" ] || { echo "ERGEBNIS: PM_KEY_PASS fehlt"; exit 1; }
+          [ -n "$NEU" ] || { echo "ERGEBNIS: PM_KEY_NEU fehlt"; exit 1; }
+          [ ${#NEU} -ge 20 ] || { echo "ERGEBNIS: neues Passwort zu kurz"; exit 1; }
+          case "$NEU" in *[!A-Za-z0-9]*) echo "ERGEBNIS: neues Passwort enthält andere Zeichen als Buchstaben und Zahlen"; exit 1;; esac
+          umask 077
+          cat > /tmp/cert.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEATCCAmmgAwIBAgIUJOmfWoAxiNotQP43fbx2k6oI95MwDQYJKoZIhvcNAQEL
+          BQAwEDEOMAwGA1UEAwwFdW16dWcwHhcNMjYxMjIzMTE1MDE1WhcNMjcwMTIyMTE1
+          MDE1WjAQMQ4wDAYDVQQDDAV1bXp1ZzCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+          AYoCggGBAK59cnZ+SyA++8hX9YL+DRDIQRivssHhuwtuMpRgdlzFgx7LDy1YVewH
+          08WPVDV1WgxCea3oX0OWH3EaS1iVBb9wPtzaLmwuc2l/fzjgPNC3+dv1tcn6pte5
+          eCLbJ2NYDT8gm1jMyJvDlUWAJF47ucUORHFyWWYAa07+Ugl2/kFqZViWQ+Xa0Pc2
+          Hsi+l9H5NQqLlD9QQckT6aTAUj06BbDjl9iblOIyDmykJxPsdXu/YK5XSdrGp2wg
+          pBsBLD68ORHsRom/eI0QLDL+UHf/2Jr8vZwC5WxNOHLsC3Amn36Qnp8qwmFgwumM
+          bT9Cu4qs7klMr+99NAMATc2eDeHg3xLuXLlLljjpX1ydj6hrievS2IArXHaFQVws
+          JWhW/TPrSquM9zlS1C90BZHtGoPr7YYQbrAZcuJsfrQDjMVpFQHYK4XJamnVbmD9
+          NCfw4yX1ZjvPjSUMP/TGGxRaaafs6bBZmetIN0LPq2M7O+XTKBIBaM0rHJp+7+jR
+          mtpN3vVI9QIDAQABo1MwUTAdBgNVHQ4EFgQUA0AVrtREIEJJn6GVP6Mru0u5a68w
+          HwYDVR0jBBgwFoAUA0AVrtREIEJJn6GVP6Mru0u5a68wDwYDVR0TAQH/BAUwAwEB
+          /zANBgkqhkiG9w0BAQsFAAOCAYEAKWmlvRN4fhZBcJHhFsNdOnS0SAgSAorLS726
+          JVJ+lX6SNK5IYr9LOky6bBNj+n1FJ5/VrNs+KC8CSg5MxiyVVxTTA5sxnNiVLIa+
+          JaXRwif84qoG0xz2sfImdhbbvtUBKCMGpwUv4aDTFMq0dCsqs4E3bgR6e8nxG/SG
+          b2H6V1+KBCjulMRhK+rZeBNGPpDuv2qQylCHwooQetFZjecIPRVgdn7aVEZGIev6
+          HcGL9PRNRFjmbnmfbweHzbdOiCS7buZkbZ0DDEBLLoVy0AYQ3QEE+J6y1UeKfX/c
+          QZaum7Y3cdGpZFoApPke2YQNOHAd/ehIbnHiEAq3cePSGMZWyYbfPodSfHR0vejn
+          B2bJJotFxiWSiGyug6FQShmSpbZj7B7t0RrpPrnOt8KuqoYf3OX2wEuvq1jluypU
+          WzjirBmaVStaQgp5LaFCcG+4R35TjfOs3obctEYh47xgHk4cStLcL0+ziUWDlNMR
+          W2+xxGDLNNMX8RIIndN+ozXLMUxG
+          -----END CERTIFICATE-----
+          PEM
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/paddeck.jks.enc -out /tmp/alt.jks -pass env:ALT 2>/dev/null || { echo "ERGEBNIS: altes Passwort passt nicht"; exit 1; }
+          keytool -importkeystore -noprompt -srckeystore /tmp/alt.jks -destkeystore /tmp/neu.jks -deststoretype PKCS12 -srcalias padmapper -destalias padmapper -srcstorepass:env ALT -srckeypass:env ALT -deststorepass:env NEU -destkeypass:env NEU > /dev/null 2>&1 || { echo "ERGEBNIS: Umstellen fehlgeschlagen"; exit 1; }
+          F=$(keytool -list -v -keystore /tmp/neu.jks -storepass:env NEU -alias padmapper 2>/dev/null | grep "SHA256:" | head -1 | tr -d ' :\t' | sed 's/SHA256//' | tr 'A-F' 'a-f')
+          [ "$F" = "58b23d170dfb4e8ea8e8a0ce0cf6e430973481652b78db62799add360fb83b54" ] || { echo "ERGEBNIS: Fingerabdruck stimmt nicht"; exit 1; }
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in /tmp/neu.jks -out /tmp/neu.enc -pass env:NEU
+          openssl cms -encrypt -binary -aes256 -in /tmp/neu.enc -outform DER -out /tmp/neu.cms /tmp/cert.pem
+          echo "ERGEBNIS: passt"
+          echo "DATEN: $(base64 -w0 /tmp/neu.cms)"
+          rm -f /tmp/alt.jks /tmp/neu.jks /tmp/neu.enc
