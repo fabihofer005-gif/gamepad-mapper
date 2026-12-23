@@ -43,7 +43,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 Item.MIC, Item.VIDEO -> Live.on
                 Item.TITLE -> Live.on && !Live.test
                 Item.DISCORD -> Discord.installed(ctx)
-                Item.DUAL -> DualTouch.on
+                Item.DUAL -> gm.currentGame()?.let { p -> DualTouch.enabled(ctx, p) } == true
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
                 else -> true

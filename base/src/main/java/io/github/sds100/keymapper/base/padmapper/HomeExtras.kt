@@ -354,21 +354,23 @@ fun GameOptions(
                 onChanged()
             },
         )
-        val block = GameLibrary.blockUnmapped(ctx, pkg)
-        add(
-            Opt(
-                tr("Unbelegte Tasten blockieren", "Block unmapped buttons"),
-                block,
-                tr(
-                    "Für Spiele ohne eigene Controller-Steuerung – verhindert z. B. den grünen Rahmen.",
-                    "For games without their own controller support – prevents e.g. the green frame.",
-                ),
-            ) {
-                GameLibrary.setBlockUnmapped(ctx, pkg, !block)
-                ver++
-                onChanged()
-            },
-        )
+        if (DualTouch.supported) {
+            val dual = GameLibrary.dualTouch(ctx, pkg)
+            add(
+                Opt(
+                    tr("Touch und Controller gleichzeitig (Test)", "Touch and controller together (test)"),
+                    dual,
+                    tr(
+                        "Braucht eine Belegung. Android fragt bei jedem Spielstart: „Weiter“ und dann das Spiel wählen. Gespeichert wird nichts.",
+                        "Needs a mapping. Android asks on every game start: \"Next\", then choose the game. Nothing is saved.",
+                    ),
+                ) {
+                    DualTouch.set(ctx, pkg, !dual)
+                    ver++
+                    onChanged()
+                },
+            )
+        }
         cols.forEach { c ->
             add(
                 Opt(tr("Sammlung: ", "Collection: ") + c, current == c) {

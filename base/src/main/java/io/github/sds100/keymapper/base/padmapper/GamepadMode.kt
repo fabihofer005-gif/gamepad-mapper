@@ -274,7 +274,6 @@ class GamepadMode(private val svc: AccessibilityService) {
         CtrlSettings.init(ctx)
         ProfileStore.onChange = { handler.post { reloadProfile() } }
         engine = TouchEngine(svc)
-        DualTouch.init(ctx)
         wm = svc.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
         updateScreen()
         createFab()
@@ -447,7 +446,6 @@ class GamepadMode(private val svc: AccessibilityService) {
         currentIsGame = pkg != null && isGame(pkg)
         // Beim Verlassen des Spiels sofort, nicht erst beim nächsten Takt
         if (Live.on) handler.post { Live.updateVideo(ctx, inGameNow()) }
-        blockUnmapped = pkg != null && GameLibrary.blockUnmapped(ctx, pkg)
         mappingOn = pkg == null || !GameLibrary.mapperOff(ctx, pkg)
         val np = ProfileStore.forPackage(pkg)
         if (mappingOn && np != null && np !== profile && np.elements.isNotEmpty()) {
@@ -517,16 +515,12 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** im Spiel ohne Belegung zählt nur, ob es ein Spiel ist */
     private fun inGame(): Boolean = currentPkg != null && (currentIsGame || profile != null)
 
-    /** Unbelegte Controller-Tasten in diesem Spiel schlucken (Schalter pro Spiel) */
-    private var blockUnmapped = false
-
     private fun isPadKey(code: Int) = KeyEvent.isGamepadButton(code) || code in Keys.DPADS
 
     /** Braucht PadDeck gerade die Sticks? Belegung aktiv, Maus an oder Schnellmenü offen */
     private fun wantSticks(): Boolean {
-        if (!started) return false
+        if (!started || DualTouch.asking) return false
         if (qam != null || mouseOn || PadKeyboard.shown != null) return true
-        if (blockUnmapped && mappingOn) return true
         val p = profile
         return p != null && mappingOn && p.elements.isNotEmpty()
     }
@@ -728,7 +722,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private fun updateFab() {
         val f = fab ?: return
         fabHidden = clean()
-        val show = (profile != null || currentIsGame) && editor == null && !fabHidden
+        val show = (profile != null || currentIsGame) && editor == null && !fabHidden && !DualTouch.asking
         f.visibility = if (show) View.VISIBLE else View.GONE
         // Mapper aus (Spielen per Touch): Knopf bleibt, nur grau und blasser
         (f.background?.mutate() as? GradientDrawable)?.setColor(if (mappingOn) 0xDD4F8CFF.toInt() else 0xDD5A5F6B.toInt())
@@ -845,6 +839,8 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Von der Bedienungshilfe. true = Taste verbraucht (Key Mapper bekommt sie nicht). */
     fun onKeyEvent(event: KeyEvent): Boolean {
         if (!started) return false
+        // Androids Freigabe-Fenster ist offen: Tasten gehen dorthin (Steuerkreuz wählt, A bestätigt, B bricht ab)
+        if (DualTouch.asking) return false
         val pad = Keys.isGamepad(event)
         if ((pad || MenuKey.wants(event)) && menuKey(event.keyCode, event.action == KeyEvent.ACTION_DOWN, event.repeatCount)) return true
         if (Keys.isShot(event) && onShotKey(event)) return true
@@ -1352,7 +1348,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (mouseOn) return mouseKey(code, down)
         if (p == null || !isMapped(p, code)) {
             // Spiel kann mit der Taste nichts anfangen (z. B. grüner Fokus-Rahmen bei Unreal-Spielen)
-            return blockUnmapped && isPadKey(code)
+            // Mit Belegung bekommt das Spiel deshalb nur, was belegt ist; ohne Belegung alles unverändert.
+            return p != null && p.elements.isNotEmpty() && isPadKey(code)
         }
         val was = code in pressed
         if (down == was) return true
@@ -1497,7 +1494,7 @@ class GamepadMode(private val svc: AccessibilityService) {
 
     /** Stick-Bewegung von Key Mappers Tastatur. true = verbraucht. */
     fun onMotion(e: MotionEvent): Boolean {
-        if (!started) return false
+        if (!started || DualTouch.asking) return false
         qam?.let { m ->
             qamNav(m, e)
             return true
@@ -1882,15 +1879,26 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Beim Start eines Spiels mit Belegung einmal fragen (nur wenn der Schalter an ist) */
     private fun askDual() {
         val pkg = currentPkg ?: return
-        if (!DualTouch.on || DualTouch.asked == pkg || !mapped()) return
+        if (!DualTouch.enabled(ctx, pkg) || DualTouch.asked == pkg || !mapped()) return
         handler.postDelayed({
             if (started && screenOn && currentPkg == pkg && DualTouch.asked != pkg && mapped() && editor == null && qam == null &&
                 DualTouch.service == null && !PadHomeVisible.now
             ) {
-                releaseAll()
                 DualTouch.startGame(ctx, pkg)
             }
-        }, 1500L)
+            // Spiele öffnen beim Start mehrere Fenster nacheinander; zu früh gefragt, verschwindet die Frage wieder
+        }, 4000L)
+    }
+
+    /** Freigabe-Fenster geht auf oder zu */
+    fun dualAsking() {
+        if (!started) return
+        if (DualTouch.asking) {
+            setMouse(false)
+            releaseAll()
+        }
+        updateFab()
+        applyStickSource()
     }
 
     /** Weg der Berührungen an die aktuelle Lage anpassen */

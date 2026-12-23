@@ -44,12 +44,12 @@ object GameLibrary {
 
     fun hasFavs(ctx: Context): Boolean = set(ctx, "fav").isNotEmpty()
 
-    /** Controller-Tasten, die nicht belegt sind, nicht ans Spiel weitergeben (pro Spiel) */
-    fun blockUnmapped(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "block")
+    /** Touch und Controller gleichzeitig (pro Spiel, siehe [DualTouch]) */
+    fun dualTouch(ctx: Context, pkg: String): Boolean = pkg in set(ctx, "dual_touch")
 
-    fun setBlockUnmapped(ctx: Context, pkg: String, on: Boolean) {
-        val s = set(ctx, "block")
-        prefs(ctx).edit().putStringSet("block", if (on) s + pkg else s - pkg).apply()
+    fun setDualTouch(ctx: Context, pkg: String, on: Boolean) {
+        val s = set(ctx, "dual_touch")
+        prefs(ctx).edit().putStringSet("dual_touch", if (on) s + pkg else s - pkg).apply()
     }
 
     /** PadDeck in diesem Spiel ganz aus: der Controller geht unverändert ans Spiel */
