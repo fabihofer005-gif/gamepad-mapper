@@ -53,6 +53,10 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     ) {
         var lastX = x
         var lastY = y
+
+        /** Versatz zwischen gewünschter und echter Aufsetz-Stelle (siehe [grid]); bleibt beim Bewegen gleich */
+        var offX = 0f
+        var offY = 0f
         var stroke: GestureDescription.StrokeDescription? = null
         var wantUp = false
 
@@ -79,7 +83,7 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     /** Stellen, die seit dem letzten "alle Finger oben" eine von Androids 10 Nummern belegen */
     private val used = HashSet<Long>()
 
-    private fun keyOf(x: Float, y: Float) = (cx(x).toLong() shl 32) or cy(y).toLong()
+    private fun keyOf(x: Float, y: Float) = (sx(cx(x)).toLong() shl 32) or sy(cy(y)).toLong()
 
     /** Aufsetzen an dieser Stelle kostet keine neue Nummer, oder es sind noch reichlich frei */
     fun cheap(x: Float, y: Float) = keyOf(x, y) in used || used.size < ID_LIMIT - RESERVE_CAM
@@ -101,6 +105,11 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     private fun cy(y: Float) = Math.round(y.coerceIn(0f, maxY - 1f)).toFloat()
     private fun now() = SystemClock.uptimeMillis()
 
+    /** Größer 0: Finger setzen nur in der Mitte dieser Kästchen auf (Löcher im Fenster, siehe [DualTouch.hole]) */
+    var grid = 0
+    private fun sx(x: Float) = if (grid > 0) DualTouch.hole(x, maxX, grid).toFloat() else x
+    private fun sy(y: Float) = if (grid > 0) DualTouch.hole(y, maxY, grid).toFloat() else y
+
     private val stepRunnable = Runnable {
         stepPosted = false
         step()
@@ -111,7 +120,12 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
         val id = nextId++
         // Mehr Finger als Android pro Nachricht erlaubt -> diesen ignorieren (ID bleibt gültig)
         if (fingers.size >= maxStrokes) return id
-        fingers[id] = Finger(cx(x), cy(y), cx(x), cy(y), restartAtHome, soft)
+        val hx = sx(cx(x))
+        val hy = sy(cy(y))
+        fingers[id] = Finger(hx, hy, hx, hy, restartAtHome, soft).apply {
+            offX = hx - cx(x)
+            offY = hy - cy(y)
+        }
         kick()
         return id
     }
@@ -119,8 +133,8 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     fun move(id: Int, x: Float, y: Float) {
         val f = fingers[id] ?: return
         if (f.wantUp) return
-        f.x = cx(x)
-        f.y = cy(y)
+        f.x = cx(x + f.offX)
+        f.y = cy(y + f.offY)
         kick()
     }
 
@@ -202,8 +216,19 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
             f.lastX = f.homeX
             f.lastY = f.homeY
         } else {
+            val dx = sx(f.lastX) - f.lastX
+            val dy = sy(f.lastY) - f.lastY
+            f.lastX += dx
+            f.lastY += dy
             f.homeX = f.lastX
             f.homeY = f.lastY
+            if (dx != 0f || dy != 0f) {
+                // Ziel mitverschieben, sonst springt die Kamera um den Versatz
+                f.offX += dx
+                f.offY += dy
+                f.x = cx(f.x + dx)
+                f.y = cy(f.y + dy)
+            }
         }
     }
 
@@ -312,7 +337,7 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
 
     /** Kurze Berührung in der Ecke: beendet alle offenen Finger, die Android noch hält. */
     private fun flush() {
-        val path = Path().apply { moveTo(1f, 1f) }
+        val path = Path().apply { moveTo(sx(1f), sy(1f)) }
         val g = newGesture()
             .addStroke(GestureDescription.StrokeDescription(path, 0, 1))
             .build()

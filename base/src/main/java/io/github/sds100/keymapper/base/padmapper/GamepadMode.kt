@@ -362,6 +362,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (::engine.isInitialized) {
             engine.maxX = screenW.toFloat()
             engine.maxY = screenH.toFloat()
+            val v = dualView
+            if (v != null && DualTouch.service?.full == true) {
+                engine.grid = DualTouch.cell(screenW, screenH)
+                v.setHoles(engine.grid, screenW, screenH)
+            }
         }
     }
 
@@ -464,7 +469,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         updateFab()
         applyKeyboard()
         // Andere App im Vordergrund als die kopierte: Kopie beenden (zu Hause in PadDeck läuft sie weiter)
-        DualTouch.service?.let { if (pkg != null && it.pkg.isNotEmpty() && it.pkg != pkg && playingPkg() != null) it.end() }
+        DualTouch.service?.let { if (pkg != null && !it.full && it.pkg != pkg && playingPkg() != null) it.end() }
         if (pkg != null && pkg != DualTouch.asked) DualTouch.asked = null
         updateDual()
         askDual()
@@ -1058,6 +1063,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     /** Schnell wechseln: anderes Spiel direkt starten */
     fun launchGame(pkg: String) {
         releaseAll()
+        if (DualTouch.launch(ctx, pkg)) return
         try {
             val i = ctx.packageManager.getLaunchIntentForPackage(pkg) ?: return
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
@@ -1852,7 +1858,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var dualRest = true
 
     /** Läuft (oder startet) die Kopie für das aktuelle Spiel? */
-    fun dualRunning() = DualTouch.service?.pkg?.let { it.isNotEmpty() && it == currentPkg } == true
+    fun dualRunning() = DualTouch.service?.let { it.full || it.pkg == currentPkg } == true
 
     fun toggleDual() {
         val pkg = currentPkg ?: return
@@ -1905,7 +1911,10 @@ class GamepadMode(private val svc: AccessibilityService) {
     fun updateDual() {
         if (!started || !::engine.isInitialized) return
         val s = DualTouch.service
-        val want = s != null && s.displayId != 0 && s.pkg.isNotEmpty() && s.pkg == currentPkg && mapped() && editor == null && screenOn
+        val pkg = currentPkg
+        val want = s != null && s.displayId != 0 && pkg != null && (s.full || s.pkg == pkg) && DualTouch.enabled(ctx, pkg) &&
+            mapped() && editor == null && screenOn
+        s?.idle(!want)
         if (want == (dualView != null)) return
         if (want) s?.let { dualOn(it) } else dualOff()
     }
@@ -1917,6 +1926,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         var good = 0
         var bad = 0
         var loops = 0
+        val shownAt = SystemClock.uptimeMillis()
         val e = TouchEngine(svc, s.displayId)
         e.onResult = { ok ->
             if (ok) good++ else bad++
@@ -1928,7 +1938,19 @@ class GamepadMode(private val svc: AccessibilityService) {
             ctx,
             e,
             // Unsere eigenen Berührungen landen hier: ganzer Bildschirm statt Spiel gewählt
-            onSimulated = { if (++loops == 3) handler.post { s.fail(DualTouch.wrongChoice) } },
+            onSimulated = {
+                // Ganz am Anfang sind die Löcher noch nicht bei Android angekommen
+                if (SystemClock.uptimeMillis() - shownAt > 1500L && ++loops == 3) {
+                    handler.post {
+                        if (s.full) {
+                            DualTouch.appOnly(ctx)
+                            s.fail(tr("Ein-Klick-Freigabe geht auf diesem Gerät nicht. Beim nächsten Mal bitte das Spiel auswählen", "One-tap sharing doesn't work on this device. Next time please choose the game"))
+                        } else {
+                            s.fail(DualTouch.wrongChoice)
+                        }
+                    }
+                }
+            },
             onNavBar = { shown ->
                 if (dualNavBar != shown) {
                     dualNavBar = shown
@@ -1963,7 +1985,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         showPill(tr("Touch und Controller gleichzeitig: an", "Touch and controller together: on"))
         handler.postDelayed({
-            if (dualView === v && s.visible == false) s.fail(tr("Es wurde eine andere App gewählt, bitte das Spiel wählen", "A different app was chosen, please choose the game"))
+            if (dualView === v && !s.full && s.visible == false) s.fail(tr("Es wurde eine andere App gewählt, bitte das Spiel wählen", "A different app was chosen, please choose the game"))
         }, 4000L)
     }
 

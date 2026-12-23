@@ -408,6 +408,7 @@ class PadHomeActivity : ComponentActivity() {
 
     private fun launchGame(pkg: String) {
         val i = packageManager.getLaunchIntentForPackage(pkg) ?: return
+        if (DualTouch.launch(this, pkg)) return
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             startActivity(i)

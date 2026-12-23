@@ -361,8 +361,8 @@ fun GameOptions(
                     tr("Touch und Controller gleichzeitig (Test)", "Touch and controller together (test)"),
                     dual,
                     tr(
-                        "Braucht eine Belegung. Android fragt bei jedem Spielstart: „Weiter“ und dann das Spiel wählen. Gespeichert wird nichts.",
-                        "Needs a mapping. Android asks on every game start: \"Next\", then choose the game. Nothing is saved.",
+                        "Braucht eine Belegung. Android fragt einmal nach dem Entsperren, ob PadDeck den Bildschirm sehen darf. Gespeichert wird nichts.",
+                        "Needs a mapping. After unlocking your phone, Android asks once whether PadDeck may see the screen. Nothing is saved.",
                     ),
                 ) {
                     DualTouch.set(ctx, pkg, !dual)

@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.PixelFormat
 import android.graphics.Point
+import android.graphics.Region
 import android.hardware.HardwareBuffer
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
@@ -22,6 +23,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
 import android.view.View
@@ -41,6 +43,12 @@ import kotlin.math.hypot
  * echte Fenster weiter. Ein Fenster über dem Spiel fängt den echten Finger ab, und Stick und Finger gehen
  * zusammen an die Kopie. Das Bild wird sofort verworfen, nichts wird gespeichert.
  *
+ * Zwei Wege:
+ * 1. Ganzer Bildschirm (Standard): ein einziges Fenster ohne App-Liste, gilt für alle Spiele, bis das Handy
+ *    gesperrt wird. Unser Fenster ist dann selbst in der Kopie und würde die Berührungen abfangen. Deshalb hat es
+ *    winzige Löcher in einem Raster (setTouchableRegion), und die Engine setzt nur genau dort auf.
+ * 2. Nur das Spiel: Reserve, falls 1. auf einem Gerät nicht geht.
+ *
  * Pro Spiel einschaltbar, Standard: aus. Solange der Schalter aus ist, läuft hiervon nichts.
  */
 object DualTouch {
@@ -57,26 +65,68 @@ object DualTouch {
     internal var service: DualTouchService? = null
     internal var job: Job? = null
 
-    internal class Job(val code: Int, val data: Intent, val pkg: String)
+    /** full = ganzer Bildschirm */
+    internal class Job(val code: Int, val data: Intent, val pkg: String, val full: Boolean)
+
+    private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
+
+    internal fun full(ctx: Context) = !prefs(ctx).getBoolean("dual_app_only", false)
+
+    /** Löcher gehen hier nicht: ab jetzt nur noch das Spiel aufnehmen */
+    internal fun appOnly(ctx: Context) = prefs(ctx).edit().putBoolean("dual_app_only", true).apply()
+
+    /** Kästchengröße des Loch-Rasters in Pixeln */
+    internal fun cell(w: Int, h: Int) = (minOf(w, h) / 45).coerceAtLeast(30)
+
+    /** Mitte des Kästchens, in dem [v] liegt (ganze Pixel, immer im Bild) */
+    internal fun hole(v: Float, max: Float, cell: Int): Int {
+        var c = floor(v / cell).toInt().coerceAtLeast(0) * cell + cell / 2
+        while (c > max - 3 && c >= cell) c -= cell
+        return c
+    }
 
     /** Für dieses Spiel wurde schon gefragt; nicht noch einmal, bis man es verlässt */
     internal var asked: String? = null
+        set(v) {
+            field = v
+            askedAt = SystemClock.uptimeMillis()
+        }
+    private var askedAt = 0L
 
     /** Zurück in PadDeck: beim nächsten Spielstart darf wieder gefragt werden */
     fun reset() {
-        if (service == null) asked = null
+        // PadDeck blitzt zwischen Frage und Spiel kurz auf, das zählt nicht
+        if (service == null && SystemClock.uptimeMillis() - askedAt > 5000L) asked = null
     }
 
     fun set(ctx: Context, pkg: String, v: Boolean) {
         GameLibrary.setDualTouch(ctx, pkg, v)
-        if (!v) service?.let { if (it.pkg == pkg) it.end() }
+        if (!v) service?.let { if (it.pkg == pkg && !it.full) it.end() }
+    }
+
+    /**
+     * Spielstart aus PadDeck: erst fragen, dann das Spiel öffnen. true = wir starten das Spiel selbst.
+     * Nur beim Weg über den ganzen Bildschirm; für „nur das Spiel“ muss es schon laufen.
+     */
+    fun launch(ctx: Context, pkg: String): Boolean {
+        if (!enabled(ctx, pkg) || !full(ctx) || service != null || Live.on || GamepadMode.instance == null) return false
+        if (GameLibrary.mapperOff(ctx, pkg) || ProfileStore.forPackage(pkg)?.elements?.isNotEmpty() != true) return false
+        asked = pkg
+        return try {
+            ctx.startActivity(
+                Intent(ctx, DualTouchAskActivity::class.java).putExtra("pkg", pkg).putExtra("launch", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     /** Im Spiel: Android fragt nach der Aufnahme, danach laufen Stick und Finger über die Kopie */
     fun startGame(ctx: Context, pkg: String) {
         if (!enabled(ctx, pkg) || service != null || Live.on) return
         asked = pkg
-        Toast.makeText(ctx, tr("„Weiter“ drücken und dann das Spiel wählen", "Press \"Next\", then choose the game"), Toast.LENGTH_LONG).show()
+        if (!full(ctx)) Toast.makeText(ctx, tr("„Weiter“ drücken und dann das Spiel wählen", "Press \"Next\", then choose the game"), Toast.LENGTH_LONG).show()
         try {
             ctx.startActivity(Intent(ctx, DualTouchAskActivity::class.java).putExtra("pkg", pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {
@@ -91,8 +141,16 @@ object DualTouch {
 
 /** Fragt Androids Aufnahme-Erlaubnis ab (unsichtbar) */
 class DualTouchAskActivity : Activity() {
+    private var full = true
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("full", full)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        full = savedInstanceState?.getBoolean("full") ?: DualTouch.full(this)
         ask(true)
         if (savedInstanceState != null) return
         try {
@@ -104,7 +162,7 @@ class DualTouchAskActivity : Activity() {
         }
     }
 
-    /** Ab Android 17: „ganzer Bildschirm“ gar nicht erst anbieten und den Namen des Spiels mitgeben */
+    /** Nur die passende Quelle anbieten; ab Android 17 auch den Namen des Spiels mitgeben */
     private fun captureIntent(): Intent {
         val m = getSystemService(MediaProjectionManager::class.java)
         if (Build.VERSION.SDK_INT >= 37) {
@@ -113,14 +171,17 @@ class DualTouchAskActivity : Activity() {
                 val name = packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
                 return m.createScreenCaptureIntent(
                     MediaProjectionConfig.Builder()
-                        .setSourceEnabled(MediaProjectionConfig.PROJECTION_SOURCE_APP, true)
-                        .setSourceEnabled(MediaProjectionConfig.PROJECTION_SOURCE_DISPLAY, false)
-                        .setInitiallySelectedSource(MediaProjectionConfig.PROJECTION_SOURCE_APP)
+                        .setSourceEnabled(MediaProjectionConfig.PROJECTION_SOURCE_APP, !full)
+                        .setSourceEnabled(MediaProjectionConfig.PROJECTION_SOURCE_DISPLAY, full)
+                        .setInitiallySelectedSource(if (full) MediaProjectionConfig.PROJECTION_SOURCE_DISPLAY else MediaProjectionConfig.PROJECTION_SOURCE_APP)
                         .setRequesterHint(name)
                         .build(),
                 )
             } catch (_: Exception) {
             }
+        }
+        if (full && Build.VERSION.SDK_INT >= 34) {
+            return m.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
         }
         return m.createScreenCaptureIntent()
     }
@@ -141,7 +202,7 @@ class DualTouchAskActivity : Activity() {
         ask(false)
         val pkg = intent.getStringExtra("pkg").orEmpty()
         if (resultCode == RESULT_OK && data != null) {
-            DualTouch.job = DualTouch.Job(resultCode, data, pkg)
+            DualTouch.job = DualTouch.Job(resultCode, data, pkg, full)
             try {
                 startForegroundService(Intent(this, DualTouchService::class.java))
             } catch (_: Exception) {
@@ -150,7 +211,15 @@ class DualTouchAskActivity : Activity() {
         } else if (pkg.isNotEmpty()) {
             GamepadMode.instance?.notice(tr("Ohne gleichzeitigen Touch. Starten geht jederzeit über 🎮", "Without simultaneous touch. You can start it any time via 🎮"))
         }
-        if (pkg.isNotEmpty()) GamepadMode.instance?.backToGame(pkg)
+        if (intent.getBooleanExtra("launch", false)) {
+            try {
+                packageManager.getLaunchIntentForPackage(pkg)?.let { startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                GamepadMode.instance?.expectGame(pkg)
+            } catch (_: Exception) {
+            }
+        } else if (pkg.isNotEmpty()) {
+            GamepadMode.instance?.backToGame(pkg)
+        }
         finish()
     }
 }
@@ -169,6 +238,54 @@ class DualTouchView(
 
     private val real = HashMap<Int, Real>()
     private val at = IntArray(2)
+
+    /** Kästchengröße des Loch-Rasters, 0 = keine Löcher */
+    private var cell = 0
+    private var holesW = 0
+    private var holesH = 0
+
+    /** Überall berührbar, außer an den 3 × 3 Pixel großen Löchern, durch die unsere eigenen Finger ins Spiel kommen */
+    fun setHoles(cell: Int, w: Int, h: Int) {
+        if (this.cell == cell && holesW == w && holesH == h) return
+        this.cell = cell
+        holesW = w
+        holesH = h
+        applyHoles()
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        if (changed) post { applyHoles() }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        applyHoles()
+    }
+
+    private fun applyHoles() {
+        if (Build.VERSION.SDK_INT < 34 || cell <= 0 || holesW <= 0) return
+        val root = rootSurfaceControl ?: return
+        getLocationOnScreen(at)
+        // Zeilenweise aufgebaut: erst eine Zeile mit Löchern, dann nach unten kopiert
+        val row = Region(0, 0, holesW, 3)
+        var x = cell / 2
+        while (x <= holesW - 3) {
+            row.op(x - 1, 0, x + 2, 3, Region.Op.DIFFERENCE)
+            x += cell
+        }
+        val all = Region(0, 0, holesW, holesH)
+        val moved = Region()
+        var y = cell / 2
+        while (y <= holesH - 3) {
+            all.op(0, y - 1, holesW, y + 2, Region.Op.DIFFERENCE)
+            row.translate(0, y - 1, moved)
+            all.op(moved, Region.Op.UNION)
+            y += cell
+        }
+        all.translate(-at[0], -at[1])
+        root.setTouchableRegion(all)
+    }
 
     fun liftAll() {
         real.values.forEach { engine.up(it.id) }
@@ -203,6 +320,11 @@ class DualTouchView(
                 val y = e.getY(i) + at[1]
                 // Auf ein feines Raster aufsetzen: derselbe Knopf braucht so immer nur eine von Androids 10 Nummern.
                 // Der kleine Versatz bleibt während des Wischens gleich, es springt also nichts.
+                if (cell > 0) {
+                    // Hier rastet die Engine selbst auf die Löcher ein
+                    real[e.getPointerId(i)] = Real(engine.down(x, y), x, y, 0f, 0f)
+                    return true
+                }
                 val g = minOf(width, height).coerceAtLeast(400) / 45f
                 val sx = (floor(x / g) + 0.5f) * g
                 val sy = (floor(y / g) + 0.5f) * g
@@ -244,6 +366,10 @@ class DualTouchService : Service() {
     var pkg = ""
         private set
 
+    /** Ganzer Bildschirm (gilt für alle Spiele) statt nur [pkg] */
+    var full = false
+        private set
+
     /** Kennung der Kopie, 0 = noch nicht bereit */
     var displayId = 0
         private set
@@ -271,6 +397,7 @@ class DualTouchService : Service() {
         DualTouch.service = this
         try {
             pkg = job.pkg
+            full = job.full
             begin(job.code, job.data)
         } catch (e: Exception) {
             val msg = tr("Gleichzeitiger Touch konnte nicht starten", "Simultaneous touch couldn't start") + ": " + (e.message ?: e.javaClass.simpleName)
@@ -350,6 +477,14 @@ class DualTouchService : Service() {
     /** Bildschirm gedreht oder Fold auf-/zugeklappt */
     fun fit(w: Int, h: Int) {
         if (!ended && display != null && (size.x != w || size.y != h)) resize(Point(w, h))
+    }
+
+    private val idleEnd = Runnable { end() }
+
+    /** Länger kein passendes Spiel vorne: Kopie beenden, damit sie nicht umsonst läuft */
+    fun idle(on: Boolean) {
+        handler.removeCallbacks(idleEnd)
+        if (on && !ended) handler.postDelayed(idleEnd, 10 * 60_000L)
     }
 
     /** Beenden mit Grund; dieses Spiel fragt dann nicht von selbst noch einmal */
