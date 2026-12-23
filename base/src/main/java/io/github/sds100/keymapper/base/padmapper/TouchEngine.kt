@@ -49,7 +49,7 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
         var homeY: Float,
         val restartAtHome: Boolean,
         /** Kurz Abheben stört nicht (Joystick, Kamera) – im Gegensatz zu gehaltenen Knöpfen wie Zielen */
-        val soft: Boolean,
+        var soft: Boolean,
     ) {
         var lastX = x
         var lastY = y
@@ -64,7 +64,6 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     private val fingers = LinkedHashMap<Int, Finger>()
     private val maxStrokes = GestureDescription.getMaxStrokeCount()
     private val endPos = FloatArray(2)
-    private var nextId = 1
 
     /** Nummer der aktuell unterwegs befindlichen Nachricht (0 = keine). */
     private var inFlight = 0
@@ -123,6 +122,11 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
         f.x = cx(x)
         f.y = cy(y)
         kick()
+    }
+
+    /** Dieser Finger wischt nur (kein gehaltener Knopf): kurz Abheben stört nicht */
+    fun soften(id: Int) {
+        fingers[id]?.soft = true
     }
 
     fun up(id: Int) {
@@ -368,6 +372,9 @@ class TouchEngine(private val svc: AccessibilityService, private val displayId: 
     }
 
     companion object {
+        /** Gemeinsam für alle Engines, damit nach einem Wechsel keine alte Kennung einen neuen Finger trifft */
+        private var nextId = 1
+
         /** Einheitliche Dauer jedes Stücks (für alle Finger einer Nachricht gleich) */
         const val STROKE_MS = 8L
 

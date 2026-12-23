@@ -70,6 +70,7 @@ class GamepadMode(private val svc: AccessibilityService) {
     private var mappingOn = true
     private var editor: EditorOverlay? = null
     private var fab: TextView? = null
+    private var fabLp: WindowManager.LayoutParams? = null
     private var lastWindowsCheck = 0L
 
     // ---- Eingabezustand ----
@@ -188,6 +189,8 @@ class GamepadMode(private val svc: AccessibilityService) {
                 Intent.ACTION_USER_PRESENT, Intent.ACTION_SCREEN_ON -> if (!screenOn) {
                     screenOn = true
                     PlayTime.onForeground(ctx, playingPkg())
+                    updateDual()
+                    askDual()
                 }
             }
         }
@@ -271,6 +274,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         CtrlSettings.init(ctx)
         ProfileStore.onChange = { handler.post { reloadProfile() } }
         engine = TouchEngine(svc)
+        DualTouch.init(ctx)
         wm = svc.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
         updateScreen()
         createFab()
@@ -298,6 +302,8 @@ class GamepadMode(private val svc: AccessibilityService) {
     fun stop() {
         if (!started) return
         if (instance === this) instance = null
+        dualOff()
+        DualTouch.service?.end()
         setMouse(false)
         removePill()
         handler.removeCallbacks(homeLong)
@@ -349,8 +355,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         val display = dm?.getDisplay(Display.DEFAULT_DISPLAY) ?: return
         val p = Point()
         display.getRealSize(p)
+        val turned = p.x != screenW || p.y != screenH
+        if (turned && dualView != null) releaseAll()
         screenW = p.x.coerceAtLeast(1)
         screenH = p.y.coerceAtLeast(1)
+        if (turned) DualTouch.service?.fit(screenW, screenH)
         if (::engine.isInitialized) {
             engine.maxX = screenW.toFloat()
             engine.maxY = screenH.toFloat()
@@ -370,6 +379,8 @@ class GamepadMode(private val svc: AccessibilityService) {
         if (editor != null) return
         val pkg = event.packageName?.toString() ?: return
         val cls = event.className?.toString() ?: ""
+        // Benachrichtigungsleiste, Tastatur, Lautstärke, Dialoge: Finger müssen dort direkt ankommen
+        if (dualView != null && pkg != currentPkg && pkg != svc.packageName) dualPass(true)
         if (pkg == svc.packageName) {
             // nur echte Bildschirme von PadDeck zählen, nicht unsere eigenen Einblendungen
             if (isActivity(pkg, cls) && currentPkg != null) switchTo(null)
@@ -454,6 +465,11 @@ class GamepadMode(private val svc: AccessibilityService) {
         updateScreen()
         updateFab()
         applyKeyboard()
+        // Andere App im Vordergrund als die kopierte: Kopie beenden (zu Hause in PadDeck läuft sie weiter)
+        DualTouch.service?.let { if (pkg != null && it.pkg.isNotEmpty() && it.pkg != pkg && playingPkg() != null) it.end() }
+        if (pkg != null && pkg != DualTouch.asked) DualTouch.asked = null
+        updateDual()
+        askDual()
         // "Steuerung" im Startbildschirm gedrückt -> Editor gleich öffnen
         if (pkg != null && GameLibrary.consumeEditorRequest(ctx, pkg)) {
             handler.postDelayed({
@@ -477,6 +493,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         }
         updateFab()
         applyKeyboard()
+        updateDual()
     }
 
     // ================= Tastatur automatisch umschalten =================
@@ -520,6 +537,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             if (!started) return@post
             releaseAll()
             applyStickSource()
+            if (dualView != null) dualPass(PadKeyboard.shown != null)
         }
     }
 
@@ -650,6 +668,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         try {
             w.addView(v, lp)
             fab = v
+            fabLp = lp
         } catch (_: Exception) {
         }
     }
@@ -728,6 +747,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         releaseAll()
         updateFab()
         applyKeyboard()
+        updateDual()
         Toast.makeText(
             ctx,
             if (mappingOn) {
@@ -772,6 +792,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             Toast.makeText(ctx, "Editor konnte nicht geöffnet werden", Toast.LENGTH_SHORT).show()
         }
         updateFab()
+        updateDual()
     }
 
     /** Im Editor auf ein anderes Profil (1..5) dieses Spiels umschalten. */
@@ -816,6 +837,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         ProfileStore.save()
         updateFab()
         applyKeyboard()
+        updateDual()
     }
 
     // ================= Tasten =================
@@ -859,6 +881,7 @@ class GamepadMode(private val svc: AccessibilityService) {
             }
         }
         if (ed != null) return false
+        if (down && event.repeatCount == 0) dualPass(false)
         return handleKey(event.keyCode, down)
     }
 
@@ -1023,6 +1046,7 @@ class GamepadMode(private val svc: AccessibilityService) {
         profile = ProfileStore.forPackage(pkg)
         updateFab()
         applyKeyboard()
+        updateDual()
         val used = profile?.elements?.isNotEmpty() == true
         showPill("P${slot + 1}  ·  " + if (used) tr("Profil geladen", "profile loaded") else tr("leer – über Mapping einrichten", "empty – set up via mapping"))
     }
@@ -1532,6 +1556,11 @@ class GamepadMode(private val svc: AccessibilityService) {
             hatY = hy
         }
 
+        // Stick neu ausgelenkt: wieder im Spiel, Finger ab jetzt wieder über die Kopie
+        val push = maxOf(maxOf(abs(lx), abs(ly)), maxOf(abs(rx), abs(ry)))
+        if (push > 0.35f && dualRest) dualPass(false)
+        if (push > 0.35f) dualRest = false else if (push < 0.2f) dualRest = true
+
         stickDir(0, -ly, Keys.LS_UP)
         stickDir(1, ly, Keys.LS_DOWN)
         stickDir(2, -lx, Keys.LS_LEFT)
@@ -1813,6 +1842,157 @@ class GamepadMode(private val svc: AccessibilityService) {
         stickDirs.fill(false)
         mouseFinger = null
         if (::engine.isInitialized) engine.releaseAll()
+    }
+
+    // ================= Touch und Controller gleichzeitig (siehe DualTouch) =================
+
+    private var dualView: DualTouchView? = null
+    private var dualLp: WindowManager.LayoutParams? = null
+
+    /** Finger gerade direkt durchlassen (Tastatur, Benachrichtigungsleiste …) bis zur nächsten Controller-Eingabe */
+    private var dualPassing = false
+    private var dualNavBar = false
+    private var dualRest = true
+
+    /** Läuft (oder startet) die Kopie für das aktuelle Spiel? */
+    fun dualRunning() = DualTouch.service?.pkg?.let { it.isNotEmpty() && it == currentPkg } == true
+
+    fun toggleDual() {
+        val pkg = currentPkg ?: return
+        val s = DualTouch.service
+        if (s != null) {
+            DualTouch.asked = pkg
+            s.end()
+            return
+        }
+        if (Live.on) {
+            notice(tr("Geht nicht, während du streamst", "Not possible while you're streaming"))
+            return
+        }
+        if (!mapped()) {
+            notice(tr("Erst eine Belegung für dieses Spiel anlegen", "Create a mapping for this game first"))
+            return
+        }
+        releaseAll()
+        DualTouch.startGame(ctx, pkg)
+    }
+
+    private fun mapped() = mappingOn && profile?.elements?.isNotEmpty() == true
+
+    /** Beim Start eines Spiels mit Belegung einmal fragen (nur wenn der Schalter an ist) */
+    private fun askDual() {
+        val pkg = currentPkg ?: return
+        if (!DualTouch.on || DualTouch.asked == pkg || !mapped()) return
+        handler.postDelayed({
+            if (started && screenOn && currentPkg == pkg && DualTouch.asked != pkg && mapped() && editor == null && qam == null &&
+                DualTouch.service == null && !PadHomeVisible.now
+            ) {
+                releaseAll()
+                DualTouch.startGame(ctx, pkg)
+            }
+        }, 1500L)
+    }
+
+    /** Weg der Berührungen an die aktuelle Lage anpassen */
+    fun updateDual() {
+        if (!started || !::engine.isInitialized) return
+        val s = DualTouch.service
+        val want = s != null && s.displayId != 0 && s.pkg.isNotEmpty() && s.pkg == currentPkg && mapped() && editor == null && screenOn
+        if (want == (dualView != null)) return
+        if (want) s?.let { dualOn(it) } else dualOff()
+    }
+
+    private fun dualOn(s: DualTouchService) {
+        val w = wm ?: return
+        releaseAll()
+        val old = engine
+        var good = 0
+        var bad = 0
+        var loops = 0
+        val e = TouchEngine(svc, s.displayId)
+        e.onResult = { ok ->
+            if (ok) good++ else bad++
+            if (good == 0 && bad == 6) {
+                handler.post { s.fail(tr("Gleichzeitiger Touch geht auf diesem Gerät nicht", "Simultaneous touch doesn't work on this device")) }
+            }
+        }
+        val v = DualTouchView(
+            ctx,
+            e,
+            // Unsere eigenen Berührungen landen hier: ganzer Bildschirm statt Spiel gewählt
+            onSimulated = { if (++loops == 3) handler.post { s.fail(DualTouch.wrongChoice) } },
+            onNavBar = { shown ->
+                if (dualNavBar != shown) {
+                    dualNavBar = shown
+                    handler.post { applyDualPass() }
+                }
+            },
+        )
+        val lp = overlayLp(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+        lp.flags = lp.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+        dualPassing = false
+        dualNavBar = false
+        try {
+            w.addView(v, lp)
+        } catch (_: Exception) {
+            return
+        }
+        dualView = v
+        dualLp = lp
+        engine = e
+        old.releaseAll()
+        updateScreen()
+        s.fit(screenW, screenH)
+        // Der 🎮-Knopf muss über dem unsichtbaren Fenster liegen
+        val f = fab
+        val fl = fabLp
+        if (f != null && fl != null) {
+            try {
+                w.removeViewImmediate(f)
+                w.addView(f, fl)
+            } catch (_: Exception) {
+            }
+        }
+        showPill(tr("Touch und Controller gleichzeitig: an", "Touch and controller together: on"))
+        handler.postDelayed({
+            if (dualView === v && s.visible == false) s.fail(tr("Es wurde eine andere App gewählt, bitte das Spiel wählen", "A different app was chosen, please choose the game"))
+        }, 4000L)
+    }
+
+    private fun dualOff() {
+        val v = dualView ?: return
+        releaseAll()
+        v.liftAll()
+        dualView = null
+        dualLp = null
+        try {
+            wm?.removeViewImmediate(v)
+        } catch (_: Exception) {
+        }
+        engine = TouchEngine(svc)
+        updateScreen()
+    }
+
+    private fun dualPass(on: Boolean) {
+        if (dualView == null || dualPassing == on) return
+        if (!on && PadKeyboard.shown != null) return
+        dualPassing = on
+        applyDualPass()
+    }
+
+    private fun applyDualPass() {
+        val v = dualView ?: return
+        val lp = dualLp ?: return
+        val pass = dualPassing || dualNavBar
+        val f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+        val flags = if (pass) lp.flags or f else lp.flags and f.inv()
+        if (flags == lp.flags) return
+        lp.flags = flags
+        if (pass) v.liftAll()
+        try {
+            wm?.updateViewLayout(v, lp)
+        } catch (_: Exception) {
+        }
     }
 
     // ================= Mausmodus (L3 + R3) =================

@@ -33,7 +33,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
     private val accent = UiPrefs.load(ctx).accentColor().toArgb()
     private val audio = ctx.getSystemService(AudioManager::class.java)
 
-    private enum class Item { MAPPING, MAPPER, PROFILE, MUSIC, PLAYLIST, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, TITLE, MIC, VIDEO, DISCORD, HOME }
+    private enum class Item { MAPPING, MAPPER, DUAL, PROFILE, MUSIC, PLAYLIST, VOLUME, BRIGHT, HUD, SHOT, TWITCH, TWCHANNEL, TWVOLUME, TWMOVE, LIVE, TITLE, MIC, VIDEO, DISCORD, HOME }
 
     private val items: List<Item>
         get() = Item.values().filter {
@@ -43,6 +43,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 Item.MIC, Item.VIDEO -> Live.on
                 Item.TITLE -> Live.on && !Live.test
                 Item.DISCORD -> Discord.installed(ctx)
+                Item.DUAL -> DualTouch.on
                 Item.TWITCH -> Twitch.loggedIn && !Live.on
                 Item.TWCHANNEL, Item.TWVOLUME, Item.TWMOVE -> Twitch.loggedIn && !Live.on && TwitchPip.channel != null
                 else -> true
@@ -295,7 +296,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 gm.setBrightness(steps[(i + d).coerceIn(0, steps.size - 1)])
                 SoundFx.move()
             }
-            Item.MAPPER, Item.HUD, Item.MIC, Item.VIDEO -> activate(item)
+            Item.MAPPER, Item.DUAL, Item.HUD, Item.MIC, Item.VIDEO -> activate(item)
             else -> {}
         }
     }
@@ -313,6 +314,10 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
                 gm.openMappingEditor()
             }
             Item.MAPPER -> gm.toggleMapping()
+            Item.DUAL -> {
+                onClose()
+                gm.toggleDual()
+            }
             Item.PROFILE -> change(item, +1)
             Item.PLAYLIST -> Playlists.items.getOrNull(playlist)?.let { p -> Playlists.playInGame(ctx, p) { later() } }
             Item.MUSIC -> {
@@ -378,6 +383,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
             val (title, value) = when (item) {
                 Item.MAPPING -> tr("Mapping bearbeiten", "Edit mapping") to ""
                 Item.MAPPER -> tr("Mapper in diesem Spiel", "Mapper in this game") to if (gm.mapperOn()) tr("An", "On") else tr("Aus", "Off")
+                Item.DUAL -> tr("Touch und Controller gleichzeitig", "Touch and controller together") to if (gm.dualRunning()) tr("An", "On") else tr("Aus", "Off")
                 Item.PROFILE -> tr("Profil", "Profile") to "◀  P${gm.activeSlot() + 1}  ▶"
                 Item.MUSIC -> {
                     val t = Music.track
@@ -444,6 +450,7 @@ class QuickMenu(private val gm: GamepadMode, private val touch: Boolean, private
             )
             val sw = when (item) {
                 Item.MAPPER -> gm.mapperOn()
+                Item.DUAL -> gm.dualRunning()
                 Item.HUD -> gm.hudOn()
                 Item.MIC -> Live.micOn
                 Item.VIDEO -> !Live.hidden

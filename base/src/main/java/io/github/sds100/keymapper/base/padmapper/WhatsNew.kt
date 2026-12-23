@@ -29,6 +29,7 @@ object WhatsNew {
     }
 
     private val NOTES = listOf(
+        Note(14, "Touch und Controller gleichzeitig (Test)", "Touch and controller together (test)", "Den Bildschirm berühren, während der Stick läuft, ohne dass die Figur stehen bleibt. Einschalten: Einstellungen → Experiment.", "Touch the screen while using the stick without your character stopping. Turn it on: Settings → Experiment."),
         Note(13, "Eigene Menü-Taste", "Your own menu button", "Eine Taste oder Kombi (z. B. Select + X) öffnet das Menü in der App und im Spiel: Controller → Menü-Taste.", "One button or combo (e.g. Select + X) opens the menu in the app and in games: Controller → Menu button."),
         Note(13, "Discord im Menü", "Discord in the menu", "Mit einem Druck in deinen Sprachkanal, auch aus dem Spiel. Kanal festlegen: Einstellungen → Discord.", "Jump into your voice channel with one press, even from a game. Set the channel: Settings → Discord."),
         Note(12, "Stabil oder Test", "Stable or test", "Du bekommst jetzt nur noch geprüfte Versionen. Wer Neues zuerst ausprobieren will: Einstellungen → Sonstiges → Testversionen.", "You now only get checked versions. Want new things first? Settings → Other → Test versions."),

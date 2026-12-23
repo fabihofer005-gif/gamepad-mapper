@@ -14,6 +14,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.Point
+import android.hardware.HardwareBuffer
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
@@ -28,6 +29,7 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -36,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import kotlin.math.cos
+import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.sin
 
@@ -58,11 +61,18 @@ object DualTouch {
         private set
 
     internal var service: DualTouchService? = null
-    internal var job: Pair<Int, Intent>? = null
+    internal var job: Job? = null
+
+    /** pkg leer = Touch-Test */
+    internal class Job(val code: Int, val data: Intent, val pkg: String)
+
+    /** Für dieses Spiel wurde schon gefragt; nicht noch einmal, bis man es verlässt */
+    internal var asked: String? = null
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences("ui", Context.MODE_PRIVATE)
 
     fun init(ctx: Context) {
+        if (service == null) asked = null
         on = supported && prefs(ctx).getBoolean("dual_touch", false)
     }
 
@@ -86,6 +96,22 @@ object DualTouch {
         }
         ctx.startActivity(Intent(ctx, DualTouchAskActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
+
+    /** Im Spiel: Android fragt nach der Aufnahme, danach laufen Stick und Finger über die Kopie */
+    fun startGame(ctx: Context, pkg: String) {
+        if (!on || service != null || Live.on) return
+        asked = pkg
+        Toast.makeText(ctx, tr("„Eine App“ und dann das Spiel wählen", "Choose \"A single app\", then the game"), Toast.LENGTH_LONG).show()
+        try {
+            ctx.startActivity(Intent(ctx, DualTouchAskActivity::class.java).putExtra("pkg", pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Von uns selbst simulierte Berührung (keine echte): dann wurde der ganze Bildschirm statt des Spiels gewählt */
+    internal fun simulated(e: MotionEvent) = e.deviceId <= 0
+
+    internal val wrongChoice get() = tr("Bitte „Eine App“ und das Spiel wählen, nicht den ganzen Bildschirm", "Please choose \"A single app\" and the game, not the whole screen")
 
     /** Was in der Testfläche wirklich ankommt */
     internal object Seen {
@@ -123,14 +149,18 @@ class DualTouchAskActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val pkg = intent.getStringExtra("pkg").orEmpty()
         if (resultCode == RESULT_OK && data != null) {
-            DualTouch.job = resultCode to data
+            DualTouch.job = DualTouch.Job(resultCode, data, pkg)
             try {
                 startForegroundService(Intent(this, DualTouchService::class.java))
             } catch (_: Exception) {
                 DualTouch.job = null
             }
+        } else if (pkg.isNotEmpty()) {
+            GamepadMode.instance?.notice(tr("Ohne gleichzeitigen Touch. Starten geht jederzeit über 🎮", "Without simultaneous touch. You can start it any time via 🎮"))
         }
+        if (pkg.isNotEmpty()) GamepadMode.instance?.backToGame(pkg)
         finish()
     }
 }
@@ -188,6 +218,81 @@ class DualTouchTargetActivity : Activity() {
     }
 }
 
+/**
+ * Unsichtbares Fenster über dem Spiel: fängt den echten Finger ab und gibt ihn an die Engine der Kopie.
+ */
+@SuppressLint("ViewConstructor")
+class DualTouchView(
+    ctx: Context,
+    private val engine: TouchEngine,
+    private val onSimulated: () -> Unit,
+    private val onNavBar: (Boolean) -> Unit,
+) : View(ctx) {
+    private class Real(val id: Int, val startX: Float, val startY: Float, val offX: Float, val offY: Float, var swipe: Boolean = false)
+
+    private val real = HashMap<Int, Real>()
+    private val at = IntArray(2)
+
+    fun liftAll() {
+        real.values.forEach { engine.up(it.id) }
+        real.clear()
+    }
+
+    /** Navigationsleiste mit Tasten ist sichtbar: Berührungen müssen dorthin durch */
+    override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
+        if (Build.VERSION.SDK_INT >= 30) {
+            val b = insets.getInsets(WindowInsets.Type.tappableElement())
+            onNavBar(insets.isVisible(WindowInsets.Type.navigationBars()) && (b.bottom > 0 || b.left > 0 || b.right > 0))
+        }
+        return super.onApplyWindowInsets(insets)
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(e: MotionEvent): Boolean {
+        val i = e.actionIndex
+        if (DualTouch.simulated(e)) {
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) onSimulated()
+            return true
+        }
+        getLocationOnScreen(at)
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
+                if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+                    liftAll()
+                    // Bewegungen sofort liefern statt gesammelt pro Bild
+                    requestUnbufferedDispatch(e)
+                }
+                val x = e.getX(i) + at[0]
+                val y = e.getY(i) + at[1]
+                // Auf ein feines Raster aufsetzen: derselbe Knopf braucht so immer nur eine von Androids 10 Nummern.
+                // Der kleine Versatz bleibt während des Wischens gleich, es springt also nichts.
+                val g = minOf(width, height).coerceAtLeast(400) / 45f
+                val sx = (floor(x / g) + 0.5f) * g
+                val sy = (floor(y / g) + 0.5f) * g
+                real[e.getPointerId(i)] = Real(engine.down(sx, sy), x, y, sx - x, sy - y)
+            }
+
+            MotionEvent.ACTION_MOVE -> for (k in 0 until e.pointerCount) {
+                val r = real[e.getPointerId(k)] ?: continue
+                val x = e.getX(k) + at[0]
+                val y = e.getY(k) + at[1]
+                if (!r.swipe) {
+                    // Kleines Zittern beim Drücken ist keine Bewegung
+                    if (hypot(x - r.startX, y - r.startY) < 3f * resources.displayMetrics.density) continue
+                    r.swipe = true
+                    engine.soften(r.id)
+                }
+                engine.move(r.id, x + r.offX, y + r.offY)
+            }
+
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> real.remove(e.getPointerId(i))?.let { engine.up(it.id) }
+
+            MotionEvent.ACTION_CANCEL -> liftAll()
+        }
+        return true
+    }
+}
+
 class DualTouchService : Service() {
     companion object {
         private const val CHANNEL = "paddeck_dual"
@@ -198,6 +303,18 @@ class DualTouchService : Service() {
         private const val FLAG_AUTO_MIRROR = 1 shl 4
         private const val FLAG_SUPPORTS_TOUCH = 1 shl 6
     }
+
+    /** Spiel, für das die Kopie läuft; leer = Touch-Test */
+    var pkg = ""
+        private set
+
+    /** Kennung der Kopie, 0 = noch nicht bereit */
+    var displayId = 0
+        private set
+
+    /** Meldung von Android, ob die gewählte App gerade zu sehen ist (null = noch keine) */
+    var visible: Boolean? = null
+        private set
 
     private val handler = Handler(Looper.getMainLooper())
     private var projection: MediaProjection? = null
@@ -232,7 +349,8 @@ class DualTouchService : Service() {
         DualTouch.service = this
         DualTouch.Seen.reset()
         try {
-            begin(job.first, job.second)
+            pkg = job.pkg
+            begin(job.code, job.data)
         } catch (e: Exception) {
             val msg = tr("Touch-Test konnte nicht starten", "Touch test couldn't start") + ": " + (e.message ?: e.javaClass.simpleName)
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
@@ -246,7 +364,7 @@ class DualTouchService : Service() {
             ?.createNotificationChannel(NotificationChannel(CHANNEL, tr("Touch und Controller", "Touch and controller"), NotificationManager.IMPORTANCE_LOW))
         val note = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(io.github.sds100.keymapper.base.R.drawable.ic_paddeck_note)
-            .setContentTitle(tr("Touch-Test läuft (nichts wird gespeichert)", "Touch test running (nothing is saved)"))
+            .setContentTitle(tr("Touch und Controller gleichzeitig (nichts wird gespeichert)", "Touch and controller together (nothing is saved)"))
             .setOngoing(true)
             .build()
         ServiceCompat.startForeground(this, NOTE_ID, note, if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0)
@@ -259,7 +377,13 @@ class DualTouchService : Service() {
         mp.registerCallback(
             object : MediaProjection.Callback() {
                 override fun onStop() {
+                    // Z. B. Bildschirm gesperrt: beim nächsten Mal wieder fragen
+                    if (!ended) DualTouch.asked = null
                     end()
+                }
+
+                override fun onCapturedContentVisibilityChanged(isVisible: Boolean) {
+                    visible = isVisible
                 }
             },
             handler,
@@ -274,7 +398,11 @@ class DualTouchService : Service() {
         display = d
         startedAt = SystemClock.uptimeMillis()
         // Die gewählte App kommt gerade erst nach vorne, und Android muss die Kopie noch anmelden
-        handler.postDelayed({ if (!ended) run(svc, d.display.displayId) }, 1800L)
+        handler.postDelayed({
+            if (ended) return@postDelayed
+            displayId = d.display.displayId
+            if (pkg.isEmpty()) run(svc, displayId) else GamepadMode.instance?.updateDual()
+        }, 1800L)
     }
 
     private fun screenSize(): Point {
@@ -286,7 +414,12 @@ class DualTouchService : Service() {
 
     /** Nimmt das Bild an und wirft es sofort weg */
     private fun newReader(): ImageReader {
-        val r = ImageReader.newInstance(size.x, size.y, PixelFormat.RGBA_8888, 2)
+        // Nur für die Grafikeinheit: Wir schauen das Bild nie an, das spart Strom
+        val r = if (Build.VERSION.SDK_INT >= 29) {
+            ImageReader.newInstance(size.x, size.y, PixelFormat.RGBA_8888, 2, HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE)
+        } else {
+            ImageReader.newInstance(size.x, size.y, PixelFormat.RGBA_8888, 2)
+        }
         r.setOnImageAvailableListener({
             try {
                 it.acquireLatestImage()?.close()
@@ -354,6 +487,19 @@ class DualTouchService : Service() {
         }
     }
 
+    /** Bildschirm gedreht oder Fold auf-/zugeklappt */
+    fun fit(w: Int, h: Int) {
+        if (!ended && display != null && (size.x != w || size.y != h)) resize(Point(w, h))
+    }
+
+    /** Beenden mit Grund; dieses Spiel fragt dann nicht von selbst noch einmal */
+    fun fail(msg: String) {
+        if (ended) return
+        DualTouch.asked = pkg
+        GamepadMode.instance?.notice(msg)
+        end()
+    }
+
     private fun resize(s: Point) {
         size = s
         engine?.apply {
@@ -400,6 +546,9 @@ class DualTouchService : Service() {
     fun end() {
         if (ended) return
         ended = true
+        DualTouch.service = null
+        // Zuerst zurück auf den normalen Weg, solange es die Kopie noch gibt
+        GamepadMode.instance?.updateDual()
         handler.removeCallbacksAndMessages(null)
         engine?.releaseAll()
         engine = null
@@ -422,7 +571,6 @@ class DualTouchService : Service() {
             } catch (_: Exception) {
             }
         }, 200L)
-        DualTouch.service = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -444,6 +592,10 @@ class DualTouchService : Service() {
         @SuppressLint("ClickableViewAccessibility")
         override fun onTouchEvent(e: MotionEvent): Boolean {
             val eng = engine ?: return true
+            if (DualTouch.simulated(e)) {
+                error = DualTouch.wrongChoice
+                return true
+            }
             getLocationOnScreen(at)
             val i = e.actionIndex
             when (e.actionMasked) {

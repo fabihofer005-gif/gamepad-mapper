@@ -1700,7 +1700,7 @@ private fun PadHome(tick: Int, startWithBoot: Boolean, actions: HomeActions) {
                 tr("Touch und Controller gleichzeitig", "Touch and controller at the same time"),
                 Icons.Rounded.TouchApp,
                 subtitle = if (DualTouch.supported) {
-                    tr("Noch in der Testphase. Braucht bei jedem Start Androids Aufnahme-Erlaubnis, gespeichert wird nichts.", "Still being tested. Needs Android's capture permission on every start, nothing is saved.")
+                    tr("Noch in der Testphase. Beim Start eines Spiels fragt Android nach der Aufnahme: „Eine App“ und das Spiel wählen. Gespeichert wird nichts.", "Still being tested. When a game starts, Android asks for screen capture: choose \"A single app\" and the game. Nothing is saved.")
                 } else {
                     tr("Braucht Android 14 oder neuer", "Needs Android 14 or newer")
                 },
