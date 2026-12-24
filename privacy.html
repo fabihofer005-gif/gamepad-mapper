@@ -3,89 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
 <title>PadDeck – Datenschutzerklärung / Privacy Policy</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin:0; background:#0e1116; color:#e6e9ef; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
-  .wrap { max-width:760px; margin:0 auto; padding:40px 20px 80px; }
-  h1 { font-size:1.9rem; margin:0 0 4px; }
-  h2 { font-size:1.2rem; margin:34px 0 8px; color:#6ea8ff; }
-  .muted { color:#9aa3b2; font-size:.9rem; }
-  a { color:#6ea8ff; }
-  hr { border:none; border-top:1px solid #222838; margin:40px 0; }
-  code { background:#1a1f2b; padding:1px 6px; border-radius:5px; }
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #1b1f27;
+    background: #f5f6f8;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; }
+  header { margin-bottom: 8px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; border-bottom: 1px solid #d9dce2; padding-bottom: 4px; }
+  .meta { color: #5a6072; font-size: .92rem; margin: 0 0 8px; }
+  .short { background: #eaf1ff; border: 1px solid #c9d9ff; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: #2f6bff; }
+  .lang { display: inline-block; margin: 4px 0 20px; font-size: .95rem; }
+  hr { border: none; border-top: 1px solid #d9dce2; margin: 48px 0; }
+  footer { color: #5a6072; font-size: .85rem; margin-top: 40px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e7e9ee; background: #14161b; }
+    h2 { border-color: #2a2e38; }
+    .meta, footer { color: #9aa0b0; }
+    .short { background: #1a2436; border-color: #2d3d5e; }
+    hr { border-color: #2a2e38; }
+    a { color: #6f9bff; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>PadDeck – Datenschutzerklärung</h1>
-<p class="muted">Verantwortlich: OsirisLabs (Fabian Hofer), Österreich · Kontakt: <a href="mailto:osirislabsat@gmail.com">osirislabsat@gmail.com</a> · Stand: 24.12.2026</p>
+<!-- ================= DEUTSCH ================= -->
+<header>
+  <h1>PadDeck – Datenschutzerklärung</h1>
+  <p class="meta">Stand: 25. Dezember 2026 · <a href="#english">English version below</a></p>
+</header>
 
-<p>PadDeck (Paket-ID <code>at.osirislabs.paddeck</code>) ist ein Controller-Mapper und Konsolen-Launcher für Android. Diese Erklärung beschreibt, welche Daten die App verarbeitet.</p>
+<p>Diese Erklärung gilt für die Android-App <strong>PadDeck</strong> von OsirisLabs. Kontakt: die E-Mail-Adresse des Entwicklers auf der Google-Play-Seite von PadDeck oder eine <a href="https://github.com/fabihofer005-gif/gamepad-mapper/issues">Meldung auf GitHub</a> (öffentlich).</p>
 
-<h2>Kurzfassung</h2>
-<p>PadDeck <strong>sammelt, speichert und verkauft keine personenbezogenen Daten</strong> auf eigenen Servern. Es gibt kein Analyse- oder Werbe-Backend des Entwicklers. Alle App-Einstellungen bleiben lokal auf deinem Gerät.</p>
+<div class="short"><strong>Kurz gesagt:</strong> PadDeck hat keine Werbung, keine Analyse und keine eigenen Benutzerkonten. Wir betreiben keinen Server und bekommen keine Daten über dich.</div>
 
-<h2>Berechtigungen und wofür sie dienen</h2>
+<h2>Bedienungshilfe</h2>
+<p>PadDeck nutzt Androids AccessibilityService API, um</p>
 <ul>
-  <li><strong>Bedienungshilfe (Accessibility):</strong> um Controller-Eingaben auf Bildschirm-Aktionen/Gesten umzulegen. Die App wertet Eingabe-Ereignisse nur lokal auf dem Gerät aus. Es werden keine Bildschirminhalte erhoben oder übertragen.</li>
-  <li><strong>Bildschirmaufnahme (MediaProjection):</strong> wird <em>nur</em> aktiv, wenn du selbst einen Livestream startest. Das aufgenommene Bild wird an den von dir gewählten Streaming-Dienst (z. B. Twitch) gesendet – nicht an den Entwickler.</li>
-  <li><strong>Mikrofon:</strong> wird nur beim Livestreaming oder im Discord-Sprachchat genutzt. Der Ton geht an den jeweiligen Dienst, nicht an den Entwickler.</li>
-  <li><strong>Discord:</strong> Die Anmeldung erfolgt in einem In-App-Browser. Deine Discord-Sitzung/Cookies werden ausschließlich lokal auf deinem Gerät gespeichert und können jederzeit über „Abmelden" gelöscht werden.</li>
-  <li><strong>Twitch:</strong> wird mit deiner Autorisierung genutzt, um deinen Stream zu starten und Titel/Kategorie zu setzen. Diese Daten werden von Twitch verarbeitet.</li>
-  <li><strong>Internet, Netzwerkstatus, Benachrichtigungen, Vibration, Speicher:</strong> für App-Funktionen wie Updates, Katalog/News, Screenshots und Hinweise.</li>
+  <li>Tasten und Sticks deines Controllers zu lesen und in Berührungen in Spielen umzuwandeln,</li>
+  <li>zu erkennen, welche App offen ist, damit die passende Belegung lädt und deine Spielzeit gezählt wird,</li>
+  <li>ein Bildschirmfoto zu machen, wenn du es willst.</li>
+</ul>
+<p>Das passiert nur auf deinem Gerät. Diese Daten werden nicht gesammelt, verkauft oder geteilt. Texte und Inhalte anderer Apps liest PadDeck nicht. Du wirst vorher um Zustimmung gefragt und kannst den Dienst jederzeit in den Android-Einstellungen abschalten.</p>
+
+<h2>Daten auf deinem Gerät</h2>
+<p>Belegungen, Einstellungen, Spielzeit, Trophäen, Sammlungen, deine Bildschirmfotos und, falls du dich anmeldest, die Zugangsschlüssel und Anmeldungen für Twitch, Spotify und Discord. Du löschst alles, indem du die App-Daten löschst oder PadDeck deinstallierst. Bildschirmfotos und Sicherungen in deinen eigenen Ordnern bleiben, bis du sie löschst.</p>
+
+<h2>Freiwillige Rechte</h2>
+<ul>
+  <li><strong>Nutzungszugriff:</strong> zeigt den Speicherplatz deiner Spiele. Bleibt auf deinem Gerät.</li>
+  <li><strong>Benachrichtigungszugriff:</strong> nur, um die laufende Musik anzuzeigen und zu steuern. PadDeck bekommt keine Benachrichtigungen (ab Android 12).</li>
+  <li><strong>Bildschirmaufnahme:</strong> nur während du auf Twitch streamst und es selbst gestartet hast. In älteren Versionen (Google Play 1005, GitHub bis km-168) nutzt auch die Option „Touch und Controller gleichzeitig“ die Bildschirmaufnahme, wenn du sie einschaltest. Dieses Bild bleibt auf deinem Gerät und wird sofort verworfen.</li>
+  <li><strong>Mikrofon:</strong> nur beim Streamen auf Twitch, wenn du es einschaltest, und im Discord-Sprachchat.</li>
+  <li><strong>Über anderen Apps anzeigen:</strong> nur für das Discord-Fenster, damit Discord ohne die Bedienungshilfe läuft.</li>
+  <li><strong>Dateien:</strong> nur Ordner und Dateien, die du auswählst, zum Beispiel dein ROM-Ordner oder eine Sicherung.</li>
 </ul>
 
-<h2>Drittanbieter-Dienste</h2>
-<p>Wenn du Funktionen nutzt, die mit <strong>Twitch</strong> oder <strong>Discord</strong> verbunden sind, werden die dabei anfallenden Daten von diesen Anbietern nach deren eigenen Datenschutzbestimmungen verarbeitet. PadDeck erhält oder speichert diese Daten nicht auf eigenen Servern.</p>
+<h2>Internetverbindungen</h2>
+<p>PadDeck verbindet sich direkt von deinem Gerät mit diesen Diensten. Wie bei jeder Webseite sehen sie deine IP-Adresse und was abgerufen wird:</p>
+<ul>
+  <li><strong>GitHub:</strong> Spielekatalog und News-Liste</li>
+  <li><strong>Google Play und YouTube:</strong> Infos, Bilder und Trailer zu Spielen. Für die Neuigkeiten deiner Spiele werden deren Paketnamen bei Google Play abgefragt.</li>
+  <li><strong>Gaming-News-Seiten:</strong> Bilder und Artikel, die du öffnest</li>
+  <li><strong>libretro-thumbnails (GitHub):</strong> Cover für deine Emulator-Spiele; abgefragt wird der Name des Spiels</li>
+  <li><strong>Twitch, Spotify und Discord:</strong> nur, wenn du sie verbindest oder öffnest oder eine Playlist speicherst (dann werden ihr Name und Bild bei Spotify oder YouTube abgefragt). Beim Streamen gehen Bild und Ton deines Spiels und, falls eingeschaltet, dein Mikrofon an Twitch. Im Discord-Sprachchat geht dein Ton an Discord.</li>
+</ul>
+<p>Dort gelten deren eigene Datenschutzerklärungen: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.twitch.tv/p/legal/privacy-notice/">Twitch</a>, <a href="https://www.spotify.com/legal/privacy-policy/">Spotify</a>, <a href="https://discord.com/privacy">Discord</a>.</p>
 
-<h2>Weitergabe & Verkauf</h2>
-<p>Es findet <strong>keine Weitergabe oder kein Verkauf</strong> personenbezogener Daten an den Entwickler oder Dritte zu Werbezwecken statt.</p>
+<h2>Fehlermeldungen</h2>
+<p>Eine Fehlermeldung wird nur verschickt, wenn du sie selbst abschickst. Sie enthält deinen Text, Handymodell, Android-Version, App-Version und Controller-Namen. Meldungen auf GitHub sind öffentlich.</p>
 
 <h2>Kinder</h2>
-<p>PadDeck richtet sich nicht an Kinder und ist nicht für die Nutzung durch Kinder bestimmt.</p>
+<p>PadDeck richtet sich nicht an Kinder.</p>
 
 <h2>Änderungen</h2>
-<p>Diese Datenschutzerklärung kann bei Funktionsänderungen aktualisiert werden. Das jeweils aktuelle Datum steht oben.</p>
-
-<h2>Kontakt</h2>
-<p>Fragen zum Datenschutz: <a href="mailto:osirislabsat@gmail.com">osirislabsat@gmail.com</a></p>
+<p>Änderungen werden auf dieser Seite veröffentlicht.</p>
 
 <hr>
 
-<h1 id="en">PadDeck – Privacy Policy</h1>
-<p class="muted">Controller: OsirisLabs (Fabian Hofer), Austria · Contact: <a href="mailto:osirislabsat@gmail.com">osirislabsat@gmail.com</a> · Last updated: 2026-12-24</p>
+<!-- ================= ENGLISH ================= -->
+<header id="english">
+  <h1>PadDeck – Privacy Policy</h1>
+  <p class="meta">Last updated: 25 December 2026</p>
+</header>
 
-<p>PadDeck (package ID <code>at.osirislabs.paddeck</code>) is a controller mapper and console-style launcher for Android. This policy describes what data the app processes.</p>
+<p>This policy applies to the Android app <strong>PadDeck</strong> by OsirisLabs. Contact: the developer e-mail address on PadDeck's Google Play page, or an <a href="https://github.com/fabihofer005-gif/gamepad-mapper/issues">issue on GitHub</a> (public).</p>
 
-<h2>Summary</h2>
-<p>PadDeck <strong>does not collect, store, or sell personal data</strong> on any server operated by the developer. There is no analytics or advertising backend. All app settings stay locally on your device.</p>
+<div class="short"><strong>In short:</strong> PadDeck has no ads, no analytics and no user accounts of its own. We don't run a server and don't receive any data about you.</div>
 
-<h2>Permissions and their purpose</h2>
+<h2>Accessibility service</h2>
+<p>PadDeck uses Android's AccessibilityService API to</p>
 <ul>
-  <li><strong>Accessibility service:</strong> to map controller input to on-screen actions/gestures. Input events are processed locally on the device only; no screen content is collected or transmitted.</li>
-  <li><strong>Screen capture (MediaProjection):</strong> active <em>only</em> when you start a livestream yourself. The captured video is sent to the streaming service you choose (e.g. Twitch), not to the developer.</li>
-  <li><strong>Microphone:</strong> used only during livestreaming or Discord voice chat. Audio goes to the respective service, not to the developer.</li>
-  <li><strong>Discord:</strong> login happens in an in-app browser. Your Discord session/cookies are stored only locally on your device and can be cleared any time via "Sign out".</li>
-  <li><strong>Twitch:</strong> used with your authorization to start your stream and set title/category. This data is processed by Twitch.</li>
-  <li><strong>Internet, network state, notifications, vibration, storage:</strong> for app functions such as updates, catalog/news, screenshots and notices.</li>
+  <li>read the buttons and sticks of your controller and turn them into touches in games,</li>
+  <li>notice which app is open, so the right mapping loads and your playtime is counted,</li>
+  <li>take a screenshot when you ask for one.</li>
+</ul>
+<p>This happens only on your device. The data is not collected, sold or shared. PadDeck does not read the text or content of other apps. You are asked for your consent first, and you can turn the service off in Android's settings at any time.</p>
+
+<h2>Data stored on your device</h2>
+<p>Mappings, settings, playtime, trophies, collections, screenshots you take and, if you sign in, the access keys and sign-ins for Twitch, Spotify and Discord. You can delete all of it by clearing the app's data or uninstalling PadDeck. Screenshots and backups you saved to your own folders stay there until you delete them.</p>
+
+<h2>Optional permissions</h2>
+<ul>
+  <li><strong>Usage access:</strong> shows the storage used by your games. Stays on your device.</li>
+  <li><strong>Notification access:</strong> only used to see and control which music is playing. PadDeck receives no notifications (Android 12 and later).</li>
+  <li><strong>Screen capture:</strong> only while you stream to Twitch, after you start it yourself. In older versions (Google Play 1005, GitHub up to km-168) the option "Touch and controller together" also uses screen capture if you turn it on. That picture stays on your device and is discarded immediately.</li>
+  <li><strong>Microphone:</strong> only while you stream to Twitch, if you turn it on, and in Discord voice chat.</li>
+  <li><strong>Display over other apps:</strong> only for the Discord window, so that Discord works without the accessibility service.</li>
+  <li><strong>Files:</strong> only folders and files you choose, for example your ROM folder or a backup.</li>
 </ul>
 
-<h2>Third-party services</h2>
-<p>When you use features connected to <strong>Twitch</strong> or <strong>Discord</strong>, the related data is processed by those providers under their own privacy policies. PadDeck does not receive or store this data on its own servers.</p>
+<h2>Internet connections</h2>
+<p>PadDeck connects directly from your device to these services. As with any website, they can see your IP address and what is requested:</p>
+<ul>
+  <li><strong>GitHub:</strong> game catalog and news list</li>
+  <li><strong>Google Play and YouTube:</strong> information, pictures and trailers for games. To show what's new for your games, their package names are requested from Google Play.</li>
+  <li><strong>Gaming news sites:</strong> pictures and articles you open</li>
+  <li><strong>libretro thumbnails (GitHub):</strong> covers for your emulator games; the name of the game is requested</li>
+  <li><strong>Twitch, Spotify and Discord:</strong> only if you connect or open them, or save a playlist (its name and picture are then requested from Spotify or YouTube). If you stream, your game's picture, sound and, if turned on, your microphone are sent to Twitch. In Discord voice chat, your voice is sent to Discord.</li>
+</ul>
+<p>Their own privacy policies apply: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.twitch.tv/p/legal/privacy-notice/">Twitch</a>, <a href="https://www.spotify.com/legal/privacy-policy/">Spotify</a>, <a href="https://discord.com/privacy">Discord</a>.</p>
 
-<h2>Sharing &amp; selling</h2>
-<p>There is <strong>no sharing or selling</strong> of personal data to the developer or third parties for advertising purposes.</p>
+<h2>Bug reports</h2>
+<p>A bug report is only sent if you send it yourself. It contains your text, phone model, Android version, app version and controller name. Reports on GitHub are public.</p>
 
 <h2>Children</h2>
-<p>PadDeck is not directed to or intended for use by children.</p>
+<p>PadDeck is not directed at children.</p>
 
 <h2>Changes</h2>
-<p>This policy may be updated when app features change. The current date is shown above.</p>
+<p>Changes are published on this page.</p>
 
-<h2>Contact</h2>
-<p>Privacy questions: <a href="mailto:osirislabsat@gmail.com">osirislabsat@gmail.com</a></p>
+<footer>© OsirisLabs · PadDeck</footer>
 
 </div>
 </body>
