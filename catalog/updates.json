@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24 06:35",
+ "updated": "2026-12-24 18:21",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -39,8 +39,8 @@
    ]
   },
   "com.fungames.blockcraft": {
-   "v": "4.20.1",
-   "date": "2026-12-16",
+   "v": "4.20.2",
+   "date": "2026-12-18",
    "text": "",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/7AWLgvfuYSLy4xHpC_kmolnek9psOVAn-TDefmHQIFP8uvP6UI7sYEFtCW4XoI43XM3GNpAedTgg_BdRGxdf",
@@ -273,9 +273,9 @@
    ]
   },
   "com.maleo.bussimulatorid": {
-   "v": "4.8",
-   "date": "2026-12-19",
-   "text": "4.8\n- Air Suspension\n- 9 Toll Roads Added\n- Random Challenge In Career\n- Singkarak Lake Remake\n- Various bug fixes",
+   "v": "4.8.1",
+   "date": "2026-12-24",
+   "text": "4.8.1\n- Air Suspension\n- 9 Toll Roads Added\n- Random Challenge In Career\n- Singkarak Lake Remake\n- Various bug fixes",
    "yt": "DCaUu-UI53I",
    "hero": "https://play-lh.googleusercontent.com/krDvXtlLK_VjnzmHEqrrhrivF59HmMqQb2a2ETyKY3QThkchNz8WiMC7j7b3_fx2R6W7EVcWCqf0PgqNkkUiWY4",
    "sum": "Bussimulatorspiel mit äußerst realistischer indonesischer 3D-Umgebung und Bussen!",
@@ -381,9 +381,9 @@
    ]
   },
   "com.fetaone.hirtsimulator": {
-   "v": "1.0.8.1",
-   "date": "2026-12-19",
-   "text": "- Sunucu altyapısı güçlendirildi, oyun daha hızlı ve kararlı.\n- İlerleme kaydı daha verimli gönderiliyor, satın almalar anında işleniyor.\n- Ece işten çıkınca elde kalan gözleme ve teslimat eşyaları düzeltildi.\n- Bayılınca ve gün dönünce yarım kalan işler artık düzgün kapanıyor.\n- Arabadayken elde eşya görünmüyor.\n- Ev sahnelerinde kameranın duvara girmesi düzeltildi.\n- Çeşitli hata düzeltmeleri.",
+   "v": "1.0.9.4",
+   "date": "2026-12-24",
+   "text": "• Yeni mahalleler, kış teması, 13 araba ve 17 motorla şehri keşfet.\n• Arabayla TAG’da iki kat kazan, pizza ve çiğköfte dağıt.\n• Evini ve aracını sat. Müzeyyen’in mezatına günde üç eşya çıkar.\n• Köpek sahiplen, Salih Amca’ya yardım et, eczaneden ilk yardım kiti al.\n• Tamircide aracının performansını yükselt.\n• Ece’yle daha uzun sohbet et, 100 güvercin yetiştir.\n• Soygunlar, polis takibi, silahlar, mağaza ve garaj yenilendi. Sürüş, sesler ve performans iyileştirildi.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZUE1HXVzofpOiqDXLy_MPFrAmRY6H6EqsxMeivsalZeG0plm-mWHi0Bj09Hl9j0LhBDmLJMmrf9fA-5yUMiG1iCcvT-ShM",
    "sum": "Fahre mit deinem Motorrad auf einem Rad, drifte, jage der Arbeit in der Nachbarschaft hinterher, bezahle deinen Kredithai zurück!",
@@ -399,21 +399,21 @@
    ]
   },
   "com.neopawstudio.warunglife": {
-   "v": "1.4.2",
-   "date": "2026-12-11",
-   "text": "Warung Life 1.4.2\n- Untung jualan kembali seperti versi 1.3\n- Ngojol layar penuh, kamera lebih tinggi dan pakai rem\n- Mancing bisa dari jam 05.00 sampai 22.00\n- Agus melayani pembeli otomatis saat pulang kampung\n- Pilihan bayar bisa dipilih (neobank, DANA, DANA+)\n- Bayar kios bisa menggunakan semua sumber uang\n- Perbaikan Teman, misi Bu Ida, dan perbaikan lainnya",
-   "yt": "rSZbqbEfOfM",
-   "hero": "https://play-lh.googleusercontent.com/J-CcLovkAdsg2CsmGJrFOKAJ714L6AWn9ntt5V0UyFQb7F_rvNJuQ8JLMLM0W6_ljoHEbx5PKuY6nKWXqSGIBA",
+   "v": "2.0",
+   "date": "2026-12-24",
+   "text": "TAMPILAN BARU: Logo, menu, warung dan mini game lebih rapi.\nMAP BARU: Puskesmas, alun-alun, angkringan, dan Toserba Cianjur.\nNPC BARU: Dokter, guru, perawat, kasir, tukang parkir, sampai preman.\nSTORY BARU: Cerita warga baru sampai Level 10.\nFITUR BARU: Beli sawah, pelihara ikan di akuarium, dan belanja per dus.\nREKAP 2026: Lihat pencapaian warungmu, lalu bagikan ke teman.",
+   "yt": "uoA-QXgXqwI",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphbBFawIIQBE5o-QjqQ_EZV5JAUlrEpiRdYzRwUo7Y-EzuVRx8khYYzQJl4yqs_DX1a14P0Ee93YjozumNbo1E_7cGOiuoA",
    "sum": "Kümmere dich um den Dorfladen, bediene die Kunden und hilf Pak Misran und Agus, ihre Träume zu verwirklichen.",
    "dev": "NeoPaw Studio",
    "inst": "1.000.000+",
    "age": "PEGI 7",
    "rel": "15.11.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZhbBR3je9MN8QEMAKN_fStC_0jLCjSsaPYyDZvJz1LHvZ3UG5lfywi3zly33ucM6W16dm0GZXREvEpFDSWoIpVImfFwQ",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYfj83_iG4BpDloSnCaMVnARmPcliI1QAJbJeanvGR6VSiyMUzC-H8gF9BD4NJN1849lOFw1lWWqo-ln4ocwBmHGKc6h0w",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphb9Tr4z34cBD_fwAwM9u2RvPf0VKHzOpzPixD_KQHlS5J6TEGoedWF8-_39kTZcJCDILgpRq1dXnYGHwbziJ12KMRJYCg",
-    "https://play-lh.googleusercontent.com/pcsb/AEecpha0rt1EHp94ArPHL4LKm8KLPhw7aLJBNaFePjoY8-V6QTmLWFC8Qt14Eeb77YFZhqm0Tm-9YZrBeON6LzaZNoiUgW_d1rE"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYm8TNnM1g8FIMWKZh934Wx0ntxL7UFURDcg87N56I6TJknKJP6Raqf3gI5_LZjeouWLjLVG96XYGGPY1-x2LCe_vL7TSly",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphagyxCRmLbBqDrR7Fw-g9Z7FJpqmCQsE9vzkpeOveCDre11iDqmpGgdo-nqmUSAdf0lWBVPyA-G9C--_SJcJrm_kCBP3CAx",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZiHsSk9V-_T3NoREbPjSBJM0koqY-kTTd07e61Z-eA6U4xzjJhavcjQCjaJtCWc6mM0HcUT67OxuTDNNtjHaRKp2kVGJY",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZ-uw9un3IYAuEiu-kOech2L2XMAgps84B-8kaaMwgO9n_jmPJ6bOsna8_3Ziyx4DP6B0rZ4ZkMOh4dfIdiRUdRAXwUDg"
    ]
   },
   "com.elementagames.silverpalace.google": {
@@ -561,8 +561,8 @@
    ]
   },
   "football.legacy": {
-   "v": "Varies with device",
-   "date": "",
+   "v": "1.43",
+   "date": "2026-12-11",
    "text": "BEHOBEN\n- Das Spiel schließt sich nicht mehr wegen Speichermangel beim Laden deiner Karriere, deines Hauses oder eines Spiels, und diese Bildschirme laden schneller.\n- Lange Karrieren öffnen und starten jedes Spiel schneller.\n\nNEU\n- Eine Rennstrecke in deiner Stadt: Zeitfahren und Rennen mit deinen Autos.\n- Probiere Trikots, Sneaker, Brillen und Schmuck vor dem Kauf an.\n- Verkaufe Gekauftes zum halben Preis.\n- Ein Optiker mit 30 Brillen und drei neue Marken mit eigenem Werbespot.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/0e7HLHqI5fjAnO92n2_nDt1lRdHEh6SxjaiDq5YknGo7H4egFHibR9VDNN3ns1C_D8WJguv1je6PTqXGiay_",
@@ -579,9 +579,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.42",
+   "v": "0.1.43",
    "date": "2026-12-24",
-   "text": "• Sicherungen: Das Spiel speichert jetzt täglich eine Kopie deines Fortschritts auf dem Gerät\n• Der Support kann helfen, einen Spielstand aus einer Sicherung wiederherzustellen\n• Fehlerbehebungen",
+   "text": "• Basis: Treibstoff wird literweise eingefüllt, ein angebrochener Kanister bleibt mit dem Rest im Lager\n• Ohne Strom wird nichts gebaut; Treibstoff verkauft jetzt XYNTER\n• Generatorgeräusch auf dem Basis-Bildschirm\n• Händlerkarten und Shop überarbeitet\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "sum": "Plündere die Zone und entkomme lebend. Solo offline oder im Koop.",
@@ -1623,9 +1623,9 @@
    ]
   },
   "com.je.supersus": {
-   "v": "1.84.15.032",
-   "date": "2026-12-16",
-   "text": "Neue Inhalte:\n- Tierbändiger\nYeehaw, Crew! Begrüßt unser neuestes Crew-Mitglied – den Tierbändiger! Erfüllt Aufgaben, um sie freizuschalten, oder kauft sie im Shop mit Goldsternen oder Keksen. Schaut euch auch das Video zu ihren Fähigkeiten auf unseren Social-Media-Kanälen an!\n- Erwachte Rollen\nLord und Kopfgeldjäger sind jetzt erwacht! Entdeckt ihre neuen Fähigkeiten nach dem Update!\n- Weihnachts- und Neujahrsdekoration\nSuper Sus stimmt sich auf die festliche Jahreszeit ein!",
+   "v": "1.84.23.031",
+   "date": "2026-12-23",
+   "text": "Happy holidays, crew!\n\nLots of fun and amazing events, including a Christmas-themed Plumber role skin, Gift Royale, Top-Up event, and the return of old royales, are waiting for you! \n\nWe're also excited to introduce a brand-new competitive mode, Space Ops, where you'll experience thrilling loot, shoot, and extraction gameplay!\n\nJump in and enjoy all the new additions!\n\nPlease note that you can find more detailed information on our social media channels.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/cYqLMzo1UWLKigiaREXrc6I1ZKJ0DIVPMUkMAEcKI9pdgpUZ_gy61OPOFDXGbmDqouzGlfjFZDj00a_mLVt0",
    "sum": "Finde den Betrüger im Weltraum",
@@ -1875,9 +1875,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.91-unity",
+   "v": "0.51.92-unity",
    "date": "2026-12-24",
-   "text": "Highlands: fewer, naturally placed fallen leaves on the base courtyard and lane walkways.",
+   "text": "Memory improvements: matches and shop tabs now free unused images, reducing crashes on low-memory phones.\nMelee basic attacks: swings now connect more reliably on enemies moving at the edge of your attack range, and the melee target ring now matches your real attack reach.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "sum": "Schnelles 15-Minuten-5v5-MOBA! Keine langen Warteschlangen, faires Spiel und epische Heldenkämpfe.",
@@ -2109,9 +2109,9 @@
    ]
   },
   "com.carxtech.sr": {
-   "v": "1.25.0",
+   "v": "1.26.0",
    "date": "2026-12-18",
-   "text": "- Im Einzelspieler- und Mehrspieler-Modus wurden Wetter-Einstellungen hinzugefügt.\n- Der Schwierigkeitsgrad des Clubrennens wurde angepasst.\n- Die neue Region „Ozeanien“ wurde dem Mehrspielermodus hinzugefügt.\n- Die Lackierungsbearbeitung wurde erweitert.\n- Neue Elemente zur Fahrzeuganpassung wurden hinzugefügt.\n- Performance und Optimierung wurden verbessert.\n- Allgemeine Fehlerbehebungen.",
+   "text": "- Winter in Sunset City. Schneefall, zugefrorene Gewässer und das Festtagsevent Winterrausch.\n- Neuer Schauplatz: Flughafen – fahre Rennen auf Start- und Landebahnen!\n- Zwei neue Drag-Racing-Clubs in der Stadt.\n- Die Online-Modi Drift Battle, King of the Hill und Drag wurden erweitert.\n- 8 neue Fahrzeuge beim Autohändler hinzugefügt.\n- Neue Sonderangebote: Scarlet Script, Chrome Inferno, Lilac Mirage, Monarch.",
    "yt": "N2Vu8zM0xbY",
    "hero": "https://play-lh.googleusercontent.com/PjTyBCJRzQ09EKRPYlvDdpV4BZvDza8p-DVEWbuMlOA0R43YjeaYUDz0ZGz35BIHvsNiN9FwGrJLBB5OHkGpu1A",
    "sum": "Open-World-Straßenrennen",
@@ -2649,7 +2649,7 @@
    ]
   },
   "com.miniclip.minitennis": {
-   "v": "1.9.0",
+   "v": "1.10.0",
    "date": "2026-12-17",
    "text": "Fehlerbehebungen und Verbesserungen der Stabilität",
    "yt": "45Rg4g2JKUk",
@@ -3081,9 +3081,9 @@
    ]
   },
   "com.aigrind.warspear": {
-   "v": "13.7.0",
-   "date": "2026-12-17",
-   "text": "Update 13.7 ist da!\n\n- Balance-Update für Fähigkeiten und Talente\n- Ultimative Fähigkeiten\n- Event-Insel: Schneegrenze\n- Weltboss: Meister Frigel\n- Brandneue Gildenraid-Saison\n- Wöchentliche Allianz- und Gildenturniere\n- Eventwährung\n- Erweiterter Event-Talentbaum\n- Feiertagsdungeons\n- Vierphasiges PvE-Weltevent\n- Turnier-Event in einem GvG-Gebiet\n- Open-World-Gildenevent\n- Spaßige Feiertagsattraktionen\n- Feiertagsfähigkeiten\n- Geschenke für alle Spieler\n- Kostümsammlung – Garderobe",
+   "v": "13.7.1",
+   "date": "2026-12-24",
+   "text": "Was ist neu in Update 13.7.1:\n\nANZEIGE DER FÄHIGKEITSABKLINGZEIT\n- Anpassbare Anzeige der globalen Abklingzeit für gewöhnliche Fähigkeiten\nWEITERE ÄNDERUNGEN\n- Fehlerbehebungen und Stabilitätsverbesserungen",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/5uB__fGVAQk9hjwJnR4tscFABq9hfIY86LwHG9gb2lG1a319dszX7Kj-M5vuIVH1h2uIzH2u6Jk_aZPrdQzvpw",
    "sum": "Pixel art MMORPG mit verschiedenen Rassen, Dungeon, Inseln, 1500+ Quests",
@@ -3999,8 +3999,8 @@
    ]
   },
   "com.aigrind.skylore": {
-   "v": "2.11.0",
-   "date": "2026-12-16",
+   "v": "2.11.1",
+   "date": "2026-12-23",
    "text": "Helden, das Update 2.11 von Skylore ist da!\n\n– Angelsaison 2: Werft eure Angel durch ein Eisloch aus und zieht brandneue Belohnungen an Land!\n– Neues Reittier: Sattelt den Grausbären! Diese mächtige gepanzerte Bestie schwächt Gegner, verursacht verheerenden Schaden und verstärkt ihren Reiter.\n– Abgrundsaison 4: Wagt euch in schneebedeckte Hallen und stellt euer Können mit drei neuen Verzerrungen auf die Probe! Die frühen Kreise sind jetzt einfacher abzuschließen.",
    "yt": "vzjUjGXLrw4",
    "hero": "https://play-lh.googleusercontent.com/uYjciT0vUVOy_xYNdlRF_yJ9OVGPjv9lR-Nrd1Afxr7TX0J3zMn-FsSoeDdGv-qIE-AiuRtfZBv5QWdj1w0Wzqk",
@@ -4108,7 +4108,7 @@
   },
   "com.kgs.housedesigner": {
    "v": "2.08",
-   "date": "2026-12-14",
+   "date": "2026-12-24",
    "text": "Liebe Spielerinnen und Spieler!\n\nMit diesem Update haben wir einige neue Aufträge hinzugefügt und die Farbauswahl für Möbel überarbeitet.\n\nWir haben die Berechnung der Erfahrungspunkte für abgeschlossene Aufträge korrigiert, den Einfluss von Hunger auf die Geschwindigkeit von Aktionen angepasst und die Übersetzungen aktualisiert. Außerdem haben wir die Leistung verbessert, damit das Spiel flüssiger läuft.\n\nDanke, dass ihr dabei seid. Viel Spaß beim Spielen!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Mx1tN5yf6Dsv9bdKsdzbR-iFZPXiZFDdoXyEktdXrYwmR_OPmYOOpoFYUt6Xs99OovNoKL0Zp19ZbT7Syz9GZcI",
@@ -4756,7 +4756,7 @@
   },
   "com.murder.hill": {
    "v": "1.1.0",
-   "date": "2026-12-11",
+   "date": "2026-12-23",
    "text": "Bugs fixed",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iM_WmkxpWIUqEnXb3XtyOSK5a2WMUOE3upz_WinINRydSB2X--TCbnG7mY1PV0Jyw8VoIvOHso3rORmzbIv77A",
@@ -4863,9 +4863,9 @@
    ]
   },
   "com.game.tombbusters": {
-   "v": "1.34.29.003",
-   "date": "2026-11-25",
-   "text": "New Employee, New Outfits & More!\nMeet White Night, the newest employee at Tomb Busters! Discover his unique abilities and uncover the secrets behind his mysterious past.\nMia's Legendary Outfit, Unrusted Innocence, and Ms.7's limited Prankster outfit are also here, bringing fresh new looks to the Company!\nPlus, try different characters during the limited-time trials and explore their unique abilities. Don't miss the Double Golden Treasure Drops event for more loot on your adventures!",
+   "v": "1.36.3.004",
+   "date": "2026-12-23",
+   "text": "Meet Mona and her hawk companion Speary! Send Speary out to scout, mark targets, carry Salvage, and disrupt enemies and mechanisms. \nThe new support weapon, Sticky Rice Cannon, is also here! Fire sticky rice shots to control monsters, counter mechanisms, and even build terrain to aid your exploration.\nPlus, check out the new outfits for Nine and Brimlight, along with Light's outfit featuring colorful hair, a special chest-opening animation, and exclusive voice lines.",
    "yt": "SozbL_ez72Y",
    "hero": "https://play-lh.googleusercontent.com/GcHgSwKDwzknEhblI804pZz7IedBgwVnVzrIGs7Or9cOOmTKZJ8YLUVcH3C7kr0n961kg8wQKVcCTX_CZ8_uQg0",
    "sum": "Das lustigste Koop-Horrorspiel aller Zeiten!",
@@ -5025,7 +5025,7 @@
    ]
   },
   "com.tellurionmobile.realmcraft": {
-   "v": "6.7.1",
+   "v": "6.7.2",
    "date": "2026-12-15",
    "text": "Version 6.7 ist da! Koop-Modus ist da: Freunde können sich zusammentun und gemeinsam in einer Welt Spaß haben. Zufällige Strukturen erscheinen in der Landschaft, jede Expedition kann mit einem Glücksfund enden. Kerzen erhellen gemütliche Ecken jeder Basis, weicher Pulverschnee verschluckt Unvorsichtige. Der Nebel sieht besser aus, die Steuerung wurde überarbeitet, Blocktexturen lassen sich im Hauptmenü wechseln. Optimierungen sorgen für schnelleren Start und flüssigeres Spiel.",
    "yt": "",
@@ -5385,9 +5385,9 @@
    ]
   },
   "com.fourfats.blackmoor2": {
-   "v": "2612.23",
-   "date": "2026-12-23",
-   "text": "Stabilität & Speicherstände: Softlocks zwischen Modi sowie ein Fehler behoben, bei dem Rüstungen im Waffe-1-Slot landeten (betroffene Spielstände werden beim Laden repariert). Verbesserter Online-PvP- und Koop-Netcode. Kampf- & Grafik-Fixes für Clementine, Shade, Pauletta, Bloodcage, Dunkel-Krits und Boss Sindara. Seit 2611.20: neue Lobbys mit Symbolen & Dunkel-Filter, 6-Stufen-Lautstärke, Zambar-Bone-Training, flüssigerer Endlos-Modus, Erfolgs- & Kauf-Fixes.",
+   "v": "2612.24",
+   "date": "2026-12-24",
+   "text": "Behoben: Fortsetzen im Game-over-Bildschirm belebt dich wieder. Bisher konnte ein Fortsetzen ohne Wirkung verbraucht werden.\nGoogle-Play-Erfolge werden wieder synchronisiert, auch bereits erreichte.\nNeu: Shades mit Waffen zweier Elemente wählen das Element per Knopf.\nAußerdem behoben: fälschlich erkannte Gamepads, flackernde Gliedmaßen, abreißende Combos bei Minions Super und Begleiter-Treffern im Boss Rush sowie Beschwörungen, die ihrem Besitzer nicht folgten.",
    "yt": "770OqIBl-QI",
    "hero": "https://play-lh.googleusercontent.com/G6EEVKS4kQLOH3VXoIzbvSfDuoLJ-hhn1SGGmdovnPpVdM1gpLR1NXLZ3p9PDimG-nU2vlzZzWeSgsI0A8b11q8",
    "sum": "Solo oder Koop! Fäuste, Schwerter & Magie. Meistere das Abenteuer.",
@@ -5727,9 +5727,9 @@
    ]
   },
   "com.QuestLab.DraftWar": {
-   "v": "2.1.0",
+   "v": "2.2.0",
    "date": "2026-12-22",
-   "text": "- Neu: Spartheus-Überarbeitung! Hebe den Phalanx-Schild, halbiere Fernkampfschaden und schlage mit einem Konterangriff zurück.\n- Decks mit 8 Karten, Test mit einer ausgewählten Spielergruppe\n- Fehlerbehebungen und Verbesserungen der Nutzererfahrung\n\nDanke, dass du Draft Showdown spielst!",
+   "text": "- Neue legendäre Einheit ab dem 27. Dezember: Discosaurus! Er bringt eine brandneue Mechanik mit: Setze die Fossilien von Kopf, Körper und Schwanz zusammen, um diesen mächtigen Dinosaurier zu beschwören!\n- Fehlerbehebungen und Verbesserungen der Benutzerfreundlichkeit\n\nDanke, dass du Draft Showdown spielst!",
    "yt": "0foK-sucZkc",
    "hero": "https://play-lh.googleusercontent.com/m9-qzbChjgy6P3QRZGi61TIvuffKV21ie_JuPfJjBLmoExeUCNoHAPZpgBE-Gs4RRkPCElhS6gOBm3pDXMiCBQ",
    "sum": "Stelle deine Armee zusammen und kämpfe in epischen Schlachten!",
@@ -5835,7 +5835,7 @@
    ]
   },
   "com.topwar.gp": {
-   "v": "1.690.0",
+   "v": "1.691.0",
    "date": "2026-12-23",
    "text": "Update Ankündigung\n1. Andere Behebungen und Optimierungen",
    "yt": "",
@@ -6159,8 +6159,8 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.25.12137",
-   "date": "2026-12-23",
+   "v": "1.25.12140",
+   "date": "2026-12-24",
    "text": "🚙 Neuer Fahrzeug-Tab im SKINS-Menü\n📲 Web-Hub-Login per QR-Code mit dem Spielhandy\n🔔 Benachrichtigung nach Ressourcen-Download im Hintergrund\n⚔️ Clan-Kampf-Banner zeigt den Grund des Ausscheidens",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
@@ -6196,7 +6196,7 @@
   },
   "com.turborocketgames.wildcraft": {
    "v": "Varies with device",
-   "date": "2026-12-17",
+   "date": "2026-12-22",
    "text": "Das Weihnachts-Update ist da!\nWild Pass Saison 25 bringt exklusive Skins und Outfits für Känguru, Fuchs und Tiger sowie das bezaubernde Haustier Lamm.\nEntdecke mystische Outfits für den Puma, neue Club-Elefant-Skins und mystische Club-Kleidung für das Känguru.\nBelebe deine Chats mit neuen Gepard-Emojis und tauche in die Ozeanwelt ein, um den atemberaubenden Mystischen Rochen zu entdecken.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iG7XCDxyYMshqOreqo1IM8nRBCSlZZnYRiY8qw0FL3n9-GknLfo2I1JflItU5nAvJz4oG9NCBiKkOwqGInxkpc4",
