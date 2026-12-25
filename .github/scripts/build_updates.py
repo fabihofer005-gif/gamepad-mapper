@@ -1,4 +1,4 @@
-"""Baut catalog/updates.json: die letzten Neuerungen ("Was ist neu") pro Spiel aus dem Play Store.
+"""Baut catalog/updates.json (deutsch) und catalog/updates_en.json (englisch): die letzten Neuerungen ("Was ist neu") pro Spiel aus dem Play Store.
 
 Läuft zweimal am Tag als GitHub Action. Spiele: alle aus catalog/games.json plus catalog/extra.json.
 Pro Spiel: Version, Datum des letzten Updates und der Text "Was ist neu" (gekürzt, ohne HTML).
@@ -14,7 +14,11 @@ from datetime import datetime, timezone
 
 from google_play_scraper import app as gp_app
 
-LANG = "de"
+# Sprache -> (Datei, Accept-Language)
+LANGS = {
+    "de": ("catalog/updates.json", "de-AT,de;q=0.9"),
+    "en": ("catalog/updates_en.json", "en-US,en;q=0.9"),
+}
 COUNTRY = "at"
 MAX_TEXT = 700
 PKG_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$")
@@ -40,10 +44,10 @@ YT_EMBED = re.compile(r'youtube\.com/embed/([A-Za-z0-9_-]{11})')
 YT_TRAILER = re.compile(r'data-trailer-url="https://www\.youtube\.com/embed/([A-Za-z0-9_-]{11})')
 
 
-def page_info(pkg):
+def page_info(pkg, lang):
     """Aus der Play-Store-Seite: Text unter "Neuerungen" und die YouTube-ID des Trailers."""
-    url = "https://play.google.com/store/apps/details?id=%s&hl=%s&gl=%s" % (pkg, LANG, COUNTRY.upper())
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de-AT,de;q=0.9"})
+    url = "https://play.google.com/store/apps/details?id=%s&hl=%s&gl=%s" % (pkg, lang, COUNTRY.upper())
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": LANGS[lang][1]})
     with urllib.request.urlopen(req, timeout=20) as r:
         page = r.read(3_000_000).decode("utf-8", "replace")
     m = WHATS_NEW.search(page)
@@ -76,16 +80,17 @@ def packages():
     return out
 
 
-def main():
+def build(lang):
+    path = LANGS[lang][0]
     try:
-        old = json.load(open("catalog/updates.json", encoding="utf-8")).get("games", {})
+        old = json.load(open(path, encoding="utf-8")).get("games", {})
     except Exception:
         old = {}
     games = {}
     ok = 0
     for pkg in packages():
         try:
-            d = gp_app(pkg, lang=LANG, country=COUNTRY)
+            d = gp_app(pkg, lang=lang, country=COUNTRY)
         except Exception as ex:
             print("fail", pkg, ex, file=sys.stderr)
             if pkg in old:
@@ -99,7 +104,7 @@ def main():
         yt = yt_from_scraper(d)
         if not text or not yt:
             try:
-                t2, y2 = page_info(pkg)
+                t2, y2 = page_info(pkg, lang)
                 text = text or t2
                 yt = yt or y2
             except Exception as ex:
@@ -127,9 +132,14 @@ def main():
         print("Zu wenige Antworten – alte Datei bleibt.", file=sys.stderr)
         return
     out = {"version": 1, "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "games": games}
-    with open("catalog/updates.json", "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print("ok", len(games))
+    print("ok", lang, len(games))
+
+
+def main():
+    for lang in LANGS:
+        build(lang)
 
 
 if __name__ == "__main__":
