@@ -72,6 +72,11 @@ def packages():
         pkgs += json.load(open("catalog/extra.json", encoding="utf-8")).get("packages", [])
     except Exception:
         pass
+    try:
+        # Neuerscheinungen in der Glocke, auch wenn sie nicht mehr im Katalog stehen
+        pkgs += [i["pkg"] for i in json.load(open("news/releases.json", encoding="utf-8")).get("items", [])]
+    except Exception:
+        pass
     seen, out = set(), []
     for p in pkgs:
         if isinstance(p, str) and PKG_RE.match(p) and p not in seen:
@@ -118,6 +123,8 @@ def build(lang):
             return isinstance(u, str) and u.startswith("https://") and "googleusercontent.com" in u
         shots = [u for u in (d.get("screenshots") or []) if img_ok(u)][:4]
         extra = {
+            "name": str(d.get("title") or "")[:120],
+            "genre": str(d.get("genre") or "")[:40],
             "sum": clean(d.get("summary"))[:240],
             "dev": str(d.get("developer") or "")[:60],
             "inst": str(d.get("installs") or "")[:20],
