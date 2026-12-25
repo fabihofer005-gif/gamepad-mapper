@@ -26,7 +26,7 @@ Mappings, settings, playtime, trophies, collections, screenshots you take and, i
 - **Notification access:** only used to see and control which music is playing. PadDeck receives no notifications (Android 12 and later).
 - **Screen capture:** only while you stream to Twitch, after you start it yourself. In older versions (Google Play 1005, GitHub up to km-168) the option "Touch and controller together" also uses screen capture if you turn it on. That picture stays on your device and is discarded immediately.
 - **Microphone:** only while you stream to Twitch, if you turn it on, and in Discord voice chat.
-- **Display over other apps:** only for the Discord window, so that Discord works without the accessibility service.
+- **Display over other apps:** only for the Discord window and for the 🎮 button and small menu in games you start from PadDeck. No screen content is read for this.
 - **Files:** only folders and files you choose, for example your ROM folder or a backup.
 
 ## Internet connections
@@ -83,7 +83,7 @@ Belegungen, Einstellungen, Spielzeit, Trophäen, Sammlungen, deine Bildschirmfot
 - **Benachrichtigungszugriff:** nur, um die laufende Musik anzuzeigen und zu steuern. PadDeck bekommt keine Benachrichtigungen (ab Android 12).
 - **Bildschirmaufnahme:** nur während du auf Twitch streamst und es selbst gestartet hast. In älteren Versionen (Google Play 1005, GitHub bis km-168) nutzt auch die Option „Touch und Controller gleichzeitig“ die Bildschirmaufnahme, wenn du sie einschaltest. Dieses Bild bleibt auf deinem Gerät und wird sofort verworfen.
 - **Mikrofon:** nur beim Streamen auf Twitch, wenn du es einschaltest, und im Discord-Sprachchat.
-- **Über anderen Apps anzeigen:** nur für das Discord-Fenster, damit Discord ohne die Bedienungshilfe läuft.
+- **Über anderen Apps anzeigen:** nur für das Discord-Fenster sowie für den 🎮-Knopf und das kleine Menü in Spielen, die du aus PadDeck startest. Dabei werden keine Bildschirminhalte gelesen.
 - **Dateien:** nur Ordner und Dateien, die du auswählst, zum Beispiel dein ROM-Ordner oder eine Sicherung.
 
 ## Internetverbindungen
