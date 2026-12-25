@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-24T19:24:54Z",
+ "updated": "2026-12-25T01:44:02Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "I tried the lowest skill builds in CODM ranked",
+   "url": "https://www.youtube.com/watch?v=TVtbUmnPSyk",
+   "image": "https://i.ytimg.com/vi/TVtbUmnPSyk/hqdefault.jpg",
+   "date": "2026-12-25T01:11:22+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -32,14 +40,6 @@
    "url": "https://www.youtube.com/watch?v=uJC_P1s43N8",
    "image": "https://i.ytimg.com/vi/uJC_P1s43N8/hqdefault.jpg",
    "date": "2026-12-23T04:00:11+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "We went undercover with AI voice changers in COD Mobile (Dubbing AI Earbuds)",
-   "url": "https://www.youtube.com/watch?v=OFEJdtyhytE",
-   "image": "https://i.ytimg.com/vi/OFEJdtyhytE/hqdefault.jpg",
-   "date": "2026-12-23T02:13:33+00:00"
   },
   {
    "kind": "video",
