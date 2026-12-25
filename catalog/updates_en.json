@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25 06:41",
+ "updated": "2026-12-25 18:47",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -303,7 +303,7 @@
    ]
   },
   "com.easygames.race": {
-   "v": "3.21.0.3579",
+   "v": "3.22.0.3579",
    "date": "2026-12-18",
    "text": "",
    "yt": "QNpUpuvh_SE",
@@ -463,9 +463,9 @@
    ]
   },
   "com.dynoracer.game": {
-   "v": "1.0.19",
-   "date": "2026-12-23",
-   "text": "New: the game in Traditional Chinese, Romanian, Hungarian, Bulgarian, Malay, Ukrainian and Russian. New, stronger parts for weaker engines in 86 cars. The strongest engines have their full power. A new rival level: Legend. One career, always with your furthest progress. Better burnout smoke. Fixes.",
+   "v": "1.0.20",
+   "date": "2026-12-25",
+   "text": "New: body kits! 5 for each of the 112 cars. Paint your rims and brake calipers. 7 new languages: Italian, Czech, Serbian, Bosnian, Greek, Indonesian and Turkish. Cleaner paint on 34 cars. Fixes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecpha5qfXHC9pxnlJA5CIm4k0leRfpctEIM7v6EY_y8wPZ-OLSOdKK_vADhRSLOG9VOU4GCsVg2g7e4ThMmwIeux7vx6MCqwM",
    "name": "DynoRacer: Racing & Car Tuning",
@@ -663,9 +663,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.44",
+   "v": "0.1.45",
    "date": "2026-12-25",
-   "text": "• Base: choose what each room produces — bandages or medkits, the ammo you need\n• Status badges on room tiles\n• New art for the Power room, Kitchen, Storage, Server room and Workbench\n• Lights and rooms come on smoothly when the generator starts\n• Bug fixes",
+   "text": "• New raid results screen: reward cards and extraction music\n• Hideout guidance for new players: what to sell, buy and build first\n• Town: 14 extraction points, two open each raid\n• New sounds: footsteps, zombies, quests; music volume in settings\n• Bug fixes",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "name": "STLK: Extraction Shooter",
@@ -1590,7 +1590,7 @@
    "hero": "https://play-lh.googleusercontent.com/GQLqa5yGtMK_GynDUIs5-CduTCWvOKLbAc2EoTpo-wBqe7DcVA6mNRzINzO8kvU-vpXDFQJwVWoiAIb6Rh9x_BQ",
    "name": "Metalstorm: Modern Air Combat",
    "genre": "Action",
-   "sum": "Fight in epic 5v5 multiplayer battles! Pilot fighter jets in fun PvP air combat.",
+   "sum": "Strap into a fighter jet and win fast 5v5 PvP dogfights against real pilots.",
    "dev": "Starform, Inc",
    "inst": "10,000,000+",
    "age": "PEGI 16",
@@ -1923,8 +1923,8 @@
    ]
   },
   "com.indiecode.aos": {
-   "v": "1.6.027",
-   "date": "2026-12-24",
+   "v": "1.6.029",
+   "date": "2026-12-25",
    "text": "Game optimization",
    "yt": "GLI_PCCFUsQ",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
@@ -2003,9 +2003,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.15",
-   "date": "2026-12-22",
-   "text": "Links and contact email in the Terms of Service and Privacy Policy now open directly. The shop, hero screen and match results are more stable.",
+   "v": "1.50.16",
+   "date": "2026-12-25",
+   "text": "Smaller game size and smoother screens. Booster, hero access and ruby rewards now arrive more reliably. Improved wording in many languages.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "name": "Masters Battle League:5v5 MOBA",
@@ -2106,8 +2106,8 @@
    "v": "22.10",
    "date": "2026-12-16",
    "text": "👯 Shared animations: Interact with other players using new animations\n🏆 New mode: Elimination. Battle royale on wheels!\n☁️ Gliders: Take to the skies over Novagrad\n🚗 New world event: Mass Race. Compete against tons of players in a series of races\n🧑‍🏭 New jobs: Firefighter and Garbage Man!\n⚔️ One-sided wars: Declare war on other clans and fight without limits\n🧒 New role: Recruit!\n💰 Vehicle scrapping: Sell cars from your garage",
-   "yt": "",
-   "hero": "https://play-lh.googleusercontent.com/ppXmT-yz5hADm5mo2W73qXquSiGtyPEGsq7mOxWZEJl_LvzGZmSJCnPZo7sTgvmDVnPjRe25xkVZnr7Rv0MJ",
+   "yt": "S5sgv_4-A4w",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYLVq3LG9LcsvziRja3audxOuOF37STgm0BdFSGbL-Oe6KpFzi8ua99FSYu4-G-lXtPFOYSyIjEy-nC7lTu8zFaymjW75w",
    "name": "MadOut 2: Grand Auto Racing RP",
    "genre": "Racing",
    "sum": "Feel the life of a real gangster. Cars, racing and crimes in the big mad city!",
@@ -2443,8 +2443,8 @@
    ]
   },
   "com.masomo.headball2": {
-   "v": "1.650",
-   "date": "2026-11-30",
+   "v": "1.651",
+   "date": "2026-12-25",
    "text": "Bug fixes and performance improvements.",
    "yt": "2H_cxOYUCZ8",
    "hero": "https://play-lh.googleusercontent.com/_lHlCQet_mGkm3ZecCJecVBxdetYrlvffA9mzbfefdaMwzPqA-4txxyqDxk-k1S8oCuzH5jk4cjOA-PRqom8fQ",
@@ -2744,7 +2744,7 @@
   },
   "com.Helium9Games.TennisArena2021": {
    "v": "16.4.10",
-   "date": "2026-11-17",
+   "date": "2026-12-25",
    "text": "1. Added new achievements and updated all achievement icons\n2. Added new backhand animations\n3. Added red dot indicators to highlight new tournaments\n4. Bug fixes and performance improvements",
    "yt": "DyAIdqZc6_8",
    "hero": "https://play-lh.googleusercontent.com/AoMGK5Ar_ETwCvJSJ4In9jQuOoNG1g0qscF-g-BjaEMyEWBA1x4UOq6GWc42BYToSNBUiZygnYBIe3P-qaD-fg",
@@ -3544,7 +3544,7 @@
   },
   "com.nspgames.dungeonslasher": {
    "v": "0.780.1",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "text": "",
    "yt": "U4Y1pGZuNF8",
    "hero": "https://play-lh.googleusercontent.com/CbowYW-V9W10G1TQB8d06-vETWWi_sDK7Agey0xukUX7WmP8elDnVHYF2nnoE8C9fRr1BaQn2YGN8zP0DDEV-w",
@@ -4024,7 +4024,7 @@
   },
   "com.elraverse.black.seven.myth.gacha.isekai": {
    "v": "1.3.0",
-   "date": "2026-12-23",
+   "date": "2026-12-25",
    "text": "- New Character Vex'Aria Nol'Keth\n- Big Christmas Gifts for everyone!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphapQm2HYUh638lreBXkZ5clbJEXipkAhG3dyF6adu8i2ncoED22OvFrhd4U5Uln0anH4j3QsnZV51px4TYTqUzf9l41DA",
@@ -4184,22 +4184,22 @@
   },
   "com.netease.yysls": {
    "v": "4.01",
-   "date": "2026-12-16",
-   "text": "Explore Hutuo: Hutuo River Campaign, Dual Spears & Auto Chess are here! Plus massive anniversary rewards!",
+   "date": "2026-12-22",
+   "text": "In 2027, go [Beyond] into a new chapter of Wuxia! The annual expansion Jiangnan launches Dec 25 (UTC). From the Panlong Staff and Campaign Blood and Silk to global collaborations and Michelle Yeoh as the Global Martial Arts Grandmaster, let's relive all the best moments from our annual showcase!",
    "yt": "wbUzc53e0Ew",
    "hero": "https://play-lh.googleusercontent.com/cte5bnRn-AG0EQQVXcGQ-603Pj64T_3XvaW_ERktZyvK-0tbd9dzEptxLNpM3hMXrKNUoYuhtipV0vhbAb9aYF4",
    "name": "Where Winds Meet",
    "genre": "Action",
-   "sum": "Claim over $150 in rewards",
+   "sum": "Beyond | Jiangnan Expansion",
    "dev": "Netease Games Global",
    "inst": "5,000,000+",
    "age": "PEGI 16",
    "rel": "Apr 29, 2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYZc93fL2NYumlc0UJrKiRWWUNoDSmAA7Sy4hLAW5wNwXmZqpo_1XtZEf1Zv6shsoEw5xRAulXaB30_N9_BtIwi4pKz4w",
-    "https://play-lh.googleusercontent.com/qjJaCi-iGr1hiOxy6J5n7T2ThDqlpuPR_hzRjZ8FeY61LxSoGFeFU7JN9ZyX0F2clnOWCNUj925di7m5SKd5",
-    "https://play-lh.googleusercontent.com/WD6-8MTC3QtVf31yCJPOMDYtFt8HIJGZBKcPjj6IdAi0zfaLz6wfTlnrtKKM0oYJeaHswD6nfPiXoMEFiwt02w",
-    "https://play-lh.googleusercontent.com/h0hUD0URGK7tXRSFSs3P65iJKDIfY-HpyI8TWJzpd0V3RUoUtV9tmN7eqyjEJhOcuxBMU4npMPXhSlC_94mg"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYDK_st5aCtXrH4hR0FHhYRvGnI-zCHCaN2YQx8MddUrwY3FFk19U-JD2SdOo64knePpW8Hm6PTk1UDdSYQ8YEfhOk2kg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbzmA_ZZ8i-6TFLRFAP0pQK4-fRXnkVdsCxGO6BfKlXKHBtiaGemeYJm32UW6meLUiF1sLNBqbJXC3RyyS44d0K1D5rwM7P",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphatlJB2QKyV-hhgdP7Bz_9LzdFKuCngZpql5BLEmF88mtRBxV0LfRS37VicVvJC4v7GUsgT0j0-q80RfeCzIQbr5WgxMN4",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZM5p2O2OTHXBKpbOvA0aSAmuTSPtze8i7Oe5cQ85E1Vd0RfvqDk9hUhRRxAvL5jvPnR7jc82FzvyJ9lSZEOp9Bza3u7OY"
    ]
   },
   "com.jagex.oldscape.android": {
@@ -4383,9 +4383,9 @@
    ]
   },
   "com.RetrostyleGames.LastPirate.deadthieves": {
-   "v": "1.14.354",
-   "date": "2026-12-22",
-   "text": "v1.14.354 🏴‍☠️\n⚡ Faster cold start and smoother world saving without freezes\n🛒 Fixed store & offers reliability, faster Google Play Games sign-in\n🛡️ Stability improvements and lower ANR rate",
+   "v": "1.14.356",
+   "date": "2026-12-25",
+   "text": "Stability, ANR, and performance improvements.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/CycnfPoHiZsSY91uYnmP0M5NxzUBXVO5QG0TqDLpgVpXDmm6Jbatz6Rs6C1yx32oV-DkRefGupwK14PLaGqU",
    "name": "Last Pirate: Survival Island",
@@ -4423,9 +4423,9 @@
    ]
   },
   "com.eyesthegame.eyes": {
-   "v": "8.5.1",
+   "v": "8.5.2",
    "date": "2026-12-23",
-   "text": "Think Nightmare is too easy? Welcome to Hell.\n- Added Hell, the hardest difficulty in Eyes. Use an Eye Rune and you’ll summon the monster. Some hallways are blocked, and you won’t get a “RUN!” warning.\n- Various bug fixes and improvements.\nGood luck. You’ll need it.",
+   "text": "- 9 new achievements for Hell difficulty and Goosebumps mode. Can you unlock them all?\n- Fixed money bag collection in Endless mode.\n- Fixed multiplayer chat scrolling issues.\n- Improved sign-in reliability\n- Minor bug fixes and stability improvements.",
    "yt": "-ltP5gATpY8",
    "hero": "https://play-lh.googleusercontent.com/u28B7jwNX91ZwFIq4m6DOskvQObj5vXwMbEGZE_1Ws2_n65-tanqhmYR-IYpZxKP24raA85hxIFXF3BBKdTX_7c",
    "name": "Eyes: The Horror Game",
@@ -4523,9 +4523,9 @@
    ]
   },
   "ugo.com.play.free.farmington": {
-   "v": "1.97.1",
-   "date": "2026-12-11",
-   "text": "Something interesting awaits you\n\nWinter has arrived on the farm!\n\nMore themed additions are coming to Farmington! Here's what's new:\n\n- Update for levels 80–83.",
+   "v": "1.98.0",
+   "date": "2026-12-25",
+   "text": "More themed content is coming to Farmington! Here's what's new:\n\n- The “Icy Gallery” Decoration Gallery;\n\n- Icy Season;\n\n- The “Playful Ginger” Event;\n\n- The “Winter Holidays” photo collections.",
    "yt": "BwS9NAuyEgk",
    "hero": "https://play-lh.googleusercontent.com/_u0onf1RPTxy6flLQDE-Q-w8putaX2OZWd2i1rr3GEzvv34ok3jap2Z2A7DdIX789QC33hu8iDZnnw1pBo6fag",
    "name": "Farmington – Farm game",
@@ -5184,7 +5184,7 @@
   },
   "com.murder.hill": {
    "v": "1.1.0",
-   "date": "2026-12-23",
+   "date": "2026-12-25",
    "text": "Bugs fixed",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/iM_WmkxpWIUqEnXb3XtyOSK5a2WMUOE3upz_WinINRydSB2X--TCbnG7mY1PV0Jyw8VoIvOHso3rORmzbIv77A",
@@ -5744,11 +5744,11 @@
   },
   "com.nekki.vector": {
    "v": "2.10.2",
-   "date": "2026-12-20",
+   "date": "2026-12-25",
    "text": "",
-   "yt": "vAbN2dIdOvE",
+   "yt": "",
    "hero": "https://play-lh.googleusercontent.com/sSq6cOzGVa2EhiYiQ8-rLypHQdYDQ3VDNaOYwDrD1c4kOGsDtsPsMN_0HaYVks-e0vVn1CG4Ha9NhqOuO56QoQ",
-   "name": "Vector",
+   "name": "Vector 2027 - Parkour Run",
    "genre": "Arcade",
    "sum": "Join the breathtaking chase!",
    "dev": "NEKKI",
@@ -5983,8 +5983,8 @@
    ]
   },
   "com.Chorrus.SuperOscarRemastered": {
-   "v": "2.8.13",
-   "date": "2026-12-22",
+   "v": "2.8.14",
+   "date": "2026-12-24",
    "text": "Stability and performance improvements.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/jkFqGPlUTP-2TxsEwSi-c-vDiKUsPKcEKjyVjmDWnDEYbDbLVQ13E7wOSquuC4Bxw1fBt3nbmIY8xItYdy2l",
@@ -6484,7 +6484,7 @@
   },
   "com.topgamesinc.evony": {
    "v": "5.41.0",
-   "date": "2026-12-16",
+   "date": "2026-12-25",
    "text": "- Bug fixes and improvements",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Z9Hhkm8z2GP8Le5BurZK5h1BI60uzJ0x1LOmsEdDgsxHyuhi7X0S4Bg7JNVG66akpOhqMvHBzDnBnx8jVRNgEA",
@@ -6604,7 +6604,7 @@
   },
   "com.WandaSoftware.TruckersofEurope3": {
    "v": "0.9.86",
-   "date": "2026-12-07",
+   "date": "2026-12-25",
    "text": "Bug Fixes",
    "yt": "NbWgEMu2d3I",
    "hero": "https://play-lh.googleusercontent.com/p0jIm2Tw1Ky4MA8Dc0dXS0gJ61vCeXEG4dZNDawp8w6mBILF_Adiyt2WgOxII3gQiuZdZZ2gihEqJrU_C_obdQ",
@@ -6903,9 +6903,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.23",
+   "v": "0.4.30",
    "date": "2026-12-25",
-   "text": "• Fixed lag and frame freezes around bases with many concrete or built walls (30+ sections), especially on low-end devices",
+   "text": "• You can now play as a woman: choose sex, build, hairstyle, beard and eye color when you create your character\n• All clothes are remade: coats, jackets, vests, hats\n• Smoother on weaker phones, no more freezes when you open your own door or step outside\n• Car: joystick and “point where to drive” controls work again\n• Zombies no longer appear inside a fully fenced base\n• No more invisible obstacles on the roads: tents and wrecks are now visible\n• Tablets: the settings fit the screen",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie Survival",
@@ -6946,20 +6946,20 @@
    "v": "1.2.18",
    "date": "2026-12-23",
    "text": "New first-session starter goal with welcome rewards for new players, plus smoother ad loading and reliability.",
-   "yt": "",
+   "yt": "gGanCOZLDNA",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaIrwvc92byIwUb4sNp4l0KO5ZNeY4nj7iT9DdZDSK87Bdwky0xyDNd_DzxF-3CQBz_FwzP8r9RDdBS1Fpg1a9lCdZPpQ",
    "name": "Lantern Legends: Fantasy RPG",
    "genre": "Role Playing",
-   "sum": "Summon fantasy heroes, build a 3x3 squad and swipe 3 lines to beat bosses.",
+   "sum": "Summon Mythic heroes, build a 3x3 squad, swipe 3 lines, beat bosses.",
    "dev": "Nets Pens Games",
    "inst": "50+",
    "age": "PEGI 3",
    "rel": "Nov 9, 2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbjRZ_5rU_2ypkaZK0Zp3q3EQJYzAL51z16mijI1lrSYgABer5slkZgkCUI4YLp_n8LzObHtywF7QkWheSwtymrK6Jlkw",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZYCo5rpmEujQJ8mJNKdO8O1HJEPKlAIs3IgFPnmhSNF10rkpalgshuc0yF9AL4jbLKisfnD4arznFPBKiVm-4rRWDB0oyZ",
-    "https://play-lh.googleusercontent.com/pcsb/AEecpha3wQ-fdnwL77n-DsC-24JFwa4k0e5grWqlGEOG4QKt-8Rb7uoGZiqDVw9qXMZyrrm_TyU16ra0i0Rpd1JOsmGvIngEqwI",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbKwEx8cYeNijhaf06r6oev11ewiLhVY-kdjO4Xm9xcgy3KuuAMvw1TV8IEGwuuMHoqu4hdWohIpXci_AAcjDWHjaBEBwk"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaYkIjvrBuKMCPgvfWUCQgtG2P3gAtnXz4RVedE25AVbYba7iXX_osVfg5GeneyRXrj-BGdMH9cjIy3PgPkB80KkM_HC7k",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbdDHcWB8kNcZapwcEumBKTOlOpS4btLwD3tIaOLzy_l7y-AqTbjc5LZKEcm2WymphocEN83liPLUlCYuI8VHtl7UQUUJg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbGLLygrUduG5y1b_sNv1nHza4hph8MJYWMCh-StbwJmAnpihV8WbQBnUP14nA9WMBhhTCw_kqdo-vfDO_HO8o6ifKcLlM",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYasZsgwPc6Gr_4CHGWwz10oVhhsXfX2yyoa31JcHs7YTQ3gkTYxz90pn_HNpHxIhIvWlo_q8ytX6k-vD0nZMuaug4unFYH"
    ]
   },
   "com.koropets.retrolife": {
