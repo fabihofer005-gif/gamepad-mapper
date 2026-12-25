@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.linshuo.chibimoba",
+   "name": "Chibi MOBA: Offline 5v5 Game",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbFl4rHnvjnCQicWeX9H6pS0U5TWdUCVeJVDnsE3chsPA5fNB-waHFdJG4lfjv_V0iR86mji-XvC9hSbGUAQV11nCs82j4=s256",
+   "section_de": "MOBA",
+   "section_en": "MOBA",
+   "date": "2026-12-25"
+  },
+  {
    "pkg": "com.arohed.ironexfil",
    "name": "Iron Exfil: Tank Extraction",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYi7DsC7YcFIRYfPlzUQ8X7GCY29Vay-pBUitb1xRjQiKCrPJN7WBsA6boBgFG1MJ4HLevkV-d7D4GFoacY5yd3UqA4aSw=s256",
@@ -308,14 +316,6 @@
    "pkg": "com.kabam.marvelbattle",
    "name": "Marvel Sturm der Superhelden",
    "icon": "https://play-lh.googleusercontent.com/Qu9lyWmuzXotmEhWMckhfk4gUamTPNSjbcZGfrwE0N_qzltBKTyHdDqbcD9-HgRPD9vJCPrTQNOdAjKXZmZxKSY=s256",
-   "section_de": "Kampfspiele",
-   "section_en": "Fighting",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.autumn.skullgirls",
-   "name": "Skullgirls: Kampf + RPG",
-   "icon": "https://play-lh.googleusercontent.com/gkrbGIs23KWQOXi9JidUeuQOQXjiU3kX0Kn-cbiiu3XTmZ70kvFO_iNFPPCi9ZYX5rFhqYs9D-d2qIWhVUaXJr0=s256",
    "section_de": "Kampfspiele",
    "section_en": "Fighting",
    "date": "2026-12-14"
