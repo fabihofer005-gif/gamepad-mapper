@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.redcircle.survival",
+   "name": "Red Circle: Battle Royale",
+   "icon": "https://play-lh.googleusercontent.com/t4wzZq8vqpN0TNUKgPcZY2OLFV25sOgXhCbZSA4zxSez3TOAHyW4At7rVdyJmEZ-F4vzd9XW3kY4T8GIuSjf=s256",
+   "section_de": "Battle Royale",
+   "section_en": "Battle royale",
+   "date": "2026-12-26"
+  },
+  {
    "pkg": "com.linshuo.chibimoba",
    "name": "Chibi MOBA: Offline 5v5 Game",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbFl4rHnvjnCQicWeX9H6pS0U5TWdUCVeJVDnsE3chsPA5fNB-waHFdJG4lfjv_V0iR86mji-XvC9hSbGUAQV11nCs82j4=s256",
@@ -310,14 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/fLZ9Tx97Yrd7_JK-uPrqRCy8sV_6vTa7_69N3aFUEJHjKebGwNXm99A9YVvnIwz9s5TJvsfi03-sHQIMSi7Vkg=s256",
    "section_de": "Horror",
    "section_en": "Horror",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.kabam.marvelbattle",
-   "name": "Marvel Sturm der Superhelden",
-   "icon": "https://play-lh.googleusercontent.com/Qu9lyWmuzXotmEhWMckhfk4gUamTPNSjbcZGfrwE0N_qzltBKTyHdDqbcD9-HgRPD9vJCPrTQNOdAjKXZmZxKSY=s256",
-   "section_de": "Kampfspiele",
-   "section_en": "Fighting",
    "date": "2026-12-14"
   }
  ]
