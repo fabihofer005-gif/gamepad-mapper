@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26 06:28",
+ "updated": "2026-12-26 18:14",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -1724,8 +1724,8 @@
   },
   "com.bubblesquid.extractionzero": {
    "v": "Varies with device",
-   "date": "2026-12-25",
-   "text": "Extraction Zero ist jetzt komplett in 3D! Alle Karten, Raider, Roboter und Bosse neu gebaut. Dein Raider, deine Münzen, Skins und Ausrüstung kommen mit.",
+   "date": "2026-12-26",
+   "text": "Schnellerer erster Start und flüssigere Raids. Neue Waffensounds, markantere Rüstungen, stärkere Granaten und größere Fass-Explosionen. Und viele Fehler behoben!",
    "yt": "kCwnMj04Hvc",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZd_6zhyB23SxHzSfQhSBAMUl-lsUT35tc3tNAElNGATz08JysRsIeVxcRCiS9Zv_Ec52ldr_7gfPo293E1MOdjN6cwRP4H",
    "name": "Extraction Zero: Loot Shooter",
@@ -1923,8 +1923,8 @@
    ]
   },
   "com.indiecode.aos": {
-   "v": "1.6.029",
-   "date": "2026-12-25",
+   "v": "1.6.030",
+   "date": "2026-12-26",
    "text": "Spieloptimierung",
    "yt": "orwor7yyfD4",
    "hero": "https://play-lh.googleusercontent.com/gIirP8lz-cdW-eSZRLYejRn0S1DSUnOiAotfNHdaMJZ0BH7UFxoTYU0bMf1GORcg9HBqb6i5Q-CqZW2KV9xEvA",
@@ -1988,7 +1988,7 @@
    "text": "Smaller game size and smoother screens. Booster, hero access and ruby rewards now arrive more reliably. Improved wording in many languages.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
-   "name": "Moba-Liga:PvP-Trainer",
+   "name": "Masters Battle League:5v5 MOBA",
    "genre": "Strategie",
    "sum": "Solo-MOBA 5v5. Steuere deinen Helden und kämpfe um den Sieg.",
    "dev": "Indie Code, Inc.",
@@ -6865,7 +6865,7 @@
   "com.arohed.ironexfil": {
    "v": "Varies with device",
    "date": "",
-   "text": "IronExfil 1.1.0: Tactical Challenge, Clean Text, QoL & Stability\n- Tougher late sectors: smarter aiming, flanking, telegraphed Overcharge AP rounds, and multi-cycle bosses reward top gear and sharp movement.\n- Cleaner firefights: Full / Clean / Minimal Combat Text mode (Clean default), merged hits, and compact badges.\n- Faster turnaround & polish: 1-tap Pit-Stop, Sweep All, Pack Cases, armor arcs, hardened mobile WebGL stability, and full 16-language support incl. Russian.",
+   "text": "IronExfil 1.1.1: Stability, Save Integrity & Smoothness Update\n- Fixed endgame gear loss on cold reload, background app-switch reload loops, and mobile graphics crashes.\n- Cut peak texture and audio memory over 50% with streaming ambience and faster combat frame pacing.\n- Fixed Obsidian Reactor Railgun airlocks, Proving Ground relays, Lv-0 Workbench queue, Deep Push exits, touch/Back controls, store restore, and completed all 15 non-English overlay translations.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYxbK8WybbDyqziTytXFShxHtQYs84t-ahHOPhgzBr9Pr74_X5aHKaBCQhscw5tseRAhhJz7GYJVBl9uHwdDNxQZVi4T5o",
    "name": "Iron Exfil: Tank Extraction",
@@ -6883,9 +6883,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.31",
-   "date": "2026-12-25",
-   "text": "• Deine Welt bleibt erhalten: Ein Spielstand, der sich nicht öffnet, wird nicht mehr gelöscht, und verlorene Welten versucht das Spiel zurückzuholen\n• Flüssiger in großen Basen, im Auto und bei offenem Inventar\n• Neue Grafikstufe „Sehr niedrig“ für schwächere Handys\n• Die Taschenlampe leuchtet Räume richtig aus\n• Namen auf der Karte bleiben beim Scrollen stehen\n• Tablets: Größe der Oberfläche wählbar\n• Zombies bleiben nicht mehr im Fluss stecken",
+   "v": "0.4.33",
+   "date": "2026-12-26",
+   "text": "• Das Spiel startet wieder auf Android 10 und älter\n• Das Spiel braucht weniger Speicher und lädt auf schwächeren Handys schneller\n• Einstellungen: Gegenstände als Liste, 0 bis 6 Schnellzugriffsplätze, Transparenz der Oberfläche\n• Granaten: Die Markierung folgt dem Finger, Würfe lassen sich abbrechen\n• Abwurf-Kisten fallen wieder\n• Hinter Zäunen bleibt die Figur sichtbar, der Lichtschalter löscht das Licht im Haus\n• Weniger rosa Flecken und Flackern auf manchen Handys",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie-Überleben",
@@ -6896,16 +6896,16 @@
    "age": "PEGI 16",
    "rel": "16.11.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYyB9vtmSUNp81XJD5kqsoGE2VLSt8dl3NWu2Z1oUCVyaSn_Ep1mM-4tyb0Yp5AN4Drq7KwadqFpMACebdJXgWsfiZsVbk",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZ1mzkyGtLZPX-xng265rsMeu9Gvthd-Dz0dCHKz3WX_baIR_iVBpvhlHO__M-w29sP2KQXUGmrpRSmFeaPh16Dsynu0U4",
-    "https://play-lh.googleusercontent.com/5RDQdvxCnrcg58ZyI_SVDl2CnF2MlXLsuFzUKUFH9VtrDmQ2UGWBWD5O2iXjLqzozdUkrf-aoZT_Hlo3NIyJx1Q",
-    "https://play-lh.googleusercontent.com/NJj51ISfRkhQMjBU_b6Md_aljWJxzp__wj4LOlDjuIdqcF8qWeSib-b8xVW2UA07Z1gA0XXV-WWFb1Vq4ySdXA"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYVHZa_XAv8ptYiUz5vrw_1QnB9YtzLWbQwvSNOSQbH3Gm7B_gH8zIDgd5MKtOMtKxVxHcrRu__JRQ_ypwOhpzxVZSICpDM",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphanMAN5plupXiD9RF0HGTcuSMheVIOH02T7evvazTvST99KEtRcYx_5g55SGr5hObxU146qF5TsnOnpXlMUfejpUIkDGw",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphapPtxFgs_nANGshuAvWNr_X0xHnKLLJM4k9fSZP8zwvrlT2DZ0lMd86vETnzA01cCqhI_VMXaH1PLe20WobydquhJbDQ",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYYreYrzCczguP0_EDKMlzVQL9T-DqYM1AzoyEHO17rtvz5jzMKXhSEzqBcPBh7QLf_3YkTVPU_TftMg6P844CSrIAsb6HF"
    ]
   },
   "com.lanternband.game": {
-   "v": "1.2.18",
-   "date": "2026-12-23",
-   "text": "New first-session starter goal with welcome rewards for new players, plus smoother ad loading and reliability.",
+   "v": "1.2.19",
+   "date": "2026-12-26",
+   "text": "Added a More from Nets Pens games shelf in Settings to discover other Nets Pens Games titles.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaIrwvc92byIwUb4sNp4l0KO5ZNeY4nj7iT9DdZDSK87Bdwky0xyDNd_DzxF-3CQBz_FwzP8r9RDdBS1Fpg1a9lCdZPpQ",
    "name": "Lantern Legends: Helden-RPG",
@@ -6923,9 +6923,9 @@
    ]
   },
   "com.koropets.retrolife": {
-   "v": "1.4.3",
-   "date": "2026-12-23",
-   "text": "Dein Partner hat ein eigenes Leben!\n• Dein Ehepartner studiert, sucht Arbeit, wird befördert, nimmt Elternzeit, wird krank, geht in Rente.\n• Traum, eigenes Geschäft, Schulden auf „Hart“: Ob du hilfst, beeinflusst eure Beziehung.\n• Bei der Scheidung wird das Ersparte geteilt; Expartner haben Jobs.\n• Sieben Fähigkeiten: Musik, Sport, Sprachen, Computer, Handwerk, Zeichnen, Schach.\n• Wähle die Hautfarbe deines Helden in den USA und Brasilien und euren Familiennamen.\n• Fehler und Hänger behoben.",
+   "v": "1.4.4",
+   "date": "2026-12-26",
+   "text": "Was du in Menschen, Arbeit und Fähigkeiten steckst, geht nicht mehr verloren!\n• Neue Markierungen auf den Nähe-Balken (Familie, Freundeskreis, Partnerschaft, Kinder, Enkelkinder, Haustiere) und bei Arbeit, Bildung, Fähigkeiten. Erreichst du eine, beginnen Geschichten.\n• „Dinge mit Geschichte“ bleiben im Profil und werden vererbt.\n• Hunderte neue Geschichten: gemeinsame und eigene für jedes Land.\n• Fix: Der Wohnungsschlüssel vom Gewerkschaftskomitee nimmt dir kein vorhandenes Zuhause mehr weg.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYQP4KpTnplxtORFku4hqjoyQEU6G7iYEbHr2hgx_HwpRurZ0VAF4a_06StX83sHjrrc84m6LFr16CXZ1bHDsa4ZfjotoU",
    "name": "Retrolife: Life Simulator",
