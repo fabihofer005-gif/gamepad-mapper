@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27 06:28",
+ "updated": "2026-12-27 18:23",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -23,8 +23,8 @@
    ]
   },
   "com.fungames.blockcraft": {
-   "v": "4.20.2",
-   "date": "2026-12-18",
+   "v": "4.20.3",
+   "date": "2026-12-24",
    "text": "",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/7AWLgvfuYSLy4xHpC_kmolnek9psOVAn-TDefmHQIFP8uvP6UI7sYEFtCW4XoI43XM3GNpAedTgg_BdRGxdf",
@@ -2183,7 +2183,7 @@
    ]
   },
   "com.rush.xtreme.sports": {
-   "v": "1.8.0",
+   "v": "1.9.0",
    "date": "2026-12-23",
    "text": "-Bug fixes",
    "yt": "u_50YPtQK0Q",
@@ -2443,10 +2443,10 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "27.17",
-   "date": "2026-12-21",
+   "v": "27.18",
+   "date": "2026-12-27",
    "text": "Get your squad ready and download this new version of Top Eleven, Managers! We’ve made improvements to the game and fixed some bugs, so you can enjoy the soccer dream and compete with other soccer fans out there. See you on the touchline!",
-   "yt": "PBZlQ9xI-FQ",
+   "yt": "fu3u1EjxSnY",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
    "name": "Top Eleven Be a Soccer Manager",
    "genre": "Sports",
@@ -2458,7 +2458,7 @@
    "shots": [
     "https://play-lh.googleusercontent.com/uW0rUVzt8iFXXTcmXGvWeTSFH--_mNaRVViIT97dJA_AePscrjUbcugQRZGsQeIBl80knwdIFOf5AQqARfr24l8",
     "https://play-lh.googleusercontent.com/VfUUU2kJSDDXy5UXbOvB3xf4Ih0gSmrsSjCXQTdUGweSCkQ0xWugVTuBfwof7LtfV_KR9fjJlorX4emUdoSZdg",
-    "https://play-lh.googleusercontent.com/Xo5CMg4GxjCO7kuc28e_iN5YWy_8h8MwUQdsYY0ko8cHFAY8agoamdcmFiAk3Ep7WH_XlI8ZH9nze2R70Hs_LA",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaTWiNjpqEWv2uobG1gsMcb4Obx4UVaVZNDRd2-xZhWq71NYE07k4_tfYBbqXdyTUT93s7tmS2oIaWJTEjZztTKVkfdC4s",
     "https://play-lh.googleusercontent.com/72rg5IK77CmJdRGXNgwrz8vUPjVsjpxKwwAy9RxhrJohZqWXxglspGGTQLN37aHbyEK3GQuw7kG0E3RGgWsFhg"
    ]
   },
@@ -5343,8 +5343,8 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.25.12141",
-   "date": "2026-12-24",
+   "v": "1.25.12145",
+   "date": "2026-12-27",
    "text": "🚙 New vehicle tab in the SKINS menu\n📲 Log in to the Web Hub via QR code using your game phone\n🔔 Notification when background resource downloads finish\n⚔️ Clan Battle banner now shows why a clan was eliminated",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
@@ -6825,7 +6825,7 @@
   "com.arohed.ironexfil": {
    "v": "Varies with device",
    "date": "",
-   "text": "IronExfil 1.1.1: Stability, Save Integrity & Smoothness Update\n- Fixed endgame gear loss on cold reload, background app-switch reload loops, and mobile graphics crashes.\n- Cut peak texture and audio memory over 50% with streaming ambience and faster combat frame pacing.\n- Fixed Obsidian Reactor Railgun airlocks, Proving Ground relays, Lv-0 Workbench queue, Deep Push exits, touch/Back controls, store restore, and completed all 15 non-English overlay translations.",
+   "text": "Thanks for all the bug reports and feedback!\n- Fixed a rare bug where vehicles and gear could disappear after an auction bid.\n- More of the first hour is translated, and weapon filters now work in every language.\n- Destroyed enemies leave wrecks on every map, and long drives work on big maps.\n- Fixed several upgrades and small screen issues.\n- Reminder: Claim your free Holiday Supply Drop (20 Uranium Chips) and Thank-You Bonus (10 Uranium Chips + $2M) before they end!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYxbK8WybbDyqziTytXFShxHtQYs84t-ahHOPhgzBr9Pr74_X5aHKaBCQhscw5tseRAhhJz7GYJVBl9uHwdDNxQZVi4T5o",
    "name": "Iron Exfil: Tank Extraction",
@@ -6843,9 +6843,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.33",
-   "date": "2026-12-26",
-   "text": "• The game starts again on Android 10 and older\n• The game uses less memory and loads faster on weaker phones\n• Settings: items as a list, 0 to 6 quick slots, interface transparency\n• Grenades: the mark follows your finger, a throw can be cancelled\n• Airdrops fall again\n• You can see your character behind a fence, and the light switch turns off the light at home\n• Fewer pink spots and less flickering on some phones\n• Tablets: bigger windows and text",
+   "v": "0.4.34",
+   "date": "2026-12-27",
+   "text": "• Fewer crashes and freezes while the game is saving\n• The first launch goes straight into the world, without the menu\n• Bodies can be burned anywhere, spiked barricades wound zombies\n• Searching opens faster, loot can go straight to the backpack\n• Tablets: all windows follow the interface size\n• Fewer pink spots on older phones",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie Survival",
