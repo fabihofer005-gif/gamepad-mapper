@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-26T19:17:37Z",
+ "updated": "2026-12-27T01:39:43Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "What is this game 😭",
+   "url": "https://www.youtube.com/watch?v=vWOJ4_hEsec",
+   "image": "https://i.ytimg.com/vi/vWOJ4_hEsec/hqdefault.jpg",
+   "date": "2026-12-26T21:43:21+00:00"
+  },
   {
    "kind": "video",
    "source": "Bobby Plays",
@@ -32,14 +40,6 @@
    "url": "https://www.youtube.com/watch?v=IRtz2UlBYFA",
    "image": "https://i.ytimg.com/vi/IRtz2UlBYFA/hqdefault.jpg",
    "date": "2026-12-25T09:00:32+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "Sometimes bottom frag builds make too much sense",
-   "url": "https://www.youtube.com/watch?v=TVtbUmnPSyk",
-   "image": "https://i.ytimg.com/vi/TVtbUmnPSyk/hqdefault.jpg",
-   "date": "2026-12-25T01:11:22+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,14 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Roblox Settles Texas Child Safety Lawsuit For $75 Million",
+   "url": "https://gamerant.com/roblox-settles-texas-child-safety-lawsuit-75-million/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/roblox-settles-texas-child-safety-lawsuit-for-75-million.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-26T21:09:08Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -258,14 +266,6 @@
    "url": "https://gamerant.com/dice-dreams-free-rolls-links/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/08/dice-dreams-free-roll-codes1.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-18T10:35:03Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Fortnite Complete Guide",
-   "url": "https://gamerant.com/fortnite-complete-guide-beginner-tips-tricks-build-quests-battle-pass-skins-weapons-lego/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/fortnite-infinite-ch8-s1-complete-guide.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-18T01:30:14Z"
   },
   {
    "kind": "article",
