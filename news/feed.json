@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-27T13:27:38Z",
+ "updated": "2026-12-27T19:17:43Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO & Sevou are BACK! | Horizontal🔴 #deltaforcemobile  #deltaforcepartner",
+   "url": "https://www.youtube.com/watch?v=_ZyvQesI9mc",
+   "image": "https://i.ytimg.com/vi/_ZyvQesI9mc/hqdefault.jpg",
+   "date": "2026-12-27T18:54:49+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO & Sevou are BACK! | Vertical🔴 #deltaforcemobile  #deltaforcepartner",
+   "url": "https://www.youtube.com/watch?v=C61nTv6oQZ0",
+   "image": "https://i.ytimg.com/vi/C61nTv6oQZ0/hqdefault.jpg",
+   "date": "2026-12-27T18:48:59+00:00"
+  },
   {
    "kind": "video",
    "source": "iFerg",
@@ -8,14 +24,6 @@
    "url": "https://www.youtube.com/watch?v=tNN4WxcJlJ0",
    "image": "https://i.ytimg.com/vi/tNN4WxcJlJ0/hqdefault.jpg",
    "date": "2026-12-27T11:30:18+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "Tempest training 🔥 #DELTAFORCEMOBILE #DELTAFORCEGAME",
-   "url": "https://www.youtube.com/watch?v=_IxPgPS3dc8",
-   "image": "https://i.ytimg.com/vi/_IxPgPS3dc8/hqdefault.jpg",
-   "date": "2026-12-27T09:00:31+00:00"
   },
   {
    "kind": "video",
@@ -64,14 +72,6 @@
    "url": "https://www.youtube.com/watch?v=-LHDox-68xU",
    "image": "https://i.ytimg.com/vi/-LHDox-68xU/hqdefault.jpg",
    "date": "2026-12-25T09:54:22+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "🤔 #Levinho #pubgmobile #TeamVASA",
-   "url": "https://www.youtube.com/watch?v=IRtz2UlBYFA",
-   "image": "https://i.ytimg.com/vi/IRtz2UlBYFA/hqdefault.jpg",
-   "date": "2026-12-25T09:00:32+00:00"
   },
   {
    "kind": "video",
@@ -131,6 +131,22 @@
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Game Rant Mobile",
+   "title": "Genshin Impact 7.4 Has Above-Average Primogems Thanks to Lantern Rite",
+   "url": "https://gamerant.com/genshin-impact-7-4-primogems-lantern-rite/",
+   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/genshin-impact-7-4-update-custom-cover-artwork-game-logo-4k-composite-edit.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
+   "date": "2026-12-27T16:10:08Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Fisch Codes (December 2026): Free Bait, Skins and Bobbers",
+   "url": "https://mobilegaminghub.com/fisch-codes/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/fisch-codes-cover-2.jpg?w=480",
+   "date": "2026-12-27T14:00:00Z"
+  },
   {
    "kind": "article",
    "source": "Mobile Gaming Hub",
@@ -197,14 +213,6 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Santa Doesn’t Knock Walkthrough (Roblox): Full Guide",
-   "url": "https://mobilegaminghub.com/santa-doesnt-knock-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/santa-doesnt-knock-00-cover.jpg?w=480",
-   "date": "2026-12-26T07:32:51Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Capcom Game Shutting Down in February",
    "url": "https://gamerant.com/capcom-game-shutting-down-february/",
@@ -258,14 +266,6 @@
    "url": "https://gamerant.com/square-enix-confirms-tifa-joins-dissidia-duellum-final-fantasy/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/square-enix-confirms-tifa-joins-dissidia-duellum-final-fantasy-on-december-22.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-19T22:06:17Z"
-  },
-  {
-   "kind": "article",
-   "source": "Game Rant Mobile",
-   "title": "Free Dice Dreams Rolls (Updated Regularly)",
-   "url": "https://gamerant.com/dice-dreams-free-rolls-links/",
-   "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/08/dice-dreams-free-roll-codes1.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
-   "date": "2026-12-18T10:35:03Z"
   },
   {
    "kind": "article",
