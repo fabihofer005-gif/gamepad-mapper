@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-27T19:17:43Z",
+ "updated": "2026-12-28T00:11:14Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "“They secretly nerfed the FSS”",
+   "url": "https://www.youtube.com/watch?v=28QO9yTQ7Yg",
+   "image": "https://i.ytimg.com/vi/28QO9yTQ7Yg/hqdefault.jpg",
+   "date": "2026-12-27T19:41:19+00:00"
+  },
   {
    "kind": "video",
    "source": "Levinho",
@@ -48,14 +56,6 @@
    "url": "https://www.youtube.com/watch?v=9NtezzzsDYQ",
    "image": "https://i.ytimg.com/vi/9NtezzzsDYQ/hqdefault.jpg",
    "date": "2026-12-27T01:52:45+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "What is this game 😭",
-   "url": "https://www.youtube.com/watch?v=vWOJ4_hEsec",
-   "image": "https://i.ytimg.com/vi/vWOJ4_hEsec/hqdefault.jpg",
-   "date": "2026-12-26T21:43:21+00:00"
   },
   {
    "kind": "video",
@@ -322,6 +322,322 @@
    "url": "https://www.techradar.com/gaming/mobile-gaming/would-you-buy-a-beats-game-controller-apple-is-apparently-working-on-its-own-iphone-controller-and-the-beats-team-could-be-leading-on-how-it-looks-and-feels",
    "image": "https://cdn.mos.cms.futurecdn.net/N9HDYHaxijy8qbqFCFQqeS-480-80.jpg",
    "date": "2026-09-14T16:38:20Z"
+  }
+ ],
+ "emu_videos": [
+  {
+   "kind": "video",
+   "source": "TechDweeb",
+   "title": "Amazing Must-Play XBOX Bangers",
+   "url": "https://www.youtube.com/watch?v=ESWJqdHa23k",
+   "image": "https://i.ytimg.com/vi/ESWJqdHa23k/hqdefault.jpg",
+   "date": "2026-12-27T22:11:09+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "Are Two Cheap GPUs the Answer to High GPU Prices? Lossless Scaling Tested",
+   "url": "https://www.youtube.com/watch?v=AUmTxRGqXaQ",
+   "image": "https://i.ytimg.com/vi/AUmTxRGqXaQ/hqdefault.jpg",
+   "date": "2026-12-27T16:50:27+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Game Corps",
+   "title": "Some Thoughts on the Retroid Pocket Flip 3",
+   "url": "https://www.youtube.com/watch?v=qwgOmRhml0M",
+   "image": "https://i.ytimg.com/vi/qwgOmRhml0M/hqdefault.jpg",
+   "date": "2026-12-27T14:00:25+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "HakuX Dev Interview (rfandango), RP Flip 3 Thoughts & Used Storage in NEW Handhelds?",
+   "url": "https://www.youtube.com/watch?v=vUI_6MrIRp8",
+   "image": "https://i.ytimg.com/vi/vUI_6MrIRp8/hqdefault.jpg",
+   "date": "2026-12-26T18:26:57+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "Can Walmart’s $199 Laptop Run GameCube at 60 FPS?",
+   "url": "https://www.youtube.com/watch?v=szJa32j8MZ8",
+   "image": "https://i.ytimg.com/vi/szJa32j8MZ8/hqdefault.jpg",
+   "date": "2026-12-26T16:30:32+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "I Tested a 10-Core Laptop You Can Hold in One Hand!",
+   "url": "https://www.youtube.com/watch?v=zkKopPA3Ulk",
+   "image": "https://i.ytimg.com/vi/zkKopPA3Ulk/hqdefault.jpg",
+   "date": "2026-12-26T16:20:06+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "TechDweeb",
+   "title": "A Little Christmas Ramble",
+   "url": "https://www.youtube.com/watch?v=6ZNM_ONV0Vs",
+   "image": "https://i.ytimg.com/vi/6ZNM_ONV0Vs/hqdefault.jpg",
+   "date": "2026-12-24T23:24:59+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Game Corps",
+   "title": "Anbernic RG47G1 Review: Yikes All Around",
+   "url": "https://www.youtube.com/watch?v=eTWQoZb-5RU",
+   "image": "https://i.ytimg.com/vi/eTWQoZb-5RU/hqdefault.jpg",
+   "date": "2026-12-24T14:00:27+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "TrimUI Brick Setup Guide: Box to Playing in 15 Minutes (NextUI) ",
+   "url": "https://www.youtube.com/watch?v=TRn1gJTvKAg",
+   "image": "https://i.ytimg.com/vi/TRn1gJTvKAg/hqdefault.jpg",
+   "date": "2026-12-23T15:00:00+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "Backbone CEO Interview: Designing the $99 NEO, Backbone's Origins, PC Remote Play (+ GIVEAWAY)",
+   "url": "https://www.youtube.com/watch?v=Ss3QyB0sBmk",
+   "image": "https://i.ytimg.com/vi/Ss3QyB0sBmk/hqdefault.jpg",
+   "date": "2026-12-22T15:14:14+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Game Corps",
+   "title": "Should You \"Switch\" to Peanuts Native?",
+   "url": "https://www.youtube.com/watch?v=QTLyTvYJIKs",
+   "image": "https://i.ytimg.com/vi/QTLyTvYJIKs/hqdefault.jpg",
+   "date": "2026-12-22T14:00:31+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "TechDweeb",
+   "title": "~ Retro Handhelds of the Year Awards 2026 ~",
+   "url": "https://www.youtube.com/watch?v=uKBn9Vdf3gY",
+   "image": "https://i.ytimg.com/vi/uKBn9Vdf3gY/hqdefault.jpg",
+   "date": "2026-12-22T11:00:23+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "CEX Retro is now open in Birmingham, UK 🕹️",
+   "url": "https://www.youtube.com/watch?v=PGZNfuZITSU",
+   "image": "https://i.ytimg.com/vi/PGZNfuZITSU/hqdefault.jpg",
+   "date": "2026-12-09T10:03:54+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "Inside CeX Retro - The UK's Newest Retro Gaming Shop",
+   "url": "https://www.youtube.com/watch?v=utIRTevA4W0",
+   "image": "https://i.ytimg.com/vi/utIRTevA4W0/hqdefault.jpg",
+   "date": "2026-12-09T09:28:38+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "Inside the new CeX Retro store. 🕹️",
+   "url": "https://www.youtube.com/watch?v=06QMja7dH8k",
+   "image": "https://i.ytimg.com/vi/06QMja7dH8k/hqdefault.jpg",
+   "date": "2026-12-08T10:15:13+00:00"
+  }
+ ],
+ "emu_articles": [
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "muOS Goes Supernova With Over 350 Changes",
+   "url": "https://retrohandhelds.gg/muos-goes-supernova-with-over-350-changes/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2025/07/muOS-Pixie-Factory-Reset-Installation.jpg",
+   "date": "2026-12-27T18:28:48Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "ARMSX2 3.1 Brings Custom HUDs to Dual-Screen Android Handhelds",
+   "url": "https://retrohandhelds.gg/armsx2-3-1-brings-custom-huds-to-dual-screen-android-handhelds/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/ARMSX2-v3.1-Dual-Screen-Integration-Screenshots-1024x797.png",
+   "date": "2026-12-27T17:59:52Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Dolphin Emulator Under Fire from Fans After New Update Features AI Agent Use",
+   "url": "https://www.timeextension.com/news/2026/12/dolphin-emulator-under-fire-from-fans-after-new-update-features-ai-agent-use",
+   "image": "https://images.timeextension.com/9f654e93002c4/large.jpg",
+   "date": "2026-12-27T16:35:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: 'It's Almost Like a Religion' - the Incredible Journey to Document Nintendo's History in Brazil",
+   "url": "https://www.timeextension.com/features/best-of-2026-its-almost-like-a-religion-the-incredible-journey-to-document-nintendos-history-in-brazil",
+   "image": "https://images.timeextension.com/f816f5bb0890c/large.jpg",
+   "date": "2026-12-27T15:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Japan-Only PS1 Release Raiden DX Brings Shmup Superiority to the Console Archives",
+   "url": "https://www.timeextension.com/news/2026/12/japan-only-ps1-release-raiden-dx-brings-shmup-superiority-to-the-console-archives",
+   "image": "https://images.timeextension.com/3d12fade12b39/large.jpg",
+   "date": "2026-12-27T14:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: The Making of a Nightmare on Elm Street - the Much-Maligned NES Game That Changed How Rare Worked Forever",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-a-nightmare-on-elm-street-the-much-maligned-nes-game-that-changed-how-rare-worked-forever",
+   "image": "https://images.timeextension.com/df440a9b13de0/large.jpg",
+   "date": "2026-12-27T12:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Retro Recap: Donkey Kong '94, GenAI Alundra & Cancelled Castlevania - All The Classic Gaming News From The Past Week",
+   "url": "https://www.timeextension.com/features/retro-recap-donkey-kong-94-genai-alundra-and-cancelled-castlevania-all-the-classic-gaming-news-from-the-past-week",
+   "image": "https://images.timeextension.com/c6c3aa04087c9/large.jpg",
+   "date": "2026-12-27T10:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: The Making of Star Wars Episode 1 Racer - 'Maybe We Can't Make a Great Racing Game, but We Can Make an Excellent Toy'",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-star-wars-episode-1-racer-maybe-we-cant-make-a-great-racing-game-but-we-can-make-an-excellent-toy",
+   "image": "https://images.timeextension.com/fba4353f55fbf/large.jpg",
+   "date": "2026-12-26T18:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "Retro Handhelds Weekly: Retroid, GammaOS, and WatermelonU Deliver Some Holiday Cheer",
+   "url": "https://retrohandhelds.gg/retro-handhelds-weekly-retroid-gammaos-and-watermelonu-deliver-some-holiday-cheer/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Retroid-Pocket-Flip-3-First-Images-15-1024x683.jpg",
+   "date": "2026-12-26T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "SAROO Link Brings Online Play, RetroAchievements, Save Backups and More to Sega Saturn",
+   "url": "https://www.timeextension.com/news/2026/12/saroo-link-brings-online-play-retroachievements-save-backups-and-more-to-sega-saturn",
+   "image": "https://images.timeextension.com/a9495e7219065/large.jpg",
+   "date": "2026-12-26T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "Retroid Announces New Pocket Flip 3 Handheld Specs, Pricing & Release Date",
+   "url": "https://retrododo.com/retroid-announces-new-pocket-flip-3-handheld-specs-pricing-release-date/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/pocket-flip-3-specs.webp",
+   "date": "2026-12-26T14:38:21Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Hamster Ends Arcade Archives Winter Sale, Immediately Begins Arcade Archives New Year Sale",
+   "url": "https://www.timeextension.com/news/2026/12/hamster-ends-arcade-archives-winter-sale-immediately-begins-arcade-archives-new-year-sale",
+   "image": "https://images.timeextension.com/383d078afce14/large.jpg",
+   "date": "2026-12-26T14:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "Retroid Pocket Flip 3 Pre-orders Open on December 28, Starting at $279",
+   "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-pre-orders-open-on-december-28-starting-at-279/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Retroid-Pocket-Flip-3-Price-and-Launch-Information-566x1024.jpg",
+   "date": "2026-12-25T20:22:15Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "WatermelonU Gives Wii U Emulation on Android a Much-Needed Boost",
+   "url": "https://retrohandhelds.gg/watermelonu-gives-wii-u-emulation-on-android-a-much-needed-boost/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/WatermelonU-Initial-Release-Banner-Image.jpg",
+   "date": "2026-12-24T16:10:53Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "GammaOS Comes to Four New Handhelds, Including the Retroid Pocket Duo and Anbernic RG DDS",
+   "url": "https://retrohandhelds.gg/gammaos-comes-to-four-new-handhelds-including-the-retroid-pocket-duo-and-anbernic-rg-dds/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/11/Retroid-Pocket-Duo-Lite-GammaOS.jpg",
+   "date": "2026-12-24T15:16:02Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "Retroid Pocket Flip 3 Gets a Big Display and a Familiar Processor",
+   "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-gets-a-big-display-and-a-familiar-processor/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/N6jzFxoE-Retroid-Pocket-Flip-3-SoC-Display-and-Weight-568x1024.jpg",
+   "date": "2026-12-24T14:39:30Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "Anbernic RG DDS Storage Controversy Might Be Part of a Bigger Problem",
+   "url": "https://retrohandhelds.gg/anbernic-rg-dds-storage-controversy-might-be-part-of-a-bigger-problem/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/GBA-Duo-on-Anbernic-RG-DDS.jpg",
+   "date": "2026-12-24T06:20:44Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "\"2027 Will Be The Year Of The ModRetro GBA\", States CEO",
+   "url": "https://retrododo.com/2027-will-be-the-year-of-the-modretro-gba-states-ceo/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/chromatic-adv.webp",
+   "date": "2026-12-22T10:34:39Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "The ModRetro Chromatic Gets Save States, Checkpoints and Rewind Features",
+   "url": "https://retrododo.com/the-modretro-chromatic-gets-save-states-checkpoints-and-rewind-features/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/chromatic-saves.webp",
+   "date": "2026-12-22T10:08:53Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "Retroid Teases New Pocket Flip 3 Handheld Dropping In 2027",
+   "url": "https://retrododo.com/retroid-teases-new-pocket-flip-3-handheld-dropping-in-2027/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/pocket-flip-3.webp",
+   "date": "2026-12-18T15:04:21Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "Astral Flux Origins: A Perfectly Crafted GBC Game With Character & Heart",
+   "url": "https://retrododo.com/astral-flux-origins-review/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/wrenchy-1.jpg",
+   "date": "2026-12-17T15:59:08Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "The First GameCube Emulator For The PS3 Is Coming Soon",
+   "url": "https://retrododo.com/the-first-gamecube-emulator-for-the-ps3-is-coming-soon/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/mario-ps3.jpg",
+   "date": "2026-12-16T17:04:28Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "Pokémon Burning Sky Brings A Survival Horror Feel In New Fan Game",
+   "url": "https://retrododo.com/pokemon-burning-sky-brings-a-survival-horror-feel-in-new-fan-game/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/pokemon-burning-sky.jpg",
+   "date": "2026-12-16T16:29:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Dodo",
+   "title": "Earthworm Jim 1 & 2 Arrive On M64/N64 Alongside Driving Strikers 64",
+   "url": "https://retrododo.com/earthworm-jim-1-2-arrive-on-m64-n64-alongside-driving-strikers-64/",
+   "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/jim-driving.jpg",
+   "date": "2026-12-11T15:42:25Z"
   }
  ]
 }
