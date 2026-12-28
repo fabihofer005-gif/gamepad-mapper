@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-28T04:48:08Z",
+ "updated": "2026-12-28T08:01:45Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "🔴LIVE - SNIPING in CONQUEROR LOBBY | SkyEsports WatchParty on KICK !kick !giveaway",
+   "url": "https://www.youtube.com/watch?v=xZVKi_BAGOs",
+   "image": "https://i.ytimg.com/vi/xZVKi_BAGOs/hqdefault.jpg",
+   "date": "2026-12-28T07:54:43+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "“They secretly nerfed the FSS”",
+   "url": "https://www.youtube.com/watch?v=28QO9yTQ7Yg",
+   "image": "https://i.ytimg.com/vi/28QO9yTQ7Yg/hqdefault.jpg",
+   "date": "2026-12-27T19:41:19+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO & Sevou are BACK! | Horizontal🔴 #deltaforcemobile  #deltaforcepartner",
+   "url": "https://www.youtube.com/watch?v=_ZyvQesI9mc",
+   "image": "https://i.ytimg.com/vi/_ZyvQesI9mc/hqdefault.jpg",
+   "date": "2026-12-27T18:54:49+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO & Sevou are BACK! | Vertical🔴 #deltaforcemobile  #deltaforcepartner",
+   "url": "https://www.youtube.com/watch?v=C61nTv6oQZ0",
+   "image": "https://i.ytimg.com/vi/C61nTv6oQZ0/hqdefault.jpg",
+   "date": "2026-12-27T18:48:59+00:00"
+  },
   {
    "kind": "video",
    "source": "iFerg",
@@ -11,14 +43,126 @@
   },
   {
    "kind": "video",
+   "source": "Dynamo Gaming",
+   "title": "I VISITED AAMBY VALLY CITY | MUMBAI TO LONAVLA VLOG",
+   "url": "https://www.youtube.com/watch?v=YXv5Th_bqiI",
+   "image": "https://i.ytimg.com/vi/YXv5Th_bqiI/hqdefault.jpg",
+   "date": "2026-12-27T05:30:39+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Total Gaming",
+   "title": "DONNIE IS DEAD | GTA 6 PART 5 (HINDI DUBBED)",
+   "url": "https://www.youtube.com/watch?v=ih11PLuj2w8",
+   "image": "https://i.ytimg.com/vi/ih11PLuj2w8/hqdefault.jpg",
+   "date": "2026-12-27T04:00:26+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "99% of players would get banned for this shot",
+   "url": "https://www.youtube.com/watch?v=9NtezzzsDYQ",
+   "image": "https://i.ytimg.com/vi/9NtezzzsDYQ/hqdefault.jpg",
+   "date": "2026-12-27T01:52:45+00:00"
+  },
+  {
+   "kind": "video",
    "source": "iFerg",
    "title": "The $10,000 1v1 in COD Mobile",
    "url": "https://www.youtube.com/watch?v=vlMMTnFTunk",
    "image": "https://i.ytimg.com/vi/vlMMTnFTunk/hqdefault.jpg",
    "date": "2026-12-25T10:16:32+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Total Gaming",
+   "title": "WELCOME TO BHANGARH",
+   "url": "https://www.youtube.com/watch?v=uJC_P1s43N8",
+   "image": "https://i.ytimg.com/vi/uJC_P1s43N8/hqdefault.jpg",
+   "date": "2026-12-23T04:00:11+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "I Spoke to the Wild Rift Devs in Korea about the FUTURE of the game...",
+   "url": "https://www.youtube.com/watch?v=N205zuBgFbk",
+   "image": "https://i.ytimg.com/vi/N205zuBgFbk/hqdefault.jpg",
+   "date": "2026-12-17T18:01:23+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Jess No Limit",
+   "title": "Tim Mati Semua, Malah SAVAGE Pakai Skin Zilong Aang!",
+   "url": "https://www.youtube.com/watch?v=0PUNLZddXqw",
+   "image": "https://i.ytimg.com/vi/0PUNLZddXqw/hqdefault.jpg",
+   "date": "2026-12-17T06:46:38+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Jess No Limit",
+   "title": "SAVAGE PAKAI SKIN ZILONG AANG (AVATAR) TERBARU! - Mobile Legends",
+   "url": "https://www.youtube.com/watch?v=TQM2fpOefM0",
+   "image": "https://i.ytimg.com/vi/TQM2fpOefM0/hqdefault.jpg",
+   "date": "2026-12-16T11:19:45+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "iTzSTU4RT",
+   "title": "🔴 €8,000 Rift Legends 3rd Place & GRAND FINAL | Bo5 Fearless",
+   "url": "https://www.youtube.com/watch?v=bKWzPLcfmx4",
+   "image": "https://i.ytimg.com/vi/bKWzPLcfmx4/hqdefault.jpg",
+   "date": "2026-12-14T00:48:49+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Wynnsanity",
+   "title": "🔴 FINISHING GTA 6 TODAY! - PART 8 LIVE",
+   "url": "https://www.youtube.com/watch?v=JGSf1rp7Xwg",
+   "image": "https://i.ytimg.com/vi/JGSf1rp7Xwg/hqdefault.jpg",
+   "date": "2026-12-01T10:56:45+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Wynnsanity",
+   "title": "I Returned to PUBG MOBILE for THIS...",
+   "url": "https://www.youtube.com/watch?v=SVgNmrilOWo",
+   "image": "https://i.ytimg.com/vi/SVgNmrilOWo/hqdefault.jpg",
+   "date": "2026-11-29T06:59:05+00:00"
   }
  ],
  "articles": [
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "GOOF [HORROR] Chapter 2 Walkthrough (Roblox): All 5 Fuses",
+   "url": "https://mobilegaminghub.com/goof-chapter-2-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/goof-chapter-2-00-cover.jpg?w=480",
+   "date": "2026-12-28T05:36:09Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Horror at 3AM Chapter 2: Don’t Laugh Walkthrough (Roblox)",
+   "url": "https://mobilegaminghub.com/horror-at-3am-chapter-2-walkthrough-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/horror-at-3am-chapter-2-00-cover.jpg?w=480",
+   "date": "2026-12-28T05:35:24Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Blue Hour Secret Ending (Roblox): How to Get It",
+   "url": "https://mobilegaminghub.com/blue-hour-secret-ending-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/blue-hour-secret-ending-00-cover.jpg?w=480",
+   "date": "2026-12-28T05:32:41Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Find the Boxtens Locations: 65 of 68 (Roblox)",
+   "url": "https://mobilegaminghub.com/find-the-boxtens-locations-roblox/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/find-the-boxtens-00-cover.jpg?w=480",
+   "date": "2026-12-28T05:00:00Z"
+  },
   {
    "kind": "article",
    "source": "Game Rant Mobile",
@@ -61,14 +205,6 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Foltyn Ate Them Chapter 1 and 2 Walkthrough (Roblox)",
-   "url": "https://mobilegaminghub.com/foltyn-ate-them-chapter-1-2-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/foltyn-ate-them-00-cover.jpg?w=480",
-   "date": "2026-12-27T05:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Roblox Settles Texas Child Safety Lawsuit For $75 Million",
    "url": "https://gamerant.com/roblox-settles-texas-child-safety-lawsuit-75-million/",
@@ -85,35 +221,11 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Dandy’s World Characters: All 40 Toons and How to Get Them",
-   "url": "https://mobilegaminghub.com/dandys-world-characters/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/dandys-world-characters-cover.jpg?w=480",
-   "date": "2026-12-26T14:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "DroidGamers",
    "title": "Best Android Party Games – Updated",
    "url": "https://www.droidgamers.com/features/best-android-party-games/",
    "image": "https://www.droidgamers.com/wp-content/uploads/2022/12/among-us-update-1024x576.jpg",
    "date": "2026-12-26T12:43:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Escape the Hardest Prison Walkthrough (Roblox): All Stages",
-   "url": "https://mobilegaminghub.com/escape-the-hardest-prison-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/escape-the-hardest-prison-00-cover.jpg?w=480",
-   "date": "2026-12-26T10:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Escape Room Deluxe Edition Midnight Assault Walkthrough",
-   "url": "https://mobilegaminghub.com/escape-room-deluxe-edition-midnight-assault-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/escape-room-deluxe-edition-midnight-assault-00-cover.jpg?w=480",
-   "date": "2026-12-26T07:38:42Z"
   },
   {
    "kind": "article",
@@ -287,11 +399,43 @@
   },
   {
    "kind": "video",
+   "source": "ETA PRIME",
+   "title": "Are Two Cheap GPUs the Answer to High GPU Prices? Lossless Scaling Tested",
+   "url": "https://www.youtube.com/watch?v=AUmTxRGqXaQ",
+   "image": "https://i.ytimg.com/vi/AUmTxRGqXaQ/hqdefault.jpg",
+   "date": "2026-12-27T16:50:27+00:00"
+  },
+  {
+   "kind": "video",
    "source": "Retro Game Corps",
    "title": "Some Thoughts on the Retroid Pocket Flip 3",
    "url": "https://www.youtube.com/watch?v=qwgOmRhml0M",
    "image": "https://i.ytimg.com/vi/qwgOmRhml0M/hqdefault.jpg",
    "date": "2026-12-27T14:00:25+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "HakuX Dev Interview (rfandango), RP Flip 3 Thoughts & Used Storage in NEW Handhelds?",
+   "url": "https://www.youtube.com/watch?v=vUI_6MrIRp8",
+   "image": "https://i.ytimg.com/vi/vUI_6MrIRp8/hqdefault.jpg",
+   "date": "2026-12-26T18:26:57+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "Can Walmart’s $199 Laptop Run GameCube at 60 FPS?",
+   "url": "https://www.youtube.com/watch?v=szJa32j8MZ8",
+   "image": "https://i.ytimg.com/vi/szJa32j8MZ8/hqdefault.jpg",
+   "date": "2026-12-26T16:30:32+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "I Tested a 10-Core Laptop You Can Hold in One Hand!",
+   "url": "https://www.youtube.com/watch?v=zkKopPA3Ulk",
+   "image": "https://i.ytimg.com/vi/zkKopPA3Ulk/hqdefault.jpg",
+   "date": "2026-12-26T16:20:06+00:00"
   },
   {
    "kind": "video",
@@ -311,6 +455,22 @@
   },
   {
    "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "TrimUI Brick Setup Guide: Box to Playing in 15 Minutes (NextUI) ",
+   "url": "https://www.youtube.com/watch?v=TRn1gJTvKAg",
+   "image": "https://i.ytimg.com/vi/TRn1gJTvKAg/hqdefault.jpg",
+   "date": "2026-12-23T15:00:00+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "Talking Backbone NEO, Company Origins & Mobile Gaming's Future with CEO Maneet Khaira",
+   "url": "https://www.youtube.com/watch?v=Ss3QyB0sBmk",
+   "image": "https://i.ytimg.com/vi/Ss3QyB0sBmk/hqdefault.jpg",
+   "date": "2026-12-22T15:14:14+00:00"
+  },
+  {
+   "kind": "video",
    "source": "Retro Game Corps",
    "title": "Should You \"Switch\" to Peanuts Native?",
    "url": "https://www.youtube.com/watch?v=QTLyTvYJIKs",
@@ -324,6 +484,30 @@
    "url": "https://www.youtube.com/watch?v=uKBn9Vdf3gY",
    "image": "https://i.ytimg.com/vi/uKBn9Vdf3gY/hqdefault.jpg",
    "date": "2026-12-22T11:00:23+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "CEX Retro is now open in Birmingham, UK 🕹️",
+   "url": "https://www.youtube.com/watch?v=PGZNfuZITSU",
+   "image": "https://i.ytimg.com/vi/PGZNfuZITSU/hqdefault.jpg",
+   "date": "2026-12-09T10:03:54+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "Inside CeX Retro - The UK's Newest Retro Gaming Shop",
+   "url": "https://www.youtube.com/watch?v=utIRTevA4W0",
+   "image": "https://i.ytimg.com/vi/utIRTevA4W0/hqdefault.jpg",
+   "date": "2026-12-09T09:28:38+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Dodo",
+   "title": "Inside the new CeX Retro store. 🕹️",
+   "url": "https://www.youtube.com/watch?v=06QMja7dH8k",
+   "image": "https://i.ytimg.com/vi/06QMja7dH8k/hqdefault.jpg",
+   "date": "2026-12-08T10:15:13+00:00"
   }
  ],
  "emu_articles": [
