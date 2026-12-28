@@ -18,7 +18,7 @@ This happens only on your device. The data is not collected, sold or shared. Pad
 
 ## Data stored on your device
 
-Mappings, settings, playtime, trophies, collections, screenshots you take and, if you sign in, the access keys and sign-ins for Twitch, Spotify and Discord. You can delete all of it by clearing the app's data or uninstalling PadDeck. Screenshots and backups you saved to your own folders stay there until you delete them.
+Mappings, settings, playtime, trophies, collections, screenshots you take and, if you sign in, the access keys and sign-ins for Twitch and Discord. You can delete all of it by clearing the app's data or uninstalling PadDeck. Screenshots and backups you saved to your own folders stay there until you delete them.
 
 ## Optional permissions
 
@@ -76,7 +76,7 @@ Das passiert nur auf deinem Gerät. Diese Daten werden nicht gesammelt, verkauft
 
 ## Daten auf deinem Gerät
 
-Belegungen, Einstellungen, Spielzeit, Trophäen, Sammlungen, deine Bildschirmfotos und, falls du dich anmeldest, die Zugangsschlüssel und Anmeldungen für Twitch, Spotify und Discord. Du löschst alles, indem du die App-Daten löschst oder PadDeck deinstallierst. Bildschirmfotos und Sicherungen in deinen eigenen Ordnern bleiben, bis du sie löschst.
+Belegungen, Einstellungen, Spielzeit, Trophäen, Sammlungen, deine Bildschirmfotos und, falls du dich anmeldest, die Zugangsschlüssel und Anmeldungen für Twitch und Discord. Du löschst alles, indem du die App-Daten löschst oder PadDeck deinstallierst. Bildschirmfotos und Sicherungen in deinen eigenen Ordnern bleiben, bis du sie löschst.
 
 ## Freiwillige Rechte
 
