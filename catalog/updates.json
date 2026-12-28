@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28 06:46",
+ "updated": "2026-12-28 18:27",
  "games": {
   "com.roblox.client": {
    "v": "2.750.2046",
@@ -403,9 +403,9 @@
    ]
   },
   "games.redbricks.businessworld": {
-   "v": "1.1.5",
+   "v": "1.1.6",
    "date": "2026-12-22",
-   "text": "What's new:\n• A tutorial to start your first business\n• Settings: turn each kind of notification on or off\n• Smoother and more stable on low-end phones\n• Bug fixes & optimizations",
+   "text": "BIG UPDATE: new worlds to conquer!\n🏛️ The Roman Empire: 7 provinces, from plebeian to Caesar. Try it for free!\n🚀 The Solar System: free from your 4th continent, from the Moon to Neptune.\n🏆 Brand-new leagues server, more accurate and improved.\n☁️ Cloud save with Google Play Games.\n⚡ ×3 boost, auto-click\nReworked stock market and lots of fixes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/OhbOODyQ-PLKvYIBTGehJ9ngAHGYZitYMzaq-l6sGsR_JSUuJTkCtjmNnHwHznYJgdDOharLCsIAWL_ns7n-Ug",
    "name": "Business World: Poor to Rich",
@@ -643,9 +643,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.46",
-   "date": "2026-12-27",
-   "text": "• Zwei neue Orte auf der Karte: Außenposten und Zaton – bald verfügbar\n• Neue Wurfanimation für Molotow und Rauchgranate\n• Optimierung für schwächere Handys\n• Feinschliff im Shop, fehlende Übersetzungen ergänzt\n• Fehlerbehebungen",
+   "v": "0.1.47",
+   "date": "2026-12-28",
+   "text": "• Neujahrs-Event: Schnee in der Lobby, täglich ein Gratisgeschenk, das Neujahrspaket und ein Knallbonbon\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "name": "STLK: Extraction-Shooter",
@@ -1745,7 +1745,7 @@
   "com.arohed.ironexfil": {
    "v": "Varies with device",
    "date": "",
-   "text": "Thanks for all the bug reports and feedback!\n- Fixed a rare bug where vehicles and gear could disappear after an auction bid.\n- More of the first hour is translated, and weapon filters now work in every language.\n- Destroyed enemies leave wrecks on every map, and long drives work on big maps.\n- Fixed several upgrades and small screen issues.\n- Reminder: Claim your free Holiday Supply Drop (20 Uranium Chips) and Thank-You Bonus (10 Uranium Chips + $2M) before they end!",
+   "text": "Thanks for all the bug reports and feedback!\n- Rebuilt 130 playable vehicle visuals & turrets, plus sharper Garage previews.\n- Streamlined mobile raid bar: 3-stance CREW menu, automatic thermal FLIR perks, contextual COLD EXFIL, top status strip & ammo-tile barrel heat.\n- Fairer late maps, Combat Pay, full Proving Ground & Reactor loot, plus 16-language polish.\n- Reminder: Claim your free Holiday Supply Drop (20 Uranium Chips) and Thank-You Bonus (10 Uranium Chips + $2M)!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYxbK8WybbDyqziTytXFShxHtQYs84t-ahHOPhgzBr9Pr74_X5aHKaBCQhscw5tseRAhhJz7GYJVBl9uHwdDNxQZVi4T5o",
    "name": "Iron Exfil: Tank Extraction",
@@ -1756,10 +1756,10 @@
    "age": "PEGI 7",
    "rel": "09.12.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZLtTkDBHVO_J0sqAylV-imGbPtJSHLmUb8jdN9qID7CUNlAvrUzJYLgeOcX_pk-azjsmYcoNGGrWPNJyyHynnMVhd9FA",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphb6c3HZ5yZOzrpGwhtFaqVGn88KYdJv6Nnbix38qWob9mC0OA9QK3Gx8qjqel2zHqDJJEELRZhQwGqPwdfrvi9Qj844grs",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphashQJIol0bQ9kHa4ilnijnuXxA-AV2aBWKiWuuq3OZQRfjZn_y6b4x-XWvjK_x7SA478e7JN2jQiqutPDk6vCHfS4x46M",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYz8O26q-2kNo46TNc2NlMTq74kSbZnQmip6sY0T0wDYIOrK6AMI0yIOJEPC4QF3DjPVVAASCedJbZE3EYJ0TTr1Vi_Dw"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbu22OXboDO9QjNOFEUYM1tnZvSJx06Jv6GVjpllHYFVqPBBvf-UycQu8Andc8d-7vhua8Q-GSICctbdm508X8skCyrLg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYpqPlwQxWgMPhmrUm5nwD9V1fARAGctwzx81Ht6gloZk3Jrqfzq0Ka7T2c7Sk0COQUgjCTerbyn0hdtSNky5wjYlOUDg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbMaUZRy64m4Lad9MR2EcHjTHF5PgoyYfUxAJpqvZ76BgZtNI9NcHyUPva9wLTiovr5xfARJopDxRii5tTviyB9x_0ARg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYQglEw5og_U8VIsdxNqA5RN4UJKClfBqZzYJmoOS2l2Cc8WwFFFg8wMEWWnpuAG9HzFRE5Fcs1T-BKiLyhGW7fL4a4xlg"
    ]
   },
   "com.godot.hazarddays": {
@@ -1996,10 +1996,10 @@
    "age": "PEGI 7",
    "rel": "13.03.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZySWGP1WxQtr6ESD_NS9YMVoIkIYU5iCm4cEqKB8q0tcbulHtyOHVEYPhlfnp38RWuUW30E6f8WwLgMNqZwEZGkxaIPl8",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphaINR4CLS7cl1nHcAx39PIlXinW3BwhNvCIxotUBzyEfAo61BswkaQRnKl1-Js0IPCpYiqwd-MEyBrW0XtOJdp2JXGuBHo",
     "https://play-lh.googleusercontent.com/Fv_nR7DZ4zTxVjtWx6o_wlDCHbZzDcE980BoMNRhyhCOE5H_A7aOv3RH09HdsRKJfLV2QZ9UDPdHG4UxRIMyaw",
-    "https://play-lh.googleusercontent.com/9YNu2xmAxY0-9LGSPqoKaythP8Jw59nvizCIDBl3V1TITnJESrQcMbOHGWNTZgTUBi96WumtgjF6gp5JGlgK5w"
+    "https://play-lh.googleusercontent.com/9YNu2xmAxY0-9LGSPqoKaythP8Jw59nvizCIDBl3V1TITnJESrQcMbOHGWNTZgTUBi96WumtgjF6gp5JGlgK5w",
+    "https://play-lh.googleusercontent.com/luEUvtfzd-NgWiBCNSqxcjM1N6jneTlj8rXC-e13ieobg_I4usKmkHcI-6meuQ2FK4CEwa8dQ0gFjPGj2EZZzPw",
+    "https://play-lh.googleusercontent.com/_Y7AuwRtBtz47-K8krxtD1mKXAMJFf3JfqCnW9W4GqUHYMaiDeTLuh0RYMHjQD3aF2ulW5ADWGK2Dn88szikyQ"
    ]
   },
   "com.ucool.heroesarena": {
@@ -2043,9 +2043,9 @@
    ]
   },
   "com.indiecode.masters": {
-   "v": "1.50.17",
+   "v": "1.50.18",
    "date": "2026-12-28",
-   "text": "Hero skill descriptions are easier to read, and in-game text has been polished.",
+   "text": "Rewards are now delivered more reliably, and several issues have been fixed.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/MTne_f6q4vLrlrmEi4v8kHKIUqg-WwQ5xHBhukSy5DsHwu3FjuIWMU_n_Y9kbOU7CXd1xOjqrP2KSB4Eh-VJgw",
    "name": "Masters Battle League:5v5 MOBA",
@@ -2083,9 +2083,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.94-unity",
-   "date": "2026-12-25",
-   "text": "Highlands map performance update: smoother frame rate and less heat, with the same visuals.",
+   "v": "0.51.95-unity",
+   "date": "2026-12-28",
+   "text": "Stability and performance fixes: reduces crashes on low-memory devices and lowers heat, with the same visuals.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "name": "Fatebound: 5v5 MOBA",
@@ -2144,7 +2144,7 @@
   },
   "com.MadOut.BIG": {
    "v": "22.10",
-   "date": "2026-12-16",
+   "date": "2026-12-28",
    "text": "👯 Gemeinsame Animationen: Interagiere mit anderen Spielern durch neue Animationen\n🏆 Neuer Modus „Eliminierung“: Battle Royale auf vier Rädern!\n☁️ Gleiter: Erobere den Himmel über Novagrad\n🚗 Neues Weltevent „Massenrennen“: Tritt in einer Rennserie gegen viele Spieler an\n🧑‍🏭 Neue Jobs: Feuerwehrmann und Müllmann!\n⚔️ Einseitiger Krieg: Erkläre anderen Clans den Krieg und kämpfe ohne Limits\n🧒 Neue Rolle „Rekrut“!\n💰 Fahrzeugverwertung: Verkaufe Autos aus deiner Garage",
    "yt": "S5sgv_4-A4w",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYLVq3LG9LcsvziRja3audxOuOF37STgm0BdFSGbL-Oe6KpFzi8ua99FSYu4-G-lXtPFOYSyIjEy-nC7lTu8zFaymjW75w",
@@ -4143,8 +4143,8 @@
    ]
   },
   "com.Grand.Napal": {
-   "v": "110",
-   "date": "2026-11-11",
+   "v": "112",
+   "date": "2026-12-20",
    "text": "",
    "yt": "Y9Zr8ROJFKU",
    "hero": "https://play-lh.googleusercontent.com/k8qfu6Eaz6MictTIsc_BF6y5I3HjCLz8SWCdPIcEintMRfQrhJZTsE92JjoB9g-ksTkF-jpwi9Dvts9LYiH6TA",
@@ -4463,9 +4463,9 @@
    ]
   },
   "com.kgs.housedesigner": {
-   "v": "2.08",
+   "v": "2.09",
    "date": "2026-12-24",
-   "text": "Liebe Spielerinnen und Spieler!\n\nMit diesem Update haben wir einige neue Aufträge hinzugefügt und die Farbauswahl für Möbel überarbeitet.\n\nWir haben die Berechnung der Erfahrungspunkte für abgeschlossene Aufträge korrigiert, den Einfluss von Hunger auf die Geschwindigkeit von Aktionen angepasst und die Übersetzungen aktualisiert. Außerdem haben wir die Leistung verbessert, damit das Spiel flüssiger läuft.\n\nDanke, dass ihr dabei seid. Viel Spaß beim Spielen!",
+   "text": "Liebe Spieler!\nMit diesem Update haben wir neue Gegenstände hinzugefügt und die Bedienung der Spieloberfläche vereinfacht. Außerdem haben wir die Bedürfnisanzeige überarbeitet, damit ihr Hunger und Sauberkeit leichter im Blick behalten könnt. Wir haben auch an der Leistung gearbeitet, damit das Spiel noch flüssiger läuft.\nVielen Dank, dass ihr uns treu bleibt! Viel Spaß beim Spielen!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/Mx1tN5yf6Dsv9bdKsdzbR-iFZPXiZFDdoXyEktdXrYwmR_OPmYOOpoFYUt6Xs99OovNoKL0Zp19ZbT7Syz9GZcI",
    "name": "House Designer : Fix & Flip",
@@ -4543,7 +4543,7 @@
    ]
   },
   "com.innplaylabs.animalkingdomraid": {
-   "v": "17.6.0",
+   "v": "17.6.1",
    "date": "2026-12-23",
    "text": "Neu\n\n- Wir halten alles in Topform! Dieses Update bringt Fehlerbehebungen und Leistungsverbesserungen für ein stabileres Spiel. Viel Spaß bei deinem nächsten Insel-Abenteuer!\n\nFolge uns:\nhttps://www.facebook.com/AnimalsandCoins\nhttps://www.instagram.com/animalsandcoins",
    "yt": "",
@@ -4743,9 +4743,9 @@
    ]
   },
   "vh.one": {
-   "v": "3.82.04",
+   "v": "3.83.07",
    "date": "2026-12-16",
-   "text": "- Frischer neuer Look: Freu dich auf ein ausgefeiltes Spielerlebnis mit verbesserter Grafik\n- Tägliche Herausforderungen: Schau jeden Tag vorbei, meistere Herausforderungen und verdiene tolle Belohnungen. (Bald gibt es noch mehr exklusive Beute!)",
+   "text": "- 5 KI-Nerds steigen in den Ring! Deine wilden Schwinger gegen ihre KI-Köpfe. Wer gewinnt?\n- Mach dich fit für Weihnachten! Schnapp dir eine Weihnachtsmütze und kämpfe als Weihnachtsmann höchstpersönlich. Beides gratis!\n- Gleiche Kämpfe, schärfere Optik! Entdecke viele deiner Lieblingsarenen und -kämpfer mit noch mehr Details neu.",
    "yt": "6gEapgVQ1ew",
    "hero": "https://play-lh.googleusercontent.com/_xtMQaDJ_JsWEJ1bHB2iFantwvSyg1OEPsa8e3YMOHTk6bWyQUn0E-sK7S4LISZofolQnn1Dnk_vaA-_rfXmgQ",
    "name": "I, The One – Action-Kampfspiel",
@@ -4784,7 +4784,7 @@
   },
   "com.mortal.battle.legend.fighter": {
    "v": "1.102.1",
-   "date": "2026-12-19",
+   "date": "2026-12-28",
    "text": "- Kleinere Fehler behoben\n- Mehrsprachige Unterstützung hinzugefügt\n- Leistung und Stabilität verbessert",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/5LCuxmhkdtLIFbEU0hEWwGLYOwoFzuwP09o4LvRDBvKLb_CnBT87PaqkbDDEeQPdDc7i4UQmseEk6vsAWZJ7H0g",
@@ -5363,8 +5363,8 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.25.12145",
-   "date": "2026-12-27",
+   "v": "1.25.12146",
+   "date": "2026-12-28",
    "text": "🚙 Neuer Fahrzeug-Tab im SKINS-Menü\n📲 Web-Hub-Login per QR-Code mit dem Spielhandy\n🔔 Benachrichtigung nach Ressourcen-Download im Hintergrund\n⚔️ Clan-Kampf-Banner zeigt den Grund des Ausscheidens",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
@@ -6356,10 +6356,10 @@
    "age": "PEGI 16",
    "rel": "08.10.2018",
    "shots": [
-    "https://play-lh.googleusercontent.com/uQVyteaA7pGIoL6ORxPEZxt8iN0aerDEqXM8t6aFUM--QckcjipTw3uZGJhrbTzXWQc4xHgy9kMbD_be4rY2Uw",
-    "https://play-lh.googleusercontent.com/C0NfH5ltxq_2RP6D5pgV3b_vm0-Lt7vCqUtfXx_HKsbLfuExxAPmGi-T0mUywkSIgh7QuyDNlDM79wS6cgUWGA",
-    "https://play-lh.googleusercontent.com/IZU_Gm2GQuq_cAt0EjQzIiR3MYOlwaD_FOdWIW2BsyqdfDO0FW5boxJnyTed45tymoyHTXeLqNDcSk639V_ZPvc",
-    "https://play-lh.googleusercontent.com/odnCKRmWu24p1I3BnHbpf_nQ3f6snml8t7JkUTW1iF0wdWW6-SF0wJI4BFhV0D-BIsEabBMRLZev9-seMRVGQC8"
+    "https://play-lh.googleusercontent.com/QVBQKnxHxMXwgjIEkErSheqTGr2aEJuVz2Ll9A_OF2qVcI24RD3oCKtcrtDdwTpCWgZV7p02vsBXoN5ZaVvgnA",
+    "https://play-lh.googleusercontent.com/mmNwqZC5l5iqwSxHPwJr5CwXIaQFzsIOMM86VlrrgKOU55rOjIg58gn0QpZtYK7eDTKRhuCvnlO7451Pk-cK0DE",
+    "https://play-lh.googleusercontent.com/US5HThLYcMY28I9_IDiHieXNORGm_g4pBGE2gUo_Td8SFz9Ocm3RjI-VqgQcNpAiBmsP1-Ch7Ncscr73kiCt",
+    "https://play-lh.googleusercontent.com/H8e3t9efi8JmFPt-a6jLAUsQdS790bB4VR2-0byAaHBAmWzShuAMol6KJXiccuZa7K0qduIMYEMVEjB62TTh0A"
    ]
   },
   "com.mobilechess.gp": {
@@ -6424,7 +6424,7 @@
   },
   "com.geargames.aow": {
    "v": "6.12.11",
-   "date": "2026-12-18",
+   "date": "2026-12-28",
    "text": "Folgende Fehler wurden behoben:\n- Bei beschädigten Ressourcen war kein Kampfbeitritt möglich.\n- Beim ersten Betreten des Scharmützels war der Belohnungsbereich verschoben oder gestreckt.\n- Im Belohnungsfenster mit Kommandanten-Fähigkeitskarten war \"Du wirst haben\" falsch.\n- In den Wettbewerbsergebnissen war die Rundennummer abgeschnitten.\n- Hintergrundbilder und Symbole der Benutzeroberfläche verschwanden.\n- Sprachausgaben verbündeter Einheiten und Helden im Kampf waren fehlerhaft.",
    "yt": "zSeph8Jzopc",
    "hero": "https://play-lh.googleusercontent.com/dSgA3Kk5flAcBGcYsBYSwZ2zfQpMYfZ5X_OeZ86HizfYzmZRAPHsFU6dzt6CULXNnaf5f2AWWHnVkSGz4NYAjQ",
@@ -6583,9 +6583,9 @@
    ]
   },
   "com.WandaSoftware.TruckersofEurope3": {
-   "v": "0.9.86",
+   "v": "0.9.89",
    "date": "2026-12-25",
-   "text": "Bug Fixes",
+   "text": "Added Snowy Weather\nBug fixes",
    "yt": "NbWgEMu2d3I",
    "hero": "https://play-lh.googleusercontent.com/p0jIm2Tw1Ky4MA8Dc0dXS0gJ61vCeXEG4dZNDawp8w6mBILF_Adiyt2WgOxII3gQiuZdZZ2gihEqJrU_C_obdQ",
    "name": "Truckers of Europe 3",
@@ -6783,8 +6783,8 @@
    ]
   },
   "adventure.party.real.life": {
-   "v": "1.16",
-   "date": "2026-12-22",
+   "v": "1.16.1",
+   "date": "2026-12-23",
    "text": "Lucky in Love ist bald da \nNeue Saisonpässe, ein Album, Autos, Haustiere und Skins werden früh im Jahr 2027 auf euch zukommen! Lasst uns fürs Erste jedoch zusammen jenes genießen, was wir in Sunday City bereits haben. Entspannt euch, spielt, feiert und verbringt Zeit mit euren Liebsten. Neue Funktionen werden euch im Spiel erwarten, wenn ihr nach den Feiertagen zurückkehrt. Wir wünschen euch eine fantastische Auszeit! Fühlt euch von unserem Team gedrückt!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/QN7Am07XHRud4ADLIwp5j3pgTlFGY1B4tnzrHkYkglD6eMl_0Uz4TeiSZnZOZsrvWz70fBipKueMAPA_lTclpw",
@@ -6843,9 +6843,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.34",
-   "date": "2026-12-27",
-   "text": "• Weniger Abstürze und Hänger beim Speichern\n• Der erste Start führt direkt in die Welt, ohne Menü\n• Leichen lassen sich überall verbrennen, Spießbarrikaden verletzen Zombies\n• Das Durchsuchen öffnet schneller, Beute kann direkt in den Rucksack gehen\n• Tablets: alle Fenster folgen der Größe der Oberfläche\n• Weniger rosa Flecken auf älteren Handys",
+   "v": "0.4.35",
+   "date": "2026-12-28",
+   "text": "• Online spielen: überlebe mit Freunden in einer Welt, bis zu 4 Spieler\n• Freunde spielen in deiner Welt kostenlos\n• Sprachchat und gemeinsame Fahrten in einem Auto\n• Weniger Abstürze nach dem Ändern der Grafikqualität\n• Leere Fässer, Tonnen und Holzstapel lassen sich zerschlagen\n• Cloud-Speicherstände: deine Welt kehrt auf einem neuen Handy zurück",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie-Überleben",
@@ -6876,8 +6876,8 @@
    "age": "PEGI 3",
    "rel": "09.11.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphaYkIjvrBuKMCPgvfWUCQgtG2P3gAtnXz4RVedE25AVbYba7iXX_osVfg5GeneyRXrj-BGdMH9cjIy3PgPkB80KkM_HC7k",
     "https://play-lh.googleusercontent.com/pcsb/AEecphbdDHcWB8kNcZapwcEumBKTOlOpS4btLwD3tIaOLzy_l7y-AqTbjc5LZKEcm2WymphocEN83liPLUlCYuI8VHtl7UQUUJg",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZ2mUt3WNiL5vA8FOtabDyE0051x-yLF0PP3GcT7edwqcK3giXbAYwJbKtsf_nQ-c5Jq3fVgmepCvU67bQGFHwaq00fKyc",
     "https://play-lh.googleusercontent.com/pcsb/AEecphbGLLygrUduG5y1b_sNv1nHza4hph8MJYWMCh-StbwJmAnpihV8WbQBnUP14nA9WMBhhTCw_kqdo-vfDO_HO8o6ifKcLlM",
     "https://play-lh.googleusercontent.com/pcsb/AEecphYasZsgwPc6Gr_4CHGWwz10oVhhsXfX2yyoa31JcHs7YTQ3gkTYxz90pn_HNpHxIhIvWlo_q8ytX6k-vD0nZMuaug4unFYH"
    ]
@@ -7163,9 +7163,9 @@
    ]
   },
   "com.outerminds.tubular": {
-   "v": "2.93.1",
-   "date": "2026-12-15",
-   "text": "Feierliches Festtags-Update\nNeue Masken für die Feier\nNeue Token-Track-Elemente",
+   "v": "2.94.0",
+   "date": "2026-12-23",
+   "text": "Feier: Niedlich bis zum Abwinken\nNeue Masken für die Feier\nNeue Token-Track-Elemente",
    "yt": "oZUsF8Pa13I",
    "hero": "https://play-lh.googleusercontent.com/EzyVABugnUaD88e4J7-ZkYEyGV8pfydKJI6uyZoiqZMyzDAIEjd_AAtZ4YG8vrekVh_Iigx-XnnFz47Pik3Y",
    "name": "PewDiePie's Tuber Simulator",
