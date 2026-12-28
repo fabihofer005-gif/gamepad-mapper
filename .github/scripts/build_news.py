@@ -29,6 +29,18 @@ CREATORS = [
     "iFerg", "Levinho", "Wynnsanity", "DynamoGaming",
     "JessNoLimit", "TotalGaming093", "iTzSTU4RT", "BobbyPlays", "AnonymousYT",
 ]
+
+# Emulation und Retro: eigene Reihen, nur Seiten ohne Spiele-Downloads
+EMU_SITES = [
+    ("Retro Handhelds", "https://retrohandhelds.gg/feed/"),
+    ("Retro Dodo", "https://retrododo.com/feed/"),
+    ("Time Extension", "https://www.timeextension.com/feeds/latest"),
+    ("RetroRGB", "https://www.retrorgb.com/feed"),
+    ("Dolphin", "https://dolphin-emu.org/blog/feeds/"),
+    ("RetroArch", "https://www.libretro.com/index.php/feed/"),
+]
+EMU_CREATORS = ["RetroGameCorps", "ETAPRIME", "TechDweeb", "RetroDodo", "TakiUdon", "RetroHandhelds"]
+
 PER_SITE = 8
 PER_CREATOR = 2
 
@@ -154,7 +166,7 @@ def channel_id(handle):
     return m.group(1) if m else None
 
 
-def creator_items(handle):
+def creator_items(handle, limit=PER_CREATOR):
     cid = channel_id(handle)
     if not cid:
         raise RuntimeError("Kanal nicht gefunden")
@@ -174,7 +186,7 @@ def creator_items(handle):
             "image": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
             "date": e.findtext("atom:published", default="", namespaces=NS),
         })
-        if len(out) >= PER_CREATOR:
+        if len(out) >= limit:
             break
     return out
 
@@ -195,12 +207,32 @@ def main():
             print("creator", h, len(items))
         except Exception as ex:
             print("creator fail", h, ex, file=sys.stderr)
+    emu_articles, emu_videos = [], []
+    for name, url in EMU_SITES:
+        try:
+            items = site_items(name, url)
+            emu_articles += items
+            print("emu site", name, len(items), [(i["url"][:60], i["image"][:70], i["date"][:10]) for i in items[:2]])
+        except Exception as ex:
+            print("emu site fail", name, ex, file=sys.stderr)
+    for h in EMU_CREATORS:
+        try:
+            items = creator_items(h, 3)
+            emu_videos += items
+            print("emu creator", h, len(items), [(i["source"], i["title"][:60], i["date"][:10]) for i in items[:2]])
+        except Exception as ex:
+            print("emu creator fail", h, ex, file=sys.stderr)
     if len(articles) + len(videos) < 5:
         print("Zu wenig gefunden – alte News bleiben.", file=sys.stderr)
         return
     articles.sort(key=lambda x: x["date"], reverse=True)
     videos.sort(key=lambda x: x["date"], reverse=True)
-    out = {"updated": iso(datetime.now(timezone.utc)), "videos": videos[:24], "articles": articles[:40]}
+    emu_articles.sort(key=lambda x: x["date"], reverse=True)
+    emu_videos.sort(key=lambda x: x["date"], reverse=True)
+    out = {
+        "updated": iso(datetime.now(timezone.utc)), "videos": videos[:24], "articles": articles[:40],
+        "emu_videos": emu_videos[:20], "emu_articles": emu_articles[:30],
+    }
     with open("news/feed.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("ok", len(videos), len(articles))
