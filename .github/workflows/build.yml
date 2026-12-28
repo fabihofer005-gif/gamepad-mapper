@@ -1,17 +1,7 @@
 name: APK bauen
 
+# Nur von Hand: Bei jedem Push lief sonst ein Bau der alten App, der ein vorhandenes Release (km-N) überschreibt.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "catalog/**"
-      - "news/**"
-      - ".github/scripts/**"
-      - ".github/workflows/catalog.yml"
-      - ".github/workflows/news.yml"
-      - ".github/workflows/updates.yml"
-      - ".github/workflows/stable.yml"
-      - "README.md"
   workflow_dispatch:
 
 permissions:
