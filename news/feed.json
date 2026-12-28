@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-28T08:01:45Z",
+ "updated": "2026-12-28T13:45:12Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "He took my car 😮 #Levinho #pubgmobile #TeamVASA",
+   "url": "https://www.youtube.com/watch?v=Zv2sQ-vGdrg",
+   "image": "https://i.ytimg.com/vi/Zv2sQ-vGdrg/hqdefault.jpg",
+   "date": "2026-12-28T09:00:13+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -24,14 +32,6 @@
    "url": "https://www.youtube.com/watch?v=_ZyvQesI9mc",
    "image": "https://i.ytimg.com/vi/_ZyvQesI9mc/hqdefault.jpg",
    "date": "2026-12-27T18:54:49+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "🔴 LEVINHO & Sevou are BACK! | Vertical🔴 #deltaforcemobile  #deltaforcepartner",
-   "url": "https://www.youtube.com/watch?v=C61nTv6oQZ0",
-   "image": "https://i.ytimg.com/vi/C61nTv6oQZ0/hqdefault.jpg",
-   "date": "2026-12-27T18:48:59+00:00"
   },
   {
    "kind": "video",
@@ -513,6 +513,22 @@
  "emu_articles": [
   {
    "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: The DNA of Hideo Kojima, Video Gaming's Greatest Auteur",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-dna-of-hideo-kojima-video-gamings-greatest-auteur",
+   "image": "https://images.timeextension.com/a1f8fac29ad07/large.jpg",
+   "date": "2026-12-28T12:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Shmups! Fighting Games! A Dedicated App! Bitmap Books Outlines Bold Plans for 2027",
+   "url": "https://www.timeextension.com/news/2026/12/shmups-fighting-games-a-dedicated-app-bitmap-books-outlines-bold-plans-for-2027",
+   "image": "https://images.timeextension.com/a7631083173d8/large.jpg",
+   "date": "2026-12-28T10:00:00Z"
+  },
+  {
+   "kind": "article",
    "source": "Retro Handhelds",
    "title": "muOS Goes Supernova With Over 350 Changes",
    "url": "https://retrohandhelds.gg/muos-goes-supernova-with-over-350-changes/",
@@ -585,27 +601,11 @@
   },
   {
    "kind": "article",
-   "source": "Time Extension",
-   "title": "SAROO Link Brings Online Play, RetroAchievements, Save Backups and More to Sega Saturn",
-   "url": "https://www.timeextension.com/news/2026/12/saroo-link-brings-online-play-retroachievements-save-backups-and-more-to-sega-saturn",
-   "image": "https://images.timeextension.com/a9495e7219065/large.jpg",
-   "date": "2026-12-26T16:00:00Z"
-  },
-  {
-   "kind": "article",
    "source": "Retro Dodo",
    "title": "Retroid Announces New Pocket Flip 3 Handheld Specs, Pricing & Release Date",
    "url": "https://retrododo.com/retroid-announces-new-pocket-flip-3-handheld-specs-pricing-release-date/",
    "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/pocket-flip-3-specs.webp",
    "date": "2026-12-26T14:38:21Z"
-  },
-  {
-   "kind": "article",
-   "source": "Time Extension",
-   "title": "Hamster Ends Arcade Archives Winter Sale, Immediately Begins Arcade Archives New Year Sale",
-   "url": "https://www.timeextension.com/news/2026/12/hamster-ends-arcade-archives-winter-sale-immediately-begins-arcade-archives-new-year-sale",
-   "image": "https://images.timeextension.com/383d078afce14/large.jpg",
-   "date": "2026-12-26T14:00:00Z"
   },
   {
    "kind": "article",
