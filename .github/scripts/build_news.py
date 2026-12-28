@@ -18,8 +18,7 @@ from email.utils import parsedate_to_datetime
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 SITES = [
-    ("TouchArcade", "https://toucharcade.com/feed/"),
-    ("GamingonPhone", "https://gamingonphone.com/feed/"),
+    ("DroidGamers", "https://www.droidgamers.com/feed/"),
     ("Mobile Gaming Hub", "https://mobilegaminghub.com/feed/"),
     ("Game Rant Mobile", "https://gamerant.com/feed/tag/mobile/"),
     ("TechRadar Mobile Gaming", "https://www.techradar.com/uk/feeds/tag/mobile-gaming"),

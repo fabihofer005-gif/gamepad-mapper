@@ -1,6 +1,6 @@
 # PadDeck – Privacy policy
 
-*Last updated: 26 December 2026 · [Deutsch](#datenschutzerklärung-deutsch)*
+*Last updated: 28 December 2026 · [Deutsch](#datenschutzerklärung-deutsch)*
 
 This policy applies to the Android app PadDeck by OsirisLabs. Contact: the developer e-mail address on PadDeck's Google Play page, or an [issue on GitHub](https://github.com/fabihofer005-gif/gamepad-mapper/issues) (public).
 
@@ -22,7 +22,7 @@ Mappings, settings, playtime, trophies, collections, screenshots you take and, i
 
 ## Optional permissions
 
-- **Usage access:** shows the storage used by your games and hides the 🎮 button and PadDeck's windows over the game while another app is in front. Stays on your device.
+- **Usage access:** shows the storage used by your games, detects which game is in front so the button and your mapping appear, and hides the 🎮 button and PadDeck's windows over the game while another app is in front. Stays on your device.
 - **Notification access:** only used to see and control which music is playing. PadDeck receives no notifications (Android 12 and later).
 - **Screen capture:** only while you stream to Twitch, after you start it yourself. In older versions (Google Play 1005, GitHub up to km-168) the option "Touch and controller together" also uses screen capture if you turn it on. That picture stays on your device and is discarded immediately.
 - **Microphone:** only while you stream to Twitch, if you turn it on, in Discord voice chat and during the microphone test. The test recording stays on your device and is discarded afterwards.
@@ -58,7 +58,7 @@ Changes are published on this page.
 
 # Datenschutzerklärung (Deutsch)
 
-*Stand: 26. Dezember 2026*
+*Stand: 28. Dezember 2026*
 
 Diese Erklärung gilt für die Android-App PadDeck von OsirisLabs. Kontakt: die E-Mail-Adresse des Entwicklers auf der Google-Play-Seite von PadDeck oder eine [Meldung auf GitHub](https://github.com/fabihofer005-gif/gamepad-mapper/issues) (öffentlich).
 
@@ -80,7 +80,7 @@ Belegungen, Einstellungen, Spielzeit, Trophäen, Sammlungen, deine Bildschirmfot
 
 ## Freiwillige Rechte
 
-- **Nutzungszugriff:** zeigt den Speicherplatz deiner Spiele und blendet den 🎮-Knopf und die Fenster von PadDeck über dem Spiel aus, wenn eine andere App vorne ist. Bleibt auf deinem Gerät.
+- **Nutzungszugriff:** zeigt den Speicherplatz deiner Spiele, erkennt, welches Spiel vorne ist, damit Knopf und Belegung erscheinen, und blendet den 🎮-Knopf und die Fenster von PadDeck über dem Spiel aus, wenn eine andere App vorne ist. Bleibt auf deinem Gerät.
 - **Benachrichtigungszugriff:** nur, um die laufende Musik anzuzeigen und zu steuern. PadDeck bekommt keine Benachrichtigungen (ab Android 12).
 - **Bildschirmaufnahme:** nur während du auf Twitch streamst und es selbst gestartet hast. In älteren Versionen (Google Play 1005, GitHub bis km-168) nutzt auch die Option „Touch und Controller gleichzeitig“ die Bildschirmaufnahme, wenn du sie einschaltest. Dieses Bild bleibt auf deinem Gerät und wird sofort verworfen.
 - **Mikrofon:** nur beim Streamen auf Twitch, wenn du es einschaltest, im Discord-Sprachchat und beim Mikrofon-Test. Die Aufnahme des Tests bleibt auf deinem Gerät und wird danach verworfen.
