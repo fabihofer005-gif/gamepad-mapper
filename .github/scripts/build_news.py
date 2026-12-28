@@ -9,6 +9,7 @@ import html as html_lib
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -29,6 +30,20 @@ CREATORS = [
     "iFerg", "Levinho", "Wynnsanity", "DynamoGaming",
     "JessNoLimit", "TotalGaming093", "iTzSTU4RT", "BobbyPlays", "AnonymousYT",
 ]
+
+# Emulation und Retro: eigene Reihen, nur Seiten ohne Spiele-Downloads
+EMU_SITES = [
+    ("Retro Handhelds", "https://retrohandhelds.gg/feed/"),
+    ("Retro Dodo", "https://retrododo.com/feed/"),
+    ("Time Extension", "https://www.timeextension.com/feeds/latest"),
+]
+EMU_CREATORS = ["RetroGameCorps", "ETAPRIME", "TechDweeb", "RetroDodo", "RetroHandhelds"]
+# Nur von diesen Servern lädt PadDeck Bilder
+EMU_IMAGES = (
+    "ytimg.com", "storage.ghost.io", "retrododo.com", "retrohandhelds.gg", "images.timeextension.com",
+    "rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com",
+)
+
 PER_SITE = 8
 PER_CREATOR = 2
 
@@ -146,6 +161,11 @@ def site_items(name, url):
     return out
 
 
+def host_ok(url):
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return url.startswith("https://") and any(host == h or host.endswith("." + h) for h in EMU_IMAGES)
+
+
 def channel_id(handle):
     html = fetch(f"https://www.youtube.com/@{handle}").decode("utf-8", "ignore")
     m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
@@ -154,7 +174,7 @@ def channel_id(handle):
     return m.group(1) if m else None
 
 
-def creator_items(handle):
+def creator_items(handle, limit=PER_CREATOR):
     cid = channel_id(handle)
     if not cid:
         raise RuntimeError("Kanal nicht gefunden")
@@ -174,7 +194,7 @@ def creator_items(handle):
             "image": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
             "date": e.findtext("atom:published", default="", namespaces=NS),
         })
-        if len(out) >= PER_CREATOR:
+        if len(out) >= limit:
             break
     return out
 
@@ -195,12 +215,36 @@ def main():
             print("creator", h, len(items))
         except Exception as ex:
             print("creator fail", h, ex, file=sys.stderr)
+    emu_articles, emu_videos = [], []
+    for name, url in EMU_SITES:
+        try:
+            items = site_items(name, url)
+            for i in items:
+                if not host_ok(i["image"]):
+                    og = og_image(i["url"])
+                    i["image"] = og if host_ok(og) and image_ok(og) else ""
+            emu_articles += items
+            print("emu site", name, len(items), "mit Bild", sum(1 for i in items if i["image"]))
+        except Exception as ex:
+            print("emu site fail", name, ex, file=sys.stderr)
+    for h in EMU_CREATORS:
+        try:
+            items = creator_items(h, 3)
+            emu_videos += items
+            print("emu creator", h, len(items))
+        except Exception as ex:
+            print("emu creator fail", h, ex, file=sys.stderr)
     if len(articles) + len(videos) < 5:
         print("Zu wenig gefunden – alte News bleiben.", file=sys.stderr)
         return
     articles.sort(key=lambda x: x["date"], reverse=True)
     videos.sort(key=lambda x: x["date"], reverse=True)
-    out = {"updated": iso(datetime.now(timezone.utc)), "videos": videos[:24], "articles": articles[:40]}
+    emu_articles.sort(key=lambda x: x["date"], reverse=True)
+    emu_videos.sort(key=lambda x: x["date"], reverse=True)
+    out = {
+        "updated": iso(datetime.now(timezone.utc)), "videos": videos[:24], "articles": articles[:40],
+        "emu_videos": emu_videos[:20], "emu_articles": emu_articles[:30],
+    }
     with open("news/feed.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("ok", len(videos), len(articles))
