@@ -1,10 +1,10 @@
 {
  "version": 1,
- "updated": "2026-12-29 07:05",
+ "updated": "2026-12-29 18:33",
  "games": {
   "com.roblox.client": {
-   "v": "2.750.2046",
-   "date": "2026-12-12",
+   "v": "Varies with device",
+   "date": "2026-12-21",
    "text": "To make Roblox work better for you, we deliver updates regularly. These updates include bug fixes and improvements for speed and reliability.",
    "yt": "zowmaH7hc5Q",
    "hero": "https://play-lh.googleusercontent.com/POelWkaCZ0mSaCrYISBjWACiR_O_qs-A-8EgA9P_nPk59ppnJELjfuCm8wXHcihJ1qKIsKLZrG0cp7oEloIALg",
@@ -623,9 +623,9 @@
    ]
   },
   "com.ligafoot.manager": {
-   "v": "4.0.0",
-   "date": "2026-12-18",
-   "text": "Updates now arrive on their own, faster and without interrupting your match. Game alerts: after your first match you choose whether to receive them. More stability, account protection and many fixes.",
+   "v": "4.0.1",
+   "date": "2026-12-29",
+   "text": "Faster game: other teams' matches, the change of season and saving your game take less time, especially with many countries turned on. More stability, account protection and many fixes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphahhGu4faJFKaWvBXpU_SjFG_nD5asnL2V3kjVmW6jWzJTW0rvRIVTM5XLP9NP2ndgeb5JFYo1sJg5lIGPeJtXBFYUb9Mk",
    "name": "LigaFoot Manager",
@@ -643,9 +643,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.47",
-   "date": "2026-12-28",
-   "text": "• New Year event: snow in the lobby, a free gift every day, the New Year Pack and a party popper\n• Bug fixes",
+   "v": "0.1.48",
+   "date": "2026-12-29",
+   "text": "• New weapon skins, including legendary ones for the AK-47, M4A1, AWM and other guns\n• Military case: your first key gives an epic skin or better, and a legendary is guaranteed by the third\n• Enemies now carry skinned weapons you can take as trophies\n• New players get a field case\n• A gift for everyone who has supported the game\n• Bug fixes",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "name": "STLK: Extraction Shooter",
@@ -904,10 +904,10 @@
   },
   "com.supercell.clashroyale": {
    "v": "17.456.261206",
-   "date": "2026-11-27",
+   "date": "2026-12-24",
    "text": "New update: FIGHT THE HOLIDAY SPIRIT!\nNEW CHAMPION: Barbarian King becomes enraged when enemies are played\nNEW EVOLUTION: Archer Queen, the first-ever Evo Champion! Deploys with 2 Sneaky Archers, who share her ability\nC.H.A.O.S: Your first modifier gets a Legendary upgrade for the fourth round modifier\nMERGE TACTICS: Barbarian King Ruler, 2-Trait system returns, Ruler Quests 2.0, and more\nNEW SEASON TAB: Discover what’s new, live, and coming\nPlus bug fixes and improvements",
    "yt": "NVp3UynHfv0",
-   "hero": "https://play-lh.googleusercontent.com/7s_aBeH7Ye5hO9-7TU1Tpj5DSE7w1RR4_qJX2piH_nTkVKdod_Kr5vf8MLXqNJ75dahoPCdxoQIHIhtD9y76",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZyzfNw2bAFlOyCSyAaZH34w-j0gWFJAt42J4ojAfKJZ1ADD2Ga3kCkwRB7cKwdYPYoBoFw36x9bpdma8wZSW7xvtluZg8",
    "name": "Clash Royale",
    "genre": "Strategy",
    "sum": "PvP card battle strategy game. Work on your tower defense and protect the King!",
@@ -1704,7 +1704,7 @@
   },
   "com.netease.h75na": {
    "v": "Varies with device",
-   "date": "2026-11-16",
+   "date": "2026-12-29",
    "text": "1.[Brand New Ranked Mode: Radiumond Arena] Fully Unlocked\nTo test the Fireflies' training results, the Third Organization has launched a brand new arena. Victorious players in the arena can earn the exclusive Third Organization currency - Radiumonds, which can be used to obtain Spray Cans and other cosmetic rewards.\n\n2.[HeLa Source] Incoming\nIntroducing the new HeLa Source gameplay! HeLa Source spawns at specific locations on all maps.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/1YKzvTN3AkHg0KrK85NRDdoLPuOe-iRO1p1vykEJin3ZvwnVo106hk41rg9Mc4pn7H0rqwfGxOMeXKKi1n_2lQ",
@@ -1763,9 +1763,9 @@
    ]
   },
   "com.panzerdog.tacticool": {
-   "v": "2.20.10",
-   "date": "2026-12-17",
-   "text": "DANCE BATTLE\n\nGrab the boombox and bring it to your base before your opponents thwart your plans. Dance, use taunts, and turn every clash with the enemy into a show! Mode rules have changed, and the FRONTIER map has been added to the map pool. The Event Pass features a special reward — the DERRINGER pistol. The dance floor awaits you starting January 3!\n\nNEW TROPHY: CHEAT CART\n\n8-bit is back in action! The trophy lets you instantly refill part of an empty magazine instead of reloading as usual.",
+   "v": "2.20.11",
+   "date": "2026-12-25",
+   "text": "NEW OPERATOR: MAVEN\n\nMeet MAVEN and her loyal robo-dog, codenamed RUSTY! This foldable robot with a gun turret follows you around and provides covering fire, and on a special command, heads to the target location to fight on its own.\n\nMAVEN is immune to EMP, hits targets quickly and accurately, and her devices reload significantly faster. Unique talents open up room for different builds, enhancing MAVEN and her robo-dog. Available in the \"\"CHASING RARITIES: MAVEN\"\" event starting January 2.",
    "yt": "ANFfrzJvlCM",
    "hero": "https://play-lh.googleusercontent.com/2TmsFiSiTXv8FhzMJx1haeW_TfxSpqArNlxpck-T2bA9-U78UULRSpQRBa2CoeSqzwD5th8tRAbwiCV_F2EB3Q",
    "name": "Tacticool: 5v5 PvP shooter",
@@ -2083,7 +2083,7 @@
    ]
   },
   "com.MadOut.BIG": {
-   "v": "22.10",
+   "v": "22.20",
    "date": "2026-12-28",
    "text": "👯 Shared animations: Interact with other players using new animations\n🏆 New mode: Elimination. Battle royale on wheels!\n☁️ Gliders: Take to the skies over Novagrad\n🚗 New world event: Mass Race. Compete against tons of players in a series of races\n🧑‍🏭 New jobs: Firefighter and Garbage Man!\n⚔️ One-sided wars: Declare war on other clans and fight without limits\n🧒 New role: Recruit!\n💰 Vehicle scrapping: Sell cars from your garage",
    "yt": "S5sgv_4-A4w",
@@ -2363,8 +2363,8 @@
    ]
   },
   "com.carxtech.sr": {
-   "v": "1.26.0",
-   "date": "2026-12-18",
+   "v": "1.26.1",
+   "date": "2026-12-29",
    "text": "- Winter in Sunset City. Snowfall, frozen bodies of water, and the Winter Rush holiday event.\n- New Airport location - race on runways!\n- Two new drag racing clubs added to the city.\n- Drift Battle, King of the Hill, and Drag online modes expanded.\n- 8 new cars added to the Car Dealership.\n- New Special Offers added: Scarlet Script, Chrome Inferno, Lilac Mirage, Monarch.",
    "yt": "N2Vu8zM0xbY",
    "hero": "https://play-lh.googleusercontent.com/PjTyBCJRzQ09EKRPYlvDdpV4BZvDza8p-DVEWbuMlOA0R43YjeaYUDz0ZGz35BIHvsNiN9FwGrJLBB5OHkGpu1A",
@@ -2423,8 +2423,8 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "27.18",
-   "date": "2026-12-27",
+   "v": "Varies with device",
+   "date": "2026-12-28",
    "text": "Get your squad ready and download this new version of Top Eleven, Managers! We’ve made improvements to the game and fixed some bugs, so you can enjoy the soccer dream and compete with other soccer fans out there. See you on the touchline!",
    "yt": "fu3u1EjxSnY",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
@@ -2943,9 +2943,9 @@
    ]
   },
   "com.aerilys.basketball.twentyone": {
-   "v": "7.1.23",
-   "date": "2026-12-13",
-   "text": "-You can now chat directly with your minor team coach or assistant to ask them for help and guidance! The perfect way to keep an eye on your young recruits, or fine-tune the team with a solid post-game analysis!\n-Franchise Players in college are now guaranteed a spot in the starting rotation!\n-Improved tutorial",
+   "v": "7.1.3",
+   "date": "2026-12-29",
+   "text": "-The new rosters are here! Look how strong those rookies are!\n-Brand new interface for the online mode of Franchise Players!\n-New UI for the shop in Franchise Player mode\n-Improved tutorial\n-Bug fix for Tactical Mindsets",
    "yt": "cdv_UuQ2kKs",
    "hero": "https://play-lh.googleusercontent.com/zXlEpY2rhPGUJ31ymQCR31RXStd2FzV8e7eUAKB8E6uVWttroFoenPKT24KnkPLukL4b4IOAyS2rQZ0-VpN1",
    "name": "Astonishing Basketball Manager",
@@ -3123,9 +3123,9 @@
    ]
   },
   "com.swiftappskom.thewolfrpg": {
-   "v": "5.1.2",
-   "date": "2026-11-22",
-   "text": "- Active Skills are coming soon to Runewords!\n- New CP rank: Mighty Titan.\n- Check out other players' Runes in their Player Profile.\n- Runeword recipes stay selected across tabs, with required Runes highlighted.\n- More QOL improvements for Runes and Runewords.\n- Bug fixes and minor improvements.",
+   "v": "5.2.0",
+   "date": "2026-12-24",
+   "text": "- New map – Yellowstone Caldera! Discover new animals, unique landscapes and tougher opponents!\n- Two Featured Maps to choose from – find the right challenge for your level!\n- Increased legendary gear, materials and orbs drops in all COOP maps!\n- Rebalanced highest-level rooms and featured rooms on Savannah Valley.\n- Bug fixes and minor improvements.",
    "yt": "PL-zhrIGYpw",
    "hero": "https://play-lh.googleusercontent.com/pOUsHIPIZiQOM1OVBRfikiRT2gmYW03ZFqP3oc3yJGPsR8yKzflqpWlaHOLc1i4I2I9of5RpPVGNaFwXvOXCnZY",
    "name": "The Wolf: Animal Game MMORPG",
@@ -4104,7 +4104,7 @@
   },
   "com.Grand.Napal": {
    "v": "112",
-   "date": "2026-12-20",
+   "date": "2026-12-29",
    "text": "",
    "yt": "Y9Zr8ROJFKU",
    "hero": "https://play-lh.googleusercontent.com/k8qfu6Eaz6MictTIsc_BF6y5I3HjCLz8SWCdPIcEintMRfQrhJZTsE92JjoB9g-ksTkF-jpwi9Dvts9LYiH6TA",
@@ -5063,9 +5063,9 @@
    ]
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.61",
-   "date": "2026-12-23",
-   "text": "- Added two new languages: Italian and Traditional Chinese.\n- New language selection screen, clearer hints and better translations.\n- Bug fixes.\nThank you for playing our game!",
+   "v": "1.62",
+   "date": "2026-12-29",
+   "text": "- Added new levels.\n- Items are easier to grab and drag, with clearer hints.\n- Bug fixes in many levels.\nThank you for playing our game!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY6viBEqMKcHpctGW5bsOZ__LkYvCfgv1mQ_N5X0XKJGGQPOpWPdLsUDRp_Vkw7yA8A3chsJ0G0MFV8WYkBovTxv080hjw",
    "name": "Haunted Story: Horror Puzzle",
@@ -5343,9 +5343,9 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.25.12153",
-   "date": "2026-12-28",
-   "text": "🚙 New vehicle tab in the SKINS menu\n📲 Log in to the Web Hub via QR code using your game phone\n🔔 Notification when background resource downloads finish\n⚔️ Clan Battle banner now shows why a clan was eliminated",
+   "v": "1.25.12156",
+   "date": "2026-12-29",
+   "text": "⚔️ Clan Battle: explosive damage, decay and metal/HQM upgrade costs x3\n🏆 Division rewards and raid dates/hours now shown in Clan Battle info\n🛡️ PvE: other players' weapons can no longer damage your vehicles\n🚙 Improved driver camera for the buggy skin\n🕺 New icons for basic emotes\n👆 Fixed emote button blinking while chopping and shooting",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
    "name": "Oxide: Survival Island",
@@ -5804,7 +5804,7 @@
   },
   "com.frogmind.badland": {
    "v": "3.2.1.16",
-   "date": "2026-12-03",
+   "date": "2026-12-29",
    "text": "On phones and tablets, you can now share a community level with a link: tap Recommend in the level's pause menu or results screen, copy the link and send it to a friend. Tapping the link opens the level in BADLAND. We've also fixed a rare crash that could happen during play.",
    "yt": "FjysXld6GvI",
    "hero": "https://play-lh.googleusercontent.com/kNOdBLapMwWsZe2OUoOKW_VjKGyYMASA6uV2OmR1ZbyY18Lu8Xp3Qu1uab6PsEO0ttm8Er-2Ua-621fViqMrfQ",
@@ -6104,7 +6104,7 @@
   },
   "com.biglime.cookingmadness": {
    "v": "3.5.5",
-   "date": "2026-12-15",
+   "date": "2026-12-29",
    "text": "A new update is available for Cooking Madness!\n\nThe Christmas events are here on December 12th!\n- The Christmas Diner is now open! Serve up Glazed Ham, Smoked Salmon, and Oyster Stew!\n- Step inside the snow globe to beat event restaurant levels and win rewards!\n- Try the new Santa Run mini-game! Help Santa jump over obstacles and collect gifts!\n- The Christmas Trip pass is here!\n- Don't miss out on limited-time value packs!\n\nMerry Christmas and have fun cooking, Chefs!",
    "yt": "EbZ6e5NUz6I",
    "hero": "https://play-lh.googleusercontent.com/8vnvfI_jEEq7zEEahrsarNNnGlUvwHHl2IL5bK6Sf79AlleZdz1w6VYD3Q-XINBkHP85S9rUqDKV6nN_dwpKnPU",
@@ -6205,7 +6205,7 @@
   "com.os.space.force.galaxy.alien": {
    "v": "Varies with device",
    "date": "2026-12-25",
-   "text": "- Siege War is now open: guilds face off in strategic battles!\n- Super Saturday event is here!",
+   "text": "- New Year event is here with daily login rewards and special offer packs!",
    "yt": "TtL8WrrvDQw",
    "hero": "https://play-lh.googleusercontent.com/vb-hTMQo9ZzUiwOuP_XQXzuKZVwiZsuvj5QHje4zuXgySVlytLkEew8KVoQAK4UMMAYNTFPd6uR9DRyUTF6nUg",
    "name": "Galaxiga: Galaxy Arcade Game",
@@ -6243,9 +6243,9 @@
    ]
   },
   "com.igg.android.doomsdaylastsurvivors": {
-   "v": "1.64.0",
-   "date": "2026-12-11",
-   "text": "Updates:\n1. Rustwaste Conquest optimizations: coalition buffs and sharing, schedule, map pacing, Beacon Tower contests, Tactical Order and relocation rules, and ranking rewards.\n2. New Wondrous Winter themed event.\n3. Adjusted the first Island Raid start time.\n4. Optimized Auto-Join Rally and Rally features.\n5. Adjusted Alliance Resource Center construction requirements and some Alliance Tech/skill effects.\n6. Merged Gem and Mall on the main screen and adjusted the location of Latest News.",
+   "v": "1.64.5",
+   "date": "2026-12-25",
+   "text": "Updates: \n1. New Dawn Prologue themed event begins 1/01 (UTC). \n2. Part 2 of Dune: Part Three collaboration event begins 1/18 (UTC). \n3. New Rider Heroes \"\"Fate Gambler\"\" Daisy Quinn & \"\"Deep-Earth Explorer\"\" Oliver Grant. \n4. Doomsday Express: Added Quick Raid, Refresh All, and Quick Deploy buttons. \n5. Metropolis: Added Federation Buff scheduling. \n6. Upgraded \"\"Russell's Salvation\"\" to \"\"Gwon Hana's Trial.\"\" \n7. Merged and optimized Gem and Mall on the main screen.",
    "yt": "hRyl3k-6Sck",
    "hero": "https://play-lh.googleusercontent.com/gAh0uPdyZmt4poNvn20uql9XY55zEicCaJadiRe8yiaUYfeuglcjqGKhJRVE6ABlC0lDBFlNPt_nk10AcLxR",
    "name": "Doomsday: LS x Dune: Part 3",
@@ -6503,9 +6503,9 @@
    ]
   },
   "com.studio27.MelonPlayground": {
-   "v": "40.4",
-   "date": "2026-12-23",
-   "text": "Update 40.4 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n102 bugs fixed",
+   "v": "40.54",
+   "date": "2026-12-29",
+   "text": "Update 40.54 - A Frosty Winter Update!\nWinter has arrived in Melon! Explore the frozen lake and discover new mechanics, weapons, and vehicles!\n\nAdded:\n• New Snow Mechanic\n• Ice Lake map\n• Flippy birds and Swimpy fishes\n• Icicle Blaster\n• Snowball Launcher\n• New bullet type - freezing\n• Snow Generator\n• Thermometer\n• Snowmobile\n• Sled\n• Penguin\n• New effect Antidote\n\nChanged:\n• Voting is back!\n• Аvatar movement improvements",
    "yt": "GTZEbDUzcnI",
    "hero": "https://play-lh.googleusercontent.com/dKauIsgUpa8KZ094j_M4a0Eqr23DmhdFdr3HvMr5kFcFuSVC00ixH49XBfaZlXxkiHrb5DL0JZ8x69YnlO1edA",
    "name": "Melon Sandbox",
@@ -6863,9 +6863,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.35",
+   "v": "0.4.36",
    "date": "2026-12-28",
-   "text": "• Online play: survive with friends in one world, up to 4 players\n• Friends play in your world for free\n• Voice chat and rides together in one car\n• Fewer crashes after changing the graphics quality\n• Empty barrels, bins and woodpiles can be broken\n• Cloud saves: your world comes back on a new phone",
+   "text": "• Profile: your hero’s room with a portrait, an achievement shelf and totals\n• 15 new achievements\n• Wardrobe: outfits for the hero and dog breeds, looks only\n• The hero, the dog and zombies are drawn correctly on stairs and towers\n• Fixed a freeze on the loading screen\n• Map marks no longer disappear",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie Survival",

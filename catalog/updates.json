@@ -1,10 +1,10 @@
 {
  "version": 1,
- "updated": "2026-12-29 07:01",
+ "updated": "2026-12-29 18:28",
  "games": {
   "com.roblox.client": {
-   "v": "2.750.2046",
-   "date": "2026-12-12",
+   "v": "Varies with device",
+   "date": "2026-12-21",
    "text": "Damit Roblox für dich besser funktioniert, liefern wir regelmäßig Updates. Diese Updates beinhalten Fehlerbehebungen und Verbesserungen für Geschwindigkeit und Zuverlässigkeit.",
    "yt": "wJ8B0t2QJMQ",
    "hero": "https://play-lh.googleusercontent.com/POelWkaCZ0mSaCrYISBjWACiR_O_qs-A-8EgA9P_nPk59ppnJELjfuCm8wXHcihJ1qKIsKLZrG0cp7oEloIALg",
@@ -623,9 +623,9 @@
    ]
   },
   "com.ligafoot.manager": {
-   "v": "4.0.0",
-   "date": "2026-12-18",
-   "text": "Atualizações chegam sozinhas, mais rápidas e sem atrapalhar a partida. Avisos do jogo: depois da primeira partida você escolhe se quer receber. Mais estabilidade, proteção da sua conta e várias correções.",
+   "v": "4.0.1",
+   "date": "2026-12-29",
+   "text": "Jogo mais rápido: as partidas dos outros times, a virada de temporada e a gravação do jogo salvo demoram menos, principalmente com muitos países ligados. Mais estabilidade, proteção da sua conta e várias correções.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphahhGu4faJFKaWvBXpU_SjFG_nD5asnL2V3kjVmW6jWzJTW0rvRIVTM5XLP9NP2ndgeb5JFYo1sJg5lIGPeJtXBFYUb9Mk",
    "name": "LigaFoot Manager",
@@ -643,9 +643,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.47",
-   "date": "2026-12-28",
-   "text": "• Neujahrs-Event: Schnee in der Lobby, täglich ein Gratisgeschenk, das Neujahrspaket und ein Knallbonbon\n• Fehlerbehebungen",
+   "v": "0.1.48",
+   "date": "2026-12-29",
+   "text": "• Neue Waffen-Skins, darunter legendäre für AK-47, M4A1, AWM und weitere Waffen\n• Militär-Case: Der erste Schlüssel bringt mindestens einen epischen Skin, spätestens der dritte einen legendären\n• Gegner tragen jetzt Waffen mit Skins, die du als Trophäe mitnehmen kannst\n• Neue Spieler erhalten ein Feld-Case\n• Ein Geschenk für alle, die das Spiel unterstützt haben\n• Fehlerbehebungen",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "name": "STLK: Extraction-Shooter",
@@ -766,7 +766,7 @@
    "v": "1.0.44",
    "date": "2026-11-18",
    "text": "● Verbesserte App-Stabilität\n● Bibliotheken aktualisiert",
-   "yt": "M2kYrI9QP0w",
+   "yt": "49xzH4j05qM",
    "hero": "https://play-lh.googleusercontent.com/1BpHKbTh030au88jVNw9GOpigaI87Ye40HkXa5S0c5ajw1cHZmDjggILbqFIWVptfL7HAP4rQdEAF6fVMvTshm0",
    "name": "RETROCEAN: Retro-Spiele",
    "genre": "Arcade",
@@ -904,10 +904,10 @@
   },
   "com.supercell.clashroyale": {
    "v": "17.456.261206",
-   "date": "2026-11-27",
+   "date": "2026-12-24",
    "text": "Neues Update: KAMPF DEM FESTTAGSGEIST!\nCHAMPION: Der Barbarenkönig wird wütend, wenn Gegner gespielt werden.\nENTWICKLUNG: Bogenschützen-Königin, der erste Evo-Champion! Ihre zwei Schleichschützen teilen ihre Fähigkeit.\nC.H.A.O.S.: Mit dem vierten Modifikator bekommt dein erster ein legendäres Upgrade.\nKOMBOTAKTIKEN: Barbarenkönig-Herrscher, das 2-Eigenschaften-System ist zurück, Herrscherquests 2.0 und mehr\nNEUER SAISON-REITER: Entdecke Neues und Anstehendes.\nFehlerbehebungen und Verbesserungen",
    "yt": "O5yNG1XkL2A",
-   "hero": "https://play-lh.googleusercontent.com/0jd5nSNPkKVKXWVy6vsc3gZBsrHTNYORdVI_8zn76ten5zqjMfGXiJBhkwQ6qWJ4zwncB52c-GO895kJVHFHKYo",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY1pRMEPJvOKhh0fXKgd83FUx-sxUiZxVbm2r13ptfb_Ggt8keNC__cCxcam0v8TaoCkeDgLP17PvYH2ZEkDEMLz9lXFPY",
    "name": "Clash Royale",
    "genre": "Strategie",
    "sum": "PvP-Kämpfe & Karten-Strategiespiele. Gewinne Kriege und verteidige deinen König!",
@@ -1704,7 +1704,7 @@
   },
   "com.netease.h75na": {
    "v": "Varies with device",
-   "date": "2026-11-16",
+   "date": "2026-12-29",
    "text": "1.[Brand New Ranked Mode: Radiumond Arena] Fully Unlocked\nTo test the Fireflies' training results, the Third Organization has launched a brand new arena. Victorious players in the arena can earn the exclusive Third Organization currency - Radiumonds, which can be used to obtain Spray Cans and other cosmetic rewards.\n\n2.[HeLa Source] Incoming\nIntroducing the new HeLa Source gameplay! HeLa Source spawns at specific locations on all maps.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/1YKzvTN3AkHg0KrK85NRDdoLPuOe-iRO1p1vykEJin3ZvwnVo106hk41rg9Mc4pn7H0rqwfGxOMeXKKi1n_2lQ",
@@ -1763,9 +1763,9 @@
    ]
   },
   "com.panzerdog.tacticool": {
-   "v": "2.20.10",
-   "date": "2026-12-17",
-   "text": "TANZ-GEFECHT\n\nSchnapp dir den Ghettoblaster und bring ihn zu deiner Basis, bevor Gegner dich stoppen. Tanze, nutze Spott und mach jeden Kampf zur Show! Die Modusregeln wurden geändert und die Karte FRONTIER dem Kartenpool hinzugefügt. Im Event-Pass gibt's eine besondere Belohnung: die DERRINGER-Pistole. Ab dem 3. Januar wartet die Tanzfläche!\n\nNEUE TROPHÄE: CHEAT-MODUL\n\n8-Bit ist zurück! Die Trophäe füllt ein leeres Magazin sofort teilweise auf, statt wie üblich nachzuladen.",
+   "v": "2.20.11",
+   "date": "2026-12-25",
+   "text": "NEUER OPERATOR: MAVEN\n\nLerne MAVEN und ihren treuen Robo-Hund RUSTY kennen! Der faltbare Roboter mit Geschützturm folgt dir und gibt dir Feuerschutz. Auf Spezialbefehl kämpft er am Zielort selbstständig.\n\nMAVEN ist immun gegen EMP, trifft schnell und präzise und lädt ihre Geräte viel schneller nach. Einzigartige Talente ermöglichen verschiedene Builds, die MAVEN und RUSTY stärken. Ab 2. Januar im Event „JAGD AUF SELTENHEITEN: MAVEN“ verfügbar.",
    "yt": "MyH3a8AUAa4",
    "hero": "https://play-lh.googleusercontent.com/BwoROJBgZDJ91YLr7lOIfVqWeOCGmTG_3f0GxCPUR0k1mOCDEIPtznmGl5T6c0W-iOb0f1RGYZnJmxa5j71_xA",
    "name": "Tacticool: Tactical shooter",
@@ -2083,7 +2083,7 @@
    ]
   },
   "com.MadOut.BIG": {
-   "v": "22.10",
+   "v": "22.20",
    "date": "2026-12-28",
    "text": "👯 Gemeinsame Animationen: Interagiere mit anderen Spielern durch neue Animationen\n🏆 Neuer Modus „Eliminierung“: Battle Royale auf vier Rädern!\n☁️ Gleiter: Erobere den Himmel über Novagrad\n🚗 Neues Weltevent „Massenrennen“: Tritt in einer Rennserie gegen viele Spieler an\n🧑‍🏭 Neue Jobs: Feuerwehrmann und Müllmann!\n⚔️ Einseitiger Krieg: Erkläre anderen Clans den Krieg und kämpfe ohne Limits\n🧒 Neue Rolle „Rekrut“!\n💰 Fahrzeugverwertung: Verkaufe Autos aus deiner Garage",
    "yt": "S5sgv_4-A4w",
@@ -2363,8 +2363,8 @@
    ]
   },
   "com.carxtech.sr": {
-   "v": "1.26.0",
-   "date": "2026-12-18",
+   "v": "1.26.1",
+   "date": "2026-12-29",
    "text": "- Winter in Sunset City. Schneefall, zugefrorene Gewässer und das Festtagsevent Winterrausch.\n- Neuer Schauplatz: Flughafen – fahre Rennen auf Start- und Landebahnen!\n- Zwei neue Drag-Racing-Clubs in der Stadt.\n- Die Online-Modi Drift Battle, King of the Hill und Drag wurden erweitert.\n- 8 neue Fahrzeuge beim Autohändler hinzugefügt.\n- Neue Sonderangebote: Scarlet Script, Chrome Inferno, Lilac Mirage, Monarch.",
    "yt": "N2Vu8zM0xbY",
    "hero": "https://play-lh.googleusercontent.com/PjTyBCJRzQ09EKRPYlvDdpV4BZvDza8p-DVEWbuMlOA0R43YjeaYUDz0ZGz35BIHvsNiN9FwGrJLBB5OHkGpu1A",
@@ -2423,8 +2423,8 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "27.18",
-   "date": "2026-12-27",
+   "v": "Varies with device",
+   "date": "2026-12-28",
    "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
    "yt": "vC8b0h2SWVY",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
@@ -2943,9 +2943,9 @@
    ]
   },
   "com.aerilys.basketball.twentyone": {
-   "v": "7.1.23",
-   "date": "2026-12-13",
-   "text": "-Du kannst jetzt direkt mit deinem Trainer des Nachwuchsteams oder deinem Co-Trainer chatten, um sie um Hilfe und Rat zu bitten! Die perfekte Möglichkeit, deine jungen Talente im Blick zu behalten oder das Team mit einer fundierten Spielanalyse feinabzustimmen!\n-Franchise-Spieler am College haben jetzt einen garantierten Platz in der Starting Rotation!\n-Verbessertes Tutorial",
+   "v": "7.1.3",
+   "date": "2026-12-29",
+   "text": "-The new rosters are here! Look how strong those rookies are!\n-Brand new interface for the online mode of Franchise Players!\n-New UI for the shop in Franchise Player mode\n-Improved tutorial\n-Bug fix for Tactical Mindsets",
    "yt": "cdv_UuQ2kKs",
    "hero": "https://play-lh.googleusercontent.com/zXlEpY2rhPGUJ31ymQCR31RXStd2FzV8e7eUAKB8E6uVWttroFoenPKT24KnkPLukL4b4IOAyS2rQZ0-VpN1",
    "name": "Astonishing Basketball Manager",
@@ -3123,9 +3123,9 @@
    ]
   },
   "com.swiftappskom.thewolfrpg": {
-   "v": "5.1.2",
-   "date": "2026-11-22",
-   "text": "Runenwörter erhalten bald aktive Fähigkeiten!\n- Neuer KK-Rang: Mächtiger Titan.\n- Sieh dir die Runen anderer Spieler auf ihren Spielerprofilen an.\n- Runenwort-Rezepte bleiben beim Wechsel zwischen Tabs ausgewählt, benötigte Runen werden hervorgehoben.\n- Weitere Komfortverbesserungen für Runen und Runenwörter.\n- Fehlerbehebungen und kleinere Verbesserungen.",
+   "v": "5.2.0",
+   "date": "2026-12-24",
+   "text": "– Eine neue Karte: die Yellowstone-Caldera! Es erwarten dich neue Tiere, eine einzigartige Landschaft und härtere Gegner!\n– Zwei hervorgehobene Karten, die Herausforderungen für alle möglichen Stufen bieten!\n– Mehr legendäre Ausrüstung, Materialien und Kugel-Ausbeute auf allen KOOP-Karten!\n– Anpassungen der Schwierigkeitsstufe für die hochstufigen und hervorgehobenen Räume im Savannental.\n– Fehlerbehebungen und kleinere Verbesserungen.",
    "yt": "PL-zhrIGYpw",
    "hero": "https://play-lh.googleusercontent.com/3Lh_MbTL7sklaliLZCJOob5p_xdIAi7LM9Sb9wtH_TGIa-FW84CHk3IkjVsw-NbDigQYxeaiD1czjc1znbGmpQ",
    "name": "The Wolf: Tierspiele MMORPG",
@@ -3247,7 +3247,7 @@
    "date": "2026-12-23",
    "text": "- Neue Region: Ulukita\n- Neuer Inhalt: Schatten des schwarzen Sandes\n- Verbesserungen der Bequemlichkeit",
    "yt": "LsX-IZqLRTc",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphbGML4EZ2YflHSvoqP3013VdGKGDac3n4XySkeDpi8Nx42UfoZPug9bUIH9_tpcxL9g3foKgFq1cgiTEswVdzVGM_aOl4g",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaNs-xlLw-oo51taUqxjC09LbpD0o9O2eolq3u_4MawYFdDwCmPb9lzfaFIvdNJgAL3NqePTjANbzWj07w5u4TLUCxJAcs",
    "name": "Black Desert Mobile",
    "genre": "Rollenspiele",
    "sum": "Treffpunkt für Abenteurer aus aller Welt: United Server",
@@ -3256,7 +3256,7 @@
    "age": "PEGI 16",
    "rel": "08.12.2019",
    "shots": [
-    "https://play-lh.googleusercontent.com/qjui69C2b2TPeAMJDPVdw5A9OtySK-v1SMXmOYiPHAlnAzHFeA9LcXCWXRddwh4EJ5t_qt6BquZ6OOqtkabV",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphaq8VpXIPrbPMR9UnV2iCrVLI7XD1VLCZkRsQiVSjsZrzv5eXuiMQQGBzY-d2qHP8qw6XJByefj72D1WRXu8KZ7dgV69IDk",
     "https://play-lh.googleusercontent.com/qaTiuYCi6_lBBF3m3NtVgYgnyYNHNnDPmrvI-l02ElUHgDveRjNbcIRa4A3jbF2SMoL11JL0dIbvtPd0AFi7",
     "https://play-lh.googleusercontent.com/RbYHJFallF45_PHQTO-baAR-hZ0UXoOzY05pYRL2COJqCW8fggRkJSNXwl-0iw5T2RI3PS2wKMukOKzM9S0OxGg",
     "https://play-lh.googleusercontent.com/eq-2njwYCreritdSp10-v3BYOL60YCuHLRez9rzEd6gkkxOxOCkd6zDWNt_eOpcoYO267d8HcR6aXRfvwXHB"
@@ -4104,7 +4104,7 @@
   },
   "com.Grand.Napal": {
    "v": "112",
-   "date": "2026-12-20",
+   "date": "2026-12-29",
    "text": "",
    "yt": "Y9Zr8ROJFKU",
    "hero": "https://play-lh.googleusercontent.com/k8qfu6Eaz6MictTIsc_BF6y5I3HjCLz8SWCdPIcEintMRfQrhJZTsE92JjoB9g-ksTkF-jpwi9Dvts9LYiH6TA",
@@ -5063,9 +5063,9 @@
    ]
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.61",
-   "date": "2026-12-23",
-   "text": "- Zwei neue Sprachen hinzugefügt: Italienisch und traditionelles Chinesisch.\n- Neue Sprachauswahl, klarere Hinweise und bessere Übersetzungen.\n- Fehlerbehebungen.\nVielen Dank, dass du unser Spiel gespielt hast!",
+   "v": "1.62",
+   "date": "2026-12-29",
+   "text": "- Neue Level hinzugefügt.\n- Gegenstände lassen sich leichter greifen und ziehen, dazu klarere Hinweise.\n- Fehlerbehebungen in vielen Leveln.\nVielen Dank, dass du unser Spiel gespielt hast!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY6viBEqMKcHpctGW5bsOZ__LkYvCfgv1mQ_N5X0XKJGGQPOpWPdLsUDRp_Vkw7yA8A3chsJ0G0MFV8WYkBovTxv080hjw",
    "name": "Übernatürliche Geschichte",
@@ -5079,7 +5079,7 @@
     "https://play-lh.googleusercontent.com/pcsb/AEecphbP9bXNPgrIXhFfZAu5NRz1fBMldFc3VMkdICKB3x0s96TRn6sp65u9djwW_mcefjZUsFt7GO95Uw_eGziAmvN-8sPDD3Y",
     "https://play-lh.googleusercontent.com/pcsb/AEecphbGTPhBds-NHFartH1Th45FbKjROmlg3JJVv1oLRBjT5VJ9wC6RX8xUTtBFZTVmFmBFhQoOVvSU3rbi4XwwO72G04PxQGw",
     "https://play-lh.googleusercontent.com/pcsb/AEecphYr8RTTd19Szk-fPOVPCjLJHIqhGH95k5se-uqJyZVXU6ECtpE88Wif3sXOnFqeOVMHKaXXAD8K-OJDn8HdpS7gEKUb5W4",
-    "https://play-lh.googleusercontent.com/KgBfo2FbGtJp4BTerVeYZlkX76-8ruY7ZfFVmLA8Gwiy_szkVLLSo0AUKrCK8-dcHvWtEK-d87pWJ5EF7Q79QQ"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphZ5kiHAM-DxARLAA_dktViq9bkMeNj95FeJAFJ0nSFMeICu_1YGmswgMI3J9R2iUtR-dGZDjOKgNI99fgT7wgnMQRZVMQ"
    ]
   },
   "com.pikpok.dr2.play": {
@@ -5343,9 +5343,9 @@
    ]
   },
   "com.catsbit.oxidesurvivalisland": {
-   "v": "1.25.12153",
-   "date": "2026-12-28",
-   "text": "🚙 Neuer Fahrzeug-Tab im SKINS-Menü\n📲 Web-Hub-Login per QR-Code mit dem Spielhandy\n🔔 Benachrichtigung nach Ressourcen-Download im Hintergrund\n⚔️ Clan-Kampf-Banner zeigt den Grund des Ausscheidens",
+   "v": "1.25.12156",
+   "date": "2026-12-29",
+   "text": "⚔️ Clankampf: Explosionsschaden, Zerfall und Metall-/HQM-Upgrades x3\n🏆 Divisionsbelohnungen und Raidzeiten nach Datum im Infofenster\n🛡️ PvE: Fremde Waffen beschädigen deine Fahrzeuge nicht mehr\n🚙 Fahrerkamera für Buggy-Skin verbessert\n🕺 Neue Symbole für Standard-Emotes\n👆 Blinkende Emote-Taste beim Hacken und Schießen behoben",
    "yt": "zXyk6RvkJns",
    "hero": "https://play-lh.googleusercontent.com/VhMHzpMEzhB_ZbPJ3EcxsXNY4bWVO2fLD1ynUJkV7jDS9nRrgVbmaJO_T2D3lTk8pZR9SpML1L_Q7qordtlxVVs",
    "name": "Oxide: Insel Überleben Spiele",
@@ -5804,7 +5804,7 @@
   },
   "com.frogmind.badland": {
    "v": "3.2.1.16",
-   "date": "2026-12-03",
+   "date": "2026-12-29",
    "text": "Auf Smartphones und Tablets kannst du jetzt Community-Level per Link teilen: Tippe im Pausenmenü oder auf dem Ergebnisbildschirm eines Levels auf Empfehlen, kopiere den Link und schick ihn an Freunde. Ein Tipp auf den Link öffnet das Level in BADLAND. Außerdem haben wir einen seltenen Absturz während des Spiels behoben.",
    "yt": "FjysXld6GvI",
    "hero": "https://play-lh.googleusercontent.com/kNOdBLapMwWsZe2OUoOKW_VjKGyYMASA6uV2OmR1ZbyY18Lu8Xp3Qu1uab6PsEO0ttm8Er-2Ua-621fViqMrfQ",
@@ -6104,7 +6104,7 @@
   },
   "com.biglime.cookingmadness": {
    "v": "3.5.5",
-   "date": "2026-12-15",
+   "date": "2026-12-29",
    "text": "Das neue Update für Cooking Madness ist jetzt verfügbar!\n\nAb dem 12. Dezember ist der Weihnachts-Event verfügbar!\n- Das Weihnachtsrestaurant ist eröffnet! Serviere glasierten Schinken, Räucherlachs und Austern-Eintopf!\n- Begib dich in die Schneekugel und schaffe die Event-Restaurant-Level für tolle Belohnungen!\n- Probiere das neue Minispiel: Weihnachtsmannlauf!\n- Der Weihnachts-Pass ist da!\n- Verpasse nicht die zeitlich-limitierten Angebots-Pakete!\n\nViel Spaß beim Kochen!",
    "yt": "NXYU-RWhO28",
    "hero": "https://play-lh.googleusercontent.com/8vnvfI_jEEq7zEEahrsarNNnGlUvwHHl2IL5bK6Sf79AlleZdz1w6VYD3Q-XINBkHP85S9rUqDKV6nN_dwpKnPU",
@@ -6205,7 +6205,7 @@
   "com.os.space.force.galaxy.alien": {
    "v": "Varies with device",
    "date": "2026-12-25",
-   "text": "- Siege War is now open: guilds face off in strategic battles!\n- Super Saturday event is here!",
+   "text": "- New Year event is here with daily login rewards and special offer packs!",
    "yt": "Ocd4Diwa7wo",
    "hero": "https://play-lh.googleusercontent.com/vb-hTMQo9ZzUiwOuP_XQXzuKZVwiZsuvj5QHje4zuXgySVlytLkEew8KVoQAK4UMMAYNTFPd6uR9DRyUTF6nUg",
    "name": "Galaxiga: Galaxy Arcade Game",
@@ -6243,9 +6243,9 @@
    ]
   },
   "com.igg.android.doomsdaylastsurvivors": {
-   "v": "1.64.0",
-   "date": "2026-12-11",
-   "text": "Updates:\n1. Rostöde-Eroberung optimiert: Koalitions-Buffs/-Teilung, Zeitplan, Kartentempo, Leuchtturm-Kämpfe, Taktische Befehle, Umsiedlungsregeln, Rangbelohnungen.\n2. Neues Event: „Wundersamer Winter“.\n3. Start des 1. Inselüberfalls angepasst.\n4. Autom. Rallye-Teilnahme und Rallyes optimiert.\n5. Bauanforderungen des Allianz-Rohstoffzentrums und Effekte einiger Allianz-Technologien/-Fertigkeiten angepasst.\n6. Edelstein und Shop auf dem Hauptbildschirm fusioniert, Neueste News verschoben.",
+   "v": "1.64.5",
+   "date": "2026-12-25",
+   "text": "Updates:\n1. Neues Event zum Thema „Prolog der Morgendämmerung“ beginnt am 01.01. (UTC).\n2. Teil 2 des Kooperations-Events zu Dune: Part Three beginnt am 18.01. (UTC).\n3. Neue Reiterhelden: „Schicksalsspielerin“ Daisy Quinn & „Tiefenforscher“ Oliver Grant.\n4. Doomsday Express: Schaltflächen für Schnellüberfall, Alle aktualisieren und Schnelleinsatz hinzugefügt.\n5. Metropole: Planung von Föderations-Buffs hinzugefügt.\n6. „Russells Rettung“ wurde zu „Gwon Hanas Prüfung“ aufgewertet.",
    "yt": "hRyl3k-6Sck",
    "hero": "https://play-lh.googleusercontent.com/gAh0uPdyZmt4poNvn20uql9XY55zEicCaJadiRe8yiaUYfeuglcjqGKhJRVE6ABlC0lDBFlNPt_nk10AcLxR",
    "name": "Doomsday: LS x Dune: Part 3",
@@ -6503,9 +6503,9 @@
    ]
   },
   "com.studio27.MelonPlayground": {
-   "v": "40.4",
-   "date": "2026-12-23",
-   "text": "Update 40.4 — Now You’re in the Game!\n\nAvatars in Worlds:\n• Meet Avatars! Build, fight, and play as your own character\n• Create your look with skins, clothes, accessories, and animations\n• New Worlds for building and PvP\n\nMultiplayer:\n• More players, more variety! 6-player rooms, new characters — Apple and Cactus, and the Lava map\n• More ways to play: firearms, throwable weapons, explosives, ropes, elements, burning, cooling, and destructible objects\n\n102 bugs fixed",
+   "v": "40.54",
+   "date": "2026-12-29",
+   "text": "Update 40.54 - A Frosty Winter Update!\nWinter has arrived in Melon! Explore the frozen lake and discover new mechanics, weapons, and vehicles!\n\nAdded:\n• New Snow Mechanic\n• Ice Lake map\n• Flippy birds and Swimpy fishes\n• Icicle Blaster\n• Snowball Launcher\n• New bullet type - freezing\n• Snow Generator\n• Thermometer\n• Snowmobile\n• Sled\n• Penguin\n• New effect Antidote\n\nChanged:\n• Voting is back!\n• Аvatar movement improvements",
    "yt": "GTZEbDUzcnI",
    "hero": "https://play-lh.googleusercontent.com/dKauIsgUpa8KZ094j_M4a0Eqr23DmhdFdr3HvMr5kFcFuSVC00ixH49XBfaZlXxkiHrb5DL0JZ8x69YnlO1edA",
    "name": "Melon Sandbox",
@@ -6863,9 +6863,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.35",
+   "v": "0.4.36",
    "date": "2026-12-28",
-   "text": "• Online spielen: überlebe mit Freunden in einer Welt, bis zu 4 Spieler\n• Freunde spielen in deiner Welt kostenlos\n• Sprachchat und gemeinsame Fahrten in einem Auto\n• Weniger Abstürze nach dem Ändern der Grafikqualität\n• Leere Fässer, Tonnen und Holzstapel lassen sich zerschlagen\n• Cloud-Speicherstände: deine Welt kehrt auf einem neuen Handy zurück",
+   "text": "• Profil: das Zimmer deines Helden mit Porträt, Erfolgsregal und Bilanz\n• 15 neue Erfolge\n• Kleiderschrank: Outfits für den Helden und Hunderassen, nur fürs Aussehen\n• Held, Hund und Zombies sind auf Treppen und Türmen richtig zu sehen\n• Einfrieren im Ladebildschirm behoben\n• Markierungen auf der Karte verschwinden nicht mehr",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie-Überleben",
