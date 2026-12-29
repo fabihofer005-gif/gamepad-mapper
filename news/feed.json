@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:41:46Z",
+ "updated": "2026-12-29T19:30:32Z",
  "videos": [
   {
    "kind": "video",
@@ -133,6 +133,22 @@
  "articles": [
   {
    "kind": "article",
+   "source": "DroidGamers",
+   "title": "The Best Android Games Of 2026",
+   "url": "https://www.droidgamers.com/features/the-best-android-games-of-2026/",
+   "image": "",
+   "date": "2026-12-29T18:28:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Anime Vanguards Tier List (December 2026): Best Units Ranked",
+   "url": "https://mobilegaminghub.com/anime-vanguards-tier-list/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/anime-vanguards-tier-list-cover.jpg?w=480",
+   "date": "2026-12-29T14:00:00Z"
+  },
+  {
+   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Find The Ducks! by Finders Club: All 125 Locations (Roblox)",
    "url": "https://mobilegaminghub.com/find-the-ducks-all-125-locations-roblox/",
@@ -194,14 +210,6 @@
    "url": "https://mobilegaminghub.com/horror-at-3am-chapter-2-walkthrough-roblox/",
    "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/horror-at-3am-chapter-2-00-cover.jpg?w=480",
    "date": "2026-12-28T05:35:24Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Blue Hour Secret Ending (Roblox): How to Get It",
-   "url": "https://mobilegaminghub.com/blue-hour-secret-ending-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/blue-hour-secret-ending-00-cover.jpg?w=480",
-   "date": "2026-12-28T05:32:41Z"
   },
   {
    "kind": "article",
@@ -290,14 +298,6 @@
    "url": "https://www.droidgamers.com/guides/short-creepy-stories-fathers-limbo-walkthrough-guide/",
    "image": "https://www.droidgamers.com/wp-content/uploads/2025/09/fathers-limbo-living-room-1024x576.jpg",
    "date": "2026-12-21T09:36:13Z"
-  },
-  {
-   "kind": "article",
-   "source": "DroidGamers",
-   "title": "Short Creepy Stories Night Shift On Route 90 Walkthrough",
-   "url": "https://www.droidgamers.com/guides/short-creepy-stories-night-shift-on-route-90-walkthrough/",
-   "image": "https://www.droidgamers.com/wp-content/uploads/2025/10/night-shift-on-route-90-screen-1-1024x576.jpg",
-   "date": "2026-12-21T09:35:30Z"
   },
   {
    "kind": "article",
@@ -391,8 +391,24 @@
  "emu_videos": [
   {
    "kind": "video",
+   "source": "ETA PRIME",
+   "title": "AYANEO Controller FLEX Hands On – Built-In MicroSD, TMR Sticks!",
+   "url": "https://www.youtube.com/watch?v=fpOKc6ZDaso",
+   "image": "https://i.ytimg.com/vi/fpOKc6ZDaso/hqdefault.jpg",
+   "date": "2026-12-29T15:38:54+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Game Corps",
+   "title": "PS2 with Two Screens is Pretty Awesome",
+   "url": "https://www.youtube.com/watch?v=nSPQz64ud1Q",
+   "image": "https://i.ytimg.com/vi/nSPQz64ud1Q/hqdefault.jpg",
+   "date": "2026-12-29T14:00:32+00:00"
+  },
+  {
+   "kind": "video",
    "source": "Retro Handhelds",
-   "title": "RP Flip 3 Orders LIVE, AYANEO Pocket Play Returns & FlyDigi Apex 6 Pro / Vader 5S Pro Unboxed!",
+   "title": "Retroid Pocket Flip 3 Pre-Orders, AYANEO Pocket Play & NEW FlyDigi Pro Controllers + Giveaway!",
    "url": "https://www.youtube.com/watch?v=ooWnFtJWQtA",
    "image": "https://i.ytimg.com/vi/ooWnFtJWQtA/hqdefault.jpg",
    "date": "2026-12-29T04:27:24+00:00"
@@ -439,14 +455,6 @@
   },
   {
    "kind": "video",
-   "source": "ETA PRIME",
-   "title": "Can Walmart’s $199 Laptop Run GameCube at 60 FPS?",
-   "url": "https://www.youtube.com/watch?v=szJa32j8MZ8",
-   "image": "https://i.ytimg.com/vi/szJa32j8MZ8/hqdefault.jpg",
-   "date": "2026-12-26T16:30:32+00:00"
-  },
-  {
-   "kind": "video",
    "source": "TechDweeb",
    "title": "A Little Christmas Ramble",
    "url": "https://www.youtube.com/watch?v=6ZNM_ONV0Vs",
@@ -468,14 +476,6 @@
    "url": "https://www.youtube.com/watch?v=TRn1gJTvKAg",
    "image": "https://i.ytimg.com/vi/TRn1gJTvKAg/hqdefault.jpg",
    "date": "2026-12-23T15:00:00+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Retro Game Corps",
-   "title": "Should You \"Switch\" to Peanuts Native?",
-   "url": "https://www.youtube.com/watch?v=QTLyTvYJIKs",
-   "image": "https://i.ytimg.com/vi/QTLyTvYJIKs/hqdefault.jpg",
-   "date": "2026-12-22T14:00:31+00:00"
   },
   {
    "kind": "video",
@@ -514,6 +514,38 @@
   {
    "kind": "article",
    "source": "Time Extension",
+   "title": "Best of 2026: The SuperStation One Is Our Pick for the Best Retro Hardware of 2026",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-superstation-one-is-our-pick-for-the-best-retro-hardware-of-2026",
+   "image": "https://images.timeextension.com/8d8086b7942e1/large.jpg",
+   "date": "2026-12-29T17:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "AYANEO's Delayed Pocket PLAY Gaming Phone Returns to Kickstarter January 2027",
+   "url": "https://www.timeextension.com/news/2026/12/ayaneos-delayed-pocket-play-gaming-phone-returns-to-kickstarter-january-2027",
+   "image": "https://images.timeextension.com/561ff5f501bd4/large.jpg",
+   "date": "2026-12-29T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Water-Retaining Weirdo 'Guzzler' Makes a Splash with an Arcade Archives 2 Update",
+   "url": "https://www.timeextension.com/news/2026/12/water-retaining-weirdo-guzzler-makes-a-splash-with-an-arcade-archives-2-update",
+   "image": "https://images.timeextension.com/9bbe7a59b7de5/large.jpg",
+   "date": "2026-12-29T14:30:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "Odin 3 Portal: An Ergonomics Review",
+   "url": "https://retrohandhelds.gg/odin-3-portal-an-ergonomics-review/",
+   "image": "",
+   "date": "2026-12-29T14:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
    "title": "PC Engine CD RPG The Legend of Xanadu II Receives English Fan Translation Years in the Making",
    "url": "https://www.timeextension.com/news/2026/12/pc-engine-cd-rpg-the-legend-of-xanadu-ii-receives-english-fan-translation-years-in-the-making",
    "image": "https://images.timeextension.com/20e9f61849348/large.jpg",
@@ -534,6 +566,14 @@
    "url": "https://www.timeextension.com/news/2026/12/moss-announces-new-raiden-i-ii-dx-collection-compiling-the-classic-90s-shmups",
    "image": "https://images.timeextension.com/4c0e1feda312b/large.jpg",
    "date": "2026-12-29T10:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "AYASpace 2 v0.4.2 Brings New Display Settings, High Res Text and More",
+   "url": "https://retrohandhelds.gg/ayaspace-2-v0-4-2-brings-new-display-settings-high-res-text-and-more/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/AYASpace-2-0.4.2.jpg",
+   "date": "2026-12-28T18:18:05Z"
   },
   {
    "kind": "article",
@@ -561,27 +601,19 @@
   },
   {
    "kind": "article",
-   "source": "Time Extension",
-   "title": "Review: James Pond Collection (Evercade) - Water Way to End 2026",
-   "url": "https://www.timeextension.com/reviews/evercade/james-pond-collection",
-   "image": "https://images.timeextension.com/867069412d68c/large.jpg",
-   "date": "2026-12-28T16:00:00Z"
+   "source": "Retro Handhelds",
+   "title": "AYANEO Pocket PLAY Rises From the Ashes, Coming to Kickstarter Next Month",
+   "url": "https://retrohandhelds.gg/ayaneo-pocket-play-rises-from-the-ashes-coming-to-kickstarter-next-month/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/06/AYANEO-Pocket-Play-PCWorld-Computex-2026-Gameplay-2.jpg",
+   "date": "2026-12-28T16:35:31Z"
   },
   {
    "kind": "article",
-   "source": "Time Extension",
-   "title": "Game Boy Mega Man II Receives Unofficial 35th Anniversary Update, Inc. Fixes, Tweaks, New OST, and More",
-   "url": "https://www.timeextension.com/news/2026/12/game-boy-mega-man-ii-receives-unofficial-35th-anniversary-update-inc-fixes-tweaks-new-ost-and-more",
-   "image": "https://images.timeextension.com/37bc6c4e31988/large.jpg",
+   "source": "Retro Handhelds",
+   "title": "Flydigi Apex 6 Pro Review: Everything Including the Kitchen Sink",
+   "url": "https://retrohandhelds.gg/flydigi-apex-6-pro-review/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Flydigi-Apex-6-Pro-Top-Down.jpg",
    "date": "2026-12-28T14:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Time Extension",
-   "title": "Best of 2026: The DNA of Hideo Kojima, Video Gaming's Greatest Auteur",
-   "url": "https://www.timeextension.com/features/best-of-2026-the-dna-of-hideo-kojima-video-gamings-greatest-auteur",
-   "image": "https://images.timeextension.com/a1f8fac29ad07/large.jpg",
-   "date": "2026-12-28T12:00:00Z"
   },
   {
    "kind": "article",
@@ -622,38 +654,6 @@
    "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-pre-orders-open-on-december-28-starting-at-279/",
    "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Retroid-Pocket-Flip-3-Price-and-Launch-Information-566x1024.jpg",
    "date": "2026-12-25T20:22:15Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "WatermelonU Gives Wii U Emulation on Android a Much-Needed Boost",
-   "url": "https://retrohandhelds.gg/watermelonu-gives-wii-u-emulation-on-android-a-much-needed-boost/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/WatermelonU-Initial-Release-Banner-Image.jpg",
-   "date": "2026-12-24T16:10:53Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "GammaOS Comes to Four New Handhelds, Including the Retroid Pocket Duo and Anbernic RG DDS",
-   "url": "https://retrohandhelds.gg/gammaos-comes-to-four-new-handhelds-including-the-retroid-pocket-duo-and-anbernic-rg-dds/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/11/Retroid-Pocket-Duo-Lite-GammaOS.jpg",
-   "date": "2026-12-24T15:16:02Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "Retroid Pocket Flip 3 Gets a Big Display and a Familiar Processor",
-   "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-gets-a-big-display-and-a-familiar-processor/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/N6jzFxoE-Retroid-Pocket-Flip-3-SoC-Display-and-Weight-568x1024.jpg",
-   "date": "2026-12-24T14:39:30Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "Anbernic RG DDS Storage Controversy Might Be Part of a Bigger Problem",
-   "url": "https://retrohandhelds.gg/anbernic-rg-dds-storage-controversy-might-be-part-of-a-bigger-problem/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/GBA-Duo-on-Anbernic-RG-DDS.jpg",
-   "date": "2026-12-24T06:20:44Z"
   },
   {
    "kind": "article",
