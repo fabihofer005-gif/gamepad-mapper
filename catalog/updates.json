@@ -1,10 +1,10 @@
 {
  "version": 1,
- "updated": "2026-12-30 06:36",
+ "updated": "2026-12-30 18:25",
  "games": {
   "com.roblox.client": {
-   "v": "Varies with device",
-   "date": "2026-12-21",
+   "v": "2.751.1608",
+   "date": "2026-12-29",
    "text": "Damit Roblox für dich besser funktioniert, liefern wir regelmäßig Updates. Diese Updates beinhalten Fehlerbehebungen und Verbesserungen für Geschwindigkeit und Zuverlässigkeit.",
    "yt": "wJ8B0t2QJMQ",
    "hero": "https://play-lh.googleusercontent.com/POelWkaCZ0mSaCrYISBjWACiR_O_qs-A-8EgA9P_nPk59ppnJELjfuCm8wXHcihJ1qKIsKLZrG0cp7oEloIALg",
@@ -643,9 +643,9 @@
    ]
   },
   "com.Polyforma.stlk": {
-   "v": "0.1.50",
-   "date": "2026-12-29",
-   "text": "• Behoben: Jede Lagerstufe im Unterschlupf bringt jetzt zusätzliche Felder, auch wenn du sie vor dem 18. Dezember ausgebaut hast\n• Kleine Anpassungen der Lageransicht",
+   "v": "0.1.51",
+   "date": "2026-12-30",
+   "text": "• Neuer Look für den Magma-Skin der AK-103\n• Sprühfarben-Details auf vielen Waffenskins, überarbeitete HK416-Lackierungen\n• Lager: neues Aussehen, Waffen mit epischen und selteneren Skins leuchten in ihrer Seltenheitsfarbe\n• Kisten zeigen den Fund, sobald die Rolle stoppt",
    "yt": "6PUd6TA-vHo",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphZApdl5LPZ42UTED1eU-edF8DElLDQkeuoEbeQFWKxxTzdXevAV7t3ufp74tKl4zE7OmmqcyHWu5yR6dNgvhsNpxdA1rSo",
    "name": "STLK: Extraction-Shooter",
@@ -663,23 +663,23 @@
    ]
   },
   "systems.sensorial.engine_simulator": {
-   "v": "1.2.5",
-   "date": "2026-12-05",
-   "text": "• Läuft flüssiger auf Handys und stürzt seltener ab.\n• Auspuffrauch und Motoren aus realistischen Materialien.\n• Tippe auf ein Motorteil und erfahre, was es macht.\n• Sauberer Klang bei niedriger Qualität.",
-   "yt": "1tmUh1rks1Q",
-   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYFX_R6-uIVWGWWyGO6RriQFpHhdeRLQkv_KO4fJXe-xCSpgSxWDRJri8BY9fupYcoDQ-HGKcGFxQYS2_2HUKTgd_E9eEX9",
+   "v": "1.3.0",
+   "date": "2026-12-28",
+   "text": "• 54 Motoren: Jets, Raketen, Dampf, Elektro, Wankel und Bootsmotoren.\n• Sechs Motoren gratis.\n• Lernmodus: eine Führung durch jeden Motor.\n• Sieh zu, wie Gase und Kühlwasser im Inneren strömen.\n• Werkstatt: Bau und tune deinen eigenen Motor.",
+   "yt": "VMPizfvCCWo",
+   "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphachQ1ANkQqPFSRPJZvaXNSuOtgA4X0VmRhskfyvm5WKPWEj_GZ9YnAHuUbcsiBOcp3-PxOkhSeUKRzeGi7kjl2Z7tjjA",
    "name": "Revving: Motorsimulator",
    "genre": "Simulation",
-   "sum": "19 Motoren starten, hochdrehen, schalten: V2 bis H16. Jeder Klang simuliert.",
+   "sum": "54 Motoren, vom V8 bis zu Jet, Rakete und Dampf. Jeder Klang live simuliert.",
    "dev": "Sensorial Studio",
    "inst": "100.000+",
    "age": "PEGI 3",
    "rel": "06.10.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZ0gfB6aQpxCAHgXQKRM_3Z69QmMxNokYgYyJdNtiNr4mIqkFy2GXBJsO2yt0lIVv7sdFypLA6IAhatEf4wDkgC-GJP5u8",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphZWQBSVnzrRiNMyPSypbH6ykVd-9Y4ZywWA1jwfepQMyBiX-z6dYPXC1dDZUoFSnT1Tl5fyW0x-BgKIbJMmfNo6nSl6-Dg",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphb6QsynEO1M6ZEH9TaS35XZQIueE_KGdQ89I72s5ZRKoJo1FS-lMaMzhAmI9XrVsWuQbn9GdepKngHyphEMvT1naK0lHA",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYJipPV9aPRF2NO2Yp88adYAtRmE3hOkyEB_2Fg-CNA7idX3wA-ZZqNTD7kWZDfLdwLPzpqzSMpGS5mHKoH6ARjV2p57A"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphbuz0aTGYYJT6DitDGb0MBJWoQVAyOpGKjZC6zjyvVilnER6N3rwS2Q9Lm-Gcqeg7KBFx1qFbG4WK-M2i6XOmAGs3kyxD-n",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYBWWcx6Zr1Yl4SdOiCz9fUSteP0ZAMoJy_HU22598VAStdYRvV1FiiF5ACWDuNElZraG6Mgba5ncr43EaDIXldjtZIWFI",
+    "https://play-lh.googleusercontent.com/pcsb/AEecpha_9LaPtdYPxSsNIHSl6fQn4pOfYQ8AC7ijYQ0jmO8zyMDuKs3ttUJ2Ow0p1C4HD1d_kg0ARhT3pDvGUyVP0qulF2tf0E8G",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphb2ocSYkuiO3z8gc0zVSKBrYAtNlakhje7B8ELrZEOhrvI7wUNLJTaVUed5WKckiCM1Ty4-3HMF-KisBawQcY3vilajMdA"
    ]
   },
   "com.antiherostudios.misfitzgame": {
@@ -844,8 +844,8 @@
   },
   "com.skgames.trafficrider": {
    "v": "Varies with device",
-   "date": "2026-11-16",
-   "text": "RENNMODUS\n- Liga: Wochenrennen, Punkte, Rangaufstieg und neue Ligen.\n- Schnellrennen: Jederzeit gegen Rivalen fahren.\n- Nitro: Sofort-Boost nur im Rennmodus.\n- Tune+: Bike mit Liga-Renn-Credits tunen.\n\nWEITERE NEUERUNGEN\n- Spiegel funktionieren endlich!\n- Kamerabewegungen und Crash-Effekte verbessert.\n- Chopper beschleunigen bei hohem Tempo jetzt schneller.\n- Missionen neu balanciert.\n- Ruckeln auf langen Strecken im Endlosmodus behoben.\n- Weitere Fixes.",
+   "date": "2026-12-29",
+   "text": "- Dein Fortschritt wird jetzt automatisch gespeichert\n- Du kannst jetzt die Empfindlichkeit der Tastensteuerung anpassen\n- Du kannst jetzt einstellen, wie stark die Kamera bei zunehmender Geschwindigkeit wackelt (Einstellungen → Erweitert)\n- Das Spiel ist jetzt auch auf Arabisch verfügbar\n- Verschiedene Verbesserungen und Fehlerbehebungen",
    "yt": "0FimuzxUiQY",
    "hero": "https://play-lh.googleusercontent.com/ZvjeWGFPxiWP5i3woYFJTqNexD1fNolA3OK8ONcaAjJQy6LpfV386IwFJ1VLbBLXhQtbeFlTOZL3UYb3ib_3",
    "name": "Traffic Rider",
@@ -923,7 +923,7 @@
    ]
   },
   "com.supercell.clashroyale": {
-   "v": "17.456.261206",
+   "v": "17.456.270102",
    "date": "2026-12-24",
    "text": "Neues Update: KAMPF DEM FESTTAGSGEIST!\nCHAMPION: Der Barbarenkönig wird wütend, wenn Gegner gespielt werden.\nENTWICKLUNG: Bogenschützen-Königin, der erste Evo-Champion! Ihre zwei Schleichschützen teilen ihre Fähigkeit.\nC.H.A.O.S.: Mit dem vierten Modifikator bekommt dein erster ein legendäres Upgrade.\nKOMBOTAKTIKEN: Barbarenkönig-Herrscher, das 2-Eigenschaften-System ist zurück, Herrscherquests 2.0 und mehr\nNEUER SAISON-REITER: Entdecke Neues und Anstehendes.\nFehlerbehebungen und Verbesserungen",
    "yt": "O5yNG1XkL2A",
@@ -963,8 +963,8 @@
    ]
   },
   "com.fgol.HungrySharkEvolution": {
-   "v": "14.8.0",
-   "date": "2026-12-07",
+   "v": "14.8.2",
+   "date": "2026-12-23",
    "text": "HAINACHTSBAUMJAGD\nWeihnachten ist da in Hungry Shark Evolution! Ein riesiger Baum steht da und wartet auf deine Hilfe: sammle Zuckerstangen, Lebkuchenmännchen, Sterne und Kugeln, die über das Meer verstreut sind, um ihn zu schmücken. Füll den Baum und hol dir coole Weihnachts-Belohnungen, wie zum Beispiel den Schlitten vom Weihnachtsmann und das brandneue Weihnachtsmann-Kostüm. Frohe Hainachten!",
    "yt": "CXC-4ihBPiw",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphay8N8ysb25RLn6m8Ee4tKokAAs3rQWeubJjbA2O2mg4aJ5BHP_uBcGT1ddoEZ249eAnxlPFkdKvEUoqBsXyf2FbqSjAg",
@@ -1903,9 +1903,9 @@
    ]
   },
   "com.hantro.blockblastmaster": {
-   "v": "2.1.8",
-   "date": "2026-12-27",
-   "text": "• Neu: Crown of Nations, der Pokal der Nationalteams. Wähle dein Land, spiel eine starke Saison und trainiere dein Nationalteam.\n• Spielpläne und 14 Champions neu ausbalanciert. Früher Druck ist nicht mehr die einfache Lösung.\n• Dein Team nimmt den kurzen Weg zu Aurora und Vesper und spart Teleport für echte Kämpfe.\n• 3 Ausländer dürfen jetzt starten.\n• Kauffenster öffnete sich manchmal nicht: behoben.\n• Fehlerbehebungen und Verbesserungen.",
+   "v": "2.1.9",
+   "date": "2026-12-29",
+   "text": "• Das Sofortergebnis zeigt jetzt die Restzeit und läuft auf langsamen Handys schneller.\n• Belagerung geht jetzt auch auf einer Lane ohne Türme. Dein Team rückt zum Kern vor.\n• Ist eine Taktikkarte aktiv, kehrt ein Spieler zurück, wenn dein Siegelturm in Gefahr ist.\n• Erfolg Rollenmeister behoben. Spielerkarten zeigen auch Champions in Zweitrolle.\n• Siegprämie und Spielerkarte werden bei großer Schrift nicht mehr abgeschnitten.\n• Fehlerbehebungen und Verbesserungen.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/o9iJ3652etKC7t7dYEe-U-oUnNUhaWneaImVXlMCa7Jb5eekA9Sx6HEMILAjpj8IJZ2fyAHH330fT299Sokmy50",
    "name": "Moba Manager: Esport-Coach",
@@ -1983,9 +1983,9 @@
    ]
   },
   "com.fatebound.game": {
-   "v": "0.51.98-unity",
+   "v": "0.51.99-unity",
    "date": "2026-12-30",
-   "text": "New Auto Montage: highlight videos now get their own music that matches the action, cinematic camera moves with slow motion and closeups, and a hero card. Also fixes montages showing you on the wrong team.",
+   "text": "Fixes blank pictures on the Auto Montage hero card. Goro's movement is heavier and less stiff.",
    "yt": "9NuCig-8tts",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaRP7BxyqCQW-K4lleFuvllswsP8pLwFSQwPfUSqjN0usKvARJb7vWHVBTAzl0H2_YXVy3BrWC7J8Sow4ZCf4JP1lLBAA",
    "name": "Fatebound: 5v5 MOBA",
@@ -2204,7 +2204,7 @@
   },
   "com.tiramisu.driftmax2": {
    "v": "Varies with device",
-   "date": "2026-12-21",
+   "date": "2026-12-30",
    "text": "Die Weihnachtszeit ist da! Hol dir das schickste Rennauto der Welt! Ob brav oder frech – diese festliche Saison ist für dich da! Mit den festlichsten Modifikationen wirst du sogar besser fahren als der Weihnachtsmann! Entdecke jetzt 26 exklusive Aufkleber, 8 Felgen und 9 Spoiler!",
    "yt": "aEOPtw3YWws",
    "hero": "https://play-lh.googleusercontent.com/XsQITeca8w7_uYO6o1zPu7gkPvpIFasFaJMGw-eDoZrsJOOU5fCgGOObpghdwFmM-6odDSYYXfFrshrhN3Byd-s",
@@ -2343,8 +2343,8 @@
    ]
   },
   "eu.nordeus.topeleven.android": {
-   "v": "Varies with device",
-   "date": "2026-12-28",
+   "v": "27.19",
+   "date": "2026-12-29",
    "text": "Mach dein Team bereit und lade die aktuelle Version von Top Eleven herunter, Manager. Wir haben Verbesserungen vorgenommen und Fehler behoben, damit du noch mehr Spaß hast und dich mit anderen Fußballfans messen kannst. Wir sehen uns an der Seitenlinie!",
    "yt": "vC8b0h2SWVY",
    "hero": "https://play-lh.googleusercontent.com/KrtMJBBHtn1UPl0_EJJOPoOGcfAebUM2kzggPU0c25JONr6zviWcfltzG_zpds6fLnESTHE67Rjm4D6P7oLb3g",
@@ -2923,8 +2923,8 @@
    ]
   },
   "com.onlinebasketballmanager": {
-   "v": "1.38",
-   "date": "2026-12-22",
+   "v": "1.39",
+   "date": "2026-12-30",
    "text": "- new 3D Live Match\n- Free Throws and Fouls integrated in 3D Match",
    "yt": "K65DWzpyp1U",
    "hero": "https://play-lh.googleusercontent.com/4KbZyzlcJllFokThJyNmfNreXn_vexTa96ae1BnJyUMyJBvHENfuxZw0W5OqvRF0wSj-1VqWCWww1JWuH_rF",
@@ -2963,9 +2963,9 @@
    ]
   },
   "com.aerilys.basketball.player.twentyfour": {
-   "v": "2.0",
-   "date": "2026-12-15",
-   "text": "Prepare for a new basketball season with our major update!\n-New main UI for your player page\n-New training model, giving you more control over what you want to train (new players only)\n-New rosters!\n-Improved simulation and player generation algorithms\n-Bug fixes for customizations",
+   "v": "2.1.1",
+   "date": "2026-12-30",
+   "text": "-You've been asking for it: the shot meter is now working just like you wanted! Hit the green, and you're guaranteed to make the shot! Now with an option to disable it!\n-You can now freely roam on the court in practice mode (new shot meter only)\n-Many bug fixes\nThis update brings many changes, so please send me an email with your feedback so I can keep improving the game! Thank you, fans!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/rYKjLeL6yihRbjEzNnV6fPvY_2VQ828pTJHj1bzswp1m2yTN8kx2Is-iyxfpNthKKd8kiHJZKwT-qv_Bf3dNow",
    "name": "Basketball Career 27",
@@ -3663,9 +3663,9 @@
    ]
   },
   "com.habby.souls": {
-   "v": "4.7.0",
-   "date": "2026-12-10",
-   "text": "[Neuer Inhalt]\n1. Neues PVP-Event: Welt-Taktik-Arena\n2. Neuer Held: Ulgor\n3. Neuer Begleiter: Baw\n4. Neue Exklusive Ausrüstung\n5. Urzeitliches Artefakt hinzugefügt\n6. 4 neue Artefakte hinzugefügt\n7. Ur-Bestienboss hinzugefügt\n8. 2 Artefakte zur Artefakt-Umwandlungsliste hinzugefügt\n9. 2 legendäre Artefakte zu Dimensionsriss-Ebenen 24, 25 hinzugefügt\n10. 2 legendäre Artefakte zur Artefakttruhe hinzugefügt\n11. 1 Skin zum Skin-Shop hinzugefügt\n12. Neuer Gegenstand im Bestien-Shop hinzugefügt",
+   "v": "4.8.0",
+   "date": "2026-12-29",
+   "text": "[Neue Inhalte]\n1. Neues Saison-Kapitel beginnt\n- Saison 3, Kapitel 1 hinzugefügt\n- 3 neue Erfolge hinzugefügt\n- Neue Monster hinzugefügt (Wachturm-Golem, Wachgolem)\n- Heldenabzeichen hinzugefügt\n2. Neue Saison-Heldin: Aquadel\n3. Neuer Helden-Skin: Jack\n4. Neue Rahmen hinzugefügt",
    "yt": "4YZFhEfBb5M",
    "hero": "https://play-lh.googleusercontent.com/RVO0rvspyivjzQCIVoDkmXw1AeA9hcA0ALCINt1E37t8avE_T75O1bnPmb47Us99o7jtkFt-Zc-51T4OauB98g",
    "name": "SOULS",
@@ -5804,7 +5804,7 @@
   },
   "com.frogmind.badland": {
    "v": "3.2.1.16",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "text": "Auf Smartphones und Tablets kannst du jetzt Community-Level per Link teilen: Tippe im Pausenmenü oder auf dem Ergebnisbildschirm eines Levels auf Empfehlen, kopiere den Link und schick ihn an Freunde. Ein Tipp auf den Link öffnet das Level in BADLAND. Außerdem haben wir einen seltenen Absturz während des Spiels behoben.",
    "yt": "FjysXld6GvI",
    "hero": "https://play-lh.googleusercontent.com/kNOdBLapMwWsZe2OUoOKW_VjKGyYMASA6uV2OmR1ZbyY18Lu8Xp3Qu1uab6PsEO0ttm8Er-2Ua-621fViqMrfQ",
@@ -5943,8 +5943,8 @@
    ]
   },
   "com.Chorrus.SuperOscarRemastered": {
-   "v": "2.8.14",
-   "date": "2026-12-24",
+   "v": "2.8.15",
+   "date": "2026-12-30",
    "text": "Stability and performance improvements.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/jkFqGPlUTP-2TxsEwSi-c-vDiKUsPKcEKjyVjmDWnDEYbDbLVQ13E7wOSquuC4Bxw1fBt3nbmIY8xItYdy2l",
@@ -6064,7 +6064,7 @@
   },
   "games.vaveda.militaryoverturn": {
    "v": "1.31.2",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "text": "⚔️ Clan Wars, New Event\n🎨 Visual Upgrades – Enjoy stunning new visuals and effects\n🆕 New Levels – Push your limits and conquer them all\n\n💬 Keep sending your feedback — let’s make this adventure even more legendary together!",
    "yt": "U7Kxv3N-lao",
    "hero": "https://play-lh.googleusercontent.com/RcslZxnJcw6uTZAeMdmfLJs8U32p-EORu3eohTlwTDadQ5INIrxvJOEoz1cOhuO8oWWG-MpsK6tUfYfcK7WR8w",
@@ -6144,7 +6144,7 @@
   },
   "com.os.space.force.galaxy.alien": {
    "v": "Varies with device",
-   "date": "2026-12-25",
+   "date": "2026-12-30",
    "text": "- New Year event is here with daily login rewards and special offer packs!",
    "yt": "Ocd4Diwa7wo",
    "hero": "https://play-lh.googleusercontent.com/vb-hTMQo9ZzUiwOuP_XQXzuKZVwiZsuvj5QHje4zuXgySVlytLkEew8KVoQAK4UMMAYNTFPd6uR9DRyUTF6nUg",
@@ -6191,7 +6191,7 @@
    "name": "Space shooter - Galaxy attack",
    "genre": "Arcade",
    "sum": "Die Galaxie vor fremden Schwärmen schützen müssen.",
-   "dev": "Unicorn Studio Official",
+   "dev": "HyperCat Studio Official",
    "inst": "100.000.000+",
    "age": "PEGI 16",
    "rel": "05.04.2017",
@@ -6763,7 +6763,7 @@
    ]
   },
   "com.bid.master.war.auction.battle": {
-   "v": "0.9.2",
+   "v": "0.9.3",
    "date": "2026-12-15",
    "text": "1. Das Weihnachtsevent ist da und bietet Herausforderungen sowie den Wunschbaum.\n2. Den Gilden wurde eine Parkplatzfunktion hinzugefügt.\n3. Das Kartensammelevent „Auktionskarneval“ ist gestartet.\n4. Das Erkundungsevent „Schatzsuche in den Atomruinen“ ist gestartet.",
    "yt": "",
@@ -6863,14 +6863,14 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.36",
+   "v": "0.4.37",
    "date": "2026-12-29",
-   "text": "• Profil: das Zimmer deines Helden mit Porträt, Erfolgsregal und Bilanz\n• 15 neue Erfolge\n• Kleiderschrank: Outfits für den Helden und Hunderassen, nur fürs Aussehen\n• Held, Hund und Zombies sind auf Treppen und Türmen richtig zu sehen\n• Einfrieren im Ladebildschirm behoben\n• Markierungen auf der Karte verschwinden nicht mehr",
+   "text": "• Lesen: Dein Held setzt oder legt sich mit einem Buch hin; neue Bücher, Zeitschriften und Rezeptkarten\n• Zusammen spielen: Du siehst, was andere tun, und zerbrochene oder vernagelte Fenster\n• „Neue Zombies: Keine“ schaltet auch Horden ab\n• Erfolge zählen alle vom Helden getöteten Zombies\n• Fackel: Nimm sie in die Hand, sie leuchtet rundum; die Taschenlampe hängt an der Brust\n• Weniger Abstürze bei der Google-Anmeldung",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie-Überleben",
    "genre": "Action",
-   "sum": "Isometrisches Offline-Zombie-Survival in den Karpaten der Ukraine. Ohne Werbung.",
+   "sum": "Isometrisches Offline-Zombie-Survival in den Karpaten der Ukraine.",
    "dev": "Ihor Vasylenko",
    "inst": "50.000+",
    "age": "PEGI 16",
@@ -7183,8 +7183,8 @@
    ]
   },
   "com.supermarkettycoon.idle": {
-   "v": "1.0.78",
-   "date": "2026-12-24",
+   "v": "1.0.79",
+   "date": "2026-12-30",
    "text": "Inhaltsreicher und in der Lage, ein paar fehler zu reparieren.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/ErEVrI9q6JAvtu-W-OvPssBjJ7MQL6KfDcQQeaKZ58YLG4yw0kLLZ6mZfkTeMfFGs87mHtNCfo_SX404GWJF7g",
