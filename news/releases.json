@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "io.pamg.machine.craft.robot.maker.sandbox",
+   "name": "Machine Craft: Roboter Sandbox",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYPLOseV9s9S9Zj1EBlzvspF69D-1sA5Up-6fGGd6oBDQzH9kerk6ui2Mi59yB9S-5igMK8-4audVjsmEy3Z0IhmJ86Gw=s256",
+   "section_de": "Neu & angesagt",
+   "section_en": "New & trending",
+   "date": "2026-12-30"
+  },
+  {
    "pkg": "com.redcircle.survival",
    "name": "Red Circle: Battle Royale",
    "icon": "https://play-lh.googleusercontent.com/t4wzZq8vqpN0TNUKgPcZY2OLFV25sOgXhCbZSA4zxSez3TOAHyW4At7rVdyJmEZ-F4vzd9XW3kY4T8GIuSjf=s256",
@@ -310,14 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/Lr28nU1IiyC0UqMA_6srMqjGLmlRI1zqLOkxiZN7lU-BD2nIbGaW3mwCVg5XqHA6wH1RjAqHZXbQzqtSGKSHRw=s256",
    "section_de": "Survival",
    "section_en": "Survival",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.game.tombbusters",
-   "name": "Tomb Busters",
-   "icon": "https://play-lh.googleusercontent.com/fLZ9Tx97Yrd7_JK-uPrqRCy8sV_6vTa7_69N3aFUEJHjKebGwNXm99A9YVvnIwz9s5TJvsfi03-sHQIMSi7Vkg=s256",
-   "section_de": "Horror",
-   "section_en": "Horror",
    "date": "2026-12-14"
   }
  ]
