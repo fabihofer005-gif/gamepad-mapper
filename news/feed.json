@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-30T13:39:14Z",
+ "updated": "2026-12-30T19:30:17Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Bobby Plays",
+   "title": "This is why you're missing shots in COD Mobile 🎯",
+   "url": "https://www.youtube.com/watch?v=rUF3HtAGcrA",
+   "image": "https://i.ytimg.com/vi/rUF3HtAGcrA/hqdefault.jpg",
+   "date": "2026-12-30T18:43:05+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -56,14 +64,6 @@
    "url": "https://www.youtube.com/watch?v=ih11PLuj2w8",
    "image": "https://i.ytimg.com/vi/ih11PLuj2w8/hqdefault.jpg",
    "date": "2026-12-27T04:00:26+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Bobby Plays",
-   "title": "99% of players would get banned for this shot",
-   "url": "https://www.youtube.com/watch?v=9NtezzzsDYQ",
-   "image": "https://i.ytimg.com/vi/9NtezzzsDYQ/hqdefault.jpg",
-   "date": "2026-12-27T01:52:45+00:00"
   },
   {
    "kind": "video",
@@ -133,6 +133,38 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Steal An Egg Codes (December 2026): Are There Any Codes?",
+   "url": "https://mobilegaminghub.com/steal-an-egg-codes/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/steal-an-egg-codes-cover.jpg?w=480",
+   "date": "2026-12-30T18:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "DroidGamers",
+   "title": "Everlasting Curse Is a Point-and-Click Puzzle Adventure and Escape Room Game, Out Now",
+   "url": "https://www.droidgamers.com/news/everlasting-curse/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/Everlasting-Curse.jpg",
+   "date": "2026-12-30T17:39:32Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Best Clash Royale Decks for Early Arenas",
+   "url": "https://mobilegaminghub.com/best-clash-royale-decks-for-early-arenas/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/Best-Clash-Royale-Decks-for-Early-Arenas.jpg?w=480",
+   "date": "2026-12-30T15:51:04Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Blue Lock: Rivals Codes (December 2026): Free Lucky Spins",
+   "url": "https://mobilegaminghub.com/blue-lock-rivals-codes/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/blue-lock-rivals-codes-cover.jpg?w=480",
+   "date": "2026-12-30T14:00:00Z"
+  },
+  {
+   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Free Dice Dreams Rolls (Updated Regularly)",
    "url": "https://gamerant.com/dice-dreams-free-rolls-links/",
@@ -157,6 +189,14 @@
   },
   {
    "kind": "article",
+   "source": "DroidGamers",
+   "title": "The Best Android Games Of 2026",
+   "url": "https://www.droidgamers.com/features/the-best-android-games-of-2026/",
+   "image": "",
+   "date": "2026-12-29T18:28:00Z"
+  },
+  {
+   "kind": "article",
    "source": "Mobile Gaming Hub",
    "title": "Anime Vanguards Tier List (December 2026): Best Units Ranked",
    "url": "https://mobilegaminghub.com/anime-vanguards-tier-list/",
@@ -173,22 +213,6 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Hello Neighbor: A Lost Cause Xmas Update Walkthrough",
-   "url": "https://mobilegaminghub.com/hello-neighbor-a-lost-cause-xmas-update-walkthrough-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/hello-neighbor-a-lost-cause-xmas-00-cover.jpg?w=480",
-   "date": "2026-12-29T04:17:44Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Horror Stories The Hob: That’s Not Me! Secret Badge (Roblox)",
-   "url": "https://mobilegaminghub.com/horror-stories-the-hob-thats-not-me-badge-roblox/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/hob-thats-not-me-badge-00-cover.jpg?w=480",
-   "date": "2026-12-29T04:14:04Z"
-  },
-  {
-   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Monopoly GO Free Dice Rolls Links (Dec 2026)",
    "url": "https://gamerant.com/monopoly-go-how-to-get-free-dice-roll-links-today/",
@@ -197,11 +221,11 @@
   },
   {
    "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Roblox Outfit Codes (December 2026): 20 Full Outfits With IDs",
-   "url": "https://mobilegaminghub.com/roblox-outfit-codes/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-outfit-codes-cover.jpg?w=480",
-   "date": "2026-12-28T14:00:00Z"
+   "source": "DroidGamers",
+   "title": "The Utsuro Hotel Is a Retro Horror Roguelite Set in a Hotel That Refuses to Explain Itself",
+   "url": "https://www.droidgamers.com/news/the-utsuro-hotel/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/The-Utsuro-Hotel.jpg",
+   "date": "2026-12-28T18:36:00Z"
   },
   {
    "kind": "article",
@@ -221,11 +245,51 @@
   },
   {
    "kind": "article",
+   "source": "DroidGamers",
+   "title": "Best Android PS2 Emulators – Updated!",
+   "url": "https://www.droidgamers.com/features/best-android-ps2-emulator/",
+   "image": "",
+   "date": "2026-12-26T16:30:48Z"
+  },
+  {
+   "kind": "article",
+   "source": "DroidGamers",
+   "title": "Best Android Party Games – Updated",
+   "url": "https://www.droidgamers.com/features/best-android-party-games/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2022/12/among-us-update-1024x576.jpg",
+   "date": "2026-12-26T12:43:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "DroidGamers",
+   "title": "Become Santa Claws This Season as ClawCrazy Aims to Donate 6,000 Toys to Toys for Tots",
+   "url": "https://www.droidgamers.com/news/become-santa-claws-this-season-as-clawcrazy-aims-to-donate-6000-toys-to-toys-for-tots/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/IMG_1032-1024x557.jpeg",
+   "date": "2026-12-23T21:22:29Z"
+  },
+  {
+   "kind": "article",
+   "source": "DroidGamers",
+   "title": "Meticulously Restore Nostalgic Y2K-Era Devices in ReStory: Chill Repair Shop",
+   "url": "https://www.droidgamers.com/news/restory-chill-repair-shop/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/ReStory-Chill-Repair-Shop.jpg",
+   "date": "2026-12-23T17:02:00Z"
+  },
+  {
+   "kind": "article",
    "source": "Game Rant Mobile",
    "title": "Capcom Game Shutting Down in February",
    "url": "https://gamerant.com/capcom-game-shutting-down-february/",
    "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/12/capcom-crane-game-calendar-prize.jpg?q=60&fit=crop&w=480&h=270&dpr=1",
    "date": "2026-12-22T22:47:41Z"
+  },
+  {
+   "kind": "article",
+   "source": "DroidGamers",
+   "title": "Potion Craft: Alchemist Simulator Is Out Now on Android",
+   "url": "https://www.droidgamers.com/news/potion-craft-alchemist-simulator/",
+   "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/Potion-Craft-Alchemist-Simulator.jpg",
+   "date": "2026-12-21T17:39:00Z"
   },
   {
    "kind": "article",
@@ -327,8 +391,16 @@
  "emu_videos": [
   {
    "kind": "video",
+   "source": "ETA PRIME",
+   "title": "I Turned This 13\" ASUS Laptop Into a SteamOS Gaming Tablet!",
+   "url": "https://www.youtube.com/watch?v=IOFlGsX9Otk",
+   "image": "https://i.ytimg.com/vi/IOFlGsX9Otk/hqdefault.jpg",
+   "date": "2026-12-30T16:00:11+00:00"
+  },
+  {
+   "kind": "video",
    "source": "TechDweeb",
-   "title": "My Favourite RETROID DUO",
+   "title": "I Like This One More Than the Fancy One",
    "url": "https://www.youtube.com/watch?v=uqfe9WddClQ",
    "image": "https://i.ytimg.com/vi/uqfe9WddClQ/hqdefault.jpg",
    "date": "2026-12-30T11:00:20+00:00"
@@ -372,14 +444,6 @@
    "url": "https://www.youtube.com/watch?v=ESWJqdHa23k",
    "image": "https://i.ytimg.com/vi/ESWJqdHa23k/hqdefault.jpg",
    "date": "2026-12-27T22:11:09+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "ETA PRIME",
-   "title": "Are Two Cheap GPUs the Answer to High GPU Prices? Lossless Scaling Tested",
-   "url": "https://www.youtube.com/watch?v=AUmTxRGqXaQ",
-   "image": "https://i.ytimg.com/vi/AUmTxRGqXaQ/hqdefault.jpg",
-   "date": "2026-12-27T16:50:27+00:00"
   },
   {
    "kind": "video",
@@ -447,6 +511,70 @@
   }
  ],
  "emu_articles": [
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: 'One Person Even Shouted That We Were Nazis' - Dizzy Co-Creator Philip Oliver on the Cost of Embracing Generative AI",
+   "url": "https://www.timeextension.com/features/best-of-2026-one-person-even-shouted-that-we-were-nazis-dizzy-co-creator-philip-oliver-on-the-cost-of-embracing-generative-ai",
+   "image": "https://images.timeextension.com/3a5374d184162/large.jpg",
+   "date": "2026-12-30T17:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "PS3 Users Are Suggesting Some Pre-2010 Games Are Failing to Load on Original Hardware",
+   "url": "https://www.timeextension.com/news/2026/12/ps3-users-are-suggesting-some-pre-2010-games-are-failing-to-load-on-original-hardware",
+   "image": "https://images.timeextension.com/b55d1bdc2aa16/large.jpg",
+   "date": "2026-12-30T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Sega 32X Sangokushi / Romance of the Three Kingdoms IV Is Finally in English Thanks to New Fan Translation",
+   "url": "https://www.timeextension.com/news/2026/12/sega-32x-sangokushi-romance-of-the-three-kingdoms-iv-is-finally-in-english-thanks-to-new-fan-translation",
+   "image": "https://images.timeextension.com/2ee58dd3c14ea/large.jpg",
+   "date": "2026-12-30T14:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "ColecoVision Drops Buzzword-Filled Mission Statement for 2027 Comeback",
+   "url": "https://www.timeextension.com/news/2026/12/colecovision-drops-buzzword-filled-mission-statement-for-2027-comeback",
+   "image": "https://images.timeextension.com/a2f68b90082fd/large.jpg",
+   "date": "2026-12-30T13:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: The Making of Strider II - One of the Worst Sequels in Video Game History, and I Should Know - I Had to Test It",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-strider-ii-one-of-the-worst-sequels-in-video-game-history-and-i-should-know-i-had-to-test-it",
+   "image": "https://images.timeextension.com/5fc2886c44db8/large.jpg",
+   "date": "2026-12-30T12:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "My Arcade Has Been Teasing Classic Controller Designs over the Holidays and ahead of CES",
+   "url": "https://www.timeextension.com/news/2026/12/my-arcade-has-been-teasing-classic-controller-designs-over-the-holidays-and-ahead-of-ces",
+   "image": "https://images.timeextension.com/c70e71285ca2f/large.jpg",
+   "date": "2026-12-30T10:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "The Delayed PasocomMini PC-8801 Is Still in Development, Update Coming in January",
+   "url": "https://www.timeextension.com/news/2026/12/the-delayed-pasocommini-pc-8801-is-still-in-development-update-coming-in-january",
+   "image": "https://images.timeextension.com/9e401faa90993/large.jpg",
+   "date": "2026-12-30T09:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: The SuperStation One Is Our Pick for the Best Retro Hardware of 2026",
+   "url": "https://www.timeextension.com/features/best-of-2026-the-superstation-one-is-our-pick-for-the-best-retro-hardware-of-2026",
+   "image": "https://images.timeextension.com/8d8086b7942e1/large.jpg",
+   "date": "2026-12-29T17:00:00Z"
+  },
   {
    "kind": "article",
    "source": "Retro Handhelds",
