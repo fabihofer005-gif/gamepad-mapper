@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31 06:43",
+ "updated": "2026-12-31 18:36",
  "games": {
   "com.roblox.client": {
    "v": "2.751.1608",
@@ -45,7 +45,7 @@
   "com.dts.freefireth": {
    "v": "1.135.1",
    "date": "2026-11-28",
-   "text": "[Winterlands] New capture and collapse mechanics in BR, Snowy Owl flights, a themed CS map, and themed weapons.\n[Characters] Frey arrives. Skills reworked for A124 and Steffie.\n[BR Supplies] Ultra Airdrops add cover, teammate revivals at the drop, and better revival loadouts. War Chests feature randomized items and prices.\n[BR Updates] Safe Zone countdown and event timeline added. Map icons and announcements improved. Horses now carry two players.",
+   "text": "[Evo Bizon] Log in to claim the skin. Missions award upgrade tokens.\n[Rank Year Achievements & Hidden Secrets] A new 10th Anniversary page tracks goals and hidden challenges.\n[Ranked Rewards] Ranked playtime and rank milestones unlock Rank Packs.\n[Ranked Cosmetics] Updated yearly theme and titles. Heroic and Master get upgradable avatars and banners. Seasonal Heroic, Master, and Grandmaster Emblems appear separately.\n[BR Random Events] New events are live.",
    "yt": "WRPH_uzE9gw",
    "hero": "https://play-lh.googleusercontent.com/gCqKm2I9J_UYBHsDOr1JdlBoG4kmBexI6FaY60s_E6j-m5ktRM645ybBcSuhFSdgNF6U_t8g_cYH7Em_i4rzMA",
    "name": "Free Fire: Winterlands",
@@ -56,7 +56,7 @@
    "age": "PEGI 16",
    "rel": "Dec 7, 2017",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphbWTjC54DDCgpK2hDVqVaBVzhzMT2G9jYJSODNWkHivi3zASr95Y4hmrtCSJJFWhiDR_ZwnvU_yIP3ZOb2JtH0XszvR-3iK",
+    "https://play-lh.googleusercontent.com/pcsb/AEecphYScFEVMloLNKODCywa8l_O137Iz3PReClYKjjhLnBoZP5o3KTmWGHjxsNPnOIN7Ox8KD9mcext0HnAk3L8GdVBLk0mal4",
     "https://play-lh.googleusercontent.com/pcsb/AEecphZnOc8V6O7a9OSfmAN8NK0R3-Gvhf7ydghEGsOkE4P3oo2pBmKtmCLNvmBpBkYeJ69bTW4SgEkIFagn6paQfRmj_IQoOHQ",
     "https://play-lh.googleusercontent.com/pcsb/AEecphbbrcct0ZSHSbsAwQZNALFOlgqg6xaZUnr14TodhAbDg_TkQ7Jhi0JTN8cxfVBS4yqfvwu-s-RdhWNtRaRCy5NZfh3Y65mT",
     "https://play-lh.googleusercontent.com/pcsb/AEecphaK-NDp0XTAw2EWcuUHz_VfwCO2BzFJ2aaZ4PtGO58qrKrxqAOsTV7K-bnrL4VRxn_aWgD6_2qJfh-LH3DTCK8huktsHQ"
@@ -165,7 +165,7 @@
   "com.dts.freefiremax": {
    "v": "2.135.1",
    "date": "2026-11-30",
-   "text": "[Winterlands] New capture and collapse mechanics in BR, Snowy Owl flights, a themed CS map, and themed weapons.\n[Characters] Frey arrives. Skills reworked for A124 and Steffie.\n[BR Supplies] Ultra Airdrops add cover, teammate revivals at the drop, and better revival loadouts. War Chests feature randomized items and prices.\n[BR Updates] Safe Zone countdown and event timeline added. Map icons and announcements improved. Horses now carry two players.",
+   "text": "[Evo Bizon] Log in to claim the skin. Missions award upgrade tokens.\n[Rank Year Achievements & Hidden Secrets] A new 10th Anniversary page tracks goals and hidden challenges.\n[Ranked Rewards] Ranked playtime and rank milestones unlock Rank Packs.\n[Ranked Cosmetics] Updated yearly theme and titles. Heroic and Master get upgradable avatars and banners. Seasonal Heroic, Master, and Grandmaster Emblems appear separately.\n[BR Random Events] New events are live.",
    "yt": "TrgEmHTerrw",
    "hero": "https://play-lh.googleusercontent.com/5zknneX-sYhucAkKL0nGAmHn4_r7Vjc8t1Dx6iBLHJwivlnuhcJ7ChbHKfOvuXbrafuS-rNpvChuAEIcbwXw",
    "name": "Free Fire MAX",
@@ -176,10 +176,10 @@
    "age": "PEGI 16",
    "rel": "Sep 18, 2021",
    "shots": [
-    "https://play-lh.googleusercontent.com/wxO5QWkswsnfZAHqSIhcirUxyqids7_smHp-vTVqWAEcVl61tZvmeVCIpmkuCslqP_QTawj32RRmHowWyshR",
-    "https://play-lh.googleusercontent.com/rBqeavS4mlLBt16i57mK6vhbl1GvlgnxvuU2GwnmwXMZRP8y5jCqNg9GC3E6qCENqCnpxr7kpSByBLtLp89nKQ",
-    "https://play-lh.googleusercontent.com/dKTuBu090TDZDLDUxyJVKXCL0Nhc_E47OoxC4DE3q2MB3AJ-P54dJE_nAMeISQpOnTdCJcv6JtpiWiIpe7M5CQ",
-    "https://play-lh.googleusercontent.com/dtu9zCJsWilA-ileE-2hzg1vn7pKe2i2wD6L5pZOGpEh6PVKeDjutbmjagwgcTAoGBsNUg13bHO7ngBaUaovLxs"
+    "https://play-lh.googleusercontent.com/pcsb/AEecphae9bxu5ZiebzK7l0ZygQxNWjA5GQMytH9jgK_4AtGPRxZKglK94rkKEFOsfXL1h3JK7erYdssZeqtEmilXsTSWElupgw",
+    "https://play-lh.googleusercontent.com/mWEX1LZZRIpqqHW5gJvQnzrqx-C2TpNNIQBq8wRBrNMe7BxgwEEqQxToUra9eyUnff_u0FUjYFmERV_PMKco_w",
+    "https://play-lh.googleusercontent.com/D7_pLSQheg741ejZO-6EefqpvjPDYW1rCLJDZiKCUXzyVRauLhAsyRM9RuIma_ZAmPpgomqeMYoLPTVkOwU0Tw",
+    "https://play-lh.googleusercontent.com/A9c9ycw0RY0bxnuECEyi04WyAt3JV5h1LZya7CuY8C4ioVJgDYGTgYF6djSjY4IT0C6IAIysg4_18lFUj4yTTdE"
    ]
   },
   "com.tencent.igfit": {
@@ -364,7 +364,7 @@
   },
   "com.easygames.race": {
    "v": "3.22.0.3579",
-   "date": "2026-12-18",
+   "date": "2026-12-30",
    "text": "",
    "yt": "QNpUpuvh_SE",
    "hero": "https://play-lh.googleusercontent.com/TfdJ4IkiG4SEnVvlVxX8AoBrZ6FHFTlN5PTpBXph7tY657EDe5TMWgxXgJmsCYDXU3J9cVCahPnqVV7o1L7otg",
@@ -653,7 +653,7 @@
    "sum": "Turn rivals into allies with proximity chat. Get out alive to keep your loot.",
    "dev": "Antihero Studios Inc.",
    "inst": "50,000+",
-   "age": "PEGI 3",
+   "age": "PEGI 7",
    "rel": "Dec 8, 2026",
    "shots": [
     "https://play-lh.googleusercontent.com/aleTGSZAu5D5qgBacUpZv5Kyi_EwuCuT3MwleFP9558wlQFZ1kFB07aMYt_uUE-gF3Xgm5yMJcV85bAlwFRpOg",
@@ -1783,9 +1783,9 @@
    ]
   },
   "com.solmeron.grabnbolt": {
-   "v": "0.3.17",
-   "date": "2026-12-21",
-   "text": "• New heist: NOVA LABS, a secret underground lab in HARBOR CITY. Three floors with codes, lasers, gas and a reactor\n• Open the FEDERAL RESERVE vault and escape three times to earn your NOVA BADGE\n• New MYTHIC rarity: steal the OMEGA CORE and craft the OMEGA ARC, a gun that fires chain lightning\n• Talent timers on screen\n• Cops and SWAT no longer appear right in front of you\n• Criminal status builds up slower and cools off sooner\n• LOST LOOT lists everything you lost\n• Stability fixes",
+   "v": "0.3.18",
+   "date": "2026-12-31",
+   "text": "• Online raids (beta): raid HARBOR CITY with other players. Europe first, more servers are on the way\n• DUO (beta): invite a friend and pull off heists together\n• Friends and chat\n• Battle Pass VAULT KINGS: 40 levels of free and premium rewards, 2× REP from raids with Premium\n• Character skins, golden gear, effects and graffiti\n• A short connection drop no longer stops an offline raid\n• Fixed spots in the city where you got stuck\n• Smoother gameplay, fewer crashes",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphanTmrgatgqlpMNEwLc4mkutWC3glb24iCJwvPLPGg-Unvkc_hRsFjQy1kjvUILuokdgEFn0FjU2NC4TxFx2JG2VD8qTgE",
    "name": "Grab & Bolt: Extraction Heist",
@@ -2044,7 +2044,7 @@
   },
   "com.MadOut.BIG": {
    "v": "22.20",
-   "date": "2026-12-28",
+   "date": "2026-12-30",
    "text": "👯 Shared animations: Interact with other players using new animations\n🏆 New mode: Elimination. Battle royale on wheels!\n☁️ Gliders: Take to the skies over Novagrad\n🚗 New world event: Mass Race. Compete against tons of players in a series of races\n🧑‍🏭 New jobs: Firefighter and Garbage Man!\n⚔️ One-sided wars: Declare war on other clans and fight without limits\n🧒 New role: Recruit!\n💰 Vehicle scrapping: Sell cars from your garage",
    "yt": "S5sgv_4-A4w",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYLVq3LG9LcsvziRja3audxOuOF37STgm0BdFSGbL-Oe6KpFzi8ua99FSYu4-G-lXtPFOYSyIjEy-nC7lTu8zFaymjW75w",
@@ -2803,9 +2803,9 @@
    ]
   },
   "com.koalitygame.hoopland": {
-   "v": "1.20.3",
-   "date": "2026-12-21",
-   "text": "- Added new Shot Bar Size gameplay setting\n- Added new Shot Bar Handle gameplay setting\n- Added new Shot Accuracy Window gameplay setting\n- Added new Mistimed Shot Penalty gameplay setting\n- Added new coach settings for defensive matchup and zone target and color\n- Added ability to save up to five shot bar preset configurations\n- Removed Premium requirement for total games, playoffs teams and length, and fantasy draft",
+   "v": "1.20.4",
+   "date": "2026-12-31",
+   "text": "- Added a new CPU 3PT Shot Frequency slider to increase or decrease three-point attempts\n- Added a new CPU Pass Frequency slider to increase or decrease ball movement\n- Added a new Assist Rate slider to increase or decrease assist amount in simulations\n- Added a new award weight for Game Winners when editing awards",
    "yt": "MJ-lHiZYcoE",
    "hero": "https://play-lh.googleusercontent.com/WWmTzF_mEW6Q7CuB-Q-pVC3EOX4UOwRVmsyt9zvf4ioMGTam3Q0XW96IRflK-PPIIGEXMfKuSzwqFoU4OPb6KLE",
    "name": "Hoop Land",
@@ -3464,7 +3464,7 @@
   },
   "com.nspgames.dungeonslasher": {
    "v": "0.780.2",
-   "date": "2026-12-24",
+   "date": "2026-12-30",
    "text": "",
    "yt": "U4Y1pGZuNF8",
    "hero": "https://play-lh.googleusercontent.com/CbowYW-V9W10G1TQB8d06-vETWWi_sDK7Agey0xukUX7WmP8elDnVHYF2nnoE8C9fRr1BaQn2YGN8zP0DDEV-w",
@@ -3803,9 +3803,9 @@
    ]
   },
   "com.moonton.mobilehero": {
-   "v": "1.1.722",
-   "date": "2026-12-23",
-   "text": "For nine years, she lived in a dream, believing the Field of Reeds was the whole world. Then a visitor from far away showed her the real stars beyond her dream — will she choose to wake up this time? The new Legendary Hybrid (Astral + Chaos) hero Dreambound Nephthys has arrived!",
+   "v": "1.1.724",
+   "date": "2026-12-31",
+   "text": "Epic Christmas-themed skins \"Enchanted Snow\" (Feng) and \"Winterfall Allure\" (Florence) are back for a limited time. You can also exchange for limited skins such as \"Snowbound Sonata\" (Achlys Alice) and \"Fuzzy Companion\" (Natalia). Join the Lucky Dip event to get them all!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/mZT8DHuN7XurX5RpF_a3jwLP3WU8TEWICOTl50OybxDVjYM2PD_UelV0Y-5OHpSbqTmrk5dI3iMR_bKIZArl",
    "name": "Mobile Legends: Adventure",
@@ -4764,7 +4764,7 @@
   },
   "com.mortal.battle.legend.fighter": {
    "v": "1.102.1",
-   "date": "2026-12-28",
+   "date": "2026-12-31",
    "text": "- Fixed minor bugs\n- Added multilingual support\n- Improved performance and stability",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/5LCuxmhkdtLIFbEU0hEWwGLYOwoFzuwP09o4LvRDBvKLb_CnBT87PaqkbDDEeQPdDc7i4UQmseEk6vsAWZJ7H0g",
@@ -5103,9 +5103,9 @@
    ]
   },
   "com.MegaJoy.HorrorPuzzle68": {
-   "v": "1.62",
-   "date": "2026-12-29",
-   "text": "- Added new levels.\n- Items are easier to grab and drag, with clearer hints.\n- Bug fixes in many levels.\nThank you for playing our game!",
+   "v": "1.63",
+   "date": "2026-12-31",
+   "text": "- Improved gameplay experience.\n- Bug fixes in many levels.\nThank you for playing our game!",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY6viBEqMKcHpctGW5bsOZ__LkYvCfgv1mQ_N5X0XKJGGQPOpWPdLsUDRp_Vkw7yA8A3chsJ0G0MFV8WYkBovTxv080hjw",
    "name": "Haunted Story: Horror Puzzle",
@@ -5404,7 +5404,7 @@
   },
   "com.mmircil.cnb2": {
    "v": "1.26.51.1",
-   "date": "2026-12-12",
+   "date": "2026-12-31",
    "text": "Fixed menus that could stop responding to taps. Store pictures now load again by themselves after a connection drop, a download cut off halfway starts over, and download errors say what went wrong. Updated store worlds and add-ons are downloaded again, so you get the fixed versions. Coins arrive as soon as a payment finishes. Your name and skin are kept after a restart, the game comes back after you lock the phone, and the special first-world seed is given only once.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/EomYtyZ87mC8mZ_SU03VEk6roesdF4Bw8i7xmb_7Z-bAFmm0S-K4fxUtSSvZ9XRpTnSH4eDi7Jj1pbBUnByKhg",
@@ -6343,8 +6343,8 @@
    ]
   },
   "com.topwar.gp": {
-   "v": "1.691.0",
-   "date": "2026-12-23",
+   "v": "Varies with device",
+   "date": "2026-12-30",
    "text": "Update Announcement\n1. Bug fixing and optimization.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/9xjX32m2mEwUuXmXTxwuQMPRQO99zwDLFrZY6ZLrsbFH5OgOhP1JHnaDtN01dje9jcs7nG9p0PLXPOUoPPW6",
@@ -6703,9 +6703,9 @@
    ]
   },
   "com.oppanagames.car.simulator": {
-   "v": "1.65.4",
-   "date": "2026-11-27",
-   "text": "1. Capture the Flag.\n2. Improved 360° camera.\n3. Updated minimap.",
+   "v": "1.66.3",
+   "date": "2026-12-31",
+   "text": "",
    "yt": "VuAs9TSjOFY",
    "hero": "https://play-lh.googleusercontent.com/EGIul2mSn6et2oZoxHbln88NGF6rTUSot7tIT7753CngTY1MSqTl2m6k7WjzTu7GWkFwyOCbiApYSgvY99qs",
    "name": "Car Simulator 2: Open World",
@@ -6863,9 +6863,9 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.37",
-   "date": "2026-12-30",
-   "text": "• Reading: your hero sits or lies down with a book; new books, magazines and recipe cards\n• Playing together: see what others are doing, and broken or boarded windows\n• “New Zombies: None” turns hordes off too\n• Achievements count every zombie your hero has killed\n• Torch: take it in your hand and it lights up everything around; the flashlight hangs on your chest\n• Fewer crashes when signing in to Google",
+   "v": "0.4.40",
+   "date": "2026-12-31",
+   "text": "• Fixed: a friends world kept on your phone opens again after you leave it\n• Airport: a big new location in new worlds\n• Playing together: text chat, and quick slots 4–6 work\n• A world for friends can be paid for 30 days once, with no subscription\n• The outfit shop opens from the menu and the pause screen\n• Your hero walks up and down stairs without a button; craft several items at once\n• Saves: see whether your world is already in the cloud\n• Zombies no longer walk through cars",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
    "name": "Hoverla: Zombie Survival",
@@ -6903,9 +6903,9 @@
    ]
   },
   "com.dynoracer.game": {
-   "v": "1.0.20",
-   "date": "2026-12-25",
-   "text": "New: body kits! 5 for each of the 112 cars. Paint your rims and brake calipers. 7 new languages: Italian, Czech, Serbian, Bosnian, Greek, Indonesian and Turkish. Cleaner paint on 34 cars. Fixes.",
+   "v": "1.0.21",
+   "date": "2026-12-31",
+   "text": "New: 5 cars, 117 in total, each with 5 body kits. Twin-engine and mid-mounted V8 swaps. Bigger weight reduction for heavy cars. Burnout or launch control: your choice in free ride and test drives. Better prizes in duels and in your own tournaments. Fixes: launching with the brake and the gas on some phones, the tuning screen, body kits' wheels, crashes.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecpha5qfXHC9pxnlJA5CIm4k0leRfpctEIM7v6EY_y8wPZ-OLSOdKK_vADhRSLOG9VOU4GCsVg2g7e4ThMmwIeux7vx6MCqwM",
    "name": "DynoRacer: Racing & Car Tuning",
@@ -6923,9 +6923,9 @@
    ]
   },
   "com.lanternband.game": {
-   "v": "1.2.19",
-   "date": "2026-12-26",
-   "text": "Added a More from Nets Pens games shelf in Settings to discover other Nets Pens Games titles.",
+   "v": "1.3.0",
+   "date": "2026-12-31",
+   "text": "Six new creatures, each with an evolution, from the Glow Firefly to the Mythic Storm Oni. New: a What's new page, releasing several spare units at once, NEW tags on summons, and collection filters. The game also tells you when an update is ready.",
    "yt": "gGanCOZLDNA",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphaIrwvc92byIwUb4sNp4l0KO5ZNeY4nj7iT9DdZDSK87Bdwky0xyDNd_DzxF-3CQBz_FwzP8r9RDdBS1Fpg1a9lCdZPpQ",
    "name": "Lantern Legends: Fantasy RPG",
