@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:30:17Z",
+ "updated": "2026-12-31T01:41:34Z",
  "videos": [
   {
    "kind": "video",
@@ -513,6 +513,14 @@
  "emu_articles": [
   {
    "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "KT-R3 Crowdfunding Opens, But It’s Not Just Another Gaming Handheld",
+   "url": "https://retrohandhelds.gg/kt-r3-crowdfunding-opens-but-its-not-just-another-gaming-handheld/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/08/KTR2-on-a-Handheld-Stack.jpg",
+   "date": "2026-12-30T19:39:19Z"
+  },
+  {
+   "kind": "article",
    "source": "Time Extension",
    "title": "Best of 2026: 'One Person Even Shouted That We Were Nazis' - Dizzy Co-Creator Philip Oliver on the Cost of Embracing Generative AI",
    "url": "https://www.timeextension.com/features/best-of-2026-one-person-even-shouted-that-we-were-nazis-dizzy-co-creator-philip-oliver-on-the-cost-of-embracing-generative-ai",
@@ -646,14 +654,6 @@
    "url": "https://retrododo.com/retroid-announces-new-pocket-flip-3-handheld-specs-pricing-release-date/",
    "image": "https://storage.ghost.io/c/58/fd/58fdc82a-ad84-44e2-ad58-166d1b419bc4/content/images/2026/12/pocket-flip-3-specs.webp",
    "date": "2026-12-26T14:38:21Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "Retroid Pocket Flip 3 Pre-orders Open on December 28, Starting at $279",
-   "url": "https://retrohandhelds.gg/retroid-pocket-flip-3-pre-orders-open-on-december-28-starting-at-279/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Retroid-Pocket-Flip-3-Price-and-Launch-Information-566x1024.jpg",
-   "date": "2026-12-25T20:22:15Z"
   },
   {
    "kind": "article",
