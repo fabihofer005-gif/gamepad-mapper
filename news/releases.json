@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "pkg": "com.jawalgames.crazyclash",
+   "name": "Crazy Clash: Cat Platformer",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha5fUHZWxC13LlOJFt_fCj8Tw-dqZcas-hDffG7uMKmHMk1F7OdYpulyhWQTXB8XJmXnrDYnz_BNzIK5oYmMZ_4-Yke1w=s256",
+   "section_de": "Jump'n'Run & Plattformer",
+   "section_en": "Platformers",
+   "date": "2026-12-31"
+  },
+  {
+   "pkg": "com.solmeron.grabnbolt",
+   "name": "Grab & Bolt: Extraction Heist",
+   "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaWwnibo2f_E8tKcx5DxNVpBnG72gzJNhvyDKpy-8UnFVMOVggbqinvOWP2Trx0Kp59F0SHLv7qrLFoZAKKxpmt36HvVSU=s256",
+   "section_de": "Extraction & Taktik",
+   "section_en": "Extraction & tactical",
+   "date": "2026-12-31"
+  },
+  {
    "pkg": "io.pamg.machine.craft.robot.maker.sandbox",
    "name": "Machine Craft: Roboter Sandbox",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYPLOseV9s9S9Zj1EBlzvspF69D-1sA5Up-6fGGd6oBDQzH9kerk6ui2Mi59yB9S-5igMK8-4audVjsmEy3Z0IhmJ86Gw=s256",
@@ -302,22 +318,6 @@
    "icon": "https://play-lh.googleusercontent.com/c-N_3kuTJoaXs9R7lC8wjav43ZFM0fp5nXm4kc8cCIXUWDrqQeNKAp0EQLrey2AlWZpYzkpNeKoZKjeWryqrf10=s256",
    "section_de": "Strategie",
    "section_en": "Strategy",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.stoneage.privatesub",
-   "name": "Stone Age Uberleben: Bauen",
-   "icon": "https://play-lh.googleusercontent.com/mxFQH7VX8UcD4z1jKg6cveLvSvVLWMRWYXyYpBPiNI-nQVVIDMog0BP85cka9l2M2tUzZu62wl6yeGgywo3YaQ=s256",
-   "section_de": "Survival",
-   "section_en": "Survival",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.dbSoftware.sievolve",
-   "name": "Survival Island: EVO 2",
-   "icon": "https://play-lh.googleusercontent.com/Lr28nU1IiyC0UqMA_6srMqjGLmlRI1zqLOkxiZN7lU-BD2nIbGaW3mwCVg5XqHA6wH1RjAqHZXbQzqtSGKSHRw=s256",
-   "section_de": "Survival",
-   "section_en": "Survival",
    "date": "2026-12-14"
   }
  ]
