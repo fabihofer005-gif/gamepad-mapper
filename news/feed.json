@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-31T13:39:47Z",
+ "updated": "2026-12-31T19:24:42Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO Solo Vs Squad! | Vertical🔴 #pubgmobile",
+   "url": "https://www.youtube.com/watch?v=l8MTUycGOUc",
+   "image": "https://i.ytimg.com/vi/l8MTUycGOUc/hqdefault.jpg",
+   "date": "2026-12-31T18:50:31+00:00"
+  },
   {
    "kind": "video",
    "source": "Dynamo Gaming",
@@ -20,7 +28,7 @@
   {
    "kind": "video",
    "source": "iFerg",
-   "title": "Top 5 BEST Assault Rifles in COD Mobile Season 11",
+   "title": "Top 5 BEST ARs in COD Mobile Season 11",
    "url": "https://www.youtube.com/watch?v=XaEneJscR2U",
    "image": "https://i.ytimg.com/vi/XaEneJscR2U/hqdefault.jpg",
    "date": "2026-12-31T07:00:32+00:00"
@@ -40,14 +48,6 @@
    "url": "https://www.youtube.com/watch?v=_61FTQ_7BLs",
    "image": "https://i.ytimg.com/vi/_61FTQ_7BLs/hqdefault.jpg",
    "date": "2026-12-30T12:30:33+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "Last guy left... can I win this? 😳",
-   "url": "https://www.youtube.com/watch?v=5f5vQ2TjAEE",
-   "image": "https://i.ytimg.com/vi/5f5vQ2TjAEE/hqdefault.jpg",
-   "date": "2026-12-30T09:00:06+00:00"
   },
   {
    "kind": "video",
@@ -133,6 +133,22 @@
  "articles": [
   {
    "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "GPO Codes (December 2026): Grand Piece Online 2x EXP and Drops",
+   "url": "https://mobilegaminghub.com/gpo-codes/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/gpo-codes-cover.jpg?w=480",
+   "date": "2026-12-31T18:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Mobile Gaming Hub",
+   "title": "Roblox Emote IDs (December 2026): 99 Free and Paid Emotes",
+   "url": "https://mobilegaminghub.com/roblox-emote-ids/",
+   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/roblox-emote-ids-cover.jpg?w=480",
+   "date": "2026-12-31T14:00:00Z"
+  },
+  {
+   "kind": "article",
    "source": "DroidGamers",
    "title": "Monopoly Go Free Rolls – 31st December 2026 Links",
    "url": "https://www.droidgamers.com/guides/monopoly-go-free-rolls-links/",
@@ -202,22 +218,6 @@
    "url": "https://www.droidgamers.com/news/everlasting-curse/",
    "image": "https://www.droidgamers.com/wp-content/uploads/2026/12/Everlasting-Curse.jpg",
    "date": "2026-12-30T17:39:32Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Best Clash Royale Decks for Early Arenas",
-   "url": "https://mobilegaminghub.com/best-clash-royale-decks-for-early-arenas/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/Best-Clash-Royale-Decks-for-Early-Arenas.jpg?w=480",
-   "date": "2026-12-30T15:51:04Z"
-  },
-  {
-   "kind": "article",
-   "source": "Mobile Gaming Hub",
-   "title": "Blue Lock: Rivals Codes (December 2026): Free Lucky Spins",
-   "url": "https://mobilegaminghub.com/blue-lock-rivals-codes/",
-   "image": "https://i0.wp.com/mobilegaminghub.com/wp-content/uploads/2026/12/blue-lock-rivals-codes-cover.jpg?w=480",
-   "date": "2026-12-30T14:00:00Z"
   },
   {
    "kind": "article",
@@ -391,6 +391,30 @@
  "emu_videos": [
   {
    "kind": "video",
+   "source": "Retro Handhelds",
+   "title": "BEST Handhelds of 2026, Retro Game Awards & 10-Bundle Giveaway! (NYE Special)",
+   "url": "https://www.youtube.com/watch?v=WTdAFo-Puig",
+   "image": "https://i.ytimg.com/vi/WTdAFo-Puig/hqdefault.jpg",
+   "date": "2026-12-31T16:42:20+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "ETA PRIME",
+   "title": "GMKtec M10 Plus First Look: A Tiny Ryzen 7 Mini PC With 3 SSDs!",
+   "url": "https://www.youtube.com/watch?v=NNj3VgfmNBM",
+   "image": "https://i.ytimg.com/vi/NNj3VgfmNBM/hqdefault.jpg",
+   "date": "2026-12-31T15:33:56+00:00"
+  },
+  {
+   "kind": "video",
+   "source": "Retro Game Corps",
+   "title": "GPD Win Mini Ultra Review: Beefy Clamshell PC",
+   "url": "https://www.youtube.com/watch?v=mMRahP3K_Xc",
+   "image": "https://i.ytimg.com/vi/mMRahP3K_Xc/hqdefault.jpg",
+   "date": "2026-12-31T14:00:06+00:00"
+  },
+  {
+   "kind": "video",
    "source": "ETA PRIME",
    "title": "I Turned This 13\" ASUS Laptop Into a SteamOS Gaming Tablet!",
    "url": "https://www.youtube.com/watch?v=IOFlGsX9Otk",
@@ -431,14 +455,6 @@
   },
   {
    "kind": "video",
-   "source": "ETA PRIME",
-   "title": "Blitz x+ Hands On First Look, A Thin & Light Windows 11 Tablet!",
-   "url": "https://www.youtube.com/watch?v=oR9PJamQY7U",
-   "image": "https://i.ytimg.com/vi/oR9PJamQY7U/hqdefault.jpg",
-   "date": "2026-12-28T16:11:35+00:00"
-  },
-  {
-   "kind": "video",
    "source": "TechDweeb",
    "title": "Amazing Must-Play XBOX Bangers",
    "url": "https://www.youtube.com/watch?v=ESWJqdHa23k",
@@ -471,22 +487,6 @@
   },
   {
    "kind": "video",
-   "source": "Retro Game Corps",
-   "title": "Anbernic RG47G1 Review: Yikes All Around",
-   "url": "https://www.youtube.com/watch?v=eTWQoZb-5RU",
-   "image": "https://i.ytimg.com/vi/eTWQoZb-5RU/hqdefault.jpg",
-   "date": "2026-12-24T14:00:27+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Retro Handhelds",
-   "title": "TrimUI Brick Setup Guide: Box to Playing in 15 Minutes (NextUI) ",
-   "url": "https://www.youtube.com/watch?v=TRn1gJTvKAg",
-   "image": "https://i.ytimg.com/vi/TRn1gJTvKAg/hqdefault.jpg",
-   "date": "2026-12-23T15:00:00+00:00"
-  },
-  {
-   "kind": "video",
    "source": "Retro Dodo",
    "title": "CEX Retro is now open in Birmingham, UK 🕹️",
    "url": "https://www.youtube.com/watch?v=PGZNfuZITSU",
@@ -511,6 +511,30 @@
   }
  ],
  "emu_articles": [
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Random: 31 Years Ago, This UK Retailer Got Hopes Up by Claiming Saturn Could Run Genesis / Mega Drive Games",
+   "url": "https://www.timeextension.com/news/2026/12/random-31-years-ago-this-uk-retailer-got-hopes-up-by-claiming-saturn-could-run-genesis-mega-drive-games",
+   "image": "https://images.timeextension.com/63db0eca151e7/large.jpg",
+   "date": "2026-12-31T18:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "Best of 2026: 'I Have Never Stopped Being Creative' - What Rare Co-Founder Tim Stamper Did Next",
+   "url": "https://www.timeextension.com/features/best-of-2026-i-have-never-stopped-being-creative-what-rare-co-founder-tim-stamper-did-next",
+   "image": "https://images.timeextension.com/0f88f1728f8f9/large.jpg",
+   "date": "2026-12-31T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Time Extension",
+   "title": "'2026's Last Minute GOTY Just Dropped' - '80s Roguelike Castle of the Winds Makes Surprise Return on Steam",
+   "url": "https://www.timeextension.com/news/2026/12/2026s-last-minute-goty-just-dropped-80s-roguelike-castle-of-the-winds-makes-surprise-return-on-steam",
+   "image": "https://images.timeextension.com/3b11bf91e284d/large.jpg",
+   "date": "2026-12-31T14:00:00Z"
+  },
   {
    "kind": "article",
    "source": "Time Extension",
@@ -558,30 +582,6 @@
    "url": "https://www.timeextension.com/news/2026/12/ps3-users-are-suggesting-some-pre-2010-games-are-failing-to-load-on-original-hardware",
    "image": "https://images.timeextension.com/b55d1bdc2aa16/large.jpg",
    "date": "2026-12-30T16:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Time Extension",
-   "title": "Sega 32X Sangokushi / Romance of the Three Kingdoms IV Is Finally in English Thanks to New Fan Translation",
-   "url": "https://www.timeextension.com/news/2026/12/sega-32x-sangokushi-romance-of-the-three-kingdoms-iv-is-finally-in-english-thanks-to-new-fan-translation",
-   "image": "https://images.timeextension.com/2ee58dd3c14ea/large.jpg",
-   "date": "2026-12-30T14:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Time Extension",
-   "title": "ColecoVision Drops Buzzword-Filled Mission Statement for 2027 Comeback",
-   "url": "https://www.timeextension.com/news/2026/12/colecovision-drops-buzzword-filled-mission-statement-for-2027-comeback",
-   "image": "https://images.timeextension.com/a2f68b90082fd/large.jpg",
-   "date": "2026-12-30T13:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Time Extension",
-   "title": "Best of 2026: The Making of Strider II - One of the Worst Sequels in Video Game History, and I Should Know - I Had to Test It",
-   "url": "https://www.timeextension.com/features/best-of-2026-the-making-of-strider-ii-one-of-the-worst-sequels-in-video-game-history-and-i-should-know-i-had-to-test-it",
-   "image": "https://images.timeextension.com/5fc2886c44db8/large.jpg",
-   "date": "2026-12-30T12:00:00Z"
   },
   {
    "kind": "article",
