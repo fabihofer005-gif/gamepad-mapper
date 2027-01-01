@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01 06:38",
+ "updated": "2027-01-01 18:19",
  "games": {
   "com.roblox.client": {
    "v": "2.751.1608",
@@ -1745,7 +1745,7 @@
   "com.arohed.ironexfil": {
    "v": "Varies with device",
    "date": "",
-   "text": "Thanks for all the bug reports and feedback!\n- Rebuilt 130 playable vehicle visuals & turrets, plus sharper Garage previews.\n- Streamlined mobile raid bar: 3-stance CREW menu, automatic thermal FLIR perks, contextual COLD EXFIL, top status strip & ammo-tile barrel heat.\n- Fairer late maps, Combat Pay, full Proving Ground & Reactor loot, plus 16-language polish.\n- Reminder: Claim your free Holiday Supply Drop (20 Uranium Chips) and Thank-You Bonus (10 Uranium Chips + $2M)!",
+   "text": "- Fixed a launch issue on older Android devices.\n- Reduced the graphics load on affected phones and tablets.\n- If graphics reset during a raid, the game can switch to a lighter mode.\n- Fixed the pause screen after rotating your device.\n- Crew and Orders stay in place when you change speed or enter combat.\n- Planned routes now steer around roadside poles.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphYxbK8WybbDyqziTytXFShxHtQYs84t-ahHOPhgzBr9Pr74_X5aHKaBCQhscw5tseRAhhJz7GYJVBl9uHwdDNxQZVi4T5o",
    "name": "Iron Exfil: Tank Extraction",
@@ -2416,10 +2416,10 @@
    "age": "PEGI 16",
    "rel": "23.06.2026",
    "shots": [
-    "https://play-lh.googleusercontent.com/pcsb/AEecphYMqEnPEIHRpIy6GgWtOgd57u_CRMtj0TL22vfMUQ4Je09yROZ1dORRSXSJ6ooHEIFpVd664rxpU3UfNqtlDSg9ILjf084i",
-    "https://play-lh.googleusercontent.com/pcsb/AEecphb1CBLKRxVCfeK3Upxsl_sy79Fv_44rfNAGR2cBTk1xfgrp6bndwwQ2Bd73FabCVaZ3RYEIuAEGSG2VrPwn0euLaYbr_XGv",
     "https://play-lh.googleusercontent.com/YLOwXPdw4RTfbU6U7l72G0q3F5zIR1G3b66b7fjIyys0IUv60fYrwxD8hwp-y5NoOxgzWmppkD99JX7_q036",
-    "https://play-lh.googleusercontent.com/7hUhUoXuwjLIomV9X9qGgiEtHe7f9Uzds_rYxmd0_ct5v1icM7vYawaguZ2Lrli_xn4icCdYCEe4LRbfUDUISA"
+    "https://play-lh.googleusercontent.com/7hUhUoXuwjLIomV9X9qGgiEtHe7f9Uzds_rYxmd0_ct5v1icM7vYawaguZ2Lrli_xn4icCdYCEe4LRbfUDUISA",
+    "https://play-lh.googleusercontent.com/Czhuowkf3Dj8hYOlTX3-W4i_2CORyidRG_XLToo3_adjPCbfkAY-Qmha7b5xGG_AOnldixRYLBAdG_qdPhsvsa4",
+    "https://play-lh.googleusercontent.com/pTNWZrpeTbFoyNt89kNyAB4gpFMwSl8jbnBPYMF63O4-5o5ULBwW-c8upgvD8RLrZXpOPG8UILQuh4GSfvKe6w"
    ]
   },
   "eu.nordeus.topeleven.android": {
@@ -5404,8 +5404,8 @@
   },
   "com.mmircil.cnb2": {
    "v": "1.26.51.1",
-   "date": "2026-12-31",
-   "text": "Fixed menus that could stop responding to taps. Store pictures now load again by themselves after a connection drop, a download cut off halfway starts over, and download errors say what went wrong. Updated store worlds and add-ons are downloaded again, so you get the fixed versions. Coins arrive as soon as a payment finishes. Your name and skin are kept after a restart, the game comes back after you lock the phone, and the special first-world seed is given only once.",
+   "date": "2027-01-01",
+   "text": "The first start after updating from an old version no longer freezes on a black screen: your add-ons are now prepared on the loading screen. The game also opens reliably when you lock the phone, press Home or turn the phone while it loads. With a bad connection on the first start you now see a message instead of a crash. Worlds and add-ons you open while the game is loading are imported.",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/EomYtyZ87mC8mZ_SU03VEk6roesdF4Bw8i7xmb_7Z-bAFmm0S-K4fxUtSSvZ9XRpTnSH4eDi7Jj1pbBUnByKhg",
    "name": "Crafting and Building",
@@ -6943,14 +6943,14 @@
    ]
   },
   "com.hoverla.survival": {
-   "v": "0.4.40",
+   "v": "0.4.41",
    "date": "2026-12-31",
-   "text": "• Behoben: Die Welt für Freunde auf dem Handy öffnet sich wieder\n• Flughafen: großer neuer Ort in neuen Welten\n• Zusammen spielen: Textchat, Schnellplätze 4–6 funktionieren\n• Welt für Freunde: 30 Tage einmalig bezahlen, ohne Abo\n• Der Outfit-Shop öffnet sich im Menü und in der Pause\n• Treppen ohne Taste; mehrere Dinge auf einmal herstellen\n• Spielstände: sehen, ob die Welt schon in der Cloud ist\n• Zombies laufen nicht mehr durch Autos",
+   "text": "• Flughafen in deiner alten Welt: Einstellungen → „Kartenupdate“\n• Motorrad Isch Planeta 5; Autoteile ausbauen, einbauen und reparieren\n• Garage im Shop: Raider-Pickup, Hippie-Bus und Chopper\n• Leere Abwurfkisten lassen sich in Material zerlegen\n• Behoben: unsichtbare Wände und Lücken in ganzen Zäunen in alten Welten\n• Basis: weniger zufällige Zombies, ferne Schläge wecken nicht mehr\n• Herstellen, Inventar und Karte laufen flüssiger",
    "yt": "",
    "hero": "https://play-lh.googleusercontent.com/pcsb/AEecphY2hX3O20jxPvlxnZ2dQzEReiBxJcw4rGI01LVRvLsOex2AAwcvraLgFzcigbfpIwc1_hPZDJq5W_ZVSJyb9k0btNp02Y9S",
-   "name": "Hoverla: Zombie-Überleben",
+   "name": "Hoverla: Zombie-Survival Co-op",
    "genre": "Action",
-   "sum": "Isometrisches Offline-Zombie-Survival in den Karpaten der Ukraine.",
+   "sum": "Isometrisches Zombie-Survival. Spiel offline oder im Co-op mit Freunden.",
    "dev": "Ihor Vasylenko",
    "inst": "50.000+",
    "age": "PEGI 16",
