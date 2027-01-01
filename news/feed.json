@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-31T19:24:42Z",
+ "updated": "2027-01-01T01:49:16Z",
  "videos": [
+  {
+   "kind": "video",
+   "source": "Levinho",
+   "title": "🔴 LEVINHO Solo Vs Squad! | Horizontal🔴 #pubgmobile",
+   "url": "https://www.youtube.com/watch?v=wKhAcuVmeYs",
+   "image": "https://i.ytimg.com/vi/wKhAcuVmeYs/hqdefault.jpg",
+   "date": "2026-12-31T22:00:01+00:00"
+  },
   {
    "kind": "video",
    "source": "Levinho",
@@ -16,14 +24,6 @@
    "url": "https://www.youtube.com/watch?v=lngHrOEGbQQ",
    "image": "https://i.ytimg.com/vi/lngHrOEGbQQ/hqdefault.jpg",
    "date": "2026-12-31T09:40:51+00:00"
-  },
-  {
-   "kind": "video",
-   "source": "Levinho",
-   "title": "Who did that? 🤔",
-   "url": "https://www.youtube.com/watch?v=if9qys5MHNI",
-   "image": "https://i.ytimg.com/vi/if9qys5MHNI/hqdefault.jpg",
-   "date": "2026-12-31T09:00:37+00:00"
   },
   {
    "kind": "video",
@@ -513,6 +513,22 @@
  "emu_articles": [
   {
    "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "GameNative v1.4.3 Fixes Rockstar Games, Adds Epic Anti-Cheat Support, and Much More",
+   "url": "https://retrohandhelds.gg/gamenative-v1-4-3-fixes-rockstar-games-adds-epic-anti-cheat-support-and-much-more/",
+   "image": "",
+   "date": "2026-12-31T19:23:32Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "AYN’s Linux 7.4 Release Brings More Features, Portal 3 Support, and More",
+   "url": "https://retrohandhelds.gg/ayns-linux-7-4-release-brings-more-features-portal-3-support-and-more/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/11/AYN-Odin-3-Portal-First-Impressions-16x9.jpg",
+   "date": "2026-12-31T18:36:39Z"
+  },
+  {
+   "kind": "article",
    "source": "Time Extension",
    "title": "Random: 31 Years Ago, This UK Retailer Got Hopes Up by Claiming Saturn Could Run Genesis / Mega Drive Games",
    "url": "https://www.timeextension.com/news/2026/12/random-31-years-ago-this-uk-retailer-got-hopes-up-by-claiming-saturn-could-run-genesis-mega-drive-games",
@@ -526,6 +542,14 @@
    "url": "https://www.timeextension.com/features/best-of-2026-i-have-never-stopped-being-creative-what-rare-co-founder-tim-stamper-did-next",
    "image": "https://images.timeextension.com/0f88f1728f8f9/large.jpg",
    "date": "2026-12-31T16:00:00Z"
+  },
+  {
+   "kind": "article",
+   "source": "Retro Handhelds",
+   "title": "IINE Kairos and Chronos Controller Review: Pocketable Perfection?",
+   "url": "https://retrohandhelds.gg/iine-kairos-iine-chronos-review/",
+   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/IINE-Kairos-and-Chronos-Top-Down.jpg",
+   "date": "2026-12-31T14:00:00Z"
   },
   {
    "kind": "article",
@@ -622,30 +646,6 @@
    "url": "https://retrohandhelds.gg/flydigi-apex-6-pro-review/",
    "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Flydigi-Apex-6-Pro-Top-Down.jpg",
    "date": "2026-12-28T14:00:00Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "muOS Goes Supernova With Over 350 Changes",
-   "url": "https://retrohandhelds.gg/muos-goes-supernova-with-over-350-changes/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2025/07/muOS-Pixie-Factory-Reset-Installation.jpg",
-   "date": "2026-12-27T18:28:48Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "ARMSX2 3.1 Brings Custom HUDs to Dual-Screen Android Handhelds",
-   "url": "https://retrohandhelds.gg/armsx2-3-1-brings-custom-huds-to-dual-screen-android-handhelds/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/ARMSX2-v3.1-Dual-Screen-Integration-Screenshots-1024x797.png",
-   "date": "2026-12-27T17:59:52Z"
-  },
-  {
-   "kind": "article",
-   "source": "Retro Handhelds",
-   "title": "Retro Handhelds Weekly: Retroid, GammaOS, and WatermelonU Deliver Some Holiday Cheer",
-   "url": "https://retrohandhelds.gg/retro-handhelds-weekly-retroid-gammaos-and-watermelonu-deliver-some-holiday-cheer/",
-   "image": "https://rh-handhelds-content.nyc3.cdn.digitaloceanspaces.com/2026/12/Retroid-Pocket-Flip-3-First-Images-15-1024x683.jpg",
-   "date": "2026-12-26T16:00:00Z"
   },
   {
    "kind": "article",
