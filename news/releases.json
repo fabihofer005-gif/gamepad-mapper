@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "pkg": "com.gokhankuru.KayipBolge",
+   "name": "Verlorene Zone: Extraction PvE",
+   "icon": "https://play-lh.googleusercontent.com/PBp97dYuhF-KRWOVmHpdq9FNC8xipSJl_S1c9QkR1lvT9M9A7e4SUKqhB7S5-m7nF6ncKqnqPJqSJqdWmSaf=s256",
+   "section_de": "Extraction & Taktik",
+   "section_en": "Extraction & tactical",
+   "date": "2027-01-01"
+  },
+  {
    "pkg": "com.jawalgames.crazyclash",
    "name": "Crazy Clash: Cat Platformer",
    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha5fUHZWxC13LlOJFt_fCj8Tw-dqZcas-hDffG7uMKmHMk1F7OdYpulyhWQTXB8XJmXnrDYnz_BNzIK5oYmMZ_4-Yke1w=s256",
@@ -308,14 +316,6 @@
    "pkg": "com.simutronics.b17",
    "name": "SIEGE: World War II",
    "icon": "https://play-lh.googleusercontent.com/zF4leMz0iBBqQT_S_W2gfJPdpwWX7hibX3Lo-hgyikRAznfp5vutwls79AV9CEpCZozBEpLrMuCInpxRyHjf1w=s256",
-   "section_de": "Strategie",
-   "section_en": "Strategy",
-   "date": "2026-12-14"
-  },
-  {
-   "pkg": "com.totalbattle",
-   "name": "Total Battle: Strategiespiele",
-   "icon": "https://play-lh.googleusercontent.com/c-N_3kuTJoaXs9R7lC8wjav43ZFM0fp5nXm4kc8cCIXUWDrqQeNKAp0EQLrey2AlWZpYzkpNeKoZKjeWryqrf10=s256",
    "section_de": "Strategie",
    "section_en": "Strategy",
    "date": "2026-12-14"
